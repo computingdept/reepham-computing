@@ -1,0 +1,5520 @@
+[
+  {
+    "challenge_id": "j277-178",
+    "language_id": "python",
+    "code": "firstNumber = int(input(\"First number\"))\nsecondNumber = int(input(\"Second number\"))\nwhile secondNumber != 0:\n    remainder = firstNumber % secondNumber\n    firstNumber = secondNumber\n    secondNumber = remainder\nprint(firstNumber)",
+    "starter": "# 1. Ask for two whole numbers greater than zero.\n\n# 2. While the second number is not zero, calculate the first number MOD the second number, then replace the first number with the second and the second with the remainder.\n\n# 3. Display the remaining first number, which is the greatest common divisor.\n",
+    "hints": [
+      "Read two positive integers using int(input(...)).",
+      "Use while secondNumber != 0: and % for the remainder; update the two numbers in the specified order.",
+      "Print firstNumber after the loop."
+    ],
+    "developmentChecks": [
+      "Use 48, 18 to check the inputs and setup.",
+      "Check the intermediate result: Save remainder before replacing either variable.",
+      "Check 48, 18 gives 6. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        3,
+        7
+      ],
+      "rows": [
+        [
+          "48",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "18",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "18",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "6"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstNumber",
+        "secondNumber",
+        "remainder",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "while count > 0:\n    count = count - 1",
+        "meaning": "Condition-controlled iteration; update the loop variable."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "For non-negative integers, // gives the whole quotient and % the remainder."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-179",
+    "language_id": "python",
+    "code": "targetPence = int(input(\"Target pence\"))\nnextDeposit = int(input(\"Starting deposit\"))\ntotalPence = 0\ndepositCount = 0\nwhile totalPence < targetPence:\n    totalPence = totalPence + nextDeposit\n    depositCount = depositCount + 1\n    nextDeposit = (nextDeposit * 3) // 2\nexcessPence = totalPence - targetPence\nprint(depositCount)\nprint(totalPence)\nprint(excessPence)",
+    "starter": "# 1. Ask for the target and first deposit. Initialise the deposit count and total.\n\n# 2. Repeat until the target is reached: add the current deposit to the total, increase the count and calculate the next deposit.\n\n# 3. Display the deposit count, total saved and amount above the target.\n",
+    "hints": [
+      "Read the target and positive first deposit as integers; initialise both totals.",
+      "Use while totalPence < targetPence:; update the total and count, then use (nextDeposit * 3) // 2.",
+      "Calculate excess and print the three results outside the loop."
+    ],
+    "developmentChecks": [
+      "Use 20, 4 to check the inputs and setup.",
+      "Check the intermediate result: Next deposit = (nextDeposit * 3) DIV 2.",
+      "Check 20, 4 gives 4; 32; 12. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        5,
+        6,
+        7,
+        8,
+        5,
+        6,
+        7,
+        8,
+        5,
+        6,
+        7,
+        8,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "20",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "9",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "19",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "13",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "32",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "19",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "4"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "32"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "targetPence",
+        "nextDeposit",
+        "totalPence",
+        "depositCount",
+        "excessPence",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "while count > 0:\n    count = count - 1",
+        "meaning": "Condition-controlled iteration; update the loop variable."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "For non-negative integers, // gives the whole quotient and % the remainder."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-180",
+    "language_id": "python",
+    "code": "weight = int(input(\"weight\"))\nmeetsCondition = weight <= 20\nprint(meetsCondition)",
+    "starter": "# 1. Ask for the parcel weight in whole kilograms.\n\n# 2. Store and display the Boolean result: true if the weight is 20 or less, false otherwise.\n",
+    "hints": [
+      "Read weight as an integer.",
+      "Assign weight <= 20 to a Boolean variable and print it; Python displays True or False."
+    ],
+    "developmentChecks": [
+      "Check the input using 19.",
+      "Check output True and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "19",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "weight",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "19": "True",
+      "20": "True",
+      "21": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-181",
+    "language_id": "python",
+    "code": "ticket = int(input(\"ticket\"))\nmeetsCondition = ticket == 42\nprint(meetsCondition)",
+    "starter": "# 1. Ask for the ticket number.\n\n# 2. Store and display the Boolean result: true if the ticket number is 42, false otherwise.\n",
+    "hints": [
+      "Read ticket as an integer.",
+      "Use == 42 to store the Boolean comparison result, then print it."
+    ],
+    "developmentChecks": [
+      "Check the input using 41.",
+      "Check output False and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "41",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "ticket",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "41": "False",
+      "42": "True",
+      "43": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-182",
+    "language_id": "python",
+    "code": "stock = int(input(\"stock\"))\nmeetsCondition = stock != 0\nprint(meetsCondition)",
+    "starter": "# 1. Ask how many items are in stock.\n\n# 2. Store and display the Boolean result: true if the quantity is not zero, false otherwise.\n",
+    "hints": [
+      "Read the stock count as an integer.",
+      "Use != 0 to calculate and print the Boolean value."
+    ],
+    "developmentChecks": [
+      "Check the input using 0.",
+      "Check output False and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "stock",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "0": "False",
+      "1": "True",
+      "8": "True"
+    }
+  },
+  {
+    "challenge_id": "j277-183",
+    "language_id": "python",
+    "code": "age = int(input(\"age\"))\nmeetsCondition = age >= 8\nif meetsCondition:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+    "starter": "# 1. Input the swimmer's age and store the Boolean result of checking whether it is at least 8.\n\n# 2. Use selection to display Yes if the result is true, or No otherwise.\n",
+    "hints": [
+      "Read age as an integer; assign age >= 8 to meetsCondition.",
+      "Use if meetsCondition: and else: with indented messages."
+    ],
+    "developmentChecks": [
+      "Check the input using 7.",
+      "Check output No and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "No"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "age",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-184",
+    "language_id": "python",
+    "code": "noise = int(input(\"noise\"))\nmeetsCondition = noise < 40\nif meetsCondition:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+    "starter": "# 1. Input the noise level in decibels and store the Boolean result of checking whether it is below 40.\n\n# 2. Use selection to display Yes if the result is true, or No otherwise.\n",
+    "hints": [
+      "Read noise as an integer and store noise < 40.",
+      "Use the stored Boolean in if/else; indent both branches."
+    ],
+    "developmentChecks": [
+      "Check the input using 39.",
+      "Check output Yes and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "39",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Yes"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "noise",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-185",
+    "language_id": "python",
+    "code": "score = int(input(\"score\"))\nmeetsCondition = score > 100\nif meetsCondition:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+    "starter": "# 1. Input the score and store the Boolean result of checking whether it is greater than 100.\n\n# 2. Use selection to display Yes if the result is true, or No otherwise.\n",
+    "hints": [
+      "Read score as an integer and store score > 100.",
+      "Use if meetsCondition: and else: to choose the message."
+    ],
+    "developmentChecks": [
+      "Check the input using 99.",
+      "Check output No and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "99",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "No"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "score",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-186",
+    "language_id": "python",
+    "code": "for readingNumber in range(1, 4):\n    load = int(input(\"load\"))\n    meetsCondition = load <= 500\n    print(meetsCondition)",
+    "starter": "# 1. Use a loop to input three load readings, one at a time.\n\n# 2. For each load, display true if it is 500 kg or less, or false otherwise, on a separate line.\n",
+    "hints": [
+      "Use range(1, 4) to read three integer loads.",
+      "Calculate load <= 500 and print its Boolean result inside the loop."
+    ],
+    "developmentChecks": [
+      "Check the input using 499, 500, 501.",
+      "Check output True, True, False and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "499",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "500",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "501",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readingNumber",
+        "load",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "499, 500, 501": "True\nTrue\nFalse",
+      "501, 500, 499": "False\nTrue\nTrue",
+      "500, 500, 500": "True\nTrue\nTrue"
+    }
+  },
+  {
+    "challenge_id": "j277-187",
+    "language_id": "python",
+    "code": "for readingNumber in range(1, 4):\n    locker = int(input(\"locker\"))\n    meetsCondition = locker != 12\n    print(meetsCondition)",
+    "starter": "# 1. Use a loop to input three locker numbers, one at a time.\n\n# 2. For each number, display true if it is not 12, or false if it is 12, on a separate line.\n",
+    "hints": [
+      "Use range(1, 4) for three integer locker numbers.",
+      "Use != 12 to calculate the Boolean and print it inside the loop."
+    ],
+    "developmentChecks": [
+      "Check the input using 11, 12, 13.",
+      "Check output True, False, True and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "11",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "13",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readingNumber",
+        "locker",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "11, 12, 13": "True\nFalse\nTrue",
+      "13, 12, 11": "True\nFalse\nTrue",
+      "12, 12, 12": "False\nFalse\nFalse"
+    }
+  },
+  {
+    "challenge_id": "j277-188",
+    "language_id": "python",
+    "code": "for readingNumber in range(1, 4):\n    seconds = int(input(\"seconds\"))\n    meetsCondition = seconds < 60\n    print(meetsCondition)",
+    "starter": "# 1. Use a loop to input three race times, one at a time.\n\n# 2. For each time, display true if it is below 60, or false otherwise, on a separate line.\n",
+    "hints": [
+      "Read three integer race times inside range(1, 4).",
+      "Compare seconds < 60 and print the Boolean inside the loop."
+    ],
+    "developmentChecks": [
+      "Check the input using 59, 60, 61.",
+      "Check output True, False, False and run remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "59",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "60",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "61",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readingNumber",
+        "seconds",
+        "meetsCondition",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "59, 60, 61": "True\nFalse\nFalse",
+      "61, 60, 59": "False\nFalse\nTrue",
+      "60, 60, 60": "False\nFalse\nFalse"
+    }
+  },
+  {
+    "challenge_id": "j277-189",
+    "language_id": "python",
+    "code": "occupancy = int(input(\"occupancy\"))\ncapacity = int(input(\"capacity\"))\nhasSpace = occupancy < capacity\nprint(hasSpace)",
+    "starter": "# 1. Ask how many people are in the room (0 to 30) and its capacity (1 to 30).\n\n# 2. Calculate and display true if there is at least one spare place, or false otherwise.\n",
+    "hints": [
+      "Read occupancy and capacity as integers.",
+      "Assign occupancy < capacity to hasSpace and print the Boolean."
+    ],
+    "developmentChecks": [
+      "Use 10, 12 to check the inputs and setup.",
+      "Check 10, 12 gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "occupancy",
+        "capacity",
+        "hasSpace",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "10, 12": "True",
+      "12, 12": "False",
+      "0, 5": "True"
+    }
+  },
+  {
+    "challenge_id": "j277-190",
+    "language_id": "python",
+    "code": "age = int(input(\"age\"))\ninAgeBand = (age >= 11) and (age <= 16)\nprint(inAgeBand)",
+    "starter": "# 1. Ask for the entrant's age in whole years.\n\n# 2. Calculate and display true if the age is at least 11 and at most 16, or false otherwise.\n",
+    "hints": [
+      "Read the age using int(input(...)).",
+      "Combine age >= 11 and age <= 16 using lowercase and; print the result."
+    ],
+    "developmentChecks": [
+      "Use 13 to check the inputs and setup.",
+      "Check 13 gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "13",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "age",
+        "inAgeBand",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "11": "True",
+      "13": "True",
+      "17": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-191",
+    "language_id": "python",
+    "code": "dayNumber = int(input(\"day\"))\nisWeekend = (dayNumber == 6) or (dayNumber == 7)\nprint(isWeekend)",
+    "starter": "# 1. Ask for a day number from 1 to 7.\n\n# 2. Calculate and display true if the day is Saturday or Sunday, or false otherwise.\n",
+    "hints": [
+      "Read the day number as an integer.",
+      "Join dayNumber == 6 and dayNumber == 7 with lowercase or; print the Boolean."
+    ],
+    "developmentChecks": [
+      "Use 6 to check the inputs and setup.",
+      "Check 6 gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "dayNumber",
+        "isWeekend",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "3": "False",
+      "6": "True",
+      "7": "True"
+    }
+  },
+  {
+    "challenge_id": "j277-192",
+    "language_id": "python",
+    "code": "keyStatus = input(\"key status Y/N\")\nequipmentCount = int(input(\"equipment remaining\"))\nif (keyStatus == \"Y\") and (equipmentCount == 0):\n    print(\"Complete\")\nelse:\n    print(\"Pending\")",
+    "starter": "# 1. Ask whether the key has been returned (Y or N) and how many items are still outstanding.\n\n# 2. Use AND in selection to display Complete if the key has been returned and the count is zero; otherwise display Pending.\n",
+    "hints": [
+      "Read the key status as text and the equipment count as int.",
+      "Use lowercase and between the two comparisons in if/else."
+    ],
+    "developmentChecks": [
+      "Use Y, 0 to check the inputs and setup.",
+      "Check Y, 0 gives Complete. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "Y",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Complete"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "keyStatus",
+        "equipmentCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-193",
+    "language_id": "python",
+    "code": "windSpeed = int(input(\"wind speed\"))\nrainfall = int(input(\"rainfall\"))\nif (windSpeed > 40) or (rainfall > 20):\n    print(\"Cancel\")\nelse:\n    print(\"Continue\")",
+    "starter": "# 1. Ask for the wind speed and rainfall.\n\n# 2. Use OR in selection to display Cancel if either limit is exceeded; otherwise display Continue.\n",
+    "hints": [
+      "Read wind speed and rainfall as integers.",
+      "Combine windSpeed > 40 and rainfall > 20 with lowercase or in the if condition."
+    ],
+    "developmentChecks": [
+      "Use 41, 0 to check the inputs and setup.",
+      "Check 41, 0 gives Cancel. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "41",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Cancel"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "windSpeed",
+        "rainfall",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-194",
+    "language_id": "python",
+    "code": "status = input(\"status A/P/R\")\nisApproved = status == \"A\"\nif not isApproved:\n    print(\"Hidden\")\nelse:\n    print(\"Visible\")",
+    "starter": "# 1. Ask for the status character and store a Boolean indicating whether the notice is approved.\n\n# 2. Use NOT in selection to display Hidden if the notice is not approved; otherwise display Visible.\n",
+    "hints": [
+      "Read the status as text and store status == \"A\".",
+      "Use if not isApproved: and else: to select the message."
+    ],
+    "developmentChecks": [
+      "Use P to check the inputs and setup.",
+      "Check P gives Hidden. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "P",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Hidden"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "status",
+        "isApproved",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-195",
+    "language_id": "python",
+    "code": "for inspection in range(1, 4):\n    measurement = int(input(\"measurement\"))\n    isInRange = (measurement >= 5) and (measurement <= 10)\n    print(isInRange)",
+    "starter": "# 1. Repeat three times.\n\n# 2. Input a whole-number measurement and display true if it is at least 5 and at most 10, or false otherwise.\n",
+    "hints": [
+      "Use range(1, 4) for three inspections.",
+      "Read each integer and combine the inclusive comparisons with lowercase and; print inside the loop."
+    ],
+    "developmentChecks": [
+      "Use 4, 7, 11 to check the inputs and setup.",
+      "Check 4, 7, 11 gives False; True; False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "11",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "inspection",
+        "measurement",
+        "isInRange",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "4, 7, 11": "False\nTrue\nFalse",
+      "5, 10, 6": "True\nTrue\nTrue",
+      "0, 3, 12": "False\nFalse\nFalse"
+    }
+  },
+  {
+    "challenge_id": "j277-196",
+    "language_id": "python",
+    "code": "response = input(\"response Y/N\")\nstopRequested = response == \"Y\"\nwhile not stopRequested:\n    response = input(\"response Y/N\")\n    stopRequested = response == \"Y\"\nprint(\"Stopped\")",
+    "starter": "# 1. Read a response and store a Boolean indicating whether it is Y.\n\n# 2. Repeat while NOT stopped, reading a new response and updating the Boolean.\n\n# 3. Display Stopped when the loop ends.\n",
+    "hints": [
+      "Read the response and store response == \"Y\".",
+      "Use while not stopRequested:; read again and recalculate the flag inside the loop.",
+      "Print Stopped once outside the loop."
+    ],
+    "developmentChecks": [
+      "Use N, N, Y to check the inputs and setup.",
+      "Check the intermediate result: Recalculate the flag after each new response.",
+      "Check N, N, Y gives Stopped. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "N",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "N",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "Y",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Stopped"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "response",
+        "stopRequested",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "while count > 0:\n    count = count - 1",
+        "meaning": "Condition-controlled iteration; update the loop variable."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-197",
+    "language_id": "python",
+    "code": "allPresent = True\nfor person in range(1, 4):\n    code = input(\"attendance P/A\")\n    allPresent = allPresent and (code == \"P\")\nprint(allPresent)",
+    "starter": "# 1. Initialise allPresent to true.\n\n# 2. Read the three attendance codes and update allPresent using AND.\n\n# 3. Display the final Boolean.\n",
+    "hints": [
+      "Initialise allPresent = True (capital T).",
+      "Use range(1, 4) and update allPresent using lowercase and with the current code comparison.",
+      "Print allPresent outside the loop."
+    ],
+    "developmentChecks": [
+      "Use P, A, P to check the inputs and setup.",
+      "Check the intermediate result: Use allPresent and (code == \"P\").",
+      "Check P, A, P gives False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "P",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "A",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "P",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "person",
+        "code",
+        "allPresent",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "P, A, P": "False",
+      "P, P, P": "True",
+      "A, P, P": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-198",
+    "language_id": "python",
+    "code": "firstFlag = int(input(\"first flag\"))\nsecondFlag = int(input(\"second flag\"))\nfirstAlarm = firstFlag == 1\nsecondAlarm = secondFlag == 1\noneAlarm = (firstAlarm and not secondAlarm) or (not firstAlarm and secondAlarm)\nprint(oneAlarm)",
+    "starter": "# 1. Ask for the two sensor codes as integers. For each code, create a Boolean value that is true when the sensor reports an alarm.\n\n# 2. Use AND, OR and NOT to calculate and display true when exactly one sensor reports an alarm, or false otherwise.\n",
+    "hints": [
+      "Read both flags as integers and compare each with 1 to obtain two Booleans.",
+      "Use (firstAlarm and not secondAlarm) or (not firstAlarm and secondAlarm), then print."
+    ],
+    "developmentChecks": [
+      "Use 1, 0 to check the inputs and setup.",
+      "Check 1, 0 gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstFlag",
+        "secondFlag",
+        "firstAlarm",
+        "secondAlarm",
+        "oneAlarm",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "1, 0": "True",
+      "0, 1": "True",
+      "1, 1": "False",
+      "0, 0": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-199",
+    "language_id": "python",
+    "code": "parcelZone = int(input(\"parcel zone\"))\ndriverZone = int(input(\"driver zone\"))\npermit = input(\"permit Y/N\")\nisAllowed = (parcelZone == driverZone) or (permit == \"Y\")\nisBlocked = not isAllowed\nprint(isAllowed)\nprint(isBlocked)",
+    "starter": "# 1. Ask for the parcel's zone and driver's zone as integers, and the permit code as text.\n\n# 2. Calculate a Boolean that is true if the zones match or the permit code is Y. Calculate its opposite using NOT.\n\n# 3. Display the delivery Boolean followed by its opposite on a separate line.\n",
+    "hints": [
+      "Read zones as integers and permit as text.",
+      "Use lowercase or for the two conditions; use not isAllowed to negate the result.",
+      "Print the two Booleans separately."
+    ],
+    "developmentChecks": [
+      "Use 2, 3, Y to check the inputs and setup.",
+      "Check the intermediate result: Use or between equality comparisons, then not.",
+      "Check 2, 3, Y gives True; False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Y",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "parcelZone",
+        "driverZone",
+        "permit",
+        "isAllowed",
+        "isBlocked",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "2, 3, Y": "True\nFalse",
+      "2, 2, N": "True\nFalse",
+      "2, 3, N": "False\nTrue"
+    }
+  },
+  {
+    "challenge_id": "j277-200",
+    "language_id": "python",
+    "code": "first = int(input(\"first reading\"))\nsecond = int(input(\"second reading\"))\nthird = int(input(\"third reading\"))\nincreasing = (first < second) and (second < third)\ndecreasing = (first > second) and (second > third)\nisOrdered = increasing or decreasing\nprint(isOrdered)",
+    "starter": "# 1. Read three integer readings.\n\n# 2. Calculate increasing and decreasing Booleans.\n\n# 3. Combine and output the result.\n",
+    "hints": [
+      "Read all three values as integers.",
+      "Use lowercase and to combine the strict increasing and decreasing comparisons separately.",
+      "Use increasing or decreasing and print the Boolean."
+    ],
+    "developmentChecks": [
+      "Use 2, 4, 7 to check the inputs and setup.",
+      "Check the intermediate result: Each trend needs two strict comparisons.",
+      "Check 2, 4, 7 gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "first",
+        "second",
+        "third",
+        "increasing",
+        "decreasing",
+        "isOrdered",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "2, 4, 7": "True",
+      "9, 5, 1": "True",
+      "1, 4, 2": "False",
+      "2, 2, 3": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-201",
+    "language_id": "python",
+    "code": "age = int(input(\"age\"))\nticket = input(\"ticket Y/N\")\nmember = input(\"member Y/N\")\nif (age >= 12) and ((ticket == \"Y\") or (member == \"Y\")):\n    print(\"Admit\")\nelse:\n    print(\"Refuse\")",
+    "starter": "# 1. Ask for the age, ticket code and member code.\n\n# 2. Use selection and a grouped Boolean expression to display Admit if the age is at least 12 and either code is Y. Otherwise display Refuse.\n",
+    "hints": [
+      "Read age as int and both codes as strings.",
+      "Use parentheses with lowercase and/or to require the age condition and either code; indent both branches."
+    ],
+    "developmentChecks": [
+      "Use 12, N, Y to check the inputs and setup.",
+      "Check 12, N, Y gives Admit. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "N",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Y",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Admit"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "age",
+        "ticket",
+        "member",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-202",
+    "language_id": "python",
+    "code": "hour = int(input(\"hour\"))\ndayCode = input(\"day W/S\")\nisOpen = (dayCode == \"W\") and (hour >= 9) and (hour < 17)\nif not isOpen:\n    print(\"Closed\")\nelse:\n    print(\"Open\")",
+    "starter": "# 1. Ask for the hour and day code.\n\n# 2. Calculate a Boolean for whether the library is open. Use NOT to select Closed when it is not open, or Open otherwise.\n",
+    "hints": [
+      "Read hour as int and dayCode as text.",
+      "Combine all three conditions with lowercase and; use if not isOpen: to select Closed, otherwise Open."
+    ],
+    "developmentChecks": [
+      "Use 10, W to check the inputs and setup.",
+      "Check 10, W gives Open. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "W",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Open"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "hour",
+        "dayCode",
+        "isOpen",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-203",
+    "language_id": "python",
+    "code": "markA = int(input(\"mark A\"))\nmarkB = int(input(\"mark B\"))\nneedsReview = ((markA - markB) > 2) or ((markB - markA) > 2)\nif needsReview:\n    print(\"Review\")\nelse:\n    print(\"Agree\")",
+    "starter": "# 1. Ask for both marks.\n\n# 2. Check whether the first mark minus the second is greater than 2 or the second minus the first is greater than 2.\n\n# 3. Display Review if either condition is true, or Agree otherwise.\n",
+    "hints": [
+      "Read the two marks as integers.",
+      "Use lowercase or between the two signed difference comparisons.",
+      "Use if needsReview: and else: to output the message."
+    ],
+    "developmentChecks": [
+      "Use 12, 15 to check the inputs and setup.",
+      "Check the intermediate result: Use or with two signed differences.",
+      "Check 12, 15 gives Review. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "15",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Review"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "markA",
+        "markB",
+        "needsReview",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-204",
+    "language_id": "python",
+    "code": "anyFault = False\nfor reading in range(1, 5):\n    code = int(input(\"fault code\"))\n    anyFault = anyFault or (code == 1)\nprint(anyFault)",
+    "starter": "# 1. Initialise anyFault to false.\n\n# 2. Ask for four fault codes, one at a time. Update the Boolean flag using OR so it stays true once a fault has been detected.\n\n# 3. Display the final value of anyFault.\n",
+    "hints": [
+      "Initialise anyFault = False.",
+      "Use range(1, 5) and update anyFault = anyFault or (code == 1) on every iteration.",
+      "Print the flag once after the loop."
+    ],
+    "developmentChecks": [
+      "Use 0, 1, 0, 0 to check the inputs and setup.",
+      "Check the intermediate result: or the existing flag with code == 1.",
+      "Check 0, 1, 0, 0 gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reading",
+        "code",
+        "anyFault",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "0, 1, 0, 0": "True",
+      "0, 0, 0, 0": "False",
+      "1, 0, 0, 1": "True"
+    }
+  },
+  {
+    "challenge_id": "j277-205",
+    "language_id": "python",
+    "code": "target = int(input(\"target\"))\nmaxRounds = int(input(\"maximum rounds\"))\ntotal = 0\nrounds = 0\nwhile (total < target) and (rounds < maxRounds):\n    total = total + 2\n    rounds = rounds + 1\nprint(total)\nprint(rounds)",
+    "starter": "# 1. Input both limits and initialize total and rounds.\n\n# 2. Repeat while both continuation conditions are true.\n\n# 3. Output total score and rounds.\n",
+    "hints": [
+      "Read both limits as integers and initialise total and rounds to zero.",
+      "Use while (total < target) and (rounds < maxRounds): and update both values inside.",
+      "Print total then rounds outside the loop."
+    ],
+    "developmentChecks": [
+      "Use 5, 10 to check the inputs and setup.",
+      "Check the intermediate result: Use and; increment both inside the loop.",
+      "Check 5, 10 gives 6; 3. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        5,
+        6,
+        7,
+        5,
+        6,
+        7,
+        5,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "5",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "target",
+        "maxRounds",
+        "total",
+        "rounds",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "while count > 0:\n    count = count - 1",
+        "meaning": "Condition-controlled iteration; update the loop variable."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-206",
+    "language_id": "python",
+    "code": "firstReading = int(input(\"first reading\"))\nconsistent = True\nfor reading in range(1, 4):\n    currentReading = int(input(\"next reading\"))\n    consistent = consistent and (currentReading == firstReading)\nprint(consistent)",
+    "starter": "# 1. Ask for the first reading and initialise a Boolean flag.\n\n# 2. Ask for the remaining three readings and update the flag to record whether all readings so far equal the first.\n\n# 3. Display true if all four readings match, or false otherwise.\n",
+    "hints": [
+      "Read firstReading as int; initialise consistent = True.",
+      "Use range(1, 4); combine the existing flag and currentReading == firstReading with lowercase and.",
+      "Print consistent once outside the loop."
+    ],
+    "developmentChecks": [
+      "Use 7, 7, 5, 7 to check the inputs and setup.",
+      "Check the intermediate result: Compare each new reading with the original first reading.",
+      "Check 7, 7, 5, 7 gives False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "7",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstReading",
+        "reading",
+        "currentReading",
+        "consistent",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "7, 7, 5, 7": "False",
+      "3, 3, 3, 3": "True",
+      "1, 2, 2, 2": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-207",
+    "language_id": "python",
+    "code": "voteA = input(\"vote A\")\nvoteB = input(\"vote B\")\nvoteC = input(\"vote C\")\nyesA = voteA == \"Y\"\nyesB = voteB == \"Y\"\nyesC = voteC == \"Y\"\nmajority = (yesA and yesB) or (yesA and yesC) or (yesB and yesC)\nprint(majority)",
+    "starter": "# 1. Ask for three Y or N votes and create a Boolean value for whether each vote is Y.\n\n# 2. Use comparisons and Boolean operators to calculate whether at least two votes are Y. Do not use arithmetic or selection.\n\n# 3. Display the Boolean result.\n",
+    "hints": [
+      "Read each vote as text and compare it with \"Y\".",
+      "Combine the three pairs with lowercase and/or, retaining parentheses. Do not use arithmetic or selection.",
+      "Print majority."
+    ],
+    "developmentChecks": [
+      "Use Y, N, Y to check the inputs and setup.",
+      "Check the intermediate result: or the three pairwise and combinations.",
+      "Check Y, N, Y gives True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "Y",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "N",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Y",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "voteA",
+        "voteB",
+        "voteC",
+        "yesA",
+        "yesB",
+        "yesC",
+        "majority",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "Y, N, Y": "True",
+      "N, Y, N": "False",
+      "Y, Y, Y": "True",
+      "N, N, Y": "False",
+      "N, Y, Y": "True"
+    }
+  },
+  {
+    "challenge_id": "j277-208",
+    "language_id": "python",
+    "code": "outerStart = int(input(\"outer start\"))\nouterEnd = int(input(\"outer end\"))\ninnerStart = int(input(\"inner start\"))\ninnerEnd = int(input(\"inner end\"))\ncontained = (innerStart >= outerStart) and (innerEnd <= outerEnd)\nstrictlyInside = (innerStart > outerStart) and (innerEnd < outerEnd)\nprint(contained)\nprint(strictlyInside)",
+    "starter": "# 1. Ask for the start and end of the outer interval, then the start and end of the inner interval.\n\n# 2. Calculate one Boolean for containment allowing equal endpoints and a second Boolean for strict containment without equal endpoints.\n\n# 3. Display the first Boolean followed by the second.\n",
+    "hints": [
+      "Read the four interval endpoints as integers.",
+      "Use >= and <= for inclusive containment, > and < for strict containment; combine each pair with and.",
+      "Print the two Boolean values separately."
+    ],
+    "developmentChecks": [
+      "Use 10, 20, 10, 15 to check the inputs and setup.",
+      "Check the intermediate result: Inclusive uses >= and <=; strict uses > and <.",
+      "Check 10, 20, 10, 15 gives True; False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "20",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "15",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "outerStart",
+        "outerEnd",
+        "innerStart",
+        "innerEnd",
+        "contained",
+        "strictlyInside",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "10, 20, 10, 15": "True\nFalse",
+      "10, 20, 11, 19": "True\nTrue",
+      "10, 20, 9, 15": "False\nFalse",
+      "10, 20, 10, 20": "True\nFalse"
+    }
+  },
+  {
+    "challenge_id": "j277-209",
+    "language_id": "python",
+    "code": "flagA = int(input(\"flag A\"))\nflagB = int(input(\"flag B\"))\na = flagA == 1\nb = flagB == 1\nfirstResult = not (a and b)\nsecondResult = (not a) or (not b)\nequivalent = firstResult == secondResult\nprint(firstResult)\nprint(secondResult)\nprint(equivalent)",
+    "starter": "# 1. Read both flags and convert to Booleans.\n\n# 2. Calculate the two stated expressions.\n\n# 3. Compare the results and output all three.\n",
+    "hints": [
+      "Read both integers and compare each with 1.",
+      "Use not (a and b) and (not a) or (not b) as the two expressions.",
+      "Compare the two results with == and print all three Booleans."
+    ],
+    "developmentChecks": [
+      "Use 1, 1 to check the inputs and setup.",
+      "Check the intermediate result: Keep the parentheses in the first expression.",
+      "Check 1, 1 gives False; False; True. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "flagA",
+        "flagB",
+        "a",
+        "b",
+        "firstResult",
+        "secondResult",
+        "equivalent",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "1, 1": "False\nFalse\nTrue",
+      "1, 0": "True\nTrue\nTrue",
+      "0, 1": "True\nTrue\nTrue",
+      "0, 0": "True\nTrue\nTrue"
+    }
+  },
+  {
+    "challenge_id": "j277-210",
+    "language_id": "python",
+    "code": "staffCode = input(\"staff Y/N\")\nemergencyCode = input(\"emergency Y/N\")\nlockedCode = input(\"locked Y/N\")\nisStaff = staffCode == \"Y\"\nemergency = emergencyCode == \"Y\"\nisLocked = lockedCode == \"Y\"\nif (isStaff and not isLocked) or emergency:\n    print(\"Allow\")\nelse:\n    print(\"Deny\")",
+    "starter": "# 1. Ask for the staff, emergency and locked codes. Create a Boolean value for whether each code is Y.\n\n# 2. Calculate whether the person is a staff member and the door is not locked, or whether there is an emergency regardless of the lock.\n\n# 3. Display Allow if the grouped condition is true, or Deny otherwise.\n",
+    "hints": [
+      "Read each code as text and assign the three comparisons with \"Y\".",
+      "Use (isStaff and not isLocked) or emergency in the if condition.",
+      "Print Allow or Deny in the appropriate indented branch."
+    ],
+    "developmentChecks": [
+      "Use Y, N, Y to check the inputs and setup.",
+      "Check the intermediate result: Group staff and not locked before or emergency.",
+      "Check Y, N, Y gives Deny. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "rows": [
+        [
+          "Y",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "N",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Y",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Deny"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "staffCode",
+        "emergencyCode",
+        "lockedCode",
+        "isStaff",
+        "emergency",
+        "isLocked",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-211",
+    "language_id": "python",
+    "code": "x = int(input(\"x\"))\ny = int(input(\"y\"))\ninFirst = (x >= 0) and (x <= 4) and (y >= 0) and (y <= 4)\ninSecond = (x >= 6) and (x <= 10) and (y >= 2) and (y <= 6)\nif inFirst or inSecond:\n    print(\"Hit\")\nelse:\n    print(\"Miss\")",
+    "starter": "# 1. Ask for the x and y coordinates of the point.\n\n# 2. Calculate a Boolean for whether the point lies inside or on the boundary of each rectangle.\n\n# 3. Display Hit if either Boolean is true, or Miss otherwise.\n",
+    "hints": [
+      "Read x and y as integers.",
+      "For each rectangle, combine the four inclusive comparisons with lowercase and.",
+      "Use if inFirst or inSecond: to select Hit or Miss."
+    ],
+    "developmentChecks": [
+      "Use 2, 3 to check the inputs and setup.",
+      "Check the intermediate result: Keep the two rectangles separate.",
+      "Check 2, 3 gives Hit. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Hit"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "x",
+        "y",
+        "inFirst",
+        "inSecond",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-212",
+    "language_id": "python",
+    "code": "pointsA = int(input(\"points A\"))\ndifferenceA = int(input(\"goal difference A\"))\npointsB = int(input(\"points B\"))\ndifferenceB = int(input(\"goal difference B\"))\nif (pointsA > pointsB) or ((pointsA == pointsB) and (differenceA >= differenceB)):\n    print(\"A\")\nelse:\n    print(\"B\")",
+    "starter": "# 1. Ask for team A's points and goal difference, then team B's points and goal difference.\n\n# 2. Calculate whether A has more points, or the same points and a goal difference at least as high as B's.\n\n# 3. Display A if the condition is true, or B otherwise.\n",
+    "hints": [
+      "Read the four team values as integers.",
+      "Use lowercase or and and with parentheses to combine the points comparison and tie-break.",
+      "Print A if the condition is True, otherwise B."
+    ],
+    "developmentChecks": [
+      "Use 10, -2, 9, 6 to check the inputs and setup.",
+      "Check the intermediate result: The goal difference comparison matters only when points are equal.",
+      "Check 10, -2, 9, 6 gives A. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "-2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "A"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "pointsA",
+        "differenceA",
+        "pointsB",
+        "differenceB",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-213",
+    "language_id": "python",
+    "code": "previous = int(input(\"first reading\"))\nincreasing = True\ndecreasing = True\nfor reading in range(1, 4):\n    current = int(input(\"next reading\"))\n    increasing = increasing and (current > previous)\n    decreasing = decreasing and (current < previous)\n    previous = current\nprint(increasing)\nprint(decreasing)",
+    "starter": "# 1. Ask for the first reading and initialise both Boolean flags.\n\n# 2. Loop through the remaining three readings. Compare each with the previous reading to update the increasing and decreasing flags, then store the current reading as the previous reading.\n\n# 3. Display the increasing flag followed by the decreasing flag.\n",
+    "hints": [
+      "Read the first value as int and initialise increasing and decreasing to True.",
+      "Use range(1, 4); update both flags with lowercase and and strict comparisons, then replace previous.",
+      "Print the increasing and decreasing Booleans outside the loop."
+    ],
+    "developmentChecks": [
+      "Use 1, 3, 4, 8 to check the inputs and setup.",
+      "Check the intermediate result: and each flag with the relevant comparison of current and previous.",
+      "Check 1, 3, 4, 8 gives True; False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "8",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reading",
+        "previous",
+        "current",
+        "increasing",
+        "decreasing",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "1, 3, 4, 8": "True\nFalse",
+      "8, 4, 3, 1": "False\nTrue",
+      "1, 3, 2, 4": "False\nFalse",
+      "2, 2, 3, 4": "False\nFalse"
+    }
+  },
+  {
+    "challenge_id": "j277-214",
+    "language_id": "python",
+    "code": "seenA = False\nseenB = False\nreadingCount = 0\nwhile not (seenA and seenB):\n    signal = input(\"signal A/B/X\")\n    seenA = seenA or (signal == \"A\")\n    seenB = seenB or (signal == \"B\")\n    readingCount = readingCount + 1\nprint(readingCount)",
+    "starter": "# 1. Initialise the two Boolean flags seenA and seenB to record whether each signal has appeared, and initialise a counter.\n\n# 2. Read signals while NOT (seenA AND seenB). Update the appropriate flag and count every signal read, including X.\n\n# 3. Display the total number of readings processed.\n",
+    "hints": [
+      "Initialise both flags to False and readingCount to zero.",
+      "Use while not (seenA and seenB):; read each signal, update flags with or and count every signal.",
+      "Print readingCount outside the loop."
+    ],
+    "developmentChecks": [
+      "Use A, X, A, B to check the inputs and setup.",
+      "Check the intermediate result: Use or to retain each observed signal.",
+      "Check A, X, A, B gives 4. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        9
+      ],
+      "rows": [
+        [
+          "–",
+          "False",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "A",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "X",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "A",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "B",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "4",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "4"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "signal",
+        "seenA",
+        "seenB",
+        "readingCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "while count > 0:\n    count = count - 1",
+        "meaning": "Condition-controlled iteration; update the loop variable."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-215",
+    "language_id": "python",
+    "code": "firstFlag = int(input(\"first flag\"))\nprevious = firstFlag\nalternating = True\nfor reading in range(1, 4):\n    current = int(input(\"next flag\"))\n    alternating = alternating and (current != previous)\n    previous = current\nendsMatch = previous == firstFlag\nprint(alternating)\nprint(endsMatch)",
+    "starter": "# 1. Ask for the first flag. Store it as the previous flag and initialise the alternating Boolean.\n\n# 2. Ask for the remaining three flags in turn. Update the alternating Boolean according to whether the current flag differs from the previous one, then update the previous flag.\n\n# 3. Compare the final flag with the first. Display whether all successive flags differ, followed by whether the first and final flags match.\n",
+    "hints": [
+      "Read the first flag as int, copy it to previous and initialise alternating = True.",
+      "Use range(1, 4); combine alternating with current != previous using and, then update previous.",
+      "Calculate previous == firstFlag and print both Booleans."
+    ],
+    "developmentChecks": [
+      "Use 0, 1, 0, 1 to check the inputs and setup.",
+      "Check the intermediate result: Use alternating and (current != previous).",
+      "Check 0, 1, 0, 1 gives True; False. Run the remaining tests."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        4,
+        5,
+        6,
+        7,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "False"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstFlag",
+        "reading",
+        "current",
+        "previous",
+        "alternating",
+        "endsMatch",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "ready = True\nvalid = (x >= 1) and (x <= 5)\nblocked = not valid\nprint(valid or ready)",
+        "meaning": "Python uses True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "0, 1, 0, 1": "True\nFalse",
+      "1, 0, 0, 1": "False\nTrue",
+      "0, 0, 1, 1": "False\nFalse",
+      "1, 0, 1, 0": "True\nFalse"
+    }
+  },
+  {
+    "challenge_id": "j277-216",
+    "language_id": "python",
+    "code": "message = input(\"Message\")\nremaining = 12 - len(message)\nprint(remaining)",
+    "starter": "# 1. Input the message.\n\n# 2. Subtract its length from 12 and display the remaining space.\n",
+    "hints": [
+      "Read the message as text.",
+      "Use len(message) to count characters, subtract from 12 and print."
+    ],
+    "developmentChecks": [
+      "Enter HELLO. Check that the text is stored.",
+      "Check that HELLO gives 7 and a 12-character message gives 0."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "HELLO",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "message",
+        "remaining",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "for index in range(len(word)):\n    print(word[index])",
+        "meaning": "len() returns the character count; range(len(word)) visits each valid index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-217",
+    "language_id": "python",
+    "code": "firstName = input(\"First name\")\nsurname = input(\"Surname\")\ninitials = firstName[0:1] + surname[0:1]\nprint(initials)",
+    "starter": "# 1. Input first name and surname separately.\n\n# 2. Extract the first character of each name and join them in order.\n\n# 3. Display the initials without spaces.\n",
+    "hints": [
+      "Read both names as text.",
+      "Use firstName[0:1] and surname[0:1] to extract and join the first characters.",
+      "Print the initials without spaces."
+    ],
+    "developmentChecks": [
+      "Enter Ada then Lane.",
+      "Check the first letters are A and L.",
+      "Check the final output is AL."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "Ada",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Lane",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "AL",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "AL"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstName",
+        "surname",
+        "initials",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-218",
+    "language_id": "python",
+    "code": "reference = input(\"Reference\")\nlabel = reference.upper()\nprint(label)",
+    "starter": "# 1. Input the reference.\n\n# 2. Convert it to uppercase and display the result.\n",
+    "hints": [
+      "Read the reference as text.",
+      "Use reference.upper() with parentheses, then print the result."
+    ],
+    "developmentChecks": [
+      "Enter ab12.",
+      "Check that AB12 is displayed; digits stay unchanged."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "ab12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "AB12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "AB12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reference",
+        "label",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call string methods with parentheses and store their returned strings."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-219",
+    "language_id": "python",
+    "code": "username = input(\"Username\")\nsize = len(username)\nif size >= 4:\n    print(\"Ready\")\nelse:\n    print(\"Too short\")",
+    "starter": "# 1. Input a username.\n\n# 2. Find the number of characters.\n\n# 3. Display Ready for four or more characters; otherwise display Too short.\n",
+    "hints": [
+      "Read the username as text.",
+      "Use len(username) to count its characters.",
+      "Use if size >= 4: and else: to select the output."
+    ],
+    "developmentChecks": [
+      "Enter MIA.",
+      "Check that the stored length is 3.",
+      "Run with MIA and LUNA; check both messages."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "MIA",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Too short"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "username",
+        "size",
+        "size >= 4",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      },
+      {
+        "syntax": "for index in range(len(word)):\n    print(word[index])",
+        "meaning": "len() returns the character count; range(len(word)) visits each valid index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-220",
+    "language_id": "python",
+    "code": "ticket = input(\"Ticket\")\nlast = ticket[-1:]\nif last == \"R\":\n    print(\"Return\")\nelse:\n    print(\"Single\")",
+    "starter": "# 1. Input the ticket reference.\n\n# 2. Extract its final character.\n\n# 3. Display Return if the character is R; otherwise display Single.\n",
+    "hints": [
+      "Read the non-empty ticket reference as text.",
+      "Use ticket[-1:] to extract its final character.",
+      "Compare with \"R\" using ==; select Return or Single."
+    ],
+    "developmentChecks": [
+      "Enter 17R.",
+      "Check that the extracted character is R.",
+      "Check that 17R gives Return and R17 gives Single."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "17R",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "R",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Return"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "ticket",
+        "last",
+        "last == R",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-221",
+    "language_id": "python",
+    "code": "firstColour = input(\"First colour\")\nsecondColour = input(\"Second colour\")\nfirstColour = firstColour.lower()\nsecondColour = secondColour.lower()\nif firstColour == secondColour:\n    print(\"Match\")\nelse:\n    print(\"Different\")",
+    "starter": "# 1. Input the two colour names separately.\n\n# 2. Convert each to lowercase.\n\n# 3. Display Match if the converted strings are equal; otherwise display Different.\n",
+    "hints": [
+      "Read both colour names as text.",
+      "Use .lower() on each string and assign the returned value.",
+      "Use == to compare the converted strings, then if/else to display the result."
+    ],
+    "developmentChecks": [
+      "Enter Blue then BLUE.",
+      "Check that both converted values are blue.",
+      "Check Blue and BLUE give Match; Blue and Green give Different."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "Blue",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "BLUE",
+          "–",
+          "–"
+        ],
+        [
+          "blue",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "blue",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Match"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstColour",
+        "secondColour",
+        "firstColour == secondColour",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "matches = number == 5\nisDifferent = number != 5",
+        "meaning": "Use == for equality and != for inequality. Comparisons return Booleans."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation to select a branch."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call string methods with parentheses and store their returned strings."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-222",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nfor index in range(len(word)):\n    letter = word[index:index+1]\n    print(str(index + 1) + \":\" + letter)",
+    "starter": "# 1. Input a word.\n\n# 2. Use a loop to visit each character in order.\n\n# 3. Display the position starting at 1, a colon and the character on each line.\n",
+    "hints": [
+      "Read word as a string.",
+      "Use range(len(word)) to visit indices from zero through length minus one.",
+      "Extract word[index:index+1]; convert index + 1 to str and concatenate with a colon and the letter."
+    ],
+    "developmentChecks": [
+      "Enter CAT.",
+      "Check the index runs from 0 to 2.",
+      "Check the displayed lines are 1:C, 2:A and 3:T."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "CAT",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "C",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1:C"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2:A"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "T",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3:T"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "index",
+        "letter",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      },
+      {
+        "syntax": "for index in range(len(word)):\n    print(word[index])",
+        "meaning": "len() returns the character count; range(len(word)) visits each valid index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-223",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nreversed = \"\"\nfor index in range(len(word)):\n    letter = word[index:index+1]\n    reversed = letter + reversed\nprint(reversed)",
+    "starter": "# 1. Input a word and initialise an empty result string.\n\n# 2. Use a loop to visit the word from left to right. Put each extracted character before the result so far.\n\n# 3. Display the reversed word once after the loop.\n",
+    "hints": [
+      "Read the word and initialise reversed to \"\".",
+      "Use range(len(word)); extract word[index:index+1] and put the letter before the accumulated string.",
+      "Print reversed once outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter CAT. Check reversed starts empty.",
+      "Watch the result build C, AC, TAC.",
+      "Check only TAC is displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "CAT",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "\"\"",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "C",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "C",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "AC",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "T",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "TAC",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "TAC"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "index",
+        "letter",
+        "reversed",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      },
+      {
+        "syntax": "for index in range(len(word)):\n    print(word[index])",
+        "meaning": "len() returns the character count; range(len(word)) visits each valid index."
+      }
+    ],
+    "traceNote": "Write \"\" to represent the empty string; use a dash for no recorded change."
+  },
+  {
+    "challenge_id": "j277-224",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nstretched = \"\"\nfor index in range(len(word)):\n    letter = word[index:index+1]\n    stretched = stretched + letter + letter\nprint(stretched)",
+    "starter": "# 1. Input a word and initialise an empty output string.\n\n# 2. Use a loop to extract each letter and append it twice to the output string.\n\n# 3. Display the completed stretched word once.\n",
+    "hints": [
+      "Read the word and initialise stretched to \"\".",
+      "Use range(len(word)); extract each character and concatenate it twice to the existing result.",
+      "Print stretched outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter GO.",
+      "Check the accumulator changes to GG then GGOO.",
+      "Check the only final output is GGOO."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "GO",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "\"\"",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "G",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "GG",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "O",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "GGOO",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "GGOO"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "index",
+        "letter",
+        "stretched",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Visits 1, 2 and 3; the stop value is excluded."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      },
+      {
+        "syntax": "for index in range(len(word)):\n    print(word[index])",
+        "meaning": "len() returns the character count; range(len(word)) visits each valid index."
+      }
+    ],
+    "traceNote": "Write \"\" to represent the empty string; use a dash for no recorded change."
+  },
+  {
+    "challenge_id": "j277-225",
+    "language_id": "python",
+    "code": "reference = input(\"Reference\")\nprefix = reference[0:2]\nremainder = reference[2:]\nnewReference = remainder + prefix\nprint(newReference)",
+    "starter": "# 1. Input a reference.\n\n# 2. Extract its first two characters and all remaining characters separately.\n\n# 3. Join the remainder followed by the first two characters and display it.\n",
+    "hints": [
+      "Read the reference as text.",
+      "Use reference[0:2] for the prefix and reference[2:] for the remaining characters.",
+      "Concatenate remainder + prefix and print."
+    ],
+    "developmentChecks": [
+      "Enter AB123.",
+      "Temporarily display the two parts: AB and 123.",
+      "Remove the temporary prints. Check 123AB."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "AB123",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "AB",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "123",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "123AB",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "123AB"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reference",
+        "prefix",
+        "remainder",
+        "newReference",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-226",
+    "language_id": "python",
+    "code": "reference = input(\"Reference\")\nfirstPair = reference[0:2]\nlastPair = reference[-2:]\nmasked = firstPair + \"***\" + lastPair\nprint(masked)",
+    "starter": "# 1. Input the reference.\n\n# 2. Extract the first two and last two characters.\n\n# 3. Join the first part, *** and the last part; display the masked reference.\n",
+    "hints": [
+      "Read the reference as text.",
+      "Use reference[0:2] and reference[-2:] to obtain the first and last pairs.",
+      "Concatenate the two pairs with \"***\" between them and print."
+    ],
+    "developmentChecks": [
+      "Enter AB123XY.",
+      "Check the extracted parts are AB and XY.",
+      "Check AB***XY appears."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "AB123XY",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "AB",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "XY",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "AB***XY",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "AB***XY"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reference",
+        "firstPair",
+        "lastPair",
+        "masked",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-227",
+    "language_id": "python",
+    "code": "label = input(\"Clip label\")\nduration = int(label[0:3]) + 5\ntitle = label[3:]\nprint(title + \":\" + str(duration))",
+    "starter": "# 1. Input the label.\n\n# 2. Extract the three-digit duration, convert it to an integer and add five.\n\n# 3. Extract the remaining title and display title:duration with no spaces.\n",
+    "hints": [
+      "Read the label as text.",
+      "Use int(label[0:3]) + 5 to calculate the updated duration.",
+      "Use label[3:] for the title and str(duration) to construct the colon-separated output."
+    ],
+    "developmentChecks": [
+      "Enter 075News.",
+      "Check the new integer duration is 80.",
+      "Check News:80 is displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "075News",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "80",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "News",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "News:80"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "label",
+        "duration",
+        "title",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer or convert a numeric value to text."
+      },
+      {
+        "syntax": "first = text[0:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded. Negative indices count from the end."
+      }
+    ]
+  }
+]
