@@ -5,15 +5,17 @@
 <link rel="stylesheet" href="../../assets/rhs-youdo/exam-feedback-preview.css">
 <link rel="stylesheet" href="../../assets/rhs-youdo/banded-response-preview.css">
 <link rel="stylesheet" href="../../assets/rhs-youdo/assessment-annotation-layout.css">
-<style>body{max-width:1450px;margin:20px auto;padding:0 24px;font:17px/1.5 Arial,sans-serif;color:#17251e;background:white}h1{font-size:1.4rem;margin:0 0 .7rem}#question{white-space:pre-wrap;font-size:1.15rem;line-height:1.5}nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}nav button{font:inherit;background:white;border:1px solid #87978d;border-radius:5px;padding:.5rem .8rem;cursor:pointer}nav button[aria-pressed=true]{background:#214b35;color:white}#status{color:#53645a;font-size:.9rem}#answer{min-width:0}h2{font-size:1.1rem;margin:.5rem 0}#answer .rhs-band-teaching-legend{margin-bottom:.9rem}@media(max-width:600px){body{padding:0 12px}}</style>
+<style>body{max-width:1450px;margin:20px auto;padding:0 24px;font:17px/1.5 Arial,sans-serif;color:#17251e;background:white}h1{font-size:1.4rem;margin:0 0 .7rem}#question{white-space:pre-wrap;font-size:1.15rem;line-height:1.5}nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}nav button{font:inherit;background:white;border:1px solid #87978d;border-radius:5px;padding:.5rem .8rem;cursor:pointer}nav button[aria-pressed=true]{background:#214b35;color:white}#status{color:#53645a;font-size:.9rem}#answer{min-width:0}h2{font-size:1.1rem;margin:.5rem 0}#answer .rhs-band-teaching-legend{margin-bottom:.9rem}@media(max-width:600px){body{padding:0 12px}}body{padding-bottom:90px} [hidden]{display:none!important} #assessment-controls{position:fixed;left:16px;bottom:12px;z-index:30;display:flex;gap:8px;align-items:center;margin:0;padding:6px;background:white;border:1px solid #d7e0d9;border-radius:8px;box-shadow:0 2px 9px #0001} #assessment-controls button{min-height:44px;min-width:48px;margin:0} #assessment-controls button:disabled{opacity:.35;cursor:default} #stage-label{font-size:.85rem;color:#53645a;padding:0 6px} #scheme-screen{border-top:1px solid #d7e0d9;padding-top:12px} #scheme-screen .rhs-band-assessment{border:0;padding:0;margin:0} </style>
 <h1>Student model answers · marking layout preview</h1>
 <nav aria-label="Choose example"><button data-example="point" aria-pressed="true">Point marks</button><button data-example="pee" aria-pressed="false">J277 · PEE</button><button data-example="ao" aria-pressed="false">H446 · AO1 / AO2 / AO3</button></nav>
 <p id="status" role="status">Loading existing assessment records…</p>
 <p id="question"></p>
-<div class="assessment-layout">
+<div class="assessment-layout" id="model-screen" hidden>
  <main><h2>Student model answer</h2><div id="answer"></div></main>
- <aside class="assessment-inspector" id="inspector"><h2>Marking evidence</h2><p data-criterion>Select a tick or assessment label.</p><p data-evidence></p><details id="scheme"><summary>Mark scheme / guidance</summary><div id="schemeContent"></div></details></aside>
+ <aside class="assessment-inspector" id="inspector"><h2>Marking evidence</h2><p data-criterion>Select a tick or assessment label.</p><p data-evidence></p></aside>
 </div>
+<section id="scheme-screen" hidden><h2>Mark scheme / guidance</h2><div id="schemeContent"></div></section>
+<nav id="assessment-controls" aria-label="Teaching navigation"><button id="previous" type="button" aria-label="Previous teaching screen">←</button><button id="advance" type="button" aria-label="Next teaching screen">→</button><span id="stage-label" aria-live="polite"></span></nav>
 <script type="module">
 import {parseBank} from "../../assets/rhs-youdo/student-answer-pilot.mjs";
 import {feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
@@ -25,21 +27,36 @@ try{
  const [j,h,b,o]=await Promise.all([get("../../data/exam-questions/j277-rhs-practice-drafts.csv"),get("../../data/exam-questions/h446-rhs-practice-drafts.csv"),get("../../data/exam-questions/banded-response-preview.json"),get("../../data/database/original-model-answer-candidates.json")]);
  const banks=new Map([...parseBank(j),...parseBank(h)]),bands=JSON.parse(b),point=JSON.parse(o).records[2];
  const examples={point:{record:point.record,config:point.config,kind:"point",question:point.source_prompt},pee:{record:banks.get("RHS-J277-015"),config:bands["RHS-J277-015"],kind:"band"},ao:{record:banks.get("RHS-H446-014"),config:bands["RHS-H446-014"],kind:"band"}};
- function show(key){
+ const keys=["point","pee","ao"],stages=["Question","Student model answer","Mark scheme"];let position=0;
+ function show(key,stage=0){
   const e=examples[key],r=e.record,answer=$("answer"),inspector=$("inspector");
   $("question").textContent=e.question||r.rhs_question_text;
+  position=keys.indexOf(key)*stages.length+stage;
+  $("model-screen").hidden=stage!==1;
+  $("scheme-screen").hidden=stage!==2;
+  $("previous").disabled=position===0;
+  $("advance").disabled=position===keys.length*stages.length-1;
+  $("stage-label").textContent=stages[stage]+" · "+(stage+1)+"/"+stages.length;
   answer.innerHTML=e.kind==="point"?feedbackMarkup(r,e.config,{includeFeedback:false}):bandedResponseMarkup(r,e.config);
   answer.querySelector(".rhs-feedback-total")?.remove();
   const scheme=$("schemeContent");scheme.replaceChildren();
   const assessment=answer.querySelector(".rhs-band-assessment");
   if(assessment)scheme.append(assessment);else{const p=document.createElement("p");p.textContent=r.rhs_verified_marking_rule;scheme.append(p);}
-  $("scheme").open=false;inspector.querySelector("[data-criterion]").textContent="Select a tick or assessment label.";inspector.querySelector("[data-evidence]").textContent="";
-  const n=attachAssessmentAnnotations(answer,inspector);
+  inspector.querySelector("[data-criterion]").textContent="Select a tick or assessment label.";inspector.querySelector("[data-evidence]").textContent="";
+  const n=stage===1?attachAssessmentAnnotations(answer,inspector):0;
   $("status").textContent=r.rhs_question_id+" · "+r.marks+" marks available · teacher layout preview";
   document.querySelectorAll("[data-example]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.example===key)));
-  window.annotationPreview={key,count:n,question:r.rhs_question_id,answer:r.model_student_answer};
+  window.annotationPreview={key,stage,count:n,question:r.rhs_question_id,answer:r.model_student_answer};
  }
  document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.example)));
+ function move(direction){const next=position+direction;if(next<0||next>=keys.length*stages.length)return;show(keys[Math.floor(next/stages.length)],next%stages.length);window.scrollTo(0,0);}
+ $("previous").addEventListener("click",()=>move(-1));
+ $("advance").addEventListener("click",()=>move(1));
+ document.addEventListener("keydown",e=>{
+   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.closest("input,textarea,select,[contenteditable=true]"))return;
+   const key=e.key.toLowerCase(),direction=["arrowright","pagedown","n"].includes(key)?1:["arrowleft","pageup","p"].includes(key)?-1:0;
+   if(direction){e.preventDefault();move(direction);}
+ });
  show("point");
 }catch(e){$("status").textContent=e.message;console.error(e);}
 </script></html>

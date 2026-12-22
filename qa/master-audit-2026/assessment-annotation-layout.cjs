@@ -4,7 +4,7 @@ for(const [width,height] of [[1920,1080],[1300,750],[924,728],[390,844]]){
  const page=await b.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("http://127.0.0.1:8765/qa/assessment-annotation-layout/index.html",{waitUntil:"networkidle"});await page.waitForFunction(()=>!!window.annotationPreview);await page.evaluate(()=>document.fonts.ready);
  for(const key of ["point","pee","ao"]){
- await page.locator('[data-example="'+key+'"]').click();await page.waitForFunction(k=>window.annotationPreview.key===k,key);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(100);
+ await page.locator('[data-example="'+key+'"]').click();await page.waitForFunction(k=>window.annotationPreview.key===k&&window.annotationPreview.stage===0,key);assert.equal(await page.locator("#model-screen").isVisible(),false);assert.equal(await page.locator("#scheme-screen").isVisible(),false);await page.keyboard.press("PageDown");await page.waitForFunction(()=>window.annotationPreview.stage===1);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(100);
  const check=await page.evaluate(()=>{
   const body=document.querySelector("#answer .rhs-feedback-answer,#answer .rhs-band-teaching-ink"),labels=[...body.querySelectorAll("button.assessment-annotation-label")],clone=body.cloneNode(true);clone.querySelectorAll("button").forEach(n=>n.remove());
   const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
@@ -16,10 +16,10 @@ for(const [width,height] of [[1920,1080],[1300,750],[924,728],[390,844]]){
   return {key:window.annotationPreview.key,count:labels.length,expected:window.annotationPreview.count,textGeometryUnchanged:before===after,answerPreserved:clone.textContent===window.annotationPreview.answer,unresolved:Number(body.dataset.annotationUnresolved),collisions,textCollisions,inside:rects.every(r=>r.left>=0&&r.right<=innerWidth+1),overflow:document.documentElement.scrollWidth>innerWidth+3};
  });
  assert.ok(check.count>0&&check.count===check.expected&&check.answerPreserved&&check.textGeometryUnchanged&&check.unresolved===0&&check.collisions===0&&check.textCollisions===0&&check.inside&&!check.overflow,JSON.stringify({width,check}));
- await page.locator("#answer .assessment-annotation-label").first().click();assert.notEqual(await page.locator("[data-evidence]").textContent(),"");await page.locator("#scheme summary").click();assert.equal(await page.locator("#scheme").getAttribute("open"),"");await page.locator("#scheme summary").click();
+ await page.locator("#answer .assessment-annotation-label").first().click();assert.notEqual(await page.locator("[data-evidence]").textContent(),"");await page.keyboard.press("ArrowRight");assert.equal(await page.locator("#scheme-screen").isVisible(),true);assert.equal(await page.locator("#model-screen").isVisible(),false);assert.ok((await page.locator("#schemeContent").textContent()).trim().length>0);await page.keyboard.press("PageUp");assert.equal(await page.locator("#model-screen").isVisible(),true);await page.keyboard.press("p");assert.equal(await page.locator("#model-screen").isVisible(),false);await page.keyboard.press("n");assert.equal(await page.locator("#model-screen").isVisible(),true);
  await page.screenshot({path:"qa-output/annotation-layout/"+key+"-"+width+".png",fullPage:true});results.push({width,...check});
  }
- assert.deepEqual(errors,[]);await page.close();
+ await page.locator('[data-example="point"]').click();await page.locator("#advance").click();await page.keyboard.press("n");await page.keyboard.press("PageDown");assert.equal(await page.evaluate(()=>window.annotationPreview.key),"pee");assert.equal(await page.evaluate(()=>window.annotationPreview.stage),0);await page.keyboard.press("ArrowLeft");assert.equal(await page.evaluate(()=>window.annotationPreview.key),"point");assert.equal(await page.evaluate(()=>window.annotationPreview.stage),2);assert.deepEqual(errors,[]);await page.close();
 }
 }finally{await b.close();fs.writeFileSync("qa-output/annotation-layout/report.json",JSON.stringify(results,null,2));}
 console.log("ANNOTATION_LAYOUT_PILOT "+JSON.stringify(results));assert.equal(results.length,12);
