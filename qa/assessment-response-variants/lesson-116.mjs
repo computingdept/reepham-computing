@@ -21,12 +21,20 @@ export async function install(){
  need(/^\/lessons\/h446\/lesson-116\/(?:index\.html)?$/.test(location.pathname)&&new URLSearchParams(location.search).get("assessment-variants")==="1","Preview not enabled");
  await Promise.all([window.H446OriginalYouDoReady,window.H446PlainBankReady]);
  const [csv,reg,v]=await Promise.all([get("/data/database/you_do.csv"),get("/data/database/original-model-answer-candidates.json"),get("/qa/assessment-response-variants/variants.json")]);
- const rows=parseCurriculumCsv(csv,["record_id","question_text","answer_text","marks_label"]).filter(r=>r.record_id===id),entry=JSON.parse(reg).records.find(x=>x.record_id===id),group=JSON.parse(v).groups.find(x=>x.question_id===id),row=rows[0];
- const root=document.querySelector("#you-do"),cards=[...root.querySelectorAll(".youdo-question")],card=cards[2],prompt=card?.querySelector(".youdo-question-prompt h2"),solution=card?.querySelector(".youdo-solution");
- need(rows.length===1&&row.course==="H446"&&row.lesson_id==="116"&&row.question_stage==="3"&&row.marks_label==="[8]"&&row.question_text===entry?.source_question&&row.answer_text===entry.source_rule&&entry.record.rhs_verified_marking_rule===row.answer_text&&entry.record.rhs_question_text===row.question_text&&group?.canonical_fingerprint===fingerprint(entry.record),"Source changed");
- need(cards.length===3&&norm(prompt?.textContent)===entry.source_prompt&&compact(solution?.textContent)===compact(row.answer_text)&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed");
- const models=[feedbackMarkup(entry.record,entry.config,{includeFeedback:false}),...group.variants.map(x=>variantMarkup(group,x))];
- const titles=["","Student model answer","Alternative correct answer","Misconception example","Missing evidence example","Existing mark scheme"];
+ const rows=parseCurriculumCsv(csv,["record_id","question_text","answer_text","marks_label"]),entries=JSON.parse(reg).records.filter(x=>x.lesson_id==="116"),group=JSON.parse(v).groups.find(x=>x.question_id===id);
+ const root=document.querySelector("#you-do"),cards=[...root.querySelectorAll(".youdo-question")];
+ need(cards.length===3&&entries.length===3,"Unexpected lesson question count");
+ // Validate all three source identities and prepare all models before any DOM change.
+ const plans=cards.map((card,i)=>{
+  const entry=entries.find(e=>e.record_id==="H446-116-YD-0"+(i+1)),matches=rows.filter(r=>r.record_id===entry?.record_id),row=matches[0];
+  const prompt=card.querySelector(".youdo-question-prompt h2"),solution=card.querySelector(".youdo-solution");
+  need(matches.length===1&&row.course==="H446"&&row.lesson_id==="116"&&row.question_stage===String(i+1)&&row.marks_label==="["+entry.record.marks+"]"&&row.question_text===entry.source_question&&row.answer_text===entry.source_rule&&entry.record.rhs_verified_marking_rule===row.answer_text&&entry.record.rhs_question_text===row.question_text,"Source changed: question "+(i+1));
+  need(norm(prompt?.textContent)===entry.source_prompt&&compact(solution?.textContent)===compact(row.answer_text)&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed: question "+(i+1));
+  const models=[feedbackMarkup(entry.record,entry.config,{includeFeedback:false})];
+  if(i===2){need(group?.canonical_fingerprint===fingerprint(entry.record),"Variant source changed");models.push(...group.variants.map(x=>variantMarkup(group,x)));}
+  return {card,solution,row,models};
+ });
+ const titles=["Student model answer","Alternative correct answer","Misconception example","Missing evidence example"];
  const sheets=["unannotated-model-answer.css","exam-feedback-preview.css","banded-response-preview.css","assessment-annotation-layout.css"].map(name=>{const el=document.createElement("link");el.rel="stylesheet";el.href="/assets/rhs-youdo/"+name;return el});
  await Promise.all(sheets.map(el=>new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;document.head.append(el)}))).catch(e=>{sheets.forEach(el=>el.remove());throw e});
  const style=document.createElement("style");style.textContent=`
@@ -37,24 +45,32 @@ export async function install(){
  #you-do .assessment-variant-card .assessment-variant-scheme p{white-space:pre-wrap;overflow-wrap:anywhere}
  #you-do .assessment-variant-card .assessment-layout [hidden]{display:none!important}
  `;document.head.append(style);
+ for(const {card,solution,row,models} of plans){
  const stepper=document.createElement("div");stepper.className="lesson-stepper assessment-layout";
  const title=document.createElement("h2");title.className="assessment-variant-title";
  const answer=document.createElement("div"),scheme=document.createElement("div");scheme.className="assessment-variant-scheme";
  const schemeTitle=document.createElement("h2");schemeTitle.className="assessment-variant-title";schemeTitle.textContent="Existing mark scheme";
  const p=document.createElement("p");p.textContent=row.answer_text;scheme.append(schemeTitle,p);stepper.append(title,answer,scheme);
- let stage=0,rendered=null;
+ const last=models.length+1;let stage=0,rendered=null;
  function show(n){
-  stage=n;stepper.dataset.variantStage=String(n);title.hidden=n===0;title.textContent=n===5?titles[4]:titles[n];answer.hidden=n===0;scheme.hidden=n!==5;
-  const k=n===0?null:Math.min(n,4)-1;
+  stage=n;stepper.dataset.variantStage=String(n);title.hidden=n===0;title.textContent=titles[Math.min(n,models.length)-1]||"";answer.hidden=n===0;scheme.hidden=n!==last;
+  const k=n===0?null:Math.min(n,models.length)-1;
   if(k!==rendered){answer.replaceChildren();if(k!==null){answer.innerHTML=models[k];answer.querySelector(".rhs-feedback-total")?.remove();attachAssessmentAnnotations(answer,null);}rendered=k;}
-  if(n===5)solution.scrollTop=scheme.getBoundingClientRect().top-solution.getBoundingClientRect().top+solution.scrollTop-8;else solution.scrollTop=0;
-  if(n>0&&n!==5)requestAnimationFrame(()=>{if(!card.hidden&&!solution.hidden&&stage===n){const body=answer.querySelector(".rhs-feedback-answer");if(body)body.getBoundingClientRect();}});
+  if(n===last)solution.scrollTop=scheme.getBoundingClientRect().top-solution.getBoundingClientRect().top+solution.scrollTop-8;else solution.scrollTop=0;
  }
- card.classList.add("assessment-variant-card");solution.replaceChildren(stepper);
- stepper.lessonStepper={canStep:d=>stage+d>=0&&stage+d<=5,step(d){if(!this.canStep(d))return false;show(stage+d);return true}};
+ card.classList.add("assessment-variant-card");card.dataset.assessmentQuestion=row.record_id;solution.replaceChildren(stepper);
+ stepper.lessonStepper={canStep:d=>stage+d>=0&&stage+d<=last,step(d){if(!this.canStep(d))return false;show(stage+d);return true}};
  show(0);
  const observer=new MutationObserver(()=>{if(card.hidden||solution.hidden||root.dataset.answerMode!=="true")show(0)});
  observer.observe(card,{attributes:true,attributeFilter:["hidden"]});observer.observe(solution,{attributes:true,attributeFilter:["hidden"]});observer.observe(root,{attributes:true,attributeFilter:["data-answer-mode"]});
+ }
+ // Explicit deep link opens an existing lesson review card directly, not a separate preview.
+ const start=new URLSearchParams(location.search).get("assessment-start");
+ if(/^[123]$/.test(start||"")&&root.classList.contains("active")){
+  h446ShowSingleAnswer(root,Number(start)-1);
+  plans[Number(start)-1].solution.querySelector(".lesson-stepper").lessonStepper.step(1);
+  updateSignals("you-do");
+ }
  if(typeof updateControl==="function")updateControl();
- return {id,stages:6};
+ return {id,questions:3,stages:6};
 }
