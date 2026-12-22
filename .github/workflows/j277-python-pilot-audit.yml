@@ -1,0 +1,29 @@
+name: J277 Python pilot audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/j277-python-pilot-audit.yml'
+      - 'exercise/coding-lab/validate-python-pilot.py'
+      - 'exercise/coding-lab/python-pilot-*.json'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: CPython audit
+        run: python3 exercise/coding-lab/validate-python-pilot.py --shard ${{ matrix.shard }} --shards 8
+      - name: Retain audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-pilot-audit-${{ matrix.shard }}
+          path: python-pilot-audit-${{ matrix.shard }}.json
