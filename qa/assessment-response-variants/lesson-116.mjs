@@ -47,7 +47,7 @@ export async function install(){
   stage=n;stepper.dataset.variantStage=String(n);title.hidden=n===0;title.textContent=n===5?titles[4]:titles[n];answer.hidden=n===0;scheme.hidden=n!==5;
   const k=n===0?null:Math.min(n,4)-1;
   if(k!==rendered){answer.replaceChildren();if(k!==null){answer.innerHTML=models[k];answer.querySelector(".rhs-feedback-total")?.remove();attachAssessmentAnnotations(answer,null);}rendered=k;}
-  if(n===5)scheme.scrollIntoView({block:"nearest"});else solution.scrollTop=0;
+  if(n===5)solution.scrollTop=scheme.getBoundingClientRect().top-solution.getBoundingClientRect().top+solution.scrollTop-8;else solution.scrollTop=0;
   if(n>0&&n!==5)requestAnimationFrame(()=>{if(!card.hidden&&!solution.hidden&&stage===n){const body=answer.querySelector(".rhs-feedback-answer");if(body)body.getBoundingClientRect();}});
  }
  card.classList.add("assessment-variant-card");solution.replaceChildren(stepper);
