@@ -97,3 +97,6 @@ function h446WedoCodeSize(sources){
   const width=Math.max(0,...lines.flatMap(program=>program.map(line=>line.replace(/\t/g,'    ').length)));
   return rows<=8&&width<=44?'large':rows<=12&&width<=56?'medium':'standard';
 }
+
+// Pure existing helpers for database-backed listing updates.
+export {tokenise as h446ListingTokens,h446WedoCodeSize as h446ListingSize};
