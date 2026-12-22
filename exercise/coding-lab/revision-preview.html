@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 Coding Lab · Revision preview</title>
+<!-- Isolated prototype. Existing CodeLab styles and capture routines pinned to c487e17d0025e32304e433bbf89e75c0289022cc; consolidate into shared modules only after acceptance. -->
+<style>
+:root{--ink:#1d2925;--muted:#62716b;--green:#285348;--line:#e1e7e3;--wash:#f5f7f6;--soft:#e8f0ec}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:0 auto;padding:24px 28px 44px}a{color:var(--green);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header a{display:inline-flex;align-items:center;gap:7px;font-size:13px}header .course{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.6px;line-height:1.1;font-weight:720}h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.8px;line-height:1.2;font-weight:700}h3{font-size:14px;font-weight:700}button,select{font:inherit;color:inherit;border:1px solid #cdd8d1;border-radius:8px;background:white;min-height:40px;padding:8px 12px}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}button:hover{background:var(--wash)}button.primary{background:var(--green);border-color:var(--green);color:#fff}button.primary:hover{background:#183c31}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #b38c41;outline-offset:3px}.icon{width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.mast{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast p{font-size:14px;color:var(--muted)}.controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;padding:18px 0 20px;border-bottom:1px solid var(--line)}label.control{font-size:12px;font-weight:650;color:var(--muted)}select{display:block;margin-top:4px;width:100%;font-weight:500;color:var(--ink)}.challenge{padding-top:25px}.eyebrow{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.intro{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:30px;align-items:center;margin:14px 0 17px}.story{font-size:16px;line-height:1.5}.topics{font-size:12px;color:var(--muted);margin-top:8px}.visual{margin:0;width:100%;text-align:center}.visual svg{display:block;width:100%;max-height:132px;margin:auto}.visual figcaption{color:var(--muted);font-size:11px;margin-top:3px}.requirements-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer}.check input{flex:none;width:17px;height:17px;accent-color:var(--green);margin:3px 0 0}.check input:checked+span{color:var(--muted);text-decoration:line-through}.support{margin-top:17px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary .chevron{margin-left:auto;transition:transform .15s}details[open]>summary .chevron{transform:rotate(90deg)}.detail-body{padding:0 0 14px 26px}.detail-body p{margin:0 0 8px}.hint-list p{margin:0 0 9px}.muted{color:var(--muted);font-size:12px}.hint-actions{display:flex;gap:12px;align-items:center}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:var(--wash)}th:first-child{width:48%}pre{background:var(--wash);border-radius:8px;padding:14px;overflow:auto;max-height:480px;margin:8px 0 0;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}.bottom a,.bottom button{font-size:13px}.bottom button{border:0;padding:5px 8px;min-height:32px}.bottom .actions{display:flex;gap:8px;align-items:center}.status{font-size:12px;color:var(--muted)}footer{margin-top:18px;font-size:11px;color:var(--muted)}
+@media(max-width:650px){main{padding:18px 18px 32px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.intro{grid-template-columns:1fr;gap:12px}.visual{max-width:250px;justify-self:start}.detail-body{padding-left:0}.mast{gap:5px}.bottom{align-items:flex-start}}
+@media print{main{max-width:none;padding:0}header,.controls,.bottom,footer,#hintWrap,#solutionWrap{display:none!important}.challenge{padding-top:12px}.intro{grid-template-columns:1fr 190px}.support details{break-inside:avoid}.check{padding:4px 0}body{font-size:12px}}
+
+/* Compact task-first layout: diagram occupies the side of the task, not its own row. */
+main{max-width:1080px;padding:16px 24px 24px}
+header{margin-bottom:12px}
+.mast h1{font-size:30px;letter-spacing:-1px}
+.controls{padding:10px 0 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+select,button{min-height:35px;padding:6px 10px}
+.challenge{padding-top:16px}
+.eyebrow{margin-bottom:4px;font-size:10px}
+h2{font-size:26px;letter-spacing:-.6px}
+.task-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,235px);gap:22px;align-items:start;margin-top:10px}
+.story{font-size:15px;line-height:1.45;margin:0 0 12px}
+.requirements-head{margin-bottom:2px}
+.check{padding:4px 0;font-size:14px;line-height:1.42;gap:9px}
+.check input{width:15px;height:15px;margin-top:3px}
+.visual{align-self:start;margin:5px 0 0;padding:4px 0;width:100%}
+.visual svg{width:100%;height:auto;max-height:150px;max-width:235px}
+.visual figcaption{font-size:11px;margin-top:5px;line-height:1.3}
+.support{margin-top:15px;border-top:1px solid var(--line)}
+.resource-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.resource-button{border:0;background:transparent;font-size:13px;min-height:32px;padding:5px 9px;gap:6px}
+.resource-button[aria-expanded=true]{background:var(--soft);color:var(--green)}
+.resource-button .icon{width:16px;height:16px}
+.resource-panel{padding:12px 0 0}
+.resource-panel[hidden]{display:none}
+.detail-body{padding:0 0 5px}
+.bottom{margin-top:10px;gap:8px}
+.bottom .status:empty{display:none}
+footer{margin-top:10px}
+@media(max-width:650px){main{padding:14px 16px 20px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.task-grid{grid-template-columns:1fr;gap:8px}.visual{max-width:220px;justify-self:start;margin:4px 0}.resource-bar{gap:2px}.resource-button{padding:5px 7px}.challenge{padding-top:12px}}
+@media print{main{padding:0;max-width:none}.resource-bar,#hintWrap,#solutionWrap{display:none!important}#testWrap{display:block!important}.resource-panel{break-inside:avoid}.resource-panel#testWrap:before{content:"Test cases";font-weight:700}.task-grid{grid-template-columns:1fr 180px}.visual svg{max-height:115px}.check{padding:3px 0}}
+
+/* Readable classroom scale: less empty space, not smaller text. */
+main{max-width:1320px;padding:22px 32px 28px}
+body{font-size:17px;line-height:1.5}
+header{margin-bottom:12px}header a{font-size:15px}header .course{font-size:13px}
+.mast h1{font-size:38px;letter-spacing:-1.3px}
+.controls{padding:12px 0 16px;gap:12px}
+label.control{font-size:14px}
+select,button{min-height:44px;font-size:16px;padding:8px 14px}
+.challenge{padding-top:18px}
+.eyebrow{font-size:12px;margin-bottom:5px}
+h2{font-size:32px;line-height:1.16;letter-spacing:-.7px}
+h3{font-size:18px}
+.task-grid{grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:32px;margin-top:15px}
+.story{font-size:19px;line-height:1.45;margin-bottom:16px}
+.requirements-head{margin-bottom:4px}.count{font-size:15px}
+.check{font-size:18px;line-height:1.45;padding:5px 0;gap:12px}.check input{width:20px;height:20px;margin-top:3px}
+.task-side{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:16px;padding-top:2px}
+.visual{margin:0;padding:0}.visual svg{max-width:340px;max-height:185px}.visual figcaption{font-size:14px;line-height:1.35;margin-top:7px}
+.editor-action{display:flex;align-items:center;justify-content:center;gap:12px;color:white;background:var(--green);border:1px solid var(--green);border-radius:10px;padding:15px 18px;min-height:56px;font-size:18px;font-weight:700;text-decoration:none}
+.editor-action:hover{background:#183c31;text-decoration:none}.editor-action .icon{width:22px;height:22px}.editor-action .external{width:16px;height:16px;margin-left:auto}.editor-action span{margin-right:auto}
+.support{margin-top:19px}.resource-bar{gap:8px;padding:9px 0}.resource-button{font-size:16px;min-height:42px;padding:8px 13px;gap:8px}.resource-button .icon{width:19px;height:19px}
+.muted{font-size:14px}table{font-size:16px}pre{font-size:16px;line-height:1.55}.bottom{margin-top:9px}.bottom button{font-size:14px;min-height:38px}.status{font-size:14px}footer{font-size:12px;margin-top:8px}
+@media(max-width:760px){main{padding:16px 20px 22px}.task-grid{grid-template-columns:1fr;gap:14px}.task-side{max-width:420px}.visual{max-width:none}.visual svg{max-width:300px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.mast h1{font-size:32px}h2{font-size:28px}.story,.check{font-size:17px}.resource-button{padding:7px 10px;font-size:15px}}
+@media print{main{max-width:none;padding:0}.editor-action{display:none!important}.task-grid{grid-template-columns:1fr 180px;gap:16px}.story,.check{font-size:12px}h2{font-size:22px}h3{font-size:14px}.visual svg{max-height:115px}table{font-size:11px}}
+
+/* Test plan expands only when requested; no changes to the challenge layout. */
+.test-instruction{font-weight:650;font-size:16px;margin-bottom:5px}.test-scroll{overflow-x:auto}.test-table{min-width:720px;table-layout:fixed}.test-table th:first-child{width:17%}.test-table th:nth-child(2){width:24%}.test-table th:nth-child(3){width:25%}.test-table th:nth-child(4){width:22%}.test-table th:nth-child(5){width:12%}.test-table td{vertical-align:top}.test-table textarea,.test-table select,#refine{font:inherit;font-size:14px;color:var(--ink);border:1px solid #cdd8d1;border-radius:6px;background:white;padding:6px;width:100%;min-width:0;margin:0;resize:vertical}.test-table select{min-height:35px;padding:5px}.test-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.test-actions button{font-size:14px;min-height:36px}.test-actions button[hidden],#refineWrap[hidden]{display:none}.test-key{margin-top:8px}.test-key summary{font-size:14px}.test-key p{font-size:14px;line-height:1.5}.test-key summary::after{content:"+";margin-left:auto}.test-key[open] summary::after{content:"−"}#refineWrap label{display:block;font-size:14px;font-weight:650;margin:10px 0 5px}
+@media print{.test-scroll{overflow:visible}.test-table{min-width:0}.test-table td,.test-table th{padding:4px;font-size:10px}.test-actions,.test-key{display:none!important}.test-table textarea,.test-table select,#refine{font-size:10px;border:0;padding:0;resize:none}.test-table textarea{min-height:30px}}
+
+/* Workspace mode shares the same question bank and worksheet code. */
+#editorPane[hidden],#splitter[hidden]{display:none!important}
+body.workspace{--left:30%;display:grid;grid-template-columns:minmax(0,var(--left)) 9px minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden;background:#fff}
+.workspace main{width:100%;max-width:none;height:100%;min-height:0;overflow:auto;padding:18px 22px 28px;margin:0}
+.workspace header{margin-bottom:12px}.workspace header .course{font-size:12px}
+.workspace .mast h1{font-size:22px;letter-spacing:-.4px}.workspace .controls,.workspace #startChallenge{display:none!important}
+.workspace .challenge{padding-top:14px}.workspace h2{font-size:28px}.workspace .task-grid{display:flex;flex-direction:column;gap:10px;margin-top:10px}.workspace .task-text{width:100%}.workspace .task-side{order:-1;width:100%;max-width:none;gap:0}.workspace .visual{max-width:260px;margin:0 auto 4px}.workspace .visual svg{max-height:125px;width:100%}.workspace .visual figcaption{font-size:13px}.workspace .story{font-size:17px;margin-bottom:12px}.workspace .check{font-size:17px;line-height:1.45;padding:5px 0}.workspace h3{font-size:17px}.workspace .resource-bar{gap:4px}.workspace .resource-button{padding:7px 8px;font-size:14px}.workspace .support{margin-top:12px}.workspace footer{font-size:12px}
+.workspace #splitter{display:flex;align-items:center;justify-content:center;background:#e8eeea;cursor:col-resize;touch-action:none;position:relative;outline-offset:-2px}
+.workspace #splitter::before{content:"";display:block;width:3px;height:38px;border-radius:4px;background:#8da59a}
+.workspace #editorPane{display:flex;min-width:0;min-height:0;height:100%;flex-direction:column;background:#fff}
+.editor-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 15px;border-bottom:1px solid var(--line);font-size:16px;flex:none}
+.editor-bar a{font-size:14px;white-space:nowrap}.editor-note{font-size:12px;color:var(--muted);padding:5px 12px;border-top:1px solid var(--line);flex:none}
+#erlFrame{display:block;border:0;width:100%;flex:1;min-height:0;background:#fff}.workspace.resizing #erlFrame{pointer-events:none}
+.workspace .test-table{min-width:0;font-size:14px}.workspace .test-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.workspace .test-table,.workspace .test-table tbody{display:block;width:100%}.workspace .test-table tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;border-bottom:1px solid var(--line);padding:10px 0}.workspace .test-table td{display:block;border:0;padding:0;min-width:0;overflow-wrap:anywhere}.workspace .test-table td:nth-child(1),.workspace .test-table td:nth-child(2),.workspace .test-table td:nth-child(3){grid-column:1/-1}.workspace .test-table td::before{display:block;font-size:11px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}.workspace .test-table td:nth-child(1)::before{content:"Test data type"}.workspace .test-table td:nth-child(2)::before{content:"Test data / action"}.workspace .test-table td:nth-child(3)::before{content:"Expected result"}.workspace .test-table td:nth-child(4)::before{content:"Actual result"}.workspace .test-table td:nth-child(5)::before{content:"Pass / fail"}
+@media(max-width:760px){body.workspace{display:block;height:auto;overflow:auto}.workspace main{height:auto;overflow:visible;padding:16px}.workspace #splitter{display:none!important}.workspace #editorPane{height:80vh;height:80dvh;border-top:1px solid var(--line)}}
+@media print{body.workspace{display:block;height:auto;overflow:visible}.workspace main{height:auto;overflow:visible;width:100%;padding:0}.workspace #editorPane,.workspace #splitter{display:none!important}.workspace .task-grid{display:grid;grid-template-columns:1fr 160px;gap:10px}.workspace .task-side{order:0}.workspace .test-table tr{break-inside:avoid}}
+
+/* Workspace V10: one readable checklist, with most space reserved for ERL. */
+#workspaceTests[hidden]{display:none!important}
+.workspace main{padding:16px 20px 24px}
+.workspace header{margin-bottom:10px}.workspace header .course,.workspace .mast,.workspace .bottom,.workspace footer,.workspace #toggle-testWrap,.workspace #testWrap{display:none!important}
+.workspace .challenge{padding-top:0}.workspace .eyebrow{font-size:12px;margin-bottom:5px}.workspace h2{font-size:26px;line-height:1.2}
+.workspace .task-grid{gap:12px;margin-top:12px}.workspace .visual{max-width:200px;margin:0 auto}.workspace .visual svg{max-height:115px}.workspace .visual figcaption{font-size:12px}
+.workspace .story{font-size:17px;line-height:1.45;margin-bottom:12px}.workspace .check{font-size:17px;line-height:1.45;padding:5px 0;gap:9px}.workspace .check input{width:19px;height:19px}.workspace .check input:checked+span{text-decoration:none;color:var(--muted)}
+.workspace h3{font-size:18px}.workspace .count{white-space:nowrap;font-size:13px}.workspace .support{margin-top:12px}.workspace .resource-bar{padding:6px 0;gap:2px}.workspace .resource-button{font-size:14px;padding:7px 8px}.workspace .resource-panel pre{font-size:14px}
+#workspaceTests{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.test-routine{font-size:13px;color:var(--muted);margin:5px 0 8px}.test-group{font-size:14px;color:var(--green);font-weight:700;margin:11px 0 2px}#workspaceFinal{margin-bottom:4px}#workspaceTestList+.test-routine{font-weight:700;color:var(--ink);font-size:14px;margin-top:13px}
+@media(max-width:760px){.workspace main{padding:16px}.workspace h2{font-size:25px}}
+@media print{.workspace #workspaceTests{display:block!important}.workspace #testWrap{display:none!important}.workspace .check{font-size:12px}.workspace .test-group{font-size:11px}.workspace .test-routine{font-size:11px}}
+
+#completion[hidden]{display:none!important}#completion{margin-top:14px;padding:12px;border:1px solid #b6d3c2;border-radius:8px;background:#eff7f1;color:#285348}#completion p{font-size:13px;margin:4px 0 10px}#nextChallenge{min-height:42px;font-size:15px;padding:8px 12px}@media print{#completion{display:none!important}}
+
+/* Contextual hints: no separate hint menu in workspace. */
+.workspace #toggle-hintWrap,.workspace #hintWrap{display:none!important}
+.requirement-row{display:flex;align-items:flex-start;gap:4px}.requirement-row .check{flex:1;min-width:0}
+.hint-icon{flex:none;display:grid;place-items:center;background:transparent;color:#a36e13;border:0;border-radius:6px;width:32px;height:32px;min-height:32px;padding:5px;margin:0}
+.hint-icon .icon{width:19px;height:19px}.hint-icon:hover,.hint-icon[aria-expanded=true]{background:#fff2d6;color:#855800}.hint-icon:focus-visible{outline:2px solid #a36e13;outline-offset:1px}
+.inline-hint{font-size:14px;line-height:1.45;margin:2px 0 8px 28px;padding:9px 11px;border-left:3px solid #e2bc65;background:#fff8e7;color:#483b22;border-radius:0 5px 5px 0}.inline-hint[hidden]{display:none!important}
+@media print{.hint-icon,.inline-hint{display:none!important}}
+
+/* Selector: choose, preview, start. Interactive tools belong in the workspace. */
+body:not(.workspace) .support,body:not(.workspace) .bottom,body:not(.workspace) #count{display:none!important}
+body:not(.workspace) .preview-list{padding-left:23px;margin:5px 0 0}
+body:not(.workspace) .preview-requirement{font-size:18px;line-height:1.45;padding:5px 0 5px 2px}
+body:not(.workspace) footer{margin-top:24px;font-size:12px}
+@media(max-width:760px){body:not(.workspace) .preview-requirement{font-size:17px}}
+
+.workspace .terminal-heading{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.workspace #iterativeRefine{margin-top:8px}
+
+/* Class Notebook evidence: compact exports and test records, only in the workspace. */
+#challengeExport[hidden],#manualCopy[hidden],#addTerminal[hidden]{display:none!important}
+.notebook-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px 0 12px}
+.notebook-actions button,#addTerminal,#closeManualCopy{font-size:14px;min-height:34px;padding:6px 10px;color:var(--green)}
+.notebook-note{font-size:13px;line-height:1.4;color:var(--muted);margin:5px 0}
+.notebook-detail{border:1px solid var(--line);border-radius:8px;padding:0 10px;margin:10px 0}.notebook-detail summary{padding:10px 0;color:var(--green);font-size:15px}.notebook-detail summary::after{content:"+";margin-left:auto}.notebook-detail[open] summary::after{content:"−"}.notebook-detail label,#manualCopy label{display:block;font-size:13px;font-weight:600;margin:5px 0}
+.notebook-detail textarea,.notebook-detail select,#manualCopyText{display:block;width:100%;min-width:0;border:1px solid #cdd8d1;border-radius:6px;background:#fff;color:var(--ink);font:14px/1.4 inherit;padding:7px;resize:vertical;font-family:inherit;font-size:14px;line-height:1.4}
+.notebook-detail select{min-height:34px}.terminal-test{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.terminal-test p{margin:4px 0;overflow-wrap:anywhere}.terminal-fields{display:grid;grid-template-columns:1fr;gap:3px}.terminal-test strong{color:var(--green)}#manualCopy{margin:8px 0}#addTerminal{margin:8px 0}#terminalCount{font-size:12px;white-space:nowrap}
+.workspace #workspaceFinal .check input:disabled+span{color:var(--muted)}
+@media print{.notebook-actions,#manualCopy,#notebookStatus{display:none!important}}
+
+/* Unified Write / Run / Check routine. */
+#developmentRoutine[hidden]{display:none!important}
+.workspace .requirements-head{align-items:flex-start}
+.workspace #developmentRoutine{margin:5px 0 10px;font-size:14px}
+.workspace .requirement-item{padding:5px 0 8px;border-bottom:1px solid var(--line)}
+.workspace .requirement-item:last-child{border-bottom:0}
+.workspace .development-check{margin:2px 0 0 28px;font-size:15px;color:var(--muted);line-height:1.42}
+.workspace .development-check::before{content:"";display:none}
+.workspace .development-check input{width:16px;height:16px;margin-top:3px}
+.workspace .development-check span::before{content:"Run & check: ";font-weight:650;color:var(--green)}
+.workspace #workspaceTests{margin-top:12px;padding-top:0;border-top:0}
+.workspace #workspaceFinal{margin-top:8px}
+.workspace #copyNotebookEntry{width:100%;min-height:44px;font-size:16px}
+.workspace .notebook-actions{margin-top:14px}
+
+/* Student-friendly task wording; terminology follows the experience. */
+#iterativeName[hidden]{display:none!important}.workspace .testing-name{font-size:14px;font-weight:600;color:var(--green);margin:8px 0}.workspace .development-check span::before{content:"Run & check: "}.workspace .development-check{font-size:15px;line-height:1.4}.workspace #developmentRoutine{font-size:14px;line-height:1.4}.workspace .requirements-head h3{font-size:18px}
+
+/* Numbered Class Notebook exports and one optional worked reflection. */
+.row-copy[hidden],#developmentEvidence[hidden],#reflectionFields[hidden],#errorFields[hidden]{display:none!important}
+.notebook-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.notebook-heading h2,.notebook-heading h3{min-width:0;flex:1}.row-copy{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 7px;min-height:30px;color:var(--green);background:#fff;border:1px solid #cdd8d1;border-radius:6px;white-space:nowrap}.row-copy .icon{width:14px;height:14px}.row-copy:hover{background:var(--soft)}
+#developmentEvidence{margin:12px 0}#developmentEvidence .notebook-heading h3{font-size:16px}.reflection-intro,.reflection-example p{font-size:14px;line-height:1.45;margin:6px 0 10px}
+.reflection-example{background:var(--wash);border-radius:6px;padding:0 9px;margin:8px 0}.reflection-example summary{font-size:13px!important}.example-code{background:#25302c;color:#fff;border-radius:6px;padding:9px;margin:7px 0;font-size:13px}.example-code pre{margin:6px 0;padding:0;background:transparent;color:#fff;font-size:13px;line-height:1.4}.example-code span{font-size:13px}
+.reflection-choice{border:0;padding:0;margin:10px 0}.reflection-choice legend{font-weight:700;font-size:14px}.reflection-choice label{display:flex;align-items:flex-start;gap:7px;font-size:14px;font-weight:400;cursor:pointer}.reflection-choice input{accent-color:var(--green);margin-top:3px;width:16px;height:16px}.workspace .terminal-heading h3{font-size:18px}
+@media print{.row-copy,#reflectionPanel{display:none!important}}
+
+/* Trial teaching pop-up — cafe challenge only. */
+#hintLesson{width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:18px;padding:0;color:var(--ink);background:#fff;box-shadow:0 20px 70px #0003}
+#hintLesson::backdrop{background:#17282166}
+.hint-lesson-inner{padding:24px;display:grid;gap:14px}
+.hint-lesson-inner header{margin:0;display:flex;justify-content:space-between;align-items:center}.hint-lesson-tag{font-weight:650;color:var(--green);font-size:15px}
+#hintLessonClose{min-height:34px;width:34px;padding:4px;font-size:17px;border:none}
+.hint-lesson-counter{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hint-lesson-progress{height:5px;background:var(--soft);border-radius:5px;overflow:hidden}#hintLessonBar{height:100%;background:var(--green);transition:width .18s}
+#hintLessonTitle{font-size:26px;line-height:1.2;letter-spacing:-.5px}
+#hintLessonIntro{font-size:17px;line-height:1.45}
+.hint-lesson-code{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:18px 12px;text-align:center;font:clamp(13px,3.6vw,20px)/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.hint-lesson-code .variable{color:#23704e;font-weight:700}.hint-lesson-code .function{color:#245fa0;font-weight:650}.hint-lesson-code .operation{color:#9b5b21;font-weight:650}
+.hint-lesson-explanation{display:grid;gap:7px;font-size:16px}.hint-lesson-explanation p{margin:0}.hint-lesson-explanation .variable{color:#23704e;font-weight:650}.hint-lesson-explanation .function{color:#245fa0;font-weight:650}.hint-lesson-explanation .operation{color:#9b5b21;font-weight:650}
+.hint-lesson-word{font-size:14px;padding:10px 12px;background:var(--soft);border-radius:8px;color:var(--green)}.hint-lesson-word:empty{display:none}
+.hint-lesson-nav{display:flex;justify-content:space-between;gap:12px}.hint-lesson-nav button{min-width:96px}
+@media print{#hintLesson{display:none!important}}
+
+#notebookExport[hidden],#discoveryExample[hidden],#manualCopy[hidden]{display:none!important}#notebookExport{margin:12px 0 15px}#notebookExport #copyNotebookEntry{width:100%;min-height:44px;font-size:16px}#notebookExport .notebook-note{margin:5px 0 0}#notebookPreview{overflow:auto;max-height:55vh;border:1px solid var(--line);margin-top:8px;padding:8px}#notebookPreview > table{width:740px;max-width:none;table-layout:fixed}#notebookPreview img{max-width:100%;height:auto}#notebookPreview[hidden],#notebookPlain[hidden],#selectNotebookTable[hidden]{display:none!important}.notebook-copy-options{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.notebook-copy-options button{font-size:12px;min-height:30px;padding:5px 8px}#notebookPlain{width:100%;font:13px/1.5 ui-monospace,monospace;margin-top:8px}#discoveryExample{margin:8px 0 12px}#discoveryExample .example-code{margin:6px 0} @media print{#notebookExport,#discoveryExample{display:none!important}}
+
+#erlReference[hidden]{display:none!important}#erlReference{margin:14px 0}#erlReferenceList{display:grid;gap:6px;margin-top:8px}.erl-ref-item{display:flex;align-items:flex-start;gap:7px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--wash)}.erl-ref-content{flex:1;min-width:0}.erl-ref-content .erl-ref-code{font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:var(--ink);margin:0;padding:0;border:0}.erl-ref-content .erl-ref-meaning{font-size:12px;color:var(--muted);margin:4px 0 0}.erl-ref-copy{font-size:12px;padding:4px 7px;min-height:28px;flex:none;background:white;border:1px solid var(--line);color:var(--green)}@media print{#erlReference{display:none!important}}
+
+#planSolution[hidden]{display:none!important}#planSolution{margin:10px 0 14px}#flowchartPreview{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;cursor:zoom-in;margin-top:8px}#flowchartPreview svg{display:block;width:100%;max-width:440px;margin:auto;height:auto}#flowchartDialog{width:min(760px,calc(100% - 28px));max-height:92dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:0;box-shadow:0 20px 70px #0003}#flowchartDialog::backdrop{background:#17282180}.flowchart-dialog-inner{padding:20px}.flowchart-dialog-inner header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.flowchart-dialog-inner h2{font-size:22px;margin:0}#flowchartLarge{display:block;width:100%;border:0;background:#fff;padding:0;cursor:zoom-out}#flowchartLarge svg{display:block;width:100%;height:auto;max-height:73dvh;margin:auto} @media print{#planSolution,#flowchartDialog{display:none!important}}
+
+/* Level → construct → topic selector. */
+.controls{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}.controls .control{min-width:0}.controls select{width:100%;min-width:0}#nextChallenge[hidden]{display:none!important}@media(max-width:900px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls #generate{grid-column:auto}}@media(max-width:500px){.controls{grid-template-columns:1fr}.controls #generate{grid-column:1/-1}}
+
+.level-description{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.3}.controls{align-items:start}.controls #generate{margin-top:20px}@media(max-width:500px){.controls #generate{margin-top:0}}
+
+/* Coding Lab workspace only: independently collapsible task scaffolds. */
+.workspace .lab-section{margin:0 0 9px;padding:0 10px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.workspace .lab-section>summary{min-height:40px;padding:9px 0;font-size:15px;line-height:1.35;color:var(--green);gap:6px}
+.workspace .lab-section>summary::after{content:"+";margin-left:auto;flex:none}
+.workspace .lab-section[open]>summary::after{content:"−"}
+.workspace .lab-section[open]{padding-bottom:8px}
+.workspace .lab-section .story{margin:0 0 4px}
+.workspace .lab-section .requirements-head{margin:0}
+.workspace .lab-section .count{margin-left:auto;white-space:nowrap;font-size:12px}
+.workspace #labVisual .visual{max-width:260px;margin:0 auto}
+.workspace #labVisual .visual label{min-width:0}
+.workspace #labVisual select{width:auto;display:inline-block;min-height:34px;padding:3px 7px}
+.workspace #labCopyFallback[hidden]{display:none!important}.workspace #notebookStatus:empty{display:none}
+.workspace #notebookExport{margin-bottom:10px}
+.workspace #planSolution,.workspace #erlReference{margin:0 0 9px}
+.workspace #workspaceTests{margin:0;padding-top:0;border:0}
+.workspace #workspaceTests .testing-name{margin:4px 0}
+.workspace .lab-iterative{margin:3px 0 3px 26px;padding:0;border:0}
+.workspace .lab-iterative>summary{font-size:13px;color:var(--muted);min-height:32px;padding:4px 0}
+.workspace .lab-iterative>summary::after{content:"+";margin-left:auto}
+.workspace .lab-iterative[open]>summary::after{content:"−"}
+.workspace .lab-iterative .development-check{margin-left:0}
+.workspace #labWrite .requirements-head h3{font-size:15px}
+.workspace #labWrite .requirement-item:last-child{padding-bottom:2px}
+.workspace #labReflection p,.workspace #labExtension p{font-size:14px;line-height:1.45;margin:4px 0}
+.workspace #completion{margin:8px 0}
+.workspace .task-grid{gap:0}
+@media(max-width:760px){.workspace .lab-section>summary{min-height:44px}.workspace .lab-iterative>summary{min-height:38px}}
+
+/* Coding Lab compact requirement cards — reveal help and checks only on demand. */
+.workspace #labWrite #programHeading{font-size:15px;line-height:1.35;font-weight:700;flex:1;min-width:0}
+.workspace #labWriteProgress{display:block;width:100%;height:5px;margin:0 0 9px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:var(--soft);color:var(--green)}
+.workspace #labWriteProgress::-webkit-progress-bar{background:var(--soft);border-radius:8px}
+.workspace #labWriteProgress::-webkit-progress-value{background:var(--green);border-radius:8px}
+.workspace #labWriteProgress::-moz-progress-bar{background:var(--green);border-radius:8px}
+.workspace #labWrite .requirement-item{padding:8px 0 11px}
+.workspace #labWrite .requirement-item>.check{font-size:15px;line-height:1.45;padding:2px 0 5px;gap:9px}
+.workspace #labWrite .lab-step-actions{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0 26px}
+.workspace #labWrite .lab-step-button{font-size:12px;font-weight:600;line-height:1.3;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:#fff;white-space:nowrap}
+.workspace #labWrite .lab-step-button:hover,.workspace #labWrite .lab-step-button[aria-expanded="true"]{background:var(--wash);color:var(--green);border-color:#a4bdb0}
+.workspace #labWrite .lab-run-button.is-done{color:var(--green)}
+.workspace #labWrite .inline-hint,.workspace #labWrite .lab-test-panel{margin:7px 0 0 26px;padding:8px 9px;background:var(--wash);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:14px;line-height:1.45}
+.workspace #labWrite .lab-test-panel[hidden],.workspace #labWrite .inline-hint[hidden]{display:none!important}
+.workspace #labWrite .lab-test-panel .check{padding:0;font-size:14px;line-height:1.45}
+@media(max-width:760px){.workspace #labWrite .lab-step-button{min-height:36px}}
+.visual[hidden],.workspace #labVisual[hidden]{display:none!important}
+
+/* Workspace evidence pilot only; no changes to the legacy test or booklet renderer. */
+.workspace .evidence-test{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.workspace .evidence-test p{margin:3px 0;font-size:14px;overflow-wrap:anywhere}
+.workspace .evidence-label{display:block;font-weight:700;color:var(--green);font-size:13px;margin:8px 0 4px}
+.workspace .evidence-input{display:block;width:100%;min-width:0;resize:vertical;border:1px solid #819b90;border-radius:6px;padding:8px;font:14px/1.4 inherit;font-family:inherit;background:#fff;color:var(--ink)}
+.workspace .evidence-input:placeholder-shown{border:2px solid #a06925;background:#fffcf5}
+.workspace .evidence-input:focus,.workspace .trace-entry:focus{outline:2px solid #397760;outline-offset:1px}
+.workspace .evidence-result{display:flex;gap:6px;margin:7px 0}
+.workspace .evidence-result button{flex:1;font-size:14px;min-height:36px}
+.workspace .evidence-result button[aria-pressed="true"]{background:#21483d;color:white;border-color:#21483d}
+.workspace .evidence-result button[aria-pressed="true"][data-result="Fail"]{background:#a32626;border-color:#a32626}
+.workspace .evidence-result button:disabled{opacity:.48;cursor:not-allowed}
+.workspace .evidence-status{font-size:12px;color:var(--muted);font-weight:650}
+.workspace .evidence-status[data-recorded="true"]{color:var(--green)}
+.workspace .evidence-progress{font-size:13px;font-weight:700;color:var(--green);margin:4px 0 8px}
+.workspace .trace-code{white-space:pre;overflow:auto;background:#f4f7f5;padding:9px;border:1px solid var(--line);font:13px/1.4 Consolas,monospace;max-height:240px}
+.workspace .trace-scroll{overflow:auto;max-width:100%;border:1px solid var(--line)}
+.workspace .trace-evidence-table{border-collapse:collapse;min-width:100%;width:max-content;font-size:13px}
+.workspace .trace-evidence-table th,.workspace .trace-evidence-table td{border:1px solid var(--line);padding:4px;vertical-align:middle;text-align:left}
+.workspace .trace-evidence-table th{background:#edf2ef}
+.workspace .trace-entry{width:85px;min-height:34px;border:1px solid #819b90;border-radius:4px;padding:5px;font:13px Consolas,monospace;background:white}
+.workspace .trace-entry:placeholder-shown{background:#fffcf5}
+.workspace .trace-navigation{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:8px 0}
+.workspace .trace-navigation button{min-height:34px;font-size:13px}
+
+.journey-pilot .journey-summary{color:var(--green);font-size:13px;font-weight:700;margin:5px 0 10px}
+.journey-pilot .journey-buttons{display:flex;gap:6px;margin:10px 0}
+.journey-pilot .journey-buttons button{flex:1;font-size:13px}
+.journey-pilot .journey-independent-write{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.journey-pilot #journeyYouDo .lab-section{margin:8px 0}
+.journey-pilot .journey-code-image{overflow:auto;background:#f1f6f3;border:1px solid var(--line);border-radius:6px;margin:8px 0;user-select:none}
+.journey-pilot .journey-code-image img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+.journey-pilot .trace-evidence-table{width:100%;min-width:0;table-layout:fixed}
+.journey-pilot .trace-evidence-table th,.journey-pilot .trace-evidence-table td,.journey-pilot .trace-entry{text-align:center}
+.journey-pilot .trace-evidence-table th:first-child,.journey-pilot .trace-evidence-table td:first-child{width:48px}
+.journey-pilot .trace-entry{width:100%;min-width:0;box-sizing:border-box}
+.journey-pilot .trace-entry[data-mark="correct"]{background:#eaf5ed;border:2px solid #27804a}
+.journey-pilot .trace-entry[data-mark="incorrect"]{background:#fff0ef;border:2px solid #aa3030}
+.journey-pilot #journeyCheck{width:100%;margin-top:6px}
+.journey-pilot #journeyPlanDone,.journey-pilot #journeyWriteDone{width:100%;font-size:14px;margin:6px 0}
+.journey-pilot #journeyEvidence #notebookExport{margin:6px 0}
+.journey-pilot .journey-copy{border:0;margin:8px 0 0;padding:0;min-width:0}
+.journey-pilot .journey-copy:disabled #copyNotebookEntry{opacity:.55;cursor:not-allowed}
+.journey-pilot #journeyCopyStatus:empty{display:none}
+.journey-pilot .journey-phase-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;color:var(--green)}.journey-pilot .journey-phase-icon svg{width:24px;height:24px}
+/* Match the shared lesson signal-phase palette; compact for the Coding Lab sidebar. */
+.journey-pilot .journey-phase-tile{background:#c1e5f5;border:2px solid #7aabce;color:#0a3258;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 90px;min-height:38px;padding:5px 6px;font:700 13px/1.12 Arial,Helvetica,sans-serif;white-space:nowrap}
+.journey-pilot .journey-phase-tile .journey-phase-icon{color:inherit;width:19px;height:19px;flex:0 0 19px}
+.journey-pilot .journey-phase-tile svg{width:19px;height:19px}
+.journey-pilot #toggle-solutionWrap,.journey-pilot #solutionWrap{display:none!important}
+.journey-pilot .journey-phase-mark{color:var(--green);font-weight:700}
+.journey-pilot .journey-scaffold-step{padding:8px 0;border-bottom:1px solid var(--line)}
+.journey-pilot .journey-scaffold-step p{margin:4px 0}
+.journey-pilot #journeyScaffoldDone{width:100%;margin-top:8px}
+
+body.workspace.j277-evidence-capture{display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:100dvh;overflow:hidden}body.workspace.j277-evidence-capture main,body.workspace.j277-evidence-capture #splitter{display:none!important}body.workspace.j277-evidence-capture #editorPane{height:100dvh;width:100%;min-width:0}
+
+.workspace .j277-simple-test-scroll{overflow-x:auto}.workspace .j277-simple-tests{width:100%;min-width:285px;table-layout:fixed;border-collapse:collapse;font-size:13px}.workspace .j277-simple-tests th,.workspace .j277-simple-tests td{border:1px solid var(--line);padding:5px;vertical-align:top;overflow-wrap:anywhere;text-align:left}.workspace .j277-simple-tests th{background:#edf2ef;font-size:12px}.workspace .j277-simple-tests th:nth-child(1){width:25%}.workspace .j277-simple-tests th:nth-child(2){width:34%}.workspace .j277-simple-tests th:nth-child(3){width:41%}.workspace .j277-simple-tests textarea{font:inherit;width:100%;min-width:0;padding:5px;border:1px solid #a9b9b0;border-radius:4px;resize:vertical;min-height:36px;color:var(--ink);background:#fff}.workspace .j277-simple-tests textarea[data-match="Pass"]{background:#e4f4e9;border-color:#26854d}.workspace .j277-simple-tests textarea[data-match="Fail"]{background:#fce8e7;border-color:#c33b36}.workspace .j277-simple-tests textarea[data-match="Review"]{background:#f4f6f5;border-color:#a9b9b0}.workspace .j277-test-type{font-weight:650;color:#215846}.workspace .j277-test-note{font-size:12px;color:var(--muted);margin:3px 0}
+
+.workspace .revision-main{padding:18px 20px 30px}
+.workspace .revision-main .challenge{padding-top:12px}
+.workspace .revision-main .task-grid{display:block}
+.workspace .revision-main .lab-section{margin:10px 0}
+.workspace .revision-main .revision-content{padding:10px 12px}
+.workspace .revision-main .revision-content p:first-child{margin-top:0}
+.workspace .revision-main .revision-content p:last-child{margin-bottom:0}
+.workspace .revision-main .revision-content pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.workspace .revision-main .revision-note{font-size:13px;color:var(--muted)}
+.workspace .revision-main .revision-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.workspace .revision-main .revision-requirements{padding-left:22px}
+.workspace .revision-main .revision-requirements li{margin:6px 0}
+.workspace .revision-main .revision-fallback textarea{width:100%;min-height:110px}
+.workspace .revision-main [hidden]{display:none!important}
+</style></head>
+<body class="workspace"><main class="revision-main"><header><a href="./">‹ Coding Lab</a><span class="course">RHS Computing · J277</span></header>
+<div class="mast"><h1>Revision Mode</h1><p class="revision-note">Preview · one challenge only</p></div>
+<div class="revision-nav"><strong>1.2 Memory and storage</strong><span class="muted">1.2.4 · 1 of 1</span></div>
+<p id="loadStatus" role="status">Loading challenge from the central database…</p>
+<article class="challenge" hidden id="revisionChallenge"><p class="eyebrow">Challenge 171 · Image file size</p><h2 id="title"></h2>
+<details class="lab-section" open><summary>Challenge scenario</summary><div class="revision-content"><p class="story" id="story"></p></div></details>
+<details class="lab-section" open><summary>Theory notes</summary><div class="revision-content"><p><strong>Image size in bits = width × height × colour depth.</strong></p><p>Width and height are measured in pixels. Colour depth is the number of bits per pixel. There are 8 bits in a byte. Round up to a whole byte when necessary. The challenge also asks for the number of 64-byte storage blocks, rounded up; this is a programming extension. Ignore metadata and compression.</p><p class="revision-note">Theory annotation for this prototype, linked to J277 1.2.4 and question RHS-J277-172.</p></div></details>
+<details class="lab-section" open><summary>Your program must</summary><div class="revision-content"><ol id="requirements" class="revision-requirements"></ol></div></details>
+<details class="lab-section"><summary id="referenceHeading">OCR ERL reference</summary><div id="reference" class="revision-content"></div></details>
+<details class="lab-section"><summary>Scaffolded guidance</summary><div id="scaffold" class="revision-content"></div></details>
+<details class="lab-section"><summary>Model solution — compare after attempting</summary><div class="revision-content"><pre id="solution" class="erl-ref-code"></pre></div></details>
+<div class="revision-nav"><button type="button" id="copyNotebookEntry" class="primary">Copy to OneNote</button></div>
+<p id="notebookStatus" role="status" class="notebook-note"></p><button type="button" id="saveImage" hidden>Save evidence image</button>
+<details class="lab-section revision-fallback"><summary>Text alternative to screen capture</summary><div class="revision-content"><p>Paste your own code and output below, then copy the task and your work. The model solution is not copied.</p><textarea id="studentCode" aria-label="Your finished code and output"></textarea><button id="copyText" type="button">Copy as text</button></div></details>
+</article></main><div id="splitter" role="separator" aria-label="Resize challenge and editor" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0"></div>
+<section id="editorPane" aria-label="ERL editor"><div class="editor-bar"><strong>ERL editor</strong><label>Language <select id="language" aria-label="Coding language"><option value="ocr-erl">OCR ERL</option><option value="python">Python</option></select></label><a id="externalEditor" href="https://www.examreferencelanguage.co.uk/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="erlFrame" title="Exam Reference Language editor" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="editor-note">If the editor is blocked or blank, use Open separately.</p></section>
+<script type="module">
+import {loadCodingLab,toJ277LegacyBank,createCodingLabReader} from "../../data/database/coding_lab/loader.mjs";
+import {loadVariant,configurePythonEditor} from "./python-pilot-integration.mjs";
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+const levelNames=["","Level 1 – Starter","Level 2 – Developer","Level 3 – Advanced","Level 4 – Expert"];
+let current=null,readyImage=null,busy=false;
+const j277CapturePilot=true;
+const j277CaptureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
+if(j277CapturePilot){try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:j277CaptureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}}
+function j277AnimationFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
+function j277WaitForVideo(video){
+ return new Promise((resolve,reject)=>{
+  let timer=setTimeout(()=>{cleanup();reject(Error("No captured video frame received"));},5000);
+  function cleanup(){clearTimeout(timer);video.removeEventListener("loadeddata",ready);}
+  function ready(){if(video.readyState>=2&&video.videoWidth>0){cleanup();resolve();}}
+  video.addEventListener("loadeddata",ready);ready();
+ });
+}
+function j277MakeEvidencePng(video,rect,cropped){
+ const vw=video.videoWidth,vh=video.videoHeight;
+ const sx=vw/window.innerWidth,sy=vh/window.innerHeight;
+ if(!cropped&&(Math.abs(sx/sy-1)>.04||rect.left<0||rect.top<0||rect.right>window.innerWidth+.5||rect.bottom>window.innerHeight+.5))throw Error("Cannot safely crop this capture");
+ const x=cropped?0:Math.round(rect.left*sx),y=cropped?0:Math.round(rect.top*sy);
+ const w=cropped?vw:Math.min(vw-x,Math.round(rect.width*sx)),h=cropped?vh:Math.min(vh-y,Math.round(rect.height*sy));
+ if(w<100||h<100)throw Error("Editor area is too small");
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ const scale=Math.min(1,1800/w),outW=Math.round(w*scale),outH=Math.round(h*scale),pad=24,head=104;
+ canvas.width=outW+pad*2;canvas.height=outH+head+pad;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#215846";ctx.font="bold 18px Arial";ctx.fillText("J277 · "+(current.language_id==="python"?"Python":"ERL")+" Coding Lab · Challenge "+current.id,pad,30);
+ ctx.fillStyle="#1e302a";ctx.font="bold 23px Arial";ctx.fillText(current.title,pad,59,outW);
+ ctx.fillStyle="#5b6963";ctx.font="14px Arial";ctx.fillText("Student editor and visible output · "+new Date().toLocaleDateString("en-GB"),pad,85,outW);
+ ctx.drawImage(video,x,y,w,h,pad,head,outW,outH);
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Could not create evidence image")),"image/png"));
+}
+
+async function j277CaptureEditor(){
+ if(!navigator.mediaDevices?.getDisplayMedia)throw Error("Screen capture is unavailable in this browser.");
+ let stream=null,video=null;
+ try{
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:"browser"},audio:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",monitorTypeSurfaces:"exclude"});
+  const track=stream.getVideoTracks()[0];
+  if(!track||track.getSettings().displaySurface!=="browser")throw Error("Select this browser tab, not a window or screen.");
+  const handle=track.getCaptureHandle?.();
+  if(!handle||handle.handle!==j277CaptureHandle||handle.origin!==location.origin)throw Error("Select this exact Coding Lab tab. If your browser cannot verify it, use the text alternative.");
+  document.body.classList.add("j277-evidence-capture");
+  await j277AnimationFrame();await j277AnimationFrame();
+  const iframe=$("erlFrame"),rect=iframe.getBoundingClientRect();
+  let cropped=false;
+  if(globalThis.CropTarget?.fromElement&&typeof track.cropTo==="function"){
+   try{await track.cropTo(await CropTarget.fromElement(iframe));cropped=true;}catch{}
+  }
+  video=document.createElement("video");video.muted=true;video.playsInline=true;video.srcObject=stream;
+  await video.play();await j277WaitForVideo(video);
+  await j277AnimationFrame();await j277AnimationFrame();
+  if(typeof video.requestVideoFrameCallback==="function")await new Promise(resolve=>{const timeout=setTimeout(resolve,400);video.requestVideoFrameCallback(()=>{clearTimeout(timeout);resolve();});});
+  if(track.readyState!=="live")throw Error("Screen sharing ended before capture");
+  return await j277MakeEvidencePng(video,rect,cropped);
+ }finally{
+  stream?.getTracks().forEach(t=>t.stop());if(video){video.pause();video.srcObject=null;}
+  document.body.classList.remove("j277-evidence-capture");
+ }
+}
+
+async function j277CompositeEvidence(c,editorBlob){
+ const image=await createImageBitmap(editorBlob);
+ try{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=800,pad=24,usable=W-pad*2;
+  const ops=[];let y=pad;
+  const ink="#20322b",muted="#52645a",green="#215846",line="#cbd8d0";
+  const wrap=(value,width,font)=>{
+   ctx.font=font;const lines=[];
+   for(const paragraph of String(value??"").split(/\r?\n/)){
+    let row="";
+    for(const word of paragraph.split(/\s+/)){
+     if(!word)continue;
+     if(row&&ctx.measureText(row+" "+word).width>width){lines.push(row);row="";}
+     if(ctx.measureText(word).width<=width){row+=(row?" ":"")+word;continue;}
+     if(row){lines.push(row);row="";}
+     for(const ch of word){if(row&&ctx.measureText(row+ch).width>width){lines.push(row);row="";}row+=ch;}
+    }
+    lines.push(row);
+   }
+   return lines.length?lines:[""];
+  };
+  function text(value,{font="17px Arial",color=ink,step=23,gap=7}={}){
+   const rows=wrap(value,usable,font),top=y;
+   ops.push(()=>{ctx.font=font;ctx.fillStyle=color;rows.forEach((v,i)=>ctx.fillText(v,pad,top+i*step));});
+   y+=rows.length*step+gap;
+  }
+  function section(title){y+=12;text(title,{font:"bold 21px Arial",color:green,step:27,gap:8});}
+  function table(headers,rows,weights,marks=[]){
+   const widths=weights.map(w=>usable*w/weights.reduce((a,b)=>a+b,0));let x=pad;
+   const positions=widths.map(w=>{const left=x;x+=w;return left;});
+   for(const [i,row] of [headers,...rows].entries()){
+    const font=i===0?"bold 15px Arial":"15px Arial",lh=20;
+    const cells=row.map((v,j)=>wrap(v,Math.max(10,widths[j]-12),font));
+    const h=Math.max(32,...cells.map(a=>a.length*lh+12)),top=y;
+    ops.push(()=>{
+     ctx.fillStyle=i===0?"#e8f0eb":i%2===0?"#f6f8f6":"#ffffff";ctx.fillRect(pad,top,usable,h);
+     ctx.strokeStyle=line;ctx.lineWidth=1;
+     cells.forEach((cell,j)=>{if(i>0&&j===headers.length-1&&marks[i-1]){ctx.fillStyle=marks[i-1]==="Pass"?"#e4f4e9":marks[i-1]==="Fail"?"#fce8e7":"#f4f6f5";ctx.fillRect(positions[j],top,widths[j],h);}ctx.strokeRect(positions[j],top,widths[j],h);ctx.font=font;ctx.fillStyle=ink;cell.forEach((v,k)=>ctx.fillText(v,positions[j]+6,top+6+k*lh));});
+    });
+    y+=h;
+   }
+   y+=14;
+  }
+  text("J277 · "+(c.language_id==="python"?"PYTHON":"ERL")+" CODING LAB",{font:"bold 16px Arial",color:green,step:22});
+  text(c.title,{font:"bold 28px Arial",step:35,gap:5});
+  text("Challenge "+c.id+" · "+levelNames[c.level]+" · "+new Date().toLocaleDateString("en-GB"),{font:"16px Arial",color:muted,step:22,gap:12});
+  text("1.2.4 · Image file size");
+  text(c.story);
+  c.req.forEach((v,i)=>text((i+1)+". "+v,{font:"16px Arial",step:22,gap:3}));
+  section("1. Student code and output");
+  const iw=Math.min(usable,image.width),ih=Math.round(image.height*iw/image.width),imageTop=y;
+  ops.push(()=>{ctx.drawImage(image,pad,imageTop,iw,ih);ctx.strokeStyle=line;ctx.strokeRect(pad,imageTop,iw,ih);});y+=ih+12;
+  text("Visible code and output only.",{font:"14px Arial",color:muted,step:19});
+  section("Teacher feedback");y+=48;
+  const H=Math.ceil(y+pad);
+  if(H>28000||W*H>40000000)throw Error("Evidence is too long for one image. Use the formatted text fallback.");
+  canvas.width=W;canvas.height=H;ctx.textBaseline="top";ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ops.forEach(draw=>draw());
+  return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Could not create evidence image")),"image/png"));
+ }finally{image.close();}
+}
+
+function el(tag,value,cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e}
+const language=params.get("lang")==="python"?"python":"ocr-erl";$("language").value=language;
+$("language").addEventListener("change",()=>{if(!confirm("Switch language? Save unfinished editor code first.")){$("language").value=language;return;}const u=new URL(location.href);if($("language").value==="python")u.searchParams.set("lang","python");else u.searchParams.delete("lang");location.assign(u.href);});
+const split=$("splitter");function resize(n){n=Math.max(30,Math.min(70,Math.round(n)));document.body.style.setProperty("--left",n+"%");split.setAttribute("aria-valuenow",String(n));}resize(50);
+split.addEventListener("pointerdown",e=>{if(e.button!==0)return;split.setPointerCapture(e.pointerId);document.body.classList.add("resizing");e.preventDefault()});
+split.addEventListener("pointermove",e=>{if(split.hasPointerCapture(e.pointerId))resize(e.clientX/window.innerWidth*100)});
+for(const name of ["pointerup","pointercancel","lostpointercapture"])split.addEventListener(name,()=>document.body.classList.remove("resizing"));
+split.addEventListener("keydown",e=>{let n=Number(split.getAttribute("aria-valuenow"));if(e.key==="ArrowLeft")n-=3;else if(e.key==="ArrowRight")n+=3;else if(e.key==="Home")n=30;else if(e.key==="End")n=70;else return;e.preventDefault();resize(n)});
+function showReference(rows){for(const {syntax,meaning} of rows){const item=el("div",undefined,"erl-ref-item"),content=el("div",undefined,"erl-ref-content"),copy=el("button","Copy","erl-ref-copy");content.append(el("pre",syntax,"erl-ref-code"),el("p",meaning,"erl-ref-meaning"));copy.type="button";copy.onclick=async()=>{try{await navigator.clipboard.writeText(syntax);copy.textContent="Copied"}catch{const range=document.createRange();range.selectNodeContents(content.firstChild);window.getSelection().removeAllRanges();window.getSelection().addRange(range);copy.textContent="Select / copy"}};item.append(content,copy);$("reference").append(item);}}
+async function init(){try{const base=new URL("../../data/database/coding_lab/",document.baseURI);const db=await loadCodingLab(createCodingLabReader(base.href));const original=toJ277LegacyBank(db).find(c=>c.id==="171");if(!original)throw Error("Challenge 171 is missing");current=language==="python"?await loadVariant(original):original;
+$("title").textContent=current.title;$("story").textContent=current.story;$("requirements").replaceChildren(...current.req.map(r=>el("li",r)));
+$("referenceHeading").textContent=language==="python"?"Python reference":"OCR ERL reference";
+showReference(language==="python"?current.pythonReferences:[{syntax:'value = int(input("Value"))',meaning:"Input and integer casting"},{syntax:"a * b",meaning:"Multiplication"},{syntax:"a DIV b",meaning:"Integer division"},{syntax:"a MOD b",meaning:"Remainder"},{syntax:"print(value)",meaning:"Output"}]);
+for(const [i,h] of (current.inlineHints||current.hints).entries()){const d=el("details",undefined,"lab-section");d.append(el("summary","Hint "+(i+1)),el("p",h,"notebook-note"));$("scaffold").append(d);}
+$("solution").textContent=current.code;if(language==="python")configurePythonEditor(current,$("erlFrame"),$("externalEditor"),document.querySelector(".editor-bar"),$("scaffold"));
+$("erlFrame").src=$("externalEditor").href;document.documentElement.dataset.codingLabSource="database";$("revisionChallenge").hidden=false;$("loadStatus").hidden=true;
+}catch(e){document.documentElement.dataset.codingLabSource="error";$("loadStatus").textContent="Revision preview unavailable: "+e.message+". No fallback challenge was loaded.";}}
+$("copyNotebookEntry").addEventListener("click",async()=>{if(!current||busy)return;busy=true;$("copyNotebookEntry").disabled=true;$("saveImage").hidden=true;readyImage=null;$("notebookStatus").textContent="Choose this exact Coding Lab tab when Chrome asks what to share.";try{const blob=await j277CaptureEditor();readyImage=await j277CompositeEvidence(current,blob);$("saveImage").hidden=false;if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");await navigator.clipboard.write([new ClipboardItem({"image/png":readyImage})]);$("notebookStatus").textContent="Evidence image copied. Paste into OneNote.";}catch(e){$("notebookStatus").textContent=(e.message||"Capture unavailable")+". "+(readyImage?"Save the evidence image or use the text alternative.":"No image copied. Use the text alternative or try again.");}finally{busy=false;$("copyNotebookEntry").disabled=false;}});
+$("saveImage").addEventListener("click",()=>{if(!readyImage)return;const a=el("a");const u=URL.createObjectURL(readyImage);a.href=u;a.download="j277-revision-171-"+language+".png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("copyText").addEventListener("click",async()=>{if(!current)return;const code=$("studentCode").value.trim();if(!code){$("notebookStatus").textContent="Paste your own code and output first.";return;}const t=["J277 · Revision · 1.2.4",current.title,current.story,...current.req,"Language: "+language,"Student code and output:",code].join("\n");try{await navigator.clipboard.writeText(t);$("notebookStatus").textContent="Copied. Paste into OneNote.";}catch{$("studentCode").value=t;$("studentCode").focus();$("studentCode").select();$("notebookStatus").textContent="Automatic copy unavailable. Press Ctrl+C or Cmd+C, then paste into OneNote.";}});
+init();
+</script></body></html>
