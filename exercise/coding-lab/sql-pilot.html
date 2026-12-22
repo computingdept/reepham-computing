@@ -23,7 +23,6 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
 <header><a id="backToSelection" href="./sql-select.html">← Coding Lab</a><span class="tag">J277 · SQL</span></header>
 <p class="eyebrow" id="stage"></p><h2 id="title"></h2>
 <details class="lab-section" open><summary>Challenge scenario</summary><p class="story" id="scenario"></p><p id="prompt" class="story"></p></details>
-<details class="lab-section" id="visualPanel"><summary>Visualisation</summary><p class="note">The source table is displayed above the SQL editor. Each row is a record; each column is a field.</p></details>
 <details class="lab-section" id="plan"><summary><span class="journey-phase-tile">I Do</span>1. Plan your solution</summary><p id="guide" class="story"></p><p class="note">Identify the fields to display, the table to search and the conditions that select matching records.</p><pre>SELECT fields
 FROM table
 WHERE condition;</pre></details>
@@ -85,7 +84,7 @@ function renderScaffold(t,d){
  add("2. FROM — which table?",t.scaffold.from);
  add("3. WHERE — which records?",t.scaffold.where);
 }
-function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];activeDataset=bank.datasets[t.dataset];({rows,alternate,columns}=activeDataset);$("scenario").textContent=activeDataset.story;$("tableName").textContent=activeDataset.table;$("tableCount").textContent=rows.length+" records · "+columns.length+" fields";$("tableNote").textContent=activeDataset.note;$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);$("testFeedback").textContent="Run your query to check the returned fields and records against two datasets.";for(const id of ["plan","guided","independent","testPanel","visualPanel"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));renderScaffold(t,activeDataset);$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;makeTable($("source"),columns,rows,i===0?t.match:null);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
+function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];activeDataset=bank.datasets[t.dataset];({rows,alternate,columns}=activeDataset);$("scenario").textContent=activeDataset.story;$("tableName").textContent=activeDataset.table;$("tableCount").textContent=rows.length+" records · "+columns.length+" fields";$("tableNote").textContent=activeDataset.note;$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);$("testFeedback").textContent="Run your query to check the returned fields and records against two datasets.";for(const id of ["plan","guided","independent","testPanel"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));renderScaffold(t,activeDataset);$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;makeTable($("source"),columns,rows,i===0?t.match:null);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
 function workerMain(){
   const base="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/";
   let SQL;
@@ -112,10 +111,10 @@ function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob
     if(msg.type==="ready"){ready=true;setBusy(false);status("Ready — run your SQL.");return}
     if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
     setBusy(false);
-    if(msg.type==="error"){$("testFeedback").textContent="SQL error — correct your query and try again.";status("SQL error: "+msg.message,"bad");return}
-    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"Pass — both test datasets matched.":msg.visiblePass?"Review — visible results match, but the second dataset failed.":"Review — check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};$("copy").disabled=false;$("copyAlternatives").hidden=false;$("copyStatus").textContent="Evidence ready. Click Copy to OneNote, then paste with Ctrl+V or Cmd+V." ;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
-      if(msg.hiddenPass){completed.add(index);updateProgress();status("Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
-      else status(msg.visiblePass?"The visible records match, but a second dataset failed. Check your conditions.":"Not quite — check the selected fields and the records returned.","bad");
+    if(msg.type==="error"){$("testFeedback").textContent="0/1 — SQL error. Correct your query and try again.";status("0/1 — SQL error: "+msg.message,"bad");evidence={query:$("query").value,error:msg.message,passed:false,date:new Date().toLocaleDateString("en-GB")};$("results").textContent="No results — SQL error.";$("copy").disabled=false;$("copyAlternatives").hidden=false;$("copyStatus").textContent="Evidence ready. Correct the query or copy this attempt.";return}
+    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"1/1 — Correct. Both test datasets matched.":msg.visiblePass?"0/1 — The visible results match, but the second dataset failed.":"0/1 — Check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};$("copy").disabled=false;$("copyAlternatives").hidden=false;$("copyStatus").textContent="Evidence ready. Click Copy to OneNote, then paste with Ctrl+V or Cmd+V." ;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
+      if(msg.hiddenPass){completed.add(index);updateProgress();status("1/1 — Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
+      else status(msg.visiblePass?"0/1 — The visible records match, but a second dataset failed. Check your conditions.":"0/1 — Check the selected fields and the records returned.","bad");
     }
   };
 }
@@ -130,16 +129,12 @@ $("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.meta
 
 // Evidence is generated directly from the executed SQL and actual results.
 function evidenceDocument(t,d,e){
- const str=v=>v===null?"NULL":String(v??"");
- const tests=[["Visible dataset",e.visiblePass?"Pass":"Review"],["Second dataset",!e.visiblePass?"Not checked":e.hiddenPass?"Pass":"Review"]];
- const verdict=e.passed?"Correct — both datasets passed":"Further practice needed";
+ const verdict=e.error?"0/1 — SQL error":e.passed?"1/1 — Correct":"0/1 — Try again";
+ const feedback=e.error?"SQL error: "+e.error:e.passed?"Correct fields and records on both datasets.":e.visiblePass?"The visible result matched, but the second dataset did not. Check the conditions.":"Check that the selected fields and returned records match the challenge.";
  const sections=[
   {title:"Challenge scenario",text:d.story+"\n"+t.prompt},
-  {title:"Source table: "+d.table,headers:d.columns,rows:d.rows.map(r=>r.map(str))},
-  {title:"SQL query — student work",text:e.query,code:true},
-  {title:"Query results — "+e.actual.values.length+" records",headers:e.actual.columns,rows:e.actual.values.map(r=>r.map(str))},
-  {title:"Final testing",headers:["Test","Outcome"],rows:tests},
-  {title:"Feedback",text:verdict}
+  {title:"Student SQL",text:e.query,code:true},
+  {title:"Automatic marking — practice mark",text:verdict+"\n"+feedback}
  ];
  return {heading:t.title,meta:"Coding Lab · "+t.id+" · Level "+t.level+" · SQL · "+e.date,sections};
 }
