@@ -9,7 +9,11 @@
 
 .workspace.evidence-capture{display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:100dvh;overflow:hidden}.workspace.evidence-capture main,.workspace.evidence-capture #splitter{display:none!important}.workspace.evidence-capture #editorPane{height:100dvh;width:100%;min-width:0}.evidence-fallback{display:grid;gap:8px;margin:8px 0}.evidence-fallback img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.evidence-fallback .actions{margin:0}
 .language-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.language-picker{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.language-picker select{min-width:90px}.workspace .language-picker{display:none}
-.algorithm-preview-pilot .requirements-head,.algorithm-preview-pilot #requirements,.algorithm-preview-pilot .support,.algorithm-preview-pilot #pilotNote{display:none!important}
+.algorithm-preview-pilot .support,.algorithm-preview-pilot #pilotNote,.algorithm-preview-pilot footer,.algorithm-preview-pilot #count{display:none!important}
+.algorithm-preview-pilot .req{display:list-item;list-style:disc;margin-left:19px;padding:4px 0;border:0;cursor:default}
+.algorithm-preview-pilot .req input{display:none!important}
+.algorithm-preview-pilot .visual p{margin:6px 0 0;font-size:14px}
+.algorithm-preview-pilot .task-side{align-self:start}
 .algorithm-preview-pilot .task-grid{grid-template-columns:minmax(0,1fr) minmax(200px,280px);align-items:start}
 .algorithm-plan .algorithm-toggle{display:flex;gap:5px;margin:6px 0 10px;flex-wrap:wrap}
 .algorithm-toggle button{font-size:13px;min-height:32px;padding:5px 10px}
@@ -117,10 +121,10 @@ function render(c){
  current=c;fields=c.source_fields;const f=fields,isOop=c.paradigm==="oop";
  $("number").textContent="Challenge "+c.challenge_id.slice(-3)+" · Level "+f.level+" · "+(isOop?"Object-oriented":"Procedural");
  $("title").textContent=c.title;$("story").textContent=c.story;
- $("requirements").replaceChildren(...f.req.map((r,i)=>{const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
- const compactPreview=!!f.algorithm&&!workspace;
+ $("requirements").replaceChildren(...f.req.map((r,i)=>{if(!workspace)return el("div",r,"req");const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
+ const compactPreview=!workspace;
  document.body.classList.toggle("algorithm-preview-pilot",compactPreview);
- if(compactPreview){$("story").textContent=f.algorithm.preview;$("visual").replaceChildren(el("h3","Skills practised"),el("p",f.algorithm.skillPreview,"note"));}
+ if(compactPreview){$("visual").replaceChildren(el("h3","Skills practised"),el("p",f.algorithm?.skillPreview||[...new Set(f.topics?.length?f.topics:[f.topic])].join(" · "),"note"));}
  else $("visual").replaceChildren(el("h3",isOop?"Class design":"Algorithm plan"),diagram(f));
  $("designTitle").textContent=isOop?"Class diagram":f.algorithm?"I Do — Algorithm plan":"Design guide";$("designBody").replaceChildren(diagram(f));
  $("referenceCode").textContent=f.reference;$("starterCode").textContent=f.starter;$("modelCode").textContent=f.code;$("onlineSimulation").hidden=!f.online_simulation;$("simulationNote").textContent=f.online_simulation?.note||"";$("simulationCode").textContent=f.online_simulation?.code||"";
