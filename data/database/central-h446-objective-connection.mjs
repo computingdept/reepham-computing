@@ -498,8 +498,24 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      const passiveReference=n=>!n.querySelector("svg,img,iframe,button,input,select,textarea,script,canvas,video,audio,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom]")&&[...n.querySelectorAll("*")].every(c=>c.matches("div,section,h2,h3,h4,p,pre,code,span,strong,b,em,i,small,ul,ol,li,br,samp,kbd,sub,sup,mark,table,caption,thead,tbody,tfoot,tr,th,td"));
      const compactReference=()=>{
       const captured=originalParts.length&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt))||referenceText(ref)===norm(r.prompt);
-      if(!captured||!passiveReference(ref)||!passiveReference(normalizeListings(ref,liveRef).copy))return false;
+      if(!captured)return false;
       const expected=ref.cloneNode(true),actual=normalizeListings(ref,liveRef).copy;
+      // Four previously audited static-reference illustrations. Verify the
+      // entire SVG, allowing only the exact generated classroom zoom metadata.
+      // Replace with matching sentinels on detached comparison copies ONLY.
+      // No live diagram, code, reveal control or specialist stage is touched.
+      if(table==="i_do"&&["006","023","027","030"].includes(id)){
+       const before=q(expected,"svg"),after=q(actual,"svg");
+       if(before.length!==1||after.length!==1)return false;
+       const a=before[0],b=after[0],label=a.getAttribute("aria-label");
+       if(!label||a.getAttribute("role")!=="img"||!a.matches(".lesson-concept-diagram,.model-gate-picture")||a.querySelector("script,foreignObject,a,animate,animateTransform,set,[onclick],[onkeydown],[tabindex]"))return false;
+       const reconstructed=a.cloneNode(true);
+       for(const [k,v] of [["role","button"],["aria-label","Enlarge "+label],["data-classroom-zoom",""],["tabindex","0"],["data-classroom-zoom-fit","screen"],["data-classroom-zoom-state","snapshot"]])reconstructed.setAttribute(k,v);
+       const canonical=n=>JSON.stringify([n.namespaceURI,n.localName,[...n.attributes].map(x=>[x.name,x.value]).sort((a,b)=>a[0].localeCompare(b[0])),n.innerHTML]);
+       if(canonical(reconstructed)!==canonical(b))return false;
+       for(const n of [a,b]){const token=n.ownerDocument.createElement("span");token.textContent=n.textContent;n.replaceWith(token);}
+      }
+      if(!passiveReference(expected)||!passiveReference(actual))return false;
       const headers=q(actual,":scope > .rhs-ido-compact-header");
       if(headers.length){
        if(table!=="i_do"||headers.length!==1)return false;
