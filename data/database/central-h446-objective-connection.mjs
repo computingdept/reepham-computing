@@ -246,8 +246,23 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
   for(const [order,i] of register[id][2]){
    const changes=[];
    try{
-    const r=tables.new_learning.find(r=>r.stage_order===String(order)),n=ap[i],target=bp[i];
-    need(r&&r.source_path===path.slice(1)&&ap.length===bp.length,"Knowledge layout or source changed");
+    const r=tables.new_learning.find(r=>r.stage_order===String(order)),n=ap[i];
+    need(r&&r.source_path===path.slice(1),"Knowledge layout or source changed");
+    let target=bp[i];
+    if(ap.length!==bp.length){
+     // Reuse the frozen original paragraph placement, but locate its
+     // unique matching stage when runtime adds unrelated paragraphs.
+     const owner=n?.closest(".nl-stage")||n?.closest("article");
+     const title=norm(r.stage_title);
+     const find=d=>q(d,"#new-learning h2").filter(h=>norm(h.textContent)===title);
+     const ah=find(original),bh=find(doc);
+     need(owner&&ah.length===1&&bh.length===1&&owner.contains(ah[0]),"Knowledge layout or source changed");
+     const liveOwner=bh[0].closest(".nl-stage")||bh[0].closest("article");
+     need(liveOwner&&liveOwner.matches(owner.classList.contains("nl-stage")?".nl-stage":"article"),"Knowledge owner differs");
+     const a=q(owner,"p"),b=q(liveOwner,"p"),position=a.indexOf(n);
+     need(position>=0&&a.length===b.length&&a.every((x,j)=>x.outerHTML===b[j].outerHTML),"Knowledge paragraph identity changed");
+     target=b[position];
+    }
     for(const p of [n,target]){
      const stage=p?.closest(".nl-stage")||p?.closest("article");
      need(stage&&q(stage,"h2").some(h=>norm(h.textContent)===norm(r.stage_title)),"Knowledge stage identity changed");
@@ -407,9 +422,10 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      const exactDirect=rp.length&&JSON.stringify(rp)===JSON.stringify(lp)&&[""," "].some(sep=>norm(rp.join(sep))===norm(r.prompt));
      need(JSON.stringify(refs)===JSON.stringify(liveRefs)&&(refs.includes(norm(r.prompt))||exactDirect),"Example prompt capture differs");
      const ap=q(as,":scope > p"),bp=q(bs,":scope > p"),ah=q(as,":scope > h2"),bh=q(bs,":scope > h2");
-     // Multiple plain paragraphs: only a uniquely identifiable single
-     // paragraph edit is supported. Existing rich authored markup stays held.
-     need(ap.length>0&&ap.length===bp.length&&ah.length===1&&bh.length===1&&ap.every((n,i)=>plain(n)&&(ap.length===1?[...bp[i].children].every(c=>c.matches('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword')&&!c.children.length):!bp[i].children.length)&&norm(n.textContent)===norm(bp[i].textContent))&&norm(ah[0].textContent)===norm(bh[0].textContent),"Example prose boundary not unique");
+     // Keep the original plain-paragraph path; extend it only to one
+     // authored rich paragraph whose full inline markup is identical.
+     const rich=ap.length===1&&bp.length===1&&ap[0].children.length>0&&ap[0].outerHTML===bp[0].outerHTML&&[...ap[0].querySelectorAll("*")].every(n=>n.matches("strong,b,em,i,small,sub,sup,code,span")&&n.attributes.length===0);
+     need(ap.length>0&&ap.length===bp.length&&ah.length===1&&bh.length===1&&(rich||ap.every((n,i)=>plain(n)&&(ap.length===1?[...bp[i].children].every(c=>c.matches('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword')&&!c.children.length):!bp[i].children.length)&&norm(n.textContent)===norm(bp[i].textContent)))&&norm(ah[0].textContent)===norm(bh[0].textContent),"Example prose boundary not unique");
      const labels=".ido-step-label,.wedo-step-label";
      const captures=serializations(as,labels),liveCaptures=serializations(bs,labels);
      need(JSON.stringify(captures)===JSON.stringify(liveCaptures),"Example runtime stage changed");
@@ -427,7 +443,26 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
       });
       need(matches.length===1,"Non-prose or ambiguous multiple-paragraph change retained");
       const {i,old,replacement}=matches[0];
-      safeText(ap[i],bp[i],replacement,old,changes);
+      if(!rich)safeText(ap[i],bp[i],replacement,old,changes);
+      else{
+       // Change exactly one non-code text leaf; do not replace its parent,
+       // strip formatting, or infer the meaning of a flattened edit.
+       const leaves=n=>{const w=n.ownerDocument.createTreeWalker(n,4),out=[];for(let x=w.nextNode();x;x=w.nextNode())out.push(x);return out;};
+       const a=leaves(ap[i]),b=leaves(bp[i]),matches=[];
+       need(a.length===b.length&&a.every((x,j)=>x.textContent===b[j].textContent),"Rich prose leaf identity changed");
+       for(let j=0;j<a.length;j++){
+        const leaf=a[j];if(!norm(leaf.textContent)||leaf.parentElement.closest("code"))continue;
+        const before=a.slice(0,j).map(x=>x.textContent).join(""),after=a.slice(j+1).map(x=>x.textContent).join("");
+        const start=norm(before),end=norm(after);
+        const lead=start&&/\s$/.test(before)?start+" ":start,tail=end&&/^\s/.test(after)?" "+end:end;
+        if(!replacement.startsWith(lead)||!replacement.endsWith(tail)||replacement.length<=lead.length+tail.length)continue;
+        const mid=replacement.slice(lead.length,replacement.length-tail.length);
+        const value=leaf.textContent.match(/^\s*/)[0]+norm(mid)+leaf.textContent.match(/\s*$/)[0];
+        if(norm(before+value+after)===replacement&&value!==leaf.textContent)matches.push({j,value});
+       }
+       need(matches.length===1,"Rich prose edit not unique");
+       changes.push(()=>{b[matches[0].j].textContent=matches[0].value;});
+      }
      }
      proseReport.connected.push(key);proseReport.changed+=changes.length;edits.push(...changes);
     }catch(e){proseReport.retained.push({...key,reason:String(e.message)});}
