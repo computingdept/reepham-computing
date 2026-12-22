@@ -15,6 +15,7 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
 .workspace main{max-width:none;padding:0;overflow:hidden;height:100dvh}.workspace .layout{grid-template-columns:minmax(0,30fr) minmax(0,70fr);height:100dvh;min-height:0;border:0}.workspace .panel{overflow:auto;height:100%;padding:16px 20px}.workspace .panel.left{border-right:9px solid #e8eeea}.workspace .panel.right{padding:0}.workspace .editor-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 15px;border-bottom:1px solid var(--line);font-size:16px}.workspace .editor{border-radius:0;margin:0 0 12px}.workspace .eyebrow{font-size:12px;margin-bottom:5px}.workspace h2{font-size:26px;line-height:1.2;margin-bottom:12px}.workspace .story{font-size:17px;line-height:1.45;margin:0 0 4px}.workspace .lab-section{margin:0 0 9px;padding:0 10px;border:1px solid var(--line);border-radius:8px;min-width:0}.workspace .lab-section>summary{min-height:40px;padding:9px 0;font-size:15px;line-height:1.35;color:var(--green);gap:6px}.workspace .lab-section>summary::after{content:"+";margin-left:auto;flex:none}.workspace .lab-section[open]>summary::after{content:"−"}.workspace .lab-section[open]{padding-bottom:8px}.journey-pilot .journey-phase-tile{background:#c1e5f5;border:2px solid #7aabce;color:#0a3258;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 90px;min-height:38px;padding:5px 6px;font:700 13px/1.12 Arial,Helvetica,sans-serif;white-space:nowrap}.journey-pilot .journey-scaffold-step{padding:8px 0;border-bottom:1px solid var(--line)}.journey-pilot .journey-scaffold-step p{margin:4px 0}.journey-pilot .journey-copy{border:0;margin:8px 0 0;padding:0;min-width:0}.workspace .copy{width:100%;min-height:44px;font-size:16px;margin:0}.workspace .note{font-size:13px;line-height:1.4}.workspace pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.challenge-picker{margin-top:12px;font-size:13px}.challenge-picker select{width:100%}.workspace #steps[hidden]{display:none!important}.workspace .left header{margin-bottom:10px}.workspace .left table{font-size:13px}.workspace .left td,.workspace .left th{padding:5px 6px}.workspace .left .scroll{max-width:100%}.workspace .nav button{font-size:13px;min-height:35px}.workspace .panel:first-child{padding-left:20px}@media(max-width:760px){.workspace main{height:auto;overflow:visible}.workspace .layout{display:block;height:auto}.workspace .panel{height:auto;overflow:visible}.workspace .panel.left{border-right:0;border-bottom:5px solid var(--line)}.workspace .editor-bar{flex-wrap:wrap}}
 .workspace .source-panel{padding:10px 16px 12px;border-bottom:1px solid var(--line);background:#fff}.workspace .source-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}.workspace .source-heading h3{font-size:16px;margin:0}.workspace .source-heading .note{margin:0}.workspace .source-panel table{font-size:13px;table-layout:auto}.workspace .source-panel th,.workspace .source-panel td{padding:4px 9px;white-space:nowrap;line-height:1.35}.workspace .source-panel th:first-child{width:auto}.workspace .source-panel .note{margin-top:5px}.workspace .editor textarea{min-height:120px;height:clamp(120px,18vh,180px)}.workspace .editor h2{font-size:22px;margin-bottom:8px}
 .journey-scaffold-step h3{font-size:15px;color:var(--green);margin:3px 0 6px}.journey-scaffold-step pre{margin:6px 0;line-height:1.45}.journey-scaffold-step:last-child{border-bottom:0}
+#copyAlternatives:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#copyAlternatives button{font-size:12px;min-height:32px;padding:5px 8px}#copyAlternatives[hidden]{display:none!important}
 </style>
 </head>
 <body class="workspace journey-pilot"><main><div class="layout">
@@ -33,7 +34,7 @@ FROM TableName
 WHERE field3 = 'value';</pre><p class="note">Text fields need single quotation marks; numbers do not. Use AND to combine conditions.</p></details>
 <details class="lab-section" id="testPanel"><summary>Test code — record results</summary><p id="testFeedback" role="status" class="note">Run your query to check the returned fields and records against two datasets.</p><div id="clue" class="clue" hidden></div></details>
 <details class="lab-section"><summary>Model solution — compare after attempting</summary><pre id="solution"></pre></details></details>
-<fieldset class="journey-copy" aria-label="Copy to OneNote"><button type="button" class="primary copy" id="copy" disabled>Copy to OneNote</button><p id="copyStatus" class="note" role="status"></p><textarea id="manualCopy" class="manual" hidden readonly aria-label="Manual OneNote evidence"></textarea></fieldset>
+<fieldset class="journey-copy" aria-label="Copy to OneNote"><button type="button" class="primary copy" id="copy" disabled>Copy to OneNote</button><p id="copyStatus" class="note" role="status" aria-live="polite">Run SQL to enable copying.</p><div id="copyAlternatives" hidden><button type="button" id="copyFormatted">Copy formatted evidence</button><button type="button" id="saveEvidence">Save evidence image</button><button type="button" id="selectEvidence">Select evidence for manual copy</button></div><textarea id="manualCopy" class="manual" hidden readonly aria-label="Manual OneNote evidence"></textarea></fieldset>
 <p id="progress" class="sub" aria-live="polite"></p><div class="challenge-picker"><label for="challengePicker">Challenge</label><select id="challengePicker"></select></div><div class="nav"><button id="prev">← Previous</button><button id="next">Next challenge →</button></div><div id="steps" hidden></div></section>
 <section class="panel right"><div class="editor-bar"><strong>SQL IDE · SQLite</strong><div class="language"><label for="language">Language</label><select id="language"><option value="ocr-erl">OCR ERL</option><option value="python">Python</option><option value="sql" selected>SQL</option></select></div></div><section class="source-panel" aria-label="Source database"><div class="source-heading"><h3>Source table: <code id="tableName"></code></h3><span class="note" id="tableCount"></span></div><div class="scroll" id="source"></div><p class="note" id="tableNote"></p></section><div class="editor"><h2>SQL editor</h2><label for="query" class="sub">Write your query</label><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editorHelp"></textarea>
 <p id="editorHelp" class="note">Use SELECT, FROM and WHERE. Ctrl/⌘ + Enter runs your query.</p>
@@ -70,7 +71,7 @@ function makeTable(target,heads,values,match){
 }
 function status(text,kind=""){const el=$("status");el.textContent=text;el.className="status "+kind}
 function updateProgress(){ $("progress").textContent=pool.filter(i=>completed.has(i)).length+" / "+pool.length+" matching challenges completed"; [...$("steps").children].forEach((b,i)=>{b.textContent=tasks[i].stage+(completed.has(i)?" ✓":"");b.classList.toggle("active",i===index);if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}); }
-function invalidateEvidence(){evidence=null;$("testFeedback").textContent="Run your current query to record a fresh result.";$("copy").disabled=true;$("copyStatus").textContent="";$("manualCopy").hidden=true;}
+function invalidateEvidence(){evidence=null;$("testFeedback").textContent="Run your current query to record a fresh result.";$("copy").disabled=true;$("copyStatus").textContent="Run SQL to enable copying.";$("copyAlternatives").hidden=true;$("manualCopy").hidden=true;}
 function renderScaffold(t,d){
  const target=$("scaffold");target.replaceChildren();
  const add=(heading,part,fields=false)=>{
@@ -112,7 +113,7 @@ function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob
     if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
     setBusy(false);
     if(msg.type==="error"){$("testFeedback").textContent="SQL error — correct your query and try again.";status("SQL error: "+msg.message,"bad");return}
-    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"Pass — both test datasets matched.":msg.visiblePass?"Review — visible results match, but the second dataset failed.":"Review — check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};$("copy").disabled=false;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
+    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"Pass — both test datasets matched.":msg.visiblePass?"Review — visible results match, but the second dataset failed.":"Review — check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};$("copy").disabled=false;$("copyAlternatives").hidden=false;$("copyStatus").textContent="Evidence ready. Click Copy to OneNote, then paste with Ctrl+V or Cmd+V." ;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
       if(msg.hiddenPass){completed.add(index);updateProgress();status("Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
       else status(msg.visiblePass?"The visible records match, but a second dataset failed. Check your conditions.":"Not quite — check the selected fields and the records returned.","bad");
     }
@@ -176,20 +177,44 @@ async function evidenceImage(doc){
  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Image rendering failed")),"image/png"));
 }
 let copyInProgress=false;
-$("copy").addEventListener("click",async()=>{
- if(!evidence||copyInProgress)return;
- const snapshot=evidence,t=tasks[index],doc=evidenceDocument(t,activeDataset,snapshot),plain=evidenceText(doc),rich=evidenceHtml(doc);
+function currentExport(){
+ if(!evidence)return null;
+ const snapshot=evidence,doc=evidenceDocument(tasks[index],activeDataset,snapshot);
+ return {snapshot,doc,plain:evidenceText(doc),rich:evidenceHtml(doc)};
+}
+function manualExport(x){
+ if(evidence!==x.snapshot)return;
+ $("manualCopy").hidden=false;$("manualCopy").value=x.plain;$("manualCopy").focus();$("manualCopy").select();
+ $("copyStatus").textContent="Evidence selected. Press Ctrl+C or Cmd+C, then paste into OneNote.";
+}
+async function formattedExport(x){
+ try{
+  if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
+  await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([x.rich],{type:"text/html"}),"text/plain":new Blob([x.plain],{type:"text/plain"})})]);
+  if(evidence===x.snapshot)$("copyStatus").textContent="Formatted evidence copied. Click inside OneNote and paste with Ctrl+V or Cmd+V.";
+ }catch{
+  try{await navigator.clipboard.writeText(x.plain);if(evidence===x.snapshot)$("copyStatus").textContent="Text evidence copied. Paste into OneNote.";}
+  catch{manualExport(x)}
+ }
+}
+async function copyEvidence(format){
+ const x=currentExport();if(!x||copyInProgress)return;
  copyInProgress=true;$("copy").disabled=true;$("copyStatus").textContent="Preparing OneNote evidence…";
  try{
+  if(format==="formatted"){await formattedExport(x);return;}
   if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");
-  await navigator.clipboard.write([new ClipboardItem({"image/png":evidenceImage(doc)})]);
-  if(evidence===snapshot)$("copyStatus").textContent="Complete evidence image copied. Paste once into OneNote.";
- }catch{
-  try{if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
-   await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([rich],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]);
-   if(evidence===snapshot)$("copyStatus").textContent="Copied formatted evidence. Paste into OneNote.";
-  }catch{try{await navigator.clipboard.writeText(plain);if(evidence===snapshot)$("copyStatus").textContent="Copied text evidence. Paste into OneNote.";}catch{if(evidence===snapshot){$("manualCopy").hidden=false;$("manualCopy").value=plain;$("manualCopy").select();$("copyStatus").textContent="Press Ctrl+C or Cmd+C, then paste into OneNote.";}}}
- }finally{copyInProgress=false;$("copy").disabled=!evidence;}
+  await navigator.clipboard.write([new ClipboardItem({"image/png":evidenceImage(x.doc)})]);
+  if(evidence===x.snapshot)$("copyStatus").textContent="Evidence image copied. Click inside OneNote and paste with Ctrl+V or Cmd+V. If it does not paste, use Copy formatted evidence below.";
+ }catch{if(evidence===x.snapshot){$("copyStatus").textContent="Image copy blocked. Use Copy formatted evidence, Save evidence image, or select evidence manually.";}}
+ finally{copyInProgress=false;$("copy").disabled=!evidence;}
+}
+$("copy").addEventListener("click",()=>copyEvidence("image"));
+$("copyFormatted").addEventListener("click",()=>copyEvidence("formatted"));
+$("selectEvidence").addEventListener("click",()=>{const x=currentExport();if(x)manualExport(x)});
+$("saveEvidence").addEventListener("click",async()=>{
+ const x=currentExport();if(!x)return;
+ try{const blob=await evidenceImage(x.doc);const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=tasks[index].id+"-evidence.png";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);if(evidence===x.snapshot)$("copyStatus").textContent="Evidence image saved. Insert it into OneNote.";}
+ catch{if(evidence===x.snapshot)manualExport(x)}
 });
 const params=new URLSearchParams(location.search);
 $("language").addEventListener("change",()=>{
