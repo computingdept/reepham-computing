@@ -1,0 +1,40 @@
+name: H446 vocabulary overview eligibility and review connection
+on:
+  push:
+    branches: [h446-vocabulary-overview-2026-12-22]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [h446-ordinary-core-coverage, h446-review-recall-cascade, h446-overview-eligibility]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Retrieve previous full coverage evidence
+        if: matrix.test == 'h446-overview-eligibility'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 51047285147 --repo "$GITHUB_REPOSITORY" -n h446-ordinary-core-coverage -D captured/h446-ordinary-core-coverage
+      - name: Verify overview scope and unchanged baseline
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-overview.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node qa/master-audit-2026/${{ matrix.test }}.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.test }}
+          path: qa-output/${{ matrix.test }}/
