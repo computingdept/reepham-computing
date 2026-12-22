@@ -415,6 +415,131 @@
         "id_field": "rhs_question_id",
         "config": "data/exam-questions/banded-response-preview.json"
       }
+    },
+    {
+      "question_id": "RHS-J277-084",
+      "canonical_fingerprint": "783d8266",
+      "framework": "PEE",
+      "criteria": [
+        "P",
+        "Example",
+        "Explain"
+      ],
+      "canonical_source": {
+        "kind": "exam_bank",
+        "path": "data/exam-questions/j277-rhs-practice-drafts.csv",
+        "id_field": "rhs_question_id",
+        "config": "data/exam-questions/banded-response-preview.json"
+      },
+      "variants": [
+        {
+          "id": "alternative",
+          "kind": "alternative_correct",
+          "answer": "Facial recognition could help staff identify a known violent offender, allowing security to investigate before admitting them. However, a false match could wrongly exclude an innocent supporter, so staff should verify the result rather than act automatically. Tracking individual visitors goes beyond ordinary CCTV and may intrude on privacy. Facial data could be misused if stolen. The stadium should establish a lawful basis for processing, explain its purpose, restrict access and delete data when no longer needed. I would only use the system if its safety benefits justify the additional intrusion and safeguards are effective.",
+          "evidence": [
+            {
+              "criterion": "P",
+              "anchor": "help staff identify a known violent offender"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "investigate before admitting them"
+            },
+            {
+              "criterion": "P",
+              "anchor": "a false match could wrongly exclude an innocent supporter"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "verify the result rather than act automatically"
+            },
+            {
+              "criterion": "Example",
+              "anchor": "Tracking individual visitors goes beyond ordinary CCTV"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "may intrude on privacy"
+            },
+            {
+              "criterion": "P",
+              "anchor": "establish a lawful basis for processing"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "if its safety benefits justify the additional intrusion"
+            }
+          ],
+          "issues": [],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "misconception",
+          "kind": "misconception",
+          "answer": "The stadium could identify known offenders and improve safety. Facial recognition never makes mistakes, and because the stadium already uses CCTV, it does not need to consider privacy or data protection.",
+          "evidence": [
+            {
+              "criterion": "P",
+              "anchor": "identify known offenders and improve safety"
+            }
+          ],
+          "issues": [
+            {
+              "type": "misconception",
+              "criterion": "Explain",
+              "anchor": "Facial recognition never makes mistakes",
+              "explanation": "False matches can lead to unfair treatment."
+            },
+            {
+              "type": "misconception",
+              "criterion": "P",
+              "anchor": "does not need to consider privacy or data protection",
+              "explanation": "Existing CCTV does not remove the need to assess the additional processing of facial data."
+            },
+            {
+              "type": "missing",
+              "criterion": "Example",
+              "anchor": null,
+              "explanation": "Develop a stadium-specific example of harm and a safeguard."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "missing",
+          "kind": "missing_evidence",
+          "answer": "Facial recognition could improve security by identifying known offenders. It could also affect visitors' privacy.",
+          "evidence": [
+            {
+              "criterion": "P",
+              "anchor": "Facial recognition could improve security"
+            },
+            {
+              "criterion": "Example",
+              "anchor": "identifying known offenders"
+            },
+            {
+              "criterion": "P",
+              "anchor": "affect visitors' privacy"
+            }
+          ],
+          "issues": [
+            {
+              "type": "missing",
+              "criterion": "Explain",
+              "anchor": null,
+              "explanation": "Explain how security staff would use matches, how mistakes and tracking affect visitors, and the legal safeguards."
+            },
+            {
+              "type": "missing",
+              "criterion": "P",
+              "anchor": null,
+              "explanation": "Give a balanced judgement comparing safety with the risks."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        }
+      ]
     }
   ],
   "policies": {
@@ -480,6 +605,39 @@
       "question_index": 2,
       "expected_question_count": 3,
       "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/j277/lesson-141/",
+      "question_id": "RHS-J277-084",
+      "source": "exam_bank",
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-270/",
+      "question_id": "RHS-H446-014",
+      "source": "exam_bank",
+      "activation": "teacher_preview"
+    }
+  ],
+  "bank_sources": [
+    {
+      "course_id": "J277",
+      "path": "data/exam-questions/j277-rhs-practice-drafts.csv"
+    },
+    {
+      "course_id": "H446",
+      "path": "data/exam-questions/h446-rhs-practice-drafts.csv"
+    }
+  ],
+  "annotation_sources": {
+    "point": "data/exam-questions/exam-feedback-pilot.json",
+    "banded": "data/exam-questions/banded-response-preview.json",
+    "alternatives": "data/exam-questions/alternative-programming-solutions.json"
+  },
+  "holds": [
+    {
+      "question_id": "RHS-J277-015",
+      "reason": "Existing wording review hold; no classroom activation"
     }
   ]
 }
