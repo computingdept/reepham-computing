@@ -53,7 +53,7 @@ const $=id=>document.getElementById(id);
 const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
-const PILOT_UNITS=["1.1","1.2"];
+const PILOT_UNITS=j277RevisionConfig.sections.map(s=>s.id);
 const requestedUnit=new URLSearchParams(location.search).get("unit");
 const PILOT_UNIT=PILOT_UNITS.includes(requestedUnit)?requestedUnit:PILOT_UNITS[0];
 // Use the approved specification-led output, without a separate content copy.
