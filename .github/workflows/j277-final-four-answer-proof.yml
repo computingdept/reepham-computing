@@ -1,0 +1,29 @@
+name: J277 final four answer display proof
+on:
+  push:
+    branches: [j277-final-four-answer-proof-2026-12-22]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-four.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node qa/master-audit-2026/j277-final-four-answer-proof.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-final-four-answer-proof
+          path: qa-output/j277-final-four-answer-proof/
