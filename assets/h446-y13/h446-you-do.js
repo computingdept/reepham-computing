@@ -428,6 +428,13 @@
       .catch(error=>({error:String(error),connected:[]}));
   }
 
+  // Original authored questions retain their own inventory identity and marking.
+  if(defaultMappedAnswers&&pointFlags.get("h446-original-youdo")!=="0"&&pointPreviewLesson){
+    window.H446OriginalYouDoReady=import("/data/database/central-h446-original-youdo.mjs")
+      .then(module=>module.connectOriginalYouDo(root,pointPreviewLesson))
+      .catch(error=>({error:String(error),connected:[]}));
+  }
+
   // Original Year 12 lesson record; no invented exam-bank mapping.
   if(year12&&["053","070"].includes(pointPreviewLesson)&&mappedAnswersEnabled){
     import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")
