@@ -1,0 +1,15 @@
+name: Curriculum import foundation
+on:
+  push:
+    branches: [curriculum-import-first-2026-12-22]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tools/curriculum-import -p 'test_*.py'
