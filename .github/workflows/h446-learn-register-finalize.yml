@@ -1,0 +1,31 @@
+name: Preserve tested H446 Learn placement evidence
+on:
+  push:
+    branches: [h446-learn-cascade-guard-2026-12-22]
+    paths: ['.github/workflows/h446-learn-register-finalize.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Store exact register already validated by run 50986904506
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/h446-learn-cascade-guard-2026-12-22"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          register=data/database/h446-learn-placement-register.json
+          test ! -e "$register"
+          gh run download 50986904506 --repo "$GITHUB_REPOSITORY" --name h446-learn-cascade-proof --dir "$RUNNER_TEMP/h446-tested"
+          cp "$RUNNER_TEMP/h446-tested/$register" "$register"
+          echo "4c7743ce254eafd92658f3bfbd4d2beede046404c3b10e9e2472c7492dc734f0  $register" | sha256sum -c -
+          git add -- "$register"
+          test "$(git diff --cached --name-only)" = "$register"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Preserve exact H446 Learn register verified in run 50986904506"
+          git push origin HEAD:"refs/heads/h446-learn-cascade-guard-2026-12-22"
+          echo "H446_TESTED_REGISTER_COMMITTED $(git rev-parse HEAD)"
