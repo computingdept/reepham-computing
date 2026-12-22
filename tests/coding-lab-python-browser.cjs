@@ -99,7 +99,7 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
   }
   // Simulate unavailable optional Python data; the ordinary ERL bank survives.
   await page.route("**/implementations/python/**",r=>r.abort());
-  await page.goto(base+"?workspace=1&id=30&python-pilot=1&lang=python");
+  await page.goto(base+"?workspace=1&id=34&python-pilot=1&lang=python");
   await page.waitForFunction(()=>!document.body.inert&&!!journeyAnswer);
   assert.match(await page.locator("body").textContent(),/Python preview unavailable/);
   assert.equal(await page.evaluate(()=>current.code),original.code);
