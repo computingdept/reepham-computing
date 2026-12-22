@@ -17,6 +17,9 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    assert.equal(await page.locator("#title").textContent(),t.title);
    assert.equal(await page.locator(".source-table").count(),bank.datasets[t.dataset].tables.length);
    assert.equal(await page.locator("#copy").isDisabled(),true);
+   assert.equal(await page.locator("#testPanel").count(),0);
+   assert.equal(await page.locator("details[name=h446-sql-phase]").count(),3);
+   assert.equal(await page.locator("details[name=h446-sql-phase][open]").count(),0);
   }
   async function run(query,pass){
    await page.locator("#query").fill(query);
@@ -33,6 +36,29 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    console.log(t.id+" passed both datasets");
   }
   const find=id=>bank.tasks.find(t=>t.id==="h446-sql-"+id);
+  await open(find("003"));
+  for(const id of ["plan","guided","independent"]){
+   await page.locator("#"+id+" > summary").click();
+   assert.equal(await page.locator("details[name=h446-sql-phase][open]").count(),1);
+   assert.equal(await page.locator("#"+id).evaluate(e=>e.open),true);
+  }
+  assert.equal(await page.locator("#solution").evaluate(e=>getComputedStyle(e).userSelect),"none");
+  for(const id of ["003","025","033","037","040"]){
+   const t=find(id);await open(t);await run(t.answer,true);
+   assert.equal(await page.locator("#copyAlternatives").evaluate(e=>e.open),false);
+   await page.locator("#copy").click();
+   await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Evidence image copied"));
+   const png=await page.evaluate(async()=>{const items=await navigator.clipboard.read();const item=items.find(i=>i.types.includes("image/png"));const blob=await item.getType("image/png");const image=await createImageBitmap(blob);const size={width:image.width,height:image.height,bytes:blob.size};image.close();return size;});
+   assert.equal(png.width,480);assert.ok(png.height>0&&png.bytes>0);
+   await page.locator("#copyAlternatives > summary").click();
+   await page.locator("#copyFormatted").click();
+   await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("copied"));
+   const evidence=await page.evaluate(()=>navigator.clipboard.readText());
+   assert.ok(evidence.includes(t.answer));assert.ok(evidence.includes("1/1"));
+   for(const table of bank.datasets[t.dataset].tables)assert.ok(evidence.includes(table.table));
+   await page.locator("#query").fill(t.answer+" ");
+   assert.ok(await page.locator("#copy").isDisabled());assert.ok(await page.locator("#copyAlternatives").isHidden());
+  }
   await open(find("002"));await run("SELECT Students.Name, Enrolments.Grade FROM Students, Enrolments WHERE Students.StudentID = Enrolments.StudentID AND Enrolments.Grade = 'A'",true);
   await open(find("025"));await run("SELECT Title, Price FROM Products WHERE Price > 40",false);
   await run(find("025").answer,true);
