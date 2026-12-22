@@ -17,6 +17,7 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    assert.equal(await page.locator("#title").textContent(),t.title);
    assert.equal(await page.locator(".source-table").count(),bank.datasets[t.dataset].tables.length);
    assert.equal(await page.locator("#copy").isDisabled(),true);
+   assert.equal(await page.locator("#printPortfolio").isDisabled(),true);
    assert.equal(await page.locator("#testPanel").count(),0);
    assert.equal(await page.locator("details[name=h446-sql-phase]").count(),3);
    assert.equal(await page.locator("details[name=h446-sql-phase][open]").count(),0);
@@ -27,6 +28,7 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    await page.locator("#run").click();
    await page.waitForFunction(()=>/^[01]\/1/.test(document.querySelector("#status").textContent),null,{timeout:10000});
    assert.equal(await page.locator("#copy").isEnabled(),pass,await page.locator("#status").textContent());
+   assert.equal(await page.locator("#printPortfolio").isEnabled(),pass);
   }
   for(const t of bank.tasks){
    await open(t);await run(t.answer+";",true);
@@ -64,6 +66,23 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    for(const table of bank.datasets[t.dataset].tables)assert.ok(evidence.includes(table.table));
    await page.locator("#query").fill(t.answer+" ");
    assert.ok(await page.locator("#copy").isDisabled());assert.ok(await page.locator("#copyAlternatives").isHidden());
+  }
+  // Check the actual printable A4 evidence for a basic query, nested JOIN and DROP.
+  for(const id of ["001","031","040"]){
+   const task=find(id);await open(task);await run(task.answer,true);
+   await page.evaluate(()=>{window.print=()=>{window.__printedTitle=document.title;};});
+   await page.locator("#printPortfolio").click();
+   assert.equal(await page.evaluate(()=>window.__printedTitle),"H446-SQL-L"+task.level+"-"+id);
+   const portfolio=page.locator("#portfolioPrint");
+   assert.match(await portfolio.textContent(),/Programming Portfolio/);
+   assert.ok((await portfolio.textContent()).includes(task.answer));
+   assert.match(await portfolio.textContent(),/1\/1/);
+   assert.equal(await portfolio.locator(".portfolio-source table").count(),bank.datasets[task.dataset].tables.length);
+   const pdf=await page.pdf({format:"A4",preferCSSPageSize:true,displayHeaderFooter:false});
+   assert.equal(pdf.subarray(0,5).toString(),"%PDF-");
+   assert.ok(pdf.length>1000);
+   await page.locator("#query").fill(task.answer+" ");
+   assert.ok(await page.locator("#printPortfolio").isDisabled());
   }
   await open(find("002"));await run("SELECT Students.Name, Enrolments.Grade FROM Students, Enrolments WHERE Students.StudentID = Enrolments.StudentID AND Enrolments.Grade = 'A'",true);
   await open(find("025"));await run("SELECT Title, Price FROM Products WHERE Price > 40",false);
