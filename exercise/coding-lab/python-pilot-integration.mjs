@@ -54,10 +54,11 @@ export async function loadVariant(c){
 export function addLanguageToggle({python,bar}){
  const label=document.createElement("label");label.textContent="Language ";
  const select=document.createElement("select");select.setAttribute("aria-label","Coding language");
- for(const [value,title] of [["ocr-erl","OCR ERL"],["python","Python"]]){const o=document.createElement("option");o.value=value;o.textContent=title;select.append(o);}
+ for(const [value,title] of [["ocr-erl","OCR ERL"],["python","Python"],["sql","SQL"]]){const o=document.createElement("option");o.value=value;o.textContent=title;select.append(o);}
  select.value=python?"python":"ocr-erl";label.append(select);bar.append(label);
  select.addEventListener("change",()=>{
   if(!confirm("Switch programming language? Save any unfinished editor code first. Test and trace evidence is kept separately.")){select.value=python?"python":"ocr-erl";return;}
+  if(select.value==="sql"){const target=new URL("./sql-pilot.html",location.href);target.searchParams.set("return",location.pathname+location.search+location.hash);location.assign(target.href);return;}
   const u=new URL(location.href);u.searchParams.delete("python-pilot");u.searchParams.set("lang",select.value);location.assign(u.href);
  });
 }
