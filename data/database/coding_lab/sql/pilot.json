@@ -145,7 +145,8 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Text conditions"
+      "topic": "Text conditions",
+      "dataset": "trophy-trail"
     },
     {
       "id": "j277-sql-002",
@@ -166,7 +167,8 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Text conditions"
+      "topic": "Text conditions",
+      "dataset": "trophy-trail"
     },
     {
       "id": "j277-sql-003",
@@ -185,7 +187,8 @@
       ],
       "level": 2,
       "skill": "Combined conditions",
-      "topic": "Text and number conditions"
+      "topic": "Text and number conditions",
+      "dataset": "trophy-trail"
     },
     {
       "id": "j277-sql-004",
@@ -203,7 +206,8 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
-      "topic": "Multiple AND conditions"
+      "topic": "Multiple AND conditions",
+      "dataset": "trophy-trail"
     },
     {
       "id": "j277-sql-005",
@@ -220,7 +224,1336 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
+      "topic": "Boundary comparisons",
+      "dataset": "trophy-trail"
+    },
+    {
+      "id": "j277-sql-006",
+      "stage": "Practice",
+      "dataset": "football",
+      "title": "Player names",
+      "prompt": "Display the Name of every player.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name FROM Players",
+      "hint": "SELECT specifies which field is returned.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "level": 1,
+      "skill": "Selecting fields",
+      "topic": "One field"
+    },
+    {
+      "id": "j277-sql-007",
+      "stage": "Practice",
+      "dataset": "football",
+      "title": "Top scorers",
+      "prompt": "Display Name and Goals for players who scored more than 10 goals, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Goals FROM Players WHERE Goals > 10",
+      "hint": "More than excludes the boundary.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        5
+      ],
+      "alternateMatchingIds": [
+        12,
+        13,
+        15
+      ],
+      "level": 1,
+      "skill": "Single condition",
+      "topic": "Numerical comparisons"
+    },
+    {
+      "id": "j277-sql-008",
+      "stage": "Practice",
+      "dataset": "football",
+      "title": "Young forwards",
+      "prompt": "Display Name and Age for forwards younger than 22, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Age FROM Players WHERE Position = 'Forward' AND Age < 22",
+      "hint": "Both conditions must hold.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        15
+      ],
+      "level": 2,
+      "skill": "Combined conditions",
+      "topic": "AND"
+    },
+    {
+      "id": "j277-sql-009",
+      "stage": "Practice",
+      "dataset": "football",
+      "title": "Recruitment shortlist",
+      "prompt": "Display Name and Position for forwards or midfielders, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Position FROM Players WHERE Position = 'Forward' OR Position = 'Midfielder'",
+      "hint": "Either position is acceptable.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        14,
+        15,
+        16
+      ],
+      "level": 3,
+      "skill": "Combined conditions",
+      "topic": "OR"
+    },
+    {
+      "id": "j277-sql-010",
+      "stage": "Practice",
+      "dataset": "football",
+      "title": "Priority recruits",
+      "prompt": "Display Name and Goals for players aged 21 or younger who are either forwards or have scored at least 10 goals, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Goals FROM Players WHERE Age <= 21 AND (Position = 'Forward' OR Goals >= 10)",
+      "hint": "Group the two alternatives in brackets.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        15
+      ],
+      "level": 4,
+      "skill": "Combined conditions",
+      "topic": "Mixed AND / OR"
+    },
+    {
+      "id": "j277-sql-011",
+      "stage": "Practice",
+      "dataset": "cinema",
+      "title": "Film listings",
+      "prompt": "Display Title and Genre for every film, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Genre FROM Films",
+      "hint": "Separate the two field names with a comma.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "level": 1,
+      "skill": "Selecting fields",
+      "topic": "Multiple fields"
+    },
+    {
+      "id": "j277-sql-012",
+      "stage": "Practice",
+      "dataset": "cinema",
+      "title": "Science fiction films",
+      "prompt": "Display the Title of every SciFi film.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title FROM Films WHERE Genre = 'SciFi'",
+      "hint": "Put the genre text in single quotes.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3
+      ],
+      "alternateMatchingIds": [
+        12,
+        13
+      ],
+      "level": 1,
+      "skill": "Single condition",
+      "topic": "Text conditions"
+    },
+    {
+      "id": "j277-sql-013",
+      "stage": "Practice",
+      "dataset": "cinema",
+      "title": "Short films",
+      "prompt": "Display Title and Minutes for films lasting at most 100 minutes, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Minutes FROM Films WHERE Minutes <= 100",
+      "hint": "At most includes exactly 100.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        15
+      ],
+      "level": 2,
+      "skill": "Single condition",
       "topic": "Boundary comparisons"
+    },
+    {
+      "id": "j277-sql-014",
+      "stage": "Practice",
+      "dataset": "cinema",
+      "title": "Family film choices",
+      "prompt": "Display Title and Minutes for Animation films lasting at least 90 minutes, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Minutes FROM Films WHERE Genre = 'Animation' AND Minutes >= 90",
+      "hint": "Both the genre and duration must match.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        5
+      ],
+      "alternateMatchingIds": [
+        11,
+        16
+      ],
+      "level": 3,
+      "skill": "Combined conditions",
+      "topic": "AND"
+    },
+    {
+      "id": "j277-sql-015",
+      "stage": "Practice",
+      "dataset": "cinema",
+      "title": "Weekend screening",
+      "prompt": "Display Title and Rating for films rated 12 or lower that are either SciFi or at most 90 minutes long, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Rating FROM Films WHERE Rating <= 12 AND (Genre = 'SciFi' OR Minutes <= 90)",
+      "hint": "The age restriction applies to both alternatives.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3,
+        4
+      ],
+      "alternateMatchingIds": [
+        11,
+        13
+      ],
+      "level": 4,
+      "skill": "Combined conditions",
+      "topic": "Mixed AND / OR"
+    },
+    {
+      "id": "j277-sql-016",
+      "stage": "Practice",
+      "dataset": "library",
+      "title": "Catalogue records",
+      "prompt": "Display all fields for every book.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT * FROM Books",
+      "hint": "Use the wildcard * after SELECT.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "level": 1,
+      "skill": "Selecting fields",
+      "topic": "All fields"
+    },
+    {
+      "id": "j277-sql-017",
+      "stage": "Practice",
+      "dataset": "library",
+      "title": "Available books",
+      "prompt": "Display the Title of every book where Available is Yes.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title FROM Books WHERE Available = 'Yes'",
+      "hint": "Use the exact field name and quote the text.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "alternateMatchingIds": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "level": 1,
+      "skill": "Single condition",
+      "topic": "Text conditions"
+    },
+    {
+      "id": "j277-sql-018",
+      "stage": "Practice",
+      "dataset": "library",
+      "title": "Long reads",
+      "prompt": "Display Title and Pages for books with at least 200 pages, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Pages FROM Books WHERE Pages >= 200",
+      "hint": "At least includes the boundary.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        13,
+        14,
+        16
+      ],
+      "level": 2,
+      "skill": "Single condition",
+      "topic": "Boundary comparisons"
+    },
+    {
+      "id": "j277-sql-019",
+      "stage": "Practice",
+      "dataset": "library",
+      "title": "Other genres",
+      "prompt": "Display Title and Genre of available books that are not Science books, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Genre FROM Books WHERE Available = 'Yes' AND NOT (Genre = 'Science')",
+      "hint": "Combine availability with a negated genre condition.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        4,
+        6
+      ],
+      "alternateMatchingIds": [
+        12,
+        13
+      ],
+      "level": 3,
+      "skill": "Combined conditions",
+      "topic": "NOT"
+    },
+    {
+      "id": "j277-sql-020",
+      "stage": "Practice",
+      "dataset": "library",
+      "title": "Reading challenge",
+      "prompt": "Display Title and Pages for available books that are either Science books or have at least 200 pages, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Pages FROM Books WHERE Available = 'Yes' AND (Genre = 'Science' OR Pages >= 200)",
+      "hint": "Availability is required in both cases.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3,
+        6
+      ],
+      "alternateMatchingIds": [
+        13,
+        14,
+        15
+      ],
+      "level": 4,
+      "skill": "Combined conditions",
+      "topic": "Mixed AND / OR"
+    },
+    {
+      "id": "j277-sql-021",
+      "stage": "Practice",
+      "dataset": "shop",
+      "title": "Price list",
+      "prompt": "Display Name and Price for every product, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Price FROM Products",
+      "hint": "Select the fields in the requested order.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "level": 1,
+      "skill": "Selecting fields",
+      "topic": "Multiple fields"
+    },
+    {
+      "id": "j277-sql-022",
+      "stage": "Practice",
+      "dataset": "shop",
+      "title": "Budget products",
+      "prompt": "Display Name and Price for products costing less than 15 pounds, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Price FROM Products WHERE Price < 15",
+      "hint": "Less than excludes 15.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        2,
+        3,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "level": 1,
+      "skill": "Single condition",
+      "topic": "Numerical comparisons"
+    },
+    {
+      "id": "j277-sql-023",
+      "stage": "Practice",
+      "dataset": "shop",
+      "title": "Stock check",
+      "prompt": "Display Name and Stock for products with at least 10 in stock, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Stock FROM Products WHERE Stock >= 10",
+      "hint": "Use the inclusive comparison.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        3,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        13,
+        15
+      ],
+      "level": 2,
+      "skill": "Single condition",
+      "topic": "Boundary comparisons"
+    },
+    {
+      "id": "j277-sql-024",
+      "stage": "Practice",
+      "dataset": "shop",
+      "title": "Tech bargains",
+      "prompt": "Display Name and Price for Tech products costing at most 20 pounds that have stock greater than zero, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Price FROM Products WHERE Category = 'Tech' AND Price <= 20 AND Stock > 0",
+      "hint": "All three conditions must be true.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1
+      ],
+      "alternateMatchingIds": [
+        11,
+        16
+      ],
+      "level": 3,
+      "skill": "Combined conditions",
+      "topic": "AND"
+    },
+    {
+      "id": "j277-sql-025",
+      "stage": "Practice",
+      "dataset": "shop",
+      "title": "Promotional shortlist",
+      "prompt": "Display Name and Stock for products in stock that either cost at most 10 pounds or belong to Tech, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Name, Stock FROM Products WHERE Stock > 0 AND (Price <= 10 OR Category = 'Tech')",
+      "hint": "Require stock before grouping the alternatives.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        13,
+        14,
+        15,
+        16
+      ],
+      "level": 4,
+      "skill": "Combined conditions",
+      "topic": "Mixed AND / OR"
+    },
+    {
+      "id": "j277-sql-026",
+      "stage": "Practice",
+      "dataset": "gaming",
+      "title": "Game titles",
+      "prompt": "Display the Title of every game.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title FROM Games",
+      "hint": "Select the Title field from the correct table.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "level": 1,
+      "skill": "Selecting fields",
+      "topic": "One field"
+    },
+    {
+      "id": "j277-sql-027",
+      "stage": "Practice",
+      "dataset": "gaming",
+      "title": "Racing games",
+      "prompt": "Display Title and Score of all Racing games, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Score FROM Games WHERE Genre = 'Racing'",
+      "hint": "Quote the text value.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3
+      ],
+      "alternateMatchingIds": [
+        11,
+        14,
+        15
+      ],
+      "level": 1,
+      "skill": "Single condition",
+      "topic": "Text conditions"
+    },
+    {
+      "id": "j277-sql-028",
+      "stage": "Practice",
+      "dataset": "gaming",
+      "title": "High scores",
+      "prompt": "Display Title and Score for games with a score greater than 80, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Score FROM Games WHERE Score > 80",
+      "hint": "Exactly 80 must not match.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        2,
+        4
+      ],
+      "alternateMatchingIds": [
+        13,
+        14,
+        15
+      ],
+      "level": 2,
+      "skill": "Single condition",
+      "topic": "Numerical comparisons"
+    },
+    {
+      "id": "j277-sql-029",
+      "stage": "Practice",
+      "dataset": "gaming",
+      "title": "Multiplayer or racing",
+      "prompt": "Display Title and Genre for games that support at least four players or are Racing games, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Genre FROM Games WHERE Players >= 4 OR Genre = 'Racing'",
+      "hint": "Use OR when either condition is sufficient.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "alternateMatchingIds": [
+        11,
+        12,
+        14,
+        15
+      ],
+      "level": 3,
+      "skill": "Combined conditions",
+      "topic": "OR"
+    },
+    {
+      "id": "j277-sql-030",
+      "stage": "Practice",
+      "dataset": "gaming",
+      "title": "Club tournament",
+      "prompt": "Display Title and Players for games supporting at least two players that are either Action games or have a score of at least 80, in that order.",
+      "guide": "Plan the output fields, source table and search conditions before writing SQL.",
+      "starter": "",
+      "answer": "SELECT Title, Players FROM Games WHERE Players >= 2 AND (Genre = 'Action' OR Score >= 80)",
+      "hint": "Both alternatives must satisfy the player limit.",
+      "clue": "The matching records satisfy the requested search conditions.",
+      "matchingVisitIds": [
+        1,
+        4,
+        5
+      ],
+      "alternateMatchingIds": [
+        12,
+        13,
+        15,
+        16
+      ],
+      "level": 4,
+      "skill": "Combined conditions",
+      "topic": "Mixed AND / OR"
     }
-  ]
+  ],
+  "datasets": {
+    "trophy-trail": {
+      "table": "Visits",
+      "columns": [
+        "VisitID",
+        "Name",
+        "Room",
+        "Minute",
+        "PassType"
+      ],
+      "types": [
+        "INTEGER",
+        "TEXT",
+        "TEXT",
+        "INTEGER",
+        "TEXT"
+      ],
+      "story": "A school's championship trophy has been moved. Use the visitor log to narrow down who may know where it is. The records are clues, not proof of wrongdoing.",
+      "note": "Minute = minutes after 14:00.",
+      "rows": [
+        [
+          1,
+          "Alex",
+          "Gallery",
+          18,
+          "Staff"
+        ],
+        [
+          2,
+          "Blair",
+          "Hall",
+          45,
+          "Guest"
+        ],
+        [
+          3,
+          "Casey",
+          "Gallery",
+          30,
+          "Guest"
+        ],
+        [
+          4,
+          "Drew",
+          "Gallery",
+          40,
+          "Staff"
+        ],
+        [
+          5,
+          "Ellis",
+          "Gallery",
+          42,
+          "Guest"
+        ],
+        [
+          6,
+          "Frankie",
+          "Library",
+          50,
+          "Guest"
+        ],
+        [
+          7,
+          "Georgie",
+          "Gallery",
+          39,
+          "Guest"
+        ],
+        [
+          8,
+          "Harper",
+          "Hall",
+          22,
+          "Staff"
+        ]
+      ],
+      "alternate": [
+        [
+          11,
+          "Jamie",
+          "Gallery",
+          30,
+          "Staff"
+        ],
+        [
+          12,
+          "Morgan",
+          "Gallery",
+          31,
+          "Guest"
+        ],
+        [
+          13,
+          "Riley",
+          "Hall",
+          42,
+          "Guest"
+        ],
+        [
+          14,
+          "Taylor",
+          "Gallery",
+          40,
+          "Guest"
+        ],
+        [
+          15,
+          "Robin",
+          "Gallery",
+          41,
+          "Staff"
+        ],
+        [
+          16,
+          "Avery",
+          "Library",
+          55,
+          "Staff"
+        ],
+        [
+          17,
+          "Jordan",
+          "Gallery",
+          49,
+          "Guest"
+        ],
+        [
+          18,
+          "Sam",
+          "Hall",
+          20,
+          "Guest"
+        ]
+      ]
+    },
+    "football": {
+      "table": "Players",
+      "columns": [
+        "PlayerID",
+        "Name",
+        "Position",
+        "Goals",
+        "Age"
+      ],
+      "types": [
+        "INTEGER",
+        "TEXT",
+        "TEXT",
+        "INTEGER",
+        "INTEGER"
+      ],
+      "story": "A football club is searching its recruitment database to shortlist players.",
+      "note": "Goals and Age are whole numbers.",
+      "rows": [
+        [
+          1,
+          "Ali",
+          "Forward",
+          12,
+          19
+        ],
+        [
+          2,
+          "Beth",
+          "Midfielder",
+          6,
+          22
+        ],
+        [
+          3,
+          "Chen",
+          "Forward",
+          10,
+          21
+        ],
+        [
+          4,
+          "Dia",
+          "Defender",
+          2,
+          18
+        ],
+        [
+          5,
+          "Eli",
+          "Forward",
+          18,
+          24
+        ],
+        [
+          6,
+          "Finn",
+          "Midfielder",
+          10,
+          19
+        ]
+      ],
+      "alternate": [
+        [
+          11,
+          "Gail",
+          "Forward",
+          10,
+          20
+        ],
+        [
+          12,
+          "Hari",
+          "Forward",
+          11,
+          21
+        ],
+        [
+          13,
+          "Iona",
+          "Defender",
+          12,
+          19
+        ],
+        [
+          14,
+          "Jay",
+          "Midfielder",
+          9,
+          22
+        ],
+        [
+          15,
+          "Kai",
+          "Forward",
+          15,
+          18
+        ],
+        [
+          16,
+          "Luz",
+          "Midfielder",
+          10,
+          24
+        ]
+      ]
+    },
+    "cinema": {
+      "table": "Films",
+      "columns": [
+        "FilmID",
+        "Title",
+        "Genre",
+        "Rating",
+        "Minutes"
+      ],
+      "types": [
+        "INTEGER",
+        "TEXT",
+        "TEXT",
+        "INTEGER",
+        "INTEGER"
+      ],
+      "story": "A cinema is helping customers find films that suit their preferences.",
+      "note": "Rating is the minimum age in this fictional catalogue.",
+      "rows": [
+        [
+          1,
+          "Moon",
+          "SciFi",
+          12,
+          100
+        ],
+        [
+          2,
+          "River",
+          "Drama",
+          15,
+          90
+        ],
+        [
+          3,
+          "Orbit",
+          "SciFi",
+          12,
+          120
+        ],
+        [
+          4,
+          "Forest",
+          "Animation",
+          0,
+          80
+        ],
+        [
+          5,
+          "Spark",
+          "Animation",
+          0,
+          100
+        ],
+        [
+          6,
+          "Storm",
+          "Drama",
+          18,
+          130
+        ]
+      ],
+      "alternate": [
+        [
+          11,
+          "Cloud",
+          "Animation",
+          0,
+          90
+        ],
+        [
+          12,
+          "Sun",
+          "SciFi",
+          15,
+          100
+        ],
+        [
+          13,
+          "Star",
+          "SciFi",
+          12,
+          119
+        ],
+        [
+          14,
+          "Sea",
+          "Drama",
+          12,
+          120
+        ],
+        [
+          15,
+          "Wind",
+          "Drama",
+          18,
+          99
+        ],
+        [
+          16,
+          "Hill",
+          "Animation",
+          0,
+          121
+        ]
+      ]
+    },
+    "library": {
+      "table": "Books",
+      "columns": [
+        "BookID",
+        "Title",
+        "Genre",
+        "Pages",
+        "Available"
+      ],
+      "types": [
+        "INTEGER",
+        "TEXT",
+        "TEXT",
+        "INTEGER",
+        "TEXT"
+      ],
+      "story": "A library is searching its catalogue to find suitable books for readers.",
+      "note": "Available contains Yes or No.",
+      "rows": [
+        [
+          1,
+          "Comet",
+          "Science",
+          120,
+          "Yes"
+        ],
+        [
+          2,
+          "Map",
+          "Adventure",
+          200,
+          "No"
+        ],
+        [
+          3,
+          "Ocean",
+          "Science",
+          200,
+          "Yes"
+        ],
+        [
+          4,
+          "Quest",
+          "Adventure",
+          180,
+          "Yes"
+        ],
+        [
+          5,
+          "Cloud",
+          "Science",
+          250,
+          "No"
+        ],
+        [
+          6,
+          "Tales",
+          "Fantasy",
+          200,
+          "Yes"
+        ]
+      ],
+      "alternate": [
+        [
+          11,
+          "Planet",
+          "Science",
+          200,
+          "No"
+        ],
+        [
+          12,
+          "Trail",
+          "Adventure",
+          199,
+          "Yes"
+        ],
+        [
+          13,
+          "Magic",
+          "Fantasy",
+          220,
+          "Yes"
+        ],
+        [
+          14,
+          "Space",
+          "Science",
+          201,
+          "Yes"
+        ],
+        [
+          15,
+          "Light",
+          "Science",
+          199,
+          "Yes"
+        ],
+        [
+          16,
+          "Cave",
+          "Adventure",
+          200,
+          "No"
+        ]
+      ]
+    },
+    "shop": {
+      "table": "Products",
+      "columns": [
+        "ProductID",
+        "Name",
+        "Category",
+        "Price",
+        "Stock"
+      ],
+      "types": [
+        "INTEGER",
+        "TEXT",
+        "TEXT",
+        "INTEGER",
+        "INTEGER"
+      ],
+      "story": "An online shop is searching its product database for customer requests.",
+      "note": "Price is in whole pounds; Stock is the number available.",
+      "rows": [
+        [
+          1,
+          "Mouse",
+          "Tech",
+          15,
+          8
+        ],
+        [
+          2,
+          "Cable",
+          "Tech",
+          10,
+          0
+        ],
+        [
+          3,
+          "Pen",
+          "Stationery",
+          2,
+          20
+        ],
+        [
+          4,
+          "Bag",
+          "Stationery",
+          20,
+          4
+        ],
+        [
+          5,
+          "Keyboard",
+          "Tech",
+          25,
+          10
+        ],
+        [
+          6,
+          "Notebook",
+          "Stationery",
+          10,
+          10
+        ]
+      ],
+      "alternate": [
+        [
+          11,
+          "Hub",
+          "Tech",
+          10,
+          1
+        ],
+        [
+          12,
+          "Charger",
+          "Tech",
+          11,
+          0
+        ],
+        [
+          13,
+          "Pencil",
+          "Stationery",
+          1,
+          10
+        ],
+        [
+          14,
+          "Folder",
+          "Stationery",
+          10,
+          9
+        ],
+        [
+          15,
+          "Screen",
+          "Tech",
+          25,
+          11
+        ],
+        [
+          16,
+          "Case",
+          "Tech",
+          20,
+          4
+        ]
+      ]
+    },
+    "gaming": {
+      "table": "Games",
+      "columns": [
+        "GameID",
+        "Title",
+        "Genre",
+        "Score",
+        "Players"
+      ],
+      "types": [
+        "INTEGER",
+        "TEXT",
+        "TEXT",
+        "INTEGER",
+        "INTEGER"
+      ],
+      "story": "A gaming club is choosing games for its next event.",
+      "note": "Score is a whole-number review score out of 100; Players is the maximum number supported.",
+      "rows": [
+        [
+          1,
+          "Race",
+          "Racing",
+          80,
+          2
+        ],
+        [
+          2,
+          "Quest",
+          "Adventure",
+          90,
+          1
+        ],
+        [
+          3,
+          "Drift",
+          "Racing",
+          75,
+          4
+        ],
+        [
+          4,
+          "Arena",
+          "Action",
+          90,
+          4
+        ],
+        [
+          5,
+          "Run",
+          "Action",
+          80,
+          2
+        ],
+        [
+          6,
+          "Explore",
+          "Adventure",
+          70,
+          4
+        ]
+      ],
+      "alternate": [
+        [
+          11,
+          "Speed",
+          "Racing",
+          79,
+          4
+        ],
+        [
+          12,
+          "Fight",
+          "Action",
+          80,
+          4
+        ],
+        [
+          13,
+          "Journey",
+          "Adventure",
+          90,
+          2
+        ],
+        [
+          14,
+          "Rush",
+          "Racing",
+          90,
+          1
+        ],
+        [
+          15,
+          "Dash",
+          "Racing",
+          81,
+          2
+        ],
+        [
+          16,
+          "Team",
+          "Action",
+          70,
+          3
+        ]
+      ]
+    }
+  }
 }
