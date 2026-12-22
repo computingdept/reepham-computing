@@ -1,0 +1,3259 @@
+[
+  {
+    "challenge_id": "j277-108",
+    "language_id": "python",
+    "code": "scoreText = input(\"Score\")\nscore = int(scoreText)\nnewScore = score + 5\nprint(newScore)",
+    "starter": "# 1. Ask for the score and store the original input as text.\n\n# 2. Cast the input to an integer. Add 5 and display the new score.\n",
+    "hints": [
+      "Read input as text.",
+      "Use int(scoreText) before adding 5 and printing."
+    ],
+    "developmentChecks": [
+      "Enter 12 and check the prompt accepts the text.",
+      "Check 12 gives 17, not 125."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "17",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "17"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "scoreText",
+        "score",
+        "newScore",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-109",
+    "language_id": "python",
+    "code": "pieceLength = float(input(\"Length in metres\"))\ntotalLength = pieceLength * 2\nprint(totalLength)",
+    "starter": "# 1. Ask for the length of one piece and cast the input to a real number.\n\n# 2. Multiply the length by 2 and display the total.\n",
+    "hints": [
+      "Use float(input(...)) to retain the decimal part.",
+      "Multiply the real value by two and print."
+    ],
+    "developmentChecks": [
+      "Enter 1.25 and temporarily display the stored value.",
+      "Remove temporary output and check the total is 2.5."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "1.25",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2.5",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2.5"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "pieceLength",
+        "totalLength",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-110",
+    "language_id": "python",
+    "code": "buildingCode = input(\"Building letter\")\nroomNumber = int(input(\"Room number\"))\nroomLabel = buildingCode + str(roomNumber)\nprint(roomLabel)",
+    "starter": "# 1. Ask for the one-character building code and the room number as an integer.\n\n# 2. Cast the number to a string and join it to the building code. Display the label.\n",
+    "hints": [
+      "Read the building letter as text and the room number as int.",
+      "Use str(roomNumber) before joining the strings."
+    ],
+    "developmentChecks": [
+      "Enter B and 12. Check the two inputs.",
+      "Check the result is B12 on one line."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "B",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "B12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "B12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "buildingCode",
+        "roomNumber",
+        "roomLabel",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-111",
+    "language_id": "python",
+    "code": "age = int(input(\"Age\"))\nif age >= 13:\n    print(\"Eligible\")\nelse:\n    print(\"Too young\")",
+    "starter": "# 1. Ask for an age and cast it to an integer.\n\n# 2. Use selection to display Eligible if the age is at least 13, otherwise Too young.\n",
+    "hints": [
+      "Read age using int(input(...)).",
+      "Use if age >= 13: and else: with indented output."
+    ],
+    "developmentChecks": [
+      "Enter 9 and check it is stored as a number.",
+      "Test 9, 13 and 15; the messages should reflect numeric order."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        5
+      ],
+      "rows": [
+        [
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Too young"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "age",
+        "age >= 13",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-112",
+    "language_id": "python",
+    "code": "parcelWeightKg = float(input(\"Weight in kg\"))\nif parcelWeightKg <= 2.5:\n    print(\"Accepted\")\nelse:\n    print(\"Too heavy\")",
+    "starter": "# 1. Ask for the parcel weight and cast to a real number.\n\n# 2. Display Accepted for weights up to and including 2.5 kg; otherwise display Too heavy.\n",
+    "hints": [
+      "Read the weight using float(input(...)).",
+      "Use <= to include exactly 2.5; indent the two branches."
+    ],
+    "developmentChecks": [
+      "Enter 2.75 and check its fractional part is retained.",
+      "Test 2.25, 2.5 and 2.75."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        5
+      ],
+      "rows": [
+        [
+          "2.75",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Too heavy"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "parcelWeightKg",
+        "weight <= 2.5",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-113",
+    "language_id": "python",
+    "code": "doorCode = input(\"Door code\")\nisOpen = doorCode == \"O\"\nif isOpen:\n    print(\"Open\")\nelse:\n    print(\"Closed\")",
+    "starter": "# 1. Ask for the single-character door code.\n\n# 2. Store the result of comparing the code with O in a Boolean variable.\n\n# 3. Use that Boolean variable to choose the output.\n",
+    "hints": [
+      "Read the code as text.",
+      "Store the result of == in a Boolean variable (True or False).",
+      "Use if isOpen: and else: to choose the output."
+    ],
+    "developmentChecks": [
+      "Enter O and check the code.",
+      "Temporarily print the Boolean and check it is True for O.",
+      "Remove the temporary print. Check both codes."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "C",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Closed"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "doorCode",
+        "isOpen",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-114",
+    "language_id": "python",
+    "code": "totalScore = 0\nfor roundNumber in range(1, 4):\n    roundScore = int(input(\"Score\"))\n    totalScore = totalScore + roundScore\nprint(totalScore)",
+    "starter": "# 1. Initialize an integer total to zero.\n\n# 2. Repeat three times, casting each entered score to an integer before adding it.\n\n# 3. Display the total after the loop.\n",
+    "hints": [
+      "Set totalScore to zero.",
+      "Use range(1, 4) for three rounds, casting each score to int.",
+      "Print the total outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the initial total is 0.",
+      "Enter 2, 3, 4 and check the updated totals are 2, 5, 9.",
+      "Check the final output is 9 once."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "9",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "9"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "roundNumber",
+        "roundScore",
+        "totalScore",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-115",
+    "language_id": "python",
+    "code": "totalLitres = 0.0\nfor readingNumber in range(1, 4):\n    waterLitres = float(input(\"Litres\"))\n    totalLitres = totalLitres + waterLitres\nprint(totalLitres)",
+    "starter": "# 1. Initialise the total volume to 0.0.\n\n# 2. Use a loop to input three amounts as real numbers and add each to the total.\n\n# 3. Display the total volume after the loop.\n",
+    "hints": [
+      "Initialise totalLitres to 0.0.",
+      "Use range(1, 4) and float(input(...)) to accumulate three readings.",
+      "Print outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the total starts at zero.",
+      "Enter 0.25, 1.5, 0.5; the final sum should be 2.25.",
+      "Check the program displays the total only once."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "0.0",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0.25",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0.25",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1.75",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2.25",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2.25"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readingNumber",
+        "waterLitres",
+        "totalLitres",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-116",
+    "language_id": "python",
+    "code": "lockerNumber = int(input(\"First locker\"))\nfor labelCount in range(1, 4):\n    lockerLabel = \"L\" + str(lockerNumber)\n    print(lockerLabel)\n    lockerNumber = lockerNumber + 1",
+    "starter": "# 1. Ask for the starting locker number as an integer.\n\n# 2. Repeat three times. Display L followed by the current locker number, then increase that number by one.\n",
+    "hints": [
+      "Read the starting number as int.",
+      "Use range(1, 4), concatenate L and str(lockerNumber), print, then increase the integer."
+    ],
+    "developmentChecks": [
+      "Enter 7 and check the starting number.",
+      "Check the labels are L7, L8 and L9, not L7, L71 and L711."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "L9",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "L9"
+        ],
+        [
+          "–",
+          "10",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "L10",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "L10"
+        ],
+        [
+          "–",
+          "11",
+          "–",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "L11",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "L11"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "labelCount",
+        "lockerNumber",
+        "lockerLabel",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-117",
+    "language_id": "python",
+    "code": "itemReference = input(\"Item reference\")\nexistingCopies = int(input(\"Existing copies\"))\nreceivedCopies = int(input(\"Received copies\"))\nupdatedCopies = existingCopies + receivedCopies\nprint(itemReference)\nprint(updatedCopies)",
+    "starter": "# 1. Ask for the reference as text, then the number of copies already held and the number received.\n\n# 2. Calculate the updated number of copies.\n\n# 3. Display the reference exactly as entered, then the updated quantity on a separate line.\n",
+    "hints": [
+      "Keep the reference as text; read counts as integers.",
+      "Add the two integer quantities.",
+      "Print the original reference and total separately."
+    ],
+    "developmentChecks": [
+      "Enter 0047, 3, 2. Check that the reference retains both zeros.",
+      "Check that the updated number is 5.",
+      "Check both output lines with each supplied test."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "0047",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "5",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "0047"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "5"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "itemReference",
+        "existingCopies",
+        "receivedCopies",
+        "updatedCopies",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-118",
+    "language_id": "python",
+    "code": "firstText = input(\"First number\")\nsecondText = input(\"Second number\")\njoinedText = firstText + secondText\nnumberSum = int(firstText) + int(secondText)\nprint(joinedText)\nprint(numberSum)",
+    "starter": "# 1. Read both inputs as strings and construct the joined text.\n\n# 2. Cast both original inputs to integers and calculate their sum.\n\n# 3. Output the joined string followed by the numerical sum.\n",
+    "hints": [
+      "Read two strings and join them with +.",
+      "Use int() on each original string before adding numerically.",
+      "Print the concatenation and numeric sum separately."
+    ],
+    "developmentChecks": [
+      "Check the joined text for 12 and 3 is 123.",
+      "Check their numeric sum is 15.",
+      "Run the supplied tests and compare both outputs."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "210",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "210"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstText",
+        "secondText",
+        "joinedText",
+        "numberSum",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-119",
+    "language_id": "python",
+    "code": "startText = input(\"Starting level\")\nendText = input(\"Ending level\")\nstartLevel = float(startText)\nendLevel = float(endText)\nlevelChange = endLevel - startLevel\nprint(endText)\nprint(levelChange)",
+    "starter": "# 1. Store both measurements as strings initially.\n\n# 2. Cast them to real values and calculate the signed change.\n\n# 3. Output the original ending text followed by the numeric change.\n",
+    "hints": [
+      "Keep both original measurements as strings.",
+      "Cast to float and subtract start from end.",
+      "Print the original ending text followed by the change."
+    ],
+    "developmentChecks": [
+      "Enter 2.25 and 3.50. Check the strings are unchanged.",
+      "Check the change is 1.25.",
+      "Check that the first output is 3.50, not 3.5."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "2.25",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3.50",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2.25",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1.25",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "3.50"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1.25"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "startText",
+        "endText",
+        "startLevel",
+        "endLevel",
+        "levelChange",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-120",
+    "language_id": "python",
+    "code": "priorityA = int(input(\"Priority A\"))\npriorityB = int(input(\"Priority B\"))\nif priorityA <= priorityB:\n    print(\"A\")\nelse:\n    print(\"B\")",
+    "starter": "# 1. Read the two priorities and cast each to an integer.\n\n# 2. Use selection to compare their numeric values.\n\n# 3. Display A or B; choose A for equal priorities.\n",
+    "hints": [
+      "Cast both priorities to int.",
+      "Use <= to include equality in the A branch.",
+      "Use if/else and indent the output."
+    ],
+    "developmentChecks": [
+      "Enter 2 and 10. Check both are integers.",
+      "Check the comparison selects A.",
+      "Check the reversed inputs and an equal pair."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "B"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "priorityA",
+        "priorityB",
+        "A <= B",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-121",
+    "language_id": "python",
+    "code": "targetTemperature = float(input(\"Target\"))\nactualTemperature = float(input(\"Actual\"))\ndifference = actualTemperature - targetTemperature\nprint(difference)\nif (difference >= -0.5) and (difference <= 0.5):\n    print(\"In range\")\nelse:\n    print(\"Adjust\")",
+    "starter": "# 1. Read the target and actual temperatures as real numbers.\n\n# 2. Calculate and display the actual temperature minus the target.\n\n# 3. Use selection to display In range if the difference is from -0.5 to 0.5, including both limits; otherwise display Adjust.\n",
+    "hints": [
+      "Read both measurements as float.",
+      "Calculate actual minus target, then print.",
+      "Use lowercase and between the two inclusive comparisons."
+    ],
+    "developmentChecks": [
+      "For 24.5 and 24.75, check the difference is 0.25.",
+      "Test an exact limit of -0.5.",
+      "Check that a difference of 0.75 produces Adjust."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "rows": [
+        [
+          "24.0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "24.75",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0.75",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0.75"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Adjust"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "targetTemperature",
+        "actualTemperature",
+        "difference",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nif valid:\n    print(\"Yes\")",
+        "meaning": "Combine inclusive comparisons with lowercase and."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-122",
+    "language_id": "python",
+    "code": "inductionCode = input(\"Induction Y/N\")\ntestScore = int(input(\"Score\"))\ninductionComplete = inductionCode == \"Y\"\ntestPassed = testScore >= 8\nisReady = inductionComplete and testPassed\nif isReady:\n    print(\"Ready\")\nelse:\n    print(\"Not ready\")",
+    "starter": "# 1. Read the induction response as a one-character string and the score as an integer.\n\n# 2. Create a Boolean for each requirement and combine them into a Boolean indicating readiness.\n\n# 3. Use the combined Boolean in a selection statement.\n",
+    "hints": [
+      "Read the response as text and score as int.",
+      "Assign the two comparison results; combine with lowercase and.",
+      "Use the combined Boolean in an if/else."
+    ],
+    "developmentChecks": [
+      "Enter Y and 8 and check the input values.",
+      "Temporarily inspect the Boolean results for N and 9.",
+      "Check each failing requirement separately."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "rows": [
+        [
+          "N",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "9",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Not ready"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "inductionCode",
+        "testScore",
+        "inductionComplete",
+        "testPassed",
+        "isReady",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nif valid:\n    print(\"Yes\")",
+        "meaning": "Combine inclusive comparisons with lowercase and."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-123",
+    "language_id": "python",
+    "code": "totalSales = 0\nentryText = input(\"Sale or END\")\nwhile entryText != \"END\":\n    saleAmount = int(entryText)\n    totalSales = totalSales + saleAmount\n    entryText = input(\"Sale or END\")\nprint(totalSales)",
+    "starter": "# 1. Initialise an integer total and read the first entry as text.\n\n# 2. Use a while loop to process entries until END. Convert each sale to an integer and add it to the total; do not convert END.\n\n# 3. Display the final total.\n",
+    "hints": [
+      "Start the total at zero and read the first entry as text.",
+      "Use while entryText != \"END\":; cast and add within the loop, then read the next input.",
+      "Print outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter END immediately and check zero is output.",
+      "Test 4, 6, END. Check the sentinel is never converted.",
+      "Check the output is 10, once."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        3,
+        7
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–"
+        ],
+        [
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "END",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "10"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "entryText",
+        "saleAmount",
+        "totalSales",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "entry = input()\nwhile entry != \"STOP\":\n    entry = input()",
+        "meaning": "Check a sentinel before processing the next input."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-124",
+    "language_id": "python",
+    "code": "readingCount = int(input(\"Readings\"))\ntotalRainfall = 0.0\nfor readingNumber in range(1, readingCount + 1):\n    rainfall = float(input(\"Millimetres\"))\n    totalRainfall = totalRainfall + rainfall\nmeanRainfall = totalRainfall / readingCount\nprint(totalRainfall)\nprint(meanRainfall)",
+    "starter": "# 1. Read the reading count as an integer and initialize a real total.\n\n# 2. Use count-controlled iteration to read and accumulate real measurements.\n\n# 3. Calculate and output total and mean rainfall.\n",
+    "hints": [
+      "Read a positive count as int and start the real total at 0.0.",
+      "Use range(1, readingCount + 1); cast each reading to float.",
+      "Use / to calculate the mean; print total and mean."
+    ],
+    "developmentChecks": [
+      "Enter count 2 and check the loop repeats twice.",
+      "Enter 0.5 and 1.0. Check the total is 1.5.",
+      "Check the mean is 0.75."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0.0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0.5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1.0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "0.75",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1.5"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0.75"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readingCount",
+        "readingNumber",
+        "rainfall",
+        "totalRainfall",
+        "meanRainfall",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-125",
+    "language_id": "python",
+    "code": "UNIT_PRICE = 3\nfor orderNumber in range(1, 3):\n    productReference = input(\"Reference\")\n    quantity = int(input(\"Quantity\"))\n    lineCost = quantity * UNIT_PRICE\n    receiptLine = productReference + \": \" + str(lineCost)\n    print(receiptLine)",
+    "starter": "# 1. Use count-controlled iteration for two order lines.\n\n# 2. Read each reference as a string and its quantity as an integer. Calculate its line cost.\n\n# 3. Cast the cost to a string, construct the output line and display it inside the loop.\n",
+    "hints": [
+      "Use range(1, 3) for two orders and UNIT_PRICE as a named constant.",
+      "Read each reference as text, quantity as int and multiply by price.",
+      "Convert lineCost with str(), build the receipt string and print inside the loop."
+    ],
+    "developmentChecks": [
+      "Check the program accepts two pairs of inputs.",
+      "For 007 and 2 check that the cost is 6.",
+      "Check both formatted output lines in order."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "007",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "007: 6",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "007: 6"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "014",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "014: 9",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "014: 9"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "orderNumber",
+        "productReference",
+        "quantity",
+        "lineCost",
+        "receiptLine",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      },
+      {
+        "syntax": "UNIT_COST = 3",
+        "meaning": "Use uppercase constant names by convention; Python does not enforce them."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-126",
+    "language_id": "python",
+    "code": "meterCode = input(\"Meter code\")\nmeterID = meterCode[0:3]\nreadingText = meterCode[3:6]\nmeterReading = int(readingText)\ncorrectedReading = meterReading + 4\nprint(meterID)\nprint(correctedReading)",
+    "starter": "# 1. Ask for the six-character code. Extract the first three characters as the meter identifier and the last three as the reading.\n\n# 2. Keep the meter identifier as text. Cast the reading to an integer and add 4.\n\n# 3. Display the unchanged identifier followed by the corrected reading on a separate line.\n",
+    "hints": [
+      "Use slices [0:3] and [3:6] to extract the two fields.",
+      "Keep the ID as text and use int(readingText) before adding four.",
+      "Print the identifier then the corrected value."
+    ],
+    "developmentChecks": [
+      "Enter 007025 and inspect the extracted fields.",
+      "Check 025 becomes the integer 25.",
+      "Check the outputs are 007 and 29."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "007025",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "007",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "025",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "25",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "29",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "007"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "29"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "meterCode",
+        "meterID",
+        "readingText",
+        "meterReading",
+        "correctedReading",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "first = text[0:3]\nsecond = text[3:5]",
+        "meaning": "Slice strings: the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-127",
+    "language_id": "python",
+    "code": "lengthMetres = float(input(\"Length\"))\nquarterUnits = int(lengthMetres * 4)\ncutCommand = \"CUT \" + str(quarterUnits)\nprint(cutCommand)",
+    "starter": "# 1. Ask for the length in metres as a real number.\n\n# 2. Multiply the length by four and cast the exact result to an integer.\n\n# 3. Construct and display the text CUT, one space and the resulting number.\n",
+    "hints": [
+      "Read length as float.",
+      "Multiply by four and cast with int().",
+      "Concatenate CUT and str(quarterUnits), then print."
+    ],
+    "developmentChecks": [
+      "Enter 1.75 and check the real input.",
+      "Check the scaled integer is 7.",
+      "Check the output is CUT 7."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "1.75",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "CUT 7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "CUT 7"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "lengthMetres",
+        "quarterUnits",
+        "cutCommand",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-128",
+    "language_id": "python",
+    "code": "numerator = int(input(\"Numerator\"))\ndenominator = int(input(\"Denominator\"))\nfractionText = str(numerator) + \"/\" + str(denominator)\nfractionValue = numerator / denominator\nprint(fractionText)\nprint(fractionValue)",
+    "starter": "# 1. Ask for the numerator and denominator as integers.\n\n# 2. Cast both integers to strings and join them with a slash between them.\n\n# 3. Divide the numerator by the denominator to calculate its real value. Display the fraction string followed by the real value.\n",
+    "hints": [
+      "Read numerator and non-zero denominator as int.",
+      "Cast both values with str() and join with a slash.",
+      "Use / for real division and print both representations."
+    ],
+    "developmentChecks": [
+      "Enter 3 and 8 and check both integer inputs.",
+      "Check the fraction string is 3/8.",
+      "Check the real result is 0.375."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3/8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0.375",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3/8"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "0.375"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "numerator",
+        "denominator",
+        "fractionText",
+        "fractionValue",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-129",
+    "language_id": "python",
+    "code": "shelfID = input(\"Shelf ID\")\nquantity = int(input(\"Quantity\"))\ncorrectShelf = shelfID == \"0042\"\nvalidQuantity = (quantity >= 1) and (quantity <= 12)\nisAvailable = correctShelf and validQuantity\nif isAvailable:\n    print(\"Available\")\nelse:\n    print(\"Unavailable\")",
+    "starter": "# 1. Ask for the shelf identifier as text and the requested quantity as an integer.\n\n# 2. Create Boolean values for whether the identifier exactly matches 0042 and whether the quantity is from 1 to 12, including both limits.\n\n# 3. Combine the Boolean values to display Available if both are true, or Unavailable otherwise.\n",
+    "hints": [
+      "Keep the identifier as text and cast quantity to int.",
+      "Assign the exact identifier match and inclusive quantity range to separate Booleans.",
+      "Combine with lowercase and and use if/else."
+    ],
+    "developmentChecks": [
+      "Check 0042 retains the zeros.",
+      "Try 0042 and 12; both Boolean values should be True.",
+      "Test each failing condition independently."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "rows": [
+        [
+          "42",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Unavailable"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "shelfID",
+        "quantity",
+        "correctShelf",
+        "validQuantity",
+        "isAvailable",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nif valid:\n    print(\"Yes\")",
+        "meaning": "Combine inclusive comparisons with lowercase and."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-130",
+    "language_id": "python",
+    "code": "lengthMetres = float(input(\"Length\"))\navailableUnits = int(input(\"Available units\"))\nrequiredUnits = int(lengthMetres * 4)\nprint(requiredUnits)\nif requiredUnits <= availableUnits:\n    print(\"Fits\")\nelse:\n    print(\"Short\")",
+    "starter": "# 1. Ask for the length in metres as a real number and the number of available quarter-metre units as an integer.\n\n# 2. Convert the length into a whole-number count of quarter-metre units and display it.\n\n# 3. Use selection to display Fits if there are enough units, or Short otherwise.\n",
+    "hints": [
+      "Read length as float and stock as int.",
+      "Multiply length by four, cast to int and print.",
+      "Use <= to compare required and available units."
+    ],
+    "developmentChecks": [
+      "Enter 2.25 and 9; check the calculated requirement is 9.",
+      "Check equality gives Fits.",
+      "Test an insufficient stock count."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "rows": [
+        [
+          "2.5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "10"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Short"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "lengthMetres",
+        "availableUnits",
+        "requiredUnits",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-131",
+    "language_id": "python",
+    "code": "correctCount = int(input(\"Correct\"))\nquestionCount = int(input(\"Questions\"))\nproportion = correctCount / questionCount\nisSecure = proportion >= 0.75\nif isSecure:\n    print(\"Secure\")\nelse:\n    print(\"Practise\")",
+    "starter": "# 1. Ask for the number of correct answers and the total number of questions as integers.\n\n# 2. Use real division to calculate the proportion correct. Store whether it is at least 0.75 as a Boolean.\n\n# 3. Use the Boolean to display Secure or Practise.\n",
+    "hints": [
+      "Read both counts as integers; question count must be positive.",
+      "Use / for real division and assign the comparison to a Boolean.",
+      "Use that Boolean in an if/else."
+    ],
+    "developmentChecks": [
+      "Enter 3 and 4 and check the proportion is 0.75.",
+      "Check the Boolean is True at the threshold.",
+      "Test a score below the threshold."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "rows": [
+        [
+          "5",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0.625",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Practise"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "correctCount",
+        "questionCount",
+        "proportion",
+        "isSecure",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "if a <= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Use colons and indentation for selection."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-132",
+    "language_id": "python",
+    "code": "totalQuantity = 0\nfor scanNumber in range(1, 4):\n    scanCode = input(\"Code\")\n    productID = scanCode[0:2]\n    quantity = int(scanCode[2:5])\n    totalQuantity = totalQuantity + quantity\n    print(productID)\nprint(totalQuantity)",
+    "starter": "# 1. Initialise an integer total and repeat three times.\n\n# 2. Ask for a five-character code. Extract the first two characters as the identifier and the last three as the quantity. Cast the quantity to an integer, add it to the total and display the identifier unchanged.\n\n# 3. Display the combined quantity after the loop.\n",
+    "hints": [
+      "Start totalQuantity at zero and repeat using range(1, 4).",
+      "Slice each string [0:2] and [2:5]; cast only quantity, add it and print the ID.",
+      "Print the total outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the total is initialized to zero.",
+      "Enter 01005 and check the ID is 01 and quantity is 5.",
+      "Use all three supplied codes and check the final total."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "01005",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "01",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "5",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "01"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "02012",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "02",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "17",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "02"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "A3003",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "20",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A3"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "20"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "scanNumber",
+        "scanCode",
+        "productID",
+        "quantity",
+        "totalQuantity",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      },
+      {
+        "syntax": "first = text[0:3]\nsecond = text[3:5]",
+        "meaning": "Slice strings: the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-133",
+    "language_id": "python",
+    "code": "readingCount = 0\ntotalReading = 0.0\nentryText = input(\"Reading or STOP\")\nwhile entryText != \"STOP\":\n    reading = float(entryText)\n    totalReading = totalReading + reading\n    readingCount = readingCount + 1\n    entryText = input(\"Reading or STOP\")\nmeanReading = totalReading / readingCount\nprint(readingCount)\nprint(totalReading)\nprint(meanReading)",
+    "starter": "# 1. Initialise the reading count and total. Ask for the first entry as text.\n\n# 2. Until the user enters STOP, cast each measurement to a real number, add it to the total and increase the count.\n\n# 3. Calculate the mean using real division. Display the count, total and mean on separate lines.\n",
+    "hints": [
+      "Start count at zero and total at 0.0; read the first entry as text.",
+      "While entryText != \"STOP\": cast to float, add, count and read again.",
+      "After at least one reading, divide using / and display count, total and mean."
+    ],
+    "developmentChecks": [
+      "Check the count and total start at zero.",
+      "Enter 0.5, 1.0, STOP; check count 2 and total 1.5.",
+      "Check the mean is 0.75 and STOP is not converted."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        5,
+        6,
+        7,
+        8,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0.0",
+          "–",
+          "–"
+        ],
+        [
+          "0.5",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0.5",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1.0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1.0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1.5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "STOP",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "0.75",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1.5"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0.75"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "entryText",
+        "reading",
+        "readingCount",
+        "totalReading",
+        "meanReading",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "entry = input()\nwhile entry != \"STOP\":\n    entry = input()",
+        "meaning": "Check a sentinel before processing the next input."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-134",
+    "language_id": "python",
+    "code": "trackCode = input(\"Track code\")\ndistanceMetres = float(input(\"Distance\"))\nfor commandNumber in range(1, 4):\n    quarterUnits = int(distanceMetres * 4)\n    commandLabel = trackCode + str(quarterUnits)\n    print(commandLabel)\n    distanceMetres = distanceMetres + 0.25",
+    "starter": "# 1. Ask for the track code as text and the starting distance in metres as a real number.\n\n# 2. Repeat three times: convert the current distance into a whole-number count of quarter-metre units, join the track code and the count to form the label, and display it.\n\n# 3. Increase the distance by 0.25 metres after each label.\n",
+    "hints": [
+      "Read track code as text and distance as float.",
+      "Use range(1, 4); scale, cast to int, convert to str and concatenate.",
+      "Add 0.25 to the distance after each label."
+    ],
+    "developmentChecks": [
+      "Enter T and 1.75 and inspect both values.",
+      "Check the first label is T7.",
+      "Check the next labels are T8 and T9."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        3,
+        4,
+        5,
+        6,
+        7,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "T",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1.75",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "T7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "T7"
+        ],
+        [
+          "–",
+          "2.0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "T8",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "T8"
+        ],
+        [
+          "–",
+          "2.25",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "T9",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "T9"
+        ],
+        [
+          "–",
+          "2.5",
+          "–",
+          "–",
+          "–",
+          "–"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "trackCode",
+        "distanceMetres",
+        "commandNumber",
+        "quarterUnits",
+        "commandLabel",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times: the stop value 4 is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-135",
+    "language_id": "python",
+    "code": "railRecord = input(\"Train record\")\ntrainID = railRecord[0:3]\nhourText = railRecord[3:5]\nminuteText = railRecord[5:7]\ndisplayTime = hourText + \":\" + minuteText\nminutesAfterMidnight = int(hourText) * 60 + int(minuteText)\nprint(trainID)\nprint(displayTime)\nprint(minutesAfterMidnight)",
+    "starter": "# 1. Ask for the complete seven-digit record as a string. Extract the train identifier, hour and minute fields.\n\n# 2. Join the original hour and minute strings with a colon between them. Separately calculate the number of minutes since midnight as an integer.\n\n# 3. Display the unchanged train identifier, formatted time and minutes since midnight in that order.\n",
+    "hints": [
+      "Read the seven-character record as text; slice [0:3], [3:5] and [5:7].",
+      "Join the original time strings and use int() for the numeric calculation.",
+      "Print ID, formatted time and minutes in order."
+    ],
+    "developmentChecks": [
+      "For 0070905 check the fields are 007, 09 and 05.",
+      "Check both representations of the time.",
+      "Check the output is 007, 09:05 and 545, each on its own line."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "0070905",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "007",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "09",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "05",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "09:05",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "545",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "007"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "09:05"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "545"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "railRecord",
+        "trainID",
+        "hourText",
+        "minuteText",
+        "displayTime",
+        "minutesAfterMidnight",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "first = text[0:3]\nsecond = text[3:5]",
+        "meaning": "Slice strings: the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-136",
+    "language_id": "python",
+    "code": "UNITS_PER_GRAM = 8\nfirstGrams = float(input(\"First grams\"))\nsecondGrams = float(input(\"Second grams\"))\nfirstUnits = int(firstGrams * UNITS_PER_GRAM)\nsecondUnits = int(secondGrams * UNITS_PER_GRAM)\ncombinedUnits = firstUnits + secondUnits\ncombinedGrams = combinedUnits / UNITS_PER_GRAM\nprint(firstUnits)\nprint(secondUnits)\nprint(combinedUnits)\nprint(combinedGrams)",
+    "starter": "# 1. Read both measurements as real values.\n\n# 2. Convert each reading into an integer count of 0.125 g units and calculate the combined integer count.\n\n# 3. Convert the combined count back to grams and output all four results.\n",
+    "hints": [
+      "Read both measurements as float; define UNITS_PER_GRAM = 8.",
+      "Scale each and cast to int before summing.",
+      "Use / to convert the sum back to grams and print all four results."
+    ],
+    "developmentChecks": [
+      "Enter 0.375 and 1.25.",
+      "Check integer counts 3 and 10 and total count 13.",
+      "Check the final real value is 1.625."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0.375",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1.25",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "13",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1.625",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "3"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "10"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "13"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1.625"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstGrams",
+        "secondGrams",
+        "firstUnits",
+        "secondUnits",
+        "combinedUnits",
+        "combinedGrams",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "UNIT_COST = 3",
+        "meaning": "Use uppercase constant names by convention; Python does not enforce them."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-137",
+    "language_id": "python",
+    "code": "archiveID = input(\"Archive ID\")\nfirstDigit = int(archiveID[0:1])\nsecondDigit = int(archiveID[1:2])\nthirdDigit = int(archiveID[2:3])\nfourthDigit = int(archiveID[3:4])\nweightedSum = firstDigit + 2 * secondDigit + thirdDigit + 2 * fourthDigit\ncheckDigit = weightedSum % 10\nextendedID = archiveID + str(checkDigit)\nprint(extendedID)\nprint(weightedSum)",
+    "starter": "# 1. Ask for the four-character identifier as text. Cast each digit separately to an integer.\n\n# 2. Add the first and third digits and twice the second and fourth digits. Use MOD 10 to calculate the check digit.\n\n# 3. Append the check digit as text to the unchanged identifier. Display the extended identifier followed by the weighted sum on a separate line.\n",
+    "hints": [
+      "Keep the ID as text and slice each digit, casting to int.",
+      "Calculate the weighted sum, then use % 10 for the remainder.",
+      "Append str(checkDigit) to the original ID and print both outputs."
+    ],
+    "developmentChecks": [
+      "For 0123 check the four numeric digits are 0, 1, 2, 3.",
+      "Check the weighted sum is 10 and the check digit 0.",
+      "Check the extended identifier is 01230."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "0123",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "01230",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "01230"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "10"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "archiveID",
+        "firstDigit",
+        "secondDigit",
+        "thirdDigit",
+        "fourthDigit",
+        "weightedSum",
+        "checkDigit",
+        "extendedID",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(text)\nmeasurement = float(text)\nlabel = str(number)",
+        "meaning": "Cast between strings, integers and real numbers."
+      },
+      {
+        "syntax": "first = text[0:3]\nsecond = text[3:5]",
+        "meaning": "Slice strings: the stop index is excluded."
+      },
+      {
+        "syntax": "remainder = number % 10",
+        "meaning": "Use % for the remainder (MOD in OCR ERL)."
+      }
+    ]
+  }
+]
