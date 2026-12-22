@@ -322,7 +322,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     const before=stageOf(original),after=stageOf(doc);
     need(!register[id][2].some(([,i])=>ap[i]&&before.contains(ap[i])),"Already registered paragraph");
     const a=stageChunks(before),b=stageChunks(after);
-    need(a.length>=2&&a.length===b.length&&a.every((x,i)=>x.value===b[i].value&&x.tag===b[i].tag&&x.editable===b[i].editable),"Composite runtime text identity changed");
+    need(a.length>=1&&a.length===b.length&&a.every((x,i)=>x.value===b[i].value&&x.tag===b[i].tag&&x.editable===b[i].editable),"Composite runtime text identity changed");
     const base=a.map(x=>x.value).join(" "),value=norm(r.teaching_text);
     need(provenance.capture_evidence?.knowledge?.[id+":"+order]===captureFingerprint([r.source_path,r.source_blob_sha,title,base]),"Frozen composite capture differs from authored wording");
     // Capture joins stripped text nodes with spaces, including inline
@@ -399,21 +399,36 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      };
      const refLabels=".phase-tag,.ido-example-count,.wedo-example-count";
      const refs=serializations(ref,refLabels),liveRefs=serializations(liveRef,refLabels);
-     need(JSON.stringify(refs)===JSON.stringify(liveRefs)&&refs.includes(norm(r.prompt)),"Example prompt capture differs");
+     // The older reference layout captures the direct prompt nodes, excluding
+     // the separately authored code/result. Full rendered reference text
+     // must still match the authored reference before accepting this capture.
+     const promptParts=n=>q(n,":scope > h2,:scope > p,:scope > .focus-code").map(x=>norm(x.textContent));
+     const rp=promptParts(ref),lp=promptParts(liveRef);
+     const exactDirect=rp.length&&JSON.stringify(rp)===JSON.stringify(lp)&&[""," "].some(sep=>norm(rp.join(sep))===norm(r.prompt));
+     need(JSON.stringify(refs)===JSON.stringify(liveRefs)&&(refs.includes(norm(r.prompt))||exactDirect),"Example prompt capture differs");
      const ap=q(as,":scope > p"),bp=q(bs,":scope > p"),ah=q(as,":scope > h2"),bh=q(bs,":scope > h2");
-     need(ap.length===1&&bp.length===1&&ah.length===1&&bh.length===1&&plain(ap[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Example prose boundary not unique");
+     // Multiple plain paragraphs: only a uniquely identifiable single
+     // paragraph edit is supported. Existing rich authored markup stays held.
+     need(ap.length>0&&ap.length===bp.length&&ah.length===1&&bh.length===1&&ap.every((n,i)=>plain(n)&&(ap.length===1?[...bp[i].children].every(c=>c.matches('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword')&&!c.children.length):!bp[i].children.length)&&norm(n.textContent)===norm(bp[i].textContent))&&norm(ah[0].textContent)===norm(bh[0].textContent),"Example prose boundary not unique");
      const labels=".ido-step-label,.wedo-step-label";
      const captures=serializations(as,labels),liveCaptures=serializations(bs,labels);
      need(JSON.stringify(captures)===JSON.stringify(liveCaptures),"Example runtime stage changed");
      const proof=provenance.capture_evidence?.examples?.[[table,id,example,stage].join(":")];
      const matched=captures.filter(s=>proof===captureFingerprint([r.source_path,r.source_commit,norm(r.prompt),s]));
      need(matched.length===1,"Frozen example capture differs");
-     const originalText=matched[0],old=norm(ap[0].textContent),value=norm(r.stage_text),start=originalText.indexOf(old);
-     need(old&&start>=0&&originalText.indexOf(old,start+old.length)===-1,"Prose segment not unique");
-     const prefix=originalText.slice(0,start),suffix=originalText.slice(start+old.length);
-     need(value.startsWith(prefix)&&value.endsWith(suffix)&&value.length>prefix.length+suffix.length,"Non-prose example change retained");
-     const replacement=value.slice(prefix.length,value.length-suffix.length);
-     safeText(ap[0],bp[0],replacement,old,changes);
+     const originalText=matched[0],value=norm(r.stage_text);
+     const placements=ap.map((n,i)=>{const old=norm(n.textContent),start=originalText.indexOf(old);return {i,old,start};}).filter(({old,start})=>old&&start>=0&&originalText.indexOf(old,start+old.length)===-1);
+     need(placements.length===ap.length,"Prose segment not unique");
+     if(value!==originalText){
+      const matches=placements.flatMap(({i,old,start})=>{
+       const prefix=originalText.slice(0,start),suffix=originalText.slice(start+old.length);
+       if(!value.startsWith(prefix)||!value.endsWith(suffix)||value.length<=prefix.length+suffix.length)return [];
+       return [{i,old,replacement:value.slice(prefix.length,value.length-suffix.length)}];
+      });
+      need(matches.length===1,"Non-prose or ambiguous multiple-paragraph change retained");
+      const {i,old,replacement}=matches[0];
+      safeText(ap[i],bp[i],replacement,old,changes);
+     }
      proseReport.connected.push(key);proseReport.changed+=changes.length;edits.push(...changes);
     }catch(e){proseReport.retained.push({...key,reason:String(e.message)});}
    }
