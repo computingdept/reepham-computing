@@ -1472,7 +1472,7 @@
       "prompt": "Write an SQL statement to return the Name and Grade of every student enrolment with grade A.",
       "guide": "Link the primary key in Students to the corresponding foreign key in Enrolments. Then filter the joined records by Grade. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'A'",
+      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'A'",
       "hint": "Join on StudentID; filter Enrolments.Grade using a quoted text value.",
       "scaffold": [
         [
@@ -1518,8 +1518,8 @@
       "prompt": "Write an SQL statement to return the Name and Grade of every student studying Computing. Use two INNER JOINs.",
       "guide": "Enrolments links Students to Courses. Join on StudentID first, then on CourseID, before filtering by Subject.",
       "starter": "",
-      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Courses.Subject = 'Computing'",
-      "hint": "Use two INNER JOIN clauses. The Subject field belongs to Courses.",
+      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students JOIN Enrolments ON Students.StudentID = Enrolments.StudentID JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Courses.Subject = 'Computing'",
+      "hint": "Use two JOIN clauses. The Subject field belongs to Courses.",
       "scaffold": [
         [
           "1. SELECT — output fields",
@@ -1534,7 +1534,7 @@
         [
           "3. Second JOIN — match course records",
           "CourseID in Enrolments references Courses.CourseID.",
-          "INNER JOIN Courses\nON Enrolments.___ = Courses.___"
+          "JOIN Courses\nON Enrolments.___ = Courses.___"
         ],
         [
           "4. WHERE — select Computing",
@@ -2052,7 +2052,7 @@
       "prompt": "Write an SQL statement to return Name and Grade for enrolments graded B.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Grade belongs to Enrolments. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'B'",
+      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'B'",
       "hint": "Grade belongs to Enrolments.",
       "scaffold": [
         [
@@ -2098,7 +2098,7 @@
       "prompt": "Write an SQL statement to return Name and Nights for bookings of at least three nights.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. At least includes three. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Guests.Name, Bookings.Nights FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID WHERE Bookings.Nights >= 3",
+      "answer": "SELECT Guests.Name, Bookings.Nights FROM Guests JOIN Bookings ON Guests.GuestID = Bookings.GuestID WHERE Bookings.Nights >= 3",
       "hint": "At least includes three.",
       "scaffold": [
         [
@@ -2144,7 +2144,7 @@
       "prompt": "Write an SQL statement to return Name and BookingID for every booking.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. All joined records are needed. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Guests.Name, Bookings.BookingID FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID",
+      "answer": "SELECT Guests.Name, Bookings.BookingID FROM Guests JOIN Bookings ON Guests.GuestID = Bookings.GuestID",
       "hint": "All joined records are needed.",
       "scaffold": [
         [
@@ -2190,7 +2190,7 @@
       "prompt": "Write an SQL statement to return BookingID and Type for bookings of Double rooms.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. The room type is stored in Rooms. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Bookings.BookingID, Rooms.Type FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
+      "answer": "SELECT Bookings.BookingID, Rooms.Type FROM Bookings JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
       "hint": "The room type is stored in Rooms.",
       "scaffold": [
         [
@@ -2236,7 +2236,7 @@
       "prompt": "Write an SQL statement to return BookingID and Rate for reservations of rooms costing at most 100.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. Use the room rate, not the booking length. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Bookings.BookingID, Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Rate <= 100",
+      "answer": "SELECT Bookings.BookingID, Rooms.Rate FROM Bookings JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Rate <= 100",
       "hint": "Use the room rate, not the booking length.",
       "scaffold": [
         [
@@ -2282,7 +2282,7 @@
       "prompt": "Write an SQL statement to return Name and Total for paid orders.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Status belongs to Orders. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Customers.Name, Orders.Total FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Orders.Status = 'Paid'",
+      "answer": "SELECT Customers.Name, Orders.Total FROM Customers JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Orders.Status = 'Paid'",
       "hint": "Status belongs to Orders.",
       "scaffold": [
         [
@@ -2328,7 +2328,7 @@
       "prompt": "Write an SQL statement to return Name and Total for Norwich customers whose orders total at least 50.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Both the customer city and order value must match. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
-      "answer": "SELECT Customers.Name, Orders.Total FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Customers.City = 'Norwich' AND Orders.Total >= 50",
+      "answer": "SELECT Customers.Name, Orders.Total FROM Customers JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Customers.City = 'Norwich' AND Orders.Total >= 50",
       "hint": "Both the customer city and order value must match.",
       "scaffold": [
         [
@@ -2374,7 +2374,7 @@
       "prompt": "Write an SQL statement to return Name, Subject and Grade for enrolments graded B. Use two INNER JOINs.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Match Enrolments.CourseID to Courses.CourseID. The grade filter belongs to Enrolments.",
       "starter": "",
-      "answer": "SELECT Students.Name, Courses.Subject, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Enrolments.Grade = 'B'",
+      "answer": "SELECT Students.Name, Courses.Subject, Enrolments.Grade FROM Students JOIN Enrolments ON Students.StudentID = Enrolments.StudentID JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Enrolments.Grade = 'B'",
       "hint": "The grade filter belongs to Enrolments.",
       "scaffold": [
         [
@@ -2390,7 +2390,7 @@
         [
           "3. JOIN — link Courses",
           "Match Enrolments.CourseID to Courses.CourseID.",
-          "INNER JOIN Courses\nON Enrolments.___ = Courses.___"
+          "JOIN Courses\nON Enrolments.___ = Courses.___"
         ],
         [
           "4. WHERE — filter records",
@@ -2425,7 +2425,7 @@
       "prompt": "Write an SQL statement to return Name and Type for guests booked into Double rooms. Use two INNER JOINs.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. Match Bookings.RoomID to Rooms.RoomID. Type comes from Rooms.",
       "starter": "",
-      "answer": "SELECT Guests.Name, Rooms.Type FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
+      "answer": "SELECT Guests.Name, Rooms.Type FROM Guests JOIN Bookings ON Guests.GuestID = Bookings.GuestID JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
       "hint": "Type comes from Rooms.",
       "scaffold": [
         [
@@ -2441,7 +2441,7 @@
         [
           "3. JOIN — link Rooms",
           "Match Bookings.RoomID to Rooms.RoomID.",
-          "INNER JOIN Rooms\nON Bookings.___ = Rooms.___"
+          "JOIN Rooms\nON Bookings.___ = Rooms.___"
         ],
         [
           "4. WHERE — filter records",
@@ -2476,7 +2476,7 @@
       "prompt": "Write an SQL statement to return Name, Nights and Rate for bookings of at least two nights in rooms with a rate of 100 or less. Use two INNER JOINs.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. Match Bookings.RoomID to Rooms.RoomID. Combine the booking length and room rate with AND.",
       "starter": "",
-      "answer": "SELECT Guests.Name, Bookings.Nights, Rooms.Rate FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.Nights >= 2 AND Rooms.Rate <= 100",
+      "answer": "SELECT Guests.Name, Bookings.Nights, Rooms.Rate FROM Guests JOIN Bookings ON Guests.GuestID = Bookings.GuestID JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.Nights >= 2 AND Rooms.Rate <= 100",
       "hint": "Combine the booking length and room rate with AND.",
       "scaffold": [
         [
@@ -2492,7 +2492,7 @@
         [
           "3. JOIN — link Rooms",
           "Match Bookings.RoomID to Rooms.RoomID.",
-          "INNER JOIN Rooms\nON Bookings.___ = Rooms.___"
+          "JOIN Rooms\nON Bookings.___ = Rooms.___"
         ],
         [
           "4. WHERE — filter records",
@@ -2800,16 +2800,16 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Write an SQL statement to return Type and Rate of rooms cheaper than the room in booking 1. The inner SELECT returns that room's rate using an INNER JOIN. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Type and Rate of rooms cheaper than the room in booking 1. The inner SELECT returns that room's rate using an JOIN. Use a nested SELECT.",
       "guide": "Join Bookings to Rooms inside the inner query to retrieve the reference rate. Select the requested output fields from Rooms. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
-      "answer": "SELECT Type, Rate FROM Rooms WHERE Rate < (SELECT Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = 1)",
+      "answer": "SELECT Type, Rate FROM Rooms WHERE Rate < (SELECT Rooms.Rate FROM Bookings JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = 1)",
       "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "scaffold": [
         [
           "1. Inner SELECT — find the comparison value",
           "Join Bookings to Rooms inside the inner query to retrieve the reference rate.",
-          "SELECT Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = ___"
+          "SELECT Rooms.Rate FROM Bookings JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = ___"
         ],
         [
           "2. Outer SELECT — choose output fields",
@@ -2846,16 +2846,16 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Write an SQL statement to return Name and City for customers in the same city as the customer who placed order 1, including that customer. Use an INNER JOIN in the nested SELECT. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Name and City for customers in the same city as the customer who placed order 1, including that customer. Use an JOIN in the nested SELECT. Use a nested SELECT.",
       "guide": "Join Orders to Customers in the inner query to find the city. Select the requested output fields from Customers. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
-      "answer": "SELECT Name, City FROM Customers WHERE City = (SELECT Customers.City FROM Orders INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = 1)",
+      "answer": "SELECT Name, City FROM Customers WHERE City = (SELECT Customers.City FROM Orders JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = 1)",
       "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "scaffold": [
         [
           "1. Inner SELECT — find the comparison value",
           "Join Orders to Customers in the inner query to find the city.",
-          "SELECT Customers.City FROM Orders INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = ___"
+          "SELECT Customers.City FROM Orders JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = ___"
         ],
         [
           "2. Outer SELECT — choose output fields",

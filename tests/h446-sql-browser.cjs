@@ -36,6 +36,11 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    console.log(t.id+" passed both datasets");
   }
   const find=id=>bank.tasks.find(t=>t.id==="h446-sql-"+id);
+  // OCR's default JOIN and its explicit INNER JOIN equivalent must both score 1/1.
+  for(const t of bank.tasks.filter(t=>/\bJOIN\b/i.test(t.answer))){
+   assert.ok(!/\bINNER JOIN\b/i.test(JSON.stringify(t)));
+   await open(t);await run(t.answer.replace(/\bJOIN\b/gi,"INNER JOIN"),true);
+  }
   await open(find("003"));
   for(const id of ["plan","guided","independent"]){
    await page.locator("#"+id+" > summary").click();
@@ -49,7 +54,8 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    await page.locator("#copy").click();
    await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Evidence image copied"));
    const png=await page.evaluate(async()=>{const items=await navigator.clipboard.read();const item=items.find(i=>i.types.includes("image/png"));const blob=await item.getType("image/png");const image=await createImageBitmap(blob);const size={width:image.width,height:image.height,bytes:blob.size};image.close();return size;});
-   assert.equal(png.width,960); // 480 logical pixels at 2x rendering resolution.assert.ok(png.height>0&&png.bytes>0);
+   assert.equal(png.width,960); // 480 logical pixels at 2x rendering resolution.
+   assert.ok(png.height>0&&png.bytes>0);
    await page.locator("#copyAlternatives > summary").click();
    await page.locator("#copyFormatted").click();
    await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("copied"));

@@ -47,7 +47,7 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
 <details class="lab-section" name="h446-sql-phase" id="independent"><summary><span class="journey-phase-tile">You Do</span>3. Independent practice</summary><p class="note">Write and run your SQL in the editor.</p>
 <details class="lab-section"><summary>SQL syntax support</summary><pre id="syntaxReference">SELECT TableA.Field1, TableB.Field2
 FROM TableA
-INNER JOIN TableB
+JOIN TableB
 ON TableA.Key = TableB.Key
 WHERE TableB.Field3 = 'value';</pre><p class="note">Text values use single quotation marks. Use the syntax required by the challenge.</p></details>
 
@@ -55,7 +55,7 @@ WHERE TableB.Field3 = 'value';</pre><p class="note">Text values use single quota
 <fieldset class="journey-copy" aria-label="Copy to OneNote"><button type="button" class="primary copy" id="copy" disabled>Copy to OneNote</button><p id="copyStatus" class="note" role="status" aria-live="polite">Run your SQL and achieve 1/1 to unlock copying.</p><details id="copyAlternatives" hidden><summary>Other copy options</summary><div class="copy-options"><button type="button" id="copyFormatted">Copy formatted evidence</button><button type="button" id="saveEvidence">Save evidence image</button><button type="button" id="selectEvidence">Select evidence for manual copy</button></div></details><textarea id="manualCopy" class="manual" hidden readonly aria-label="Manual OneNote evidence"></textarea></fieldset>
 <p id="progress" class="sub" aria-live="polite"></p><div class="challenge-picker"><label for="challengePicker">Challenge</label><select id="challengePicker"></select></div><div class="nav"><button id="prev">← Previous</button><button id="next">Next challenge →</button></div><div id="steps" hidden></div></section>
 <section class="panel right"><div class="editor-bar"><strong>SQL IDE · SQLite</strong><div class="language"><label for="language">Language</label><select id="language"><option value="csharp">C#</option><option value="sql" selected>SQL</option></select></div></div><section class="source-panel" aria-label="Source database"><div class="source-heading"><h3>Source database <code id="tableName"></code></h3><span class="note" id="tableCount"></span></div><div id="relationships" class="relationships" hidden aria-label="Table relationships"></div><div class="scroll" id="source"></div><p class="note" id="tableNote"></p></section><div class="editor"><h2>SQL editor</h2><label for="query" class="sub">Write your query</label><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editorHelp"></textarea>
-<p id="editorHelp" class="note">Use SELECT, FROM, WHERE, LIKE and INNER JOIN as required. Ctrl/⌘ + Enter runs your query.</p>
+<p id="editorHelp" class="note">Use SELECT, FROM, WHERE, LIKE and JOIN as required. Ctrl/⌘ + Enter runs your query.</p>
 <div class="actions"><button class="primary" id="run" disabled>Run SQL</button><button id="reset">Reset query</button><button id="hint">Show hint</button></div>
 <p id="hintText" hidden class="clue"></p><div id="status" class="status" role="status">Loading the SQLite engine…</div>
 <h3>Query results</h3><div id="results" class="scroll"><p class="sub">Your results will appear here.</p></div>
