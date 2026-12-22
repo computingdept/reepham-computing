@@ -227,6 +227,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
   // Connect the independently verified recall field and explicitly retain
   // the missing overview relationship for teacher reconciliation.
   const recallReport=extra.vocabulary_recall_only={connected:[],retained:[],changed:0};
+  const reviewOverview=extra.vocabulary_review_overview={connected:[],retained:[],changed:0};
   for(const r of tables.vocabulary.filter(r=>r.retrieval_prompt&&!register[id][1].includes(Number(r.term_order))&&!standardReport.connected.includes(Number(r.term_order)))){
    const order=Number(r.term_order),changes=[];
    try{
@@ -242,6 +243,25 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     preserveText(oldPrompt,prompt,r.retrieval_prompt,changes);
     recallReport.connected.push({order,overview_state:"unresolved",reason:standardReport.retained.find(x=>x.order===order)?.reason||"Overview relationship unverified"});
     recallReport.changed+=changes.length;edits.push(...changes);
+    // Review overview uses the independently frozen retrieval prompt, not
+    // the distinct answer note stored in definition. Retain both authored roles.
+    if(["024","035"].includes(id)){
+     const overviewChanges=[];
+     try{
+      const expected=norm(oldPrompt.textContent),matchChip=n=>norm(n.textContent)===term,matchIntro=n=>norm(n.querySelector("h2")?.textContent)===term;
+      const oldChip=uniqueMatch(a.chips,matchChip,"Review chip not unique"),chip=uniqueMatch(b.chips,matchChip,"Review runtime chip not unique");
+      const oldIntro=uniqueMatch(a.intro,matchIntro,"Review introduction not unique"),intro=uniqueMatch(b.intro,matchIntro,"Review runtime introduction not unique");
+      const definition=oldIntro.querySelector("[data-objective-vocab-definition] p");
+      need(norm(definition?.textContent)===expected,"Review overview differs from frozen recall prompt");
+      preserveText(definition,intro.querySelector("[data-objective-vocab-definition] p"),r.retrieval_prompt,overviewChanges);
+      for(const [attr,base,value] of [["data-definition",expected,r.retrieval_prompt],["aria-label",term+": "+expected,term+": "+r.retrieval_prompt]]){
+       need(norm(oldChip.getAttribute(attr))===base&&norm(chip.getAttribute(attr))===base,"Review overview attribute identity changed");
+       if(norm(value)!==base)overviewChanges.push(()=>chip.setAttribute(attr,value));
+      }
+      reviewOverview.connected.push({order,field:"retrieval_prompt"});
+      reviewOverview.changed+=overviewChanges.length;edits.push(...overviewChanges);
+     }catch(e){reviewOverview.retained.push({order,reason:String(e.message)});}
+    }
    }catch(e){recallReport.retained.push({order,reason:String(e.message)});}
   }
   const ap=q(original,"#new-learning p"),bp=q(doc,"#new-learning p");
