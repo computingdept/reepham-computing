@@ -1,3 +1,4 @@
+import {loadPythonPilotRecord} from "../../data/database/coding_lab/python-loader.mjs";
 // Opt-in Python pilot. No writes to the central database.
 const dash="–", row=(...values)=>values.map(v=>v===null?dash:String(v));
 const traceData={
@@ -43,10 +44,7 @@ function batchTrace(c){
  return {execution:[1,5,2,3,6,2,3],rows:[row(null),row(null),row(v.lines[0]),row(v.lines[1]),row(null),row(v.lines[0]),row(v.lines[1])]};
 }
 export async function loadVariant(c){
- const file=traceData[c.id]?"./python-pilot-implementations.json":batch16Ids.includes(c.id)?"./python-pilot-batch-16.json":batch15Ids.includes(c.id)?"./python-pilot-batch-15.json":batch14Ids.includes(c.id)?"./python-pilot-batch-14.json":batch13Ids.includes(c.id)?"./python-pilot-batch-13.json":batch12Ids.includes(c.id)?"./python-pilot-batch-12.json":batch11Ids.includes(c.id)?"./python-pilot-batch-11.json":batch10Ids.includes(c.id)?"./python-pilot-batch-10.json":batch09Ids.includes(c.id)?"./python-pilot-batch-09.json":batch08Ids.includes(c.id)?"./python-pilot-batch-08.json":batch07Ids.includes(c.id)?"./python-pilot-batch-07.json":batch06Ids.includes(c.id)?"./python-pilot-batch-06.json":batch05Ids.includes(c.id)?"./python-pilot-batch-05.json":batch04Ids.includes(c.id)?"./python-pilot-batch-04.json":batch03Ids.includes(c.id)?"./python-pilot-batch-03.json":"./python-pilot-batch-02.json";
- const res=await fetch(new URL(file,import.meta.url),{cache:"no-cache"});
- if(!res.ok)throw Error("Python variants unavailable");
- const variants=await res.json(),v=variants.find(x=>x.challenge_id==="j277-"+c.id&&x.language_id==="python");
+ const v=await loadPythonPilotRecord("j277-"+c.id);
  if(!v||!c.trace||typeof v.code!=="string"||typeof v.starter!=="string"||!Array.isArray(v.hints)||v.hints.length!==c.req.length)throw Error("Python variant does not match the existing challenge");
  const t=v.trace||traceData[c.id]||batchTrace(c),lines=v.code.split("\n");
  if(!t||t.execution.length!==t.rows.length||t.execution.some(n=>n<1||n>lines.length)||t.rows.some(r=>r.length!==c.trace.headers.length-1))throw Error("Python trace does not match code");

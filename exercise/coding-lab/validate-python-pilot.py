@@ -28,7 +28,7 @@ for name in manifest["tables"]["implementations"]:
         assert ident not in sources
         sources[ident] = record["source_fields"]
 variants = {}
-for path in sorted(LAB.glob("python-pilot-*.json")):
+for path in (DB / name for name in manifest["optional_implementations"]["python"]["files"]):
     for v in json.loads(path.read_text()):
         if v.get("language_id") != "python":
             continue

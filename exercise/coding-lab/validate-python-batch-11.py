@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-variants = json.loads((ROOT / "exercise/coding-lab/python-pilot-batch-11.json").read_text())
+variants = json.loads((ROOT / "data/database/coding_lab/implementations/python/python-pilot-batch-11.json").read_text())
 sources = sum((json.loads((ROOT / "data/database/coding_lab/implementations" / name).read_text()) for name in ("217-249.json", "250-280.json")), [])
 source_by_id = {str(x["legacy_id"]): x["source_fields"] for x in sources}
 passed = failed = 0

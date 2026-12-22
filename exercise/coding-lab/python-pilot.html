@@ -44,7 +44,7 @@ $("erl").onclick=()=>switchLanguage("ocr-erl");$("python").onclick=()=>switchLan
 $("openEditor").href=erlURL;
 try{
  const base=new URL("../../data/database/coding_lab/",document.baseURI);
- const [database,response]=await Promise.all([loadCodingLab(createCodingLabReader(base.href)),fetch("python-pilot-implementations.json")]);if(!response.ok)throw new Error("Cannot read pilot implementations");
+ const [database,response]=await Promise.all([loadCodingLab(createCodingLabReader(base.href)),fetch("../../data/database/coding_lab/implementations/python/python-pilot-implementations.json")]);if(!response.ok)throw new Error("Cannot read pilot implementations");
  db=database;variants=await response.json();
  if(variants.length!==5||new Set(variants.map(v=>v.challenge_id)).size!==5||variants.some(v=>!db.challenges.has(v.challenge_id)||!db.implementations.has(v.challenge_id+"-ocr-erl")||v.language_id!=="python"))throw new Error("Invalid pilot references");
  for(const v of variants){const o=document.createElement("option");o.value=v.challenge_id;o.textContent=v.challenge_id.slice(5).padStart(3,"0")+" · "+db.challenges.get(v.challenge_id).title;$("challenge").append(o);}

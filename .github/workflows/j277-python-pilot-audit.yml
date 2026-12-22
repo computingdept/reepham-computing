@@ -6,7 +6,10 @@ on:
     paths:
       - '.github/workflows/j277-python-pilot-audit.yml'
       - 'exercise/coding-lab/validate-python-pilot.py'
-      - 'exercise/coding-lab/python-pilot-*.json'
+      - 'data/database/coding_lab/implementations/python/**'
+      - 'data/database/coding_lab/manifest.json'
+      - 'data/database/coding_lab/python-loader.mjs'
+      - 'tests/coding-lab-python.test.mjs'
 permissions:
   contents: read
 jobs:
@@ -19,6 +22,9 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
+      - name: Database regression (once)
+        if: matrix.shard == 0
+        run: node --test tests/coding-lab-database.test.mjs tests/coding-lab-python.test.mjs
       - name: CPython audit
         run: python3 exercise/coding-lab/validate-python-pilot.py --shard ${{ matrix.shard }} --shards 8
       - name: Retain audit results
