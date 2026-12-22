@@ -1,0 +1,16 @@
+/* Trial is scoped to this preview; existing classroom CSS untouched. */
+.assessment-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,27%);gap:1.25rem;align-items:start}
+.assessment-layout .rhs-feedback-model,.assessment-layout .rhs-banded-response{padding:0}
+.assessment-layout :is(.rhs-feedback-answer,.rhs-band-teaching-ink){font-size:clamp(21px,2vw,30px);line-height:2.15;padding:.65em .1em .2em;margin:0;overflow-wrap:anywhere}
+.assessment-layout .assessment-evidence{position:static;display:inline}
+.assessment-layout .assessment-framework-credit::before{content:none}
+.assessment-layout :is(.rhs-feedback-answer,.rhs-band-teaching-ink){position:relative;line-height:2.25;padding-top:.85em}
+.assessment-layout .assessment-annotation-layer{position:absolute;inset:0;pointer-events:none}
+.assessment-layout .assessment-annotation-label{position:absolute;display:block;width:max-content;white-space:nowrap;border:0;background:transparent;padding:0;color:var(--rhs-band-label,#176b37);font:700 .56em/1 Arial,sans-serif;cursor:pointer;text-decoration:none;border-radius:3px;pointer-events:auto;margin:0;z-index:1}
+.assessment-layout .assessment-annotation-label[aria-pressed=true],.assessment-layout .assessment-annotation-label:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.assessment-inspector{font:16px/1.5 Arial,sans-serif;border-left:1px solid #d7ddd8;padding-left:1rem;min-width:0}
+.assessment-inspector p{overflow-wrap:anywhere;margin:.5rem 0 1rem}
+.assessment-inspector details{border-top:1px solid #d7ddd8;padding-top:.8rem;margin-top:.8rem}
+.assessment-inspector summary{cursor:pointer;font-weight:650}
+.assessment-inspector .rhs-band-assessment{border:0;padding:0;margin:.7rem 0 0}
+@media(max-width:800px){.assessment-layout{grid-template-columns:minmax(0,1fr)}.assessment-inspector{border-left:0;border-top:1px solid #d7ddd8;padding:1rem 0 0}}
