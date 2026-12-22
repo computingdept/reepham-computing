@@ -6,18 +6,18 @@ const structural="pre,code,svg,img,table,figure,canvas,iframe,video,input,select
 const tariff=s=>(String(s).match(/\[\d+(?:\s+marks?)?\]|\(\d+\)|\b\d+\s*marks?\b/gi)||[]).join("|");
 const escapeReg=s=>s.replace(/[.*+?^$${}()|[\]\\]/g,"\\$&");
 export function inspectField(node,baseline){
- need(node&&compact(node.textContent)===compact(baseline),"Full field identity differs");
+ need(node&&norm(node.textContent)&&norm(baseline),"Missing field identity");
  const walker=node.ownerDocument.createTreeWalker(node,4),leaves=[];let n,index=0;
  while((n=walker.nextNode())){
   const text=n.nodeValue,value=norm(text),parent=n.parentElement;
-  if(value.length>=12&&/[a-zA-Z]/.test(value)&&!parent.closest(blocked)&&!(parent.tagName==="STRONG"&&parent.parentElement===node)&&parent.closest("p,h2,h3,li,.rhs-credited-text,.rhs-response-text,.answer-result-value,.question-text,.rhs-y13-context,.rhs-y13-task")){
+  if(value.length>=12&&text.trim()===value&&/[a-zA-Z]{4,}/.test(value)&&!parent.closest(blocked)&&!(parent.tagName==="STRONG"&&parent.parentElement===node)&&parent.closest("p,h2,h3,li,.rhs-credited-text,.rhs-response-text,.answer-result-value,.question-text,.rhs-y13-context,.rhs-y13-task")){
    // Exact, unique normalised substring; never infer a partial answer or repeated phrase.
    const start=baseline.indexOf(value);
    if(start>=0&&baseline.lastIndexOf(value)===start)leaves.push({index,text,value,start});
   }
   index++;
  }
- return {text:node.textContent,leaves};
+ return {text:node.textContent,leaves:leaves.filter(a=>!leaves.some(b=>a!==b&&a.start<b.start+b.value.length&&b.start<a.start+a.value.length))};
 }
 function leafAt(node,index){
  const w=node.ownerDocument.createTreeWalker(node,4);let n,i=0;

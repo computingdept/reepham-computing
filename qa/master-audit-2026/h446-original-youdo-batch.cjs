@@ -14,10 +14,13 @@ const norm=s=>String(s??"").replace(/\s+/g," ").trim();
  const worker=async()=>{const page=await browser.newPage({viewport:{width:1600,height:900}});try{while(cursor<lessons.length){
  const [id,candidates]=lessons[cursor++];await open(page,id,true,"freeze");
  const report=await page.evaluate(async candidates=>{
+ const compact=s=>String(s??"").replace(/\s/g,"");
  const {inspectField}=await import("/data/database/central-h446-original-youdo.mjs"),cards=[...document.querySelectorAll("#you-do .youdo-question")],eligible=[],held=[];
  for(const p of candidates)try{
  const c=cards[p.stage-1],r=p.row;if(!c||c.dataset.rhsBankId||c.querySelector("pre,code,svg,img,table,figure,canvas,iframe,video,input,select,button,details,math"))throw Error("Runtime specialist layout");
- const prompt=inspectField(c.querySelector(".youdo-question-prompt"),r.question_text),solution=inspectField(c.querySelector(".youdo-solution"),r.answer_text);
+ const promptNode=c.querySelector(".youdo-question-prompt"),solutionNode=c.querySelector(".youdo-solution");
+ if(!promptNode||!solutionNode||compact(promptNode.textContent)!==compact(p.live.prompt)||compact(solutionNode.textContent)!==compact(p.live.answer))throw Error("Previously captured runtime identity differs");
+ const prompt=inspectField(promptNode,r.question_text),solution=inspectField(solutionNode,r.answer_text);
  if(!prompt.leaves.length||!solution.leaves.length)throw Error("No safe unique editable text leaf");
  const identity=Object.fromEntries(Object.entries(r).filter(([k])=>!["question_text","answer_text"].includes(k)));
  eligible.push({lesson:p.id,stage:p.stage,recordId:p.recordId,cardCount:cards.length,identity,question:r.question_text,answer:r.answer_text,prompt,solution});
@@ -37,7 +40,7 @@ const norm=s=>String(s??"").replace(/\s+/g," ").trim();
  const id=groups[cursor++],items=placements.filter(p=>p.lesson===id),selected=new Set(items.map(p=>p.stage-1));
  await open(page,id,true,"baseline");const before=await snap(page);
  await open(page,id,false,"connected");const a=await page.evaluate(async()=>await window.H446OriginalYouDoReady);assert.equal(a.connected.length,items.length,JSON.stringify(a));assert.equal(a.held.length,0);assert.ok(a.connected.every(x=>!x.changed));assert.deepEqual(await snap(page),before);
- const changedRows=rows.map(r=>({...r})),edit=(field,info)=>{const leaf=info.leaves[0];return field.slice(0,leaf.start)+leaf.value+" "+marker+field.slice(leaf.start+leaf.value.length);};
+ const changedRows=rows.map(r=>({...r})),edit=(field,info)=>{const leaf=info.leaves[0],word=leaf.value.match(/[a-zA-Z]{4,}/),at=leaf.start+word.index+word[0].length;return field.slice(0,at)+" "+marker+field.slice(at);};
  for(const p of items){const r=changedRows.find(r=>r.record_id===p.recordId);r.question_text=edit(r.question_text,p.prompt);r.answer_text=edit(r.answer_text,p.solution);}
  const mutated=csv(changedRows);let hits=0;
  await page.route(pattern,r=>{hits++;return r.fulfill({status:200,contentType:"text/csv",headers:{"Cache-Control":"no-store"},body:mutated});});
