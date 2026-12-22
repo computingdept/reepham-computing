@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J277 SQL Lab | The Trophy Trail</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#182333;background:#f4f6f8;line-height:1.5;--accent:#17476e;--border:#d7dee5}*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}h1{font-size:1.65rem;margin:0}h2{font-size:1.12rem;margin:0 0 10px}p{margin:0 0 12px}.sub{font-size:.85rem;color:#526171}.tag{display:inline-block;background:#e7eef5;color:var(--accent);font-weight:700;padding:4px 9px;border-radius:6px;font-size:.8rem}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;font-weight:650;border:1px solid var(--border);border-radius:7px;background:white;color:var(--accent);padding:8px 13px;cursor:pointer}button:hover:not(:disabled){background:#e7eef5}button:focus-visible,textarea:focus-visible{outline:3px solid #d89a25;outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}button.active,button.primary{background:var(--accent);color:white;border-color:var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}.task{background:#f0f5fa;border-left:4px solid var(--accent);padding:14px;border-radius:5px;margin-bottom:14px}.task p:last-child{margin-bottom:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;white-space:nowrap}th,td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left}th{background:#edf1f5;color:#253c51}tr.match td{background:#fff1bd}textarea{font:1rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;display:block;width:100%;min-height:155px;resize:vertical;padding:12px;border:1px solid #9cabb8;border-radius:7px;background:#fcfdff;color:#172c42;tab-size:4}label{font-weight:650;display:block;margin:8px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.status{padding:10px;border:1px solid var(--border);border-radius:7px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.good{background:#e8f5eb;border-color:#80ba93;color:#16582e}.bad{background:#fff3e6;border-color:#d6ad76;color:#713c0b}.note{font-size:.83rem;color:#536473;margin-top:12px}.clue{background:#fff7d9;padding:12px;border-radius:7px;margin-top:10px}.nav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}code{font-family:ui-monospace,monospace}footer{margin-top:16px;font-size:.8rem;color:#536473}@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:12px}.panel{padding:13px}}
+</style>
+</head>
+<body><main>
+<header><div><span class="tag">J277 · 2.2.3 · Paper 2</span><h1>SQL Lab — The Trophy Trail</h1><p class="sub">Coding Lab prototype · Real SQL · Fictional data</p></div><span id="progress" class="tag" aria-live="polite">0 / 3 independent challenges</span></header>
+<div class="task"><strong>Mission briefing</strong><p>A school's championship trophy has been moved. Use the visitor log to narrow down who may know where it is. The records are clues, not proof of wrongdoing.</p></div>
+<nav id="steps" class="steps" aria-label="Challenge stages"></nav>
+<div class="layout">
+<section class="panel"><span id="stage" class="tag"></span><h2 id="title"></h2><div class="task"><p id="prompt"></p><p id="guide" class="sub"></p></div>
+<h2>Table: <code>Visits</code></h2><div class="scroll" id="source"></div>
+<p class="note">Minute is the number of minutes after 14:00. Text fields need single quotation marks in SQL; numeric values do not.</p>
+<div id="clue" class="clue" hidden></div></section>
+<section class="panel"><h2>SQL editor</h2><label for="query" class="sub">Write your query</label><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editorHelp"></textarea>
+<p id="editorHelp" class="note">Use SELECT, FROM and WHERE. Ctrl/⌘ + Enter runs your query.</p>
+<div class="actions"><button class="primary" id="run" disabled>Run SQL</button><button id="reset">Reset query</button><button id="hint">Show hint</button></div>
+<p id="hintText" hidden class="clue"></p><div id="status" class="status" role="status">Loading the SQLite engine…</div>
+<h2>Query results</h2><div id="results" class="scroll"><p class="sub">Your results will appear here.</p></div>
+<p class="note">Feedback checks selected columns and returned records, including a second test dataset. Equivalent correct queries are accepted. This is practice feedback, not an OCR exam mark.</p></section>
+</div><div class="nav"><button id="prev">← Previous</button><button id="next">Next challenge →</button></div>
+<footer>Standalone prototype · No login, tracking or connection to the curriculum database · SQLite runs in a disposable browser worker · Engine loaded from a pinned CDN version.</footer>
+</main>
+<script>
+"use strict";
+const rows=[
+[1,"Alex","Gallery",18,"Staff"],[2,"Blair","Hall",45,"Guest"],[3,"Casey","Gallery",30,"Guest"],[4,"Drew","Gallery",40,"Staff"],[5,"Ellis","Gallery",42,"Guest"],[6,"Frankie","Library",50,"Guest"],[7,"Georgie","Gallery",39,"Guest"],[8,"Harper","Hall",22,"Staff"]
+];
+const alternate=[[11,"Jamie","Gallery",30,"Staff"],[12,"Morgan","Gallery",31,"Guest"],[13,"Riley","Hall",42,"Guest"],[14,"Taylor","Gallery",40,"Guest"],[15,"Robin","Gallery",41,"Staff"],[16,"Avery","Library",55,"Staff"],[17,"Jordan","Gallery",49,"Guest"],[18,"Sam","Hall",20,"Guest"]];
+const columns=["VisitID","Name","Room","Minute","PassType"];
+const tasks=[
+{stage:"I Do",title:"Read the staff log",prompt:"Display the Name and Room of every visitor with a Staff pass.",guide:"SELECT chooses the fields. FROM chooses the table. WHERE filters the records. Run the worked example and compare the highlighted source rows.",starter:"SELECT Name, Room\nFROM Visits\nWHERE PassType = 'Staff';",answer:"SELECT Name, Room FROM Visits WHERE PassType = 'Staff'",hint:"Read the query one line at a time: fields, table, condition.",match:r=>r[4]==="Staff",clue:"Staff passes belong to Alex, Drew and Harper."},
+{stage:"We Do",title:"Find gallery visitors",prompt:"Display the Name of every visitor who entered the Gallery.",guide:"Complete the missing condition in the scaffolded query.",starter:"SELECT Name\nFROM Visits\nWHERE Room = ___;",answer:"SELECT Name FROM Visits WHERE Room = 'Gallery'",hint:"Room is a text field. Put the required room name in single quotation marks.",match:r=>r[2]==="Gallery",clue:"Five visitors entered the Gallery."},
+{stage:"You Do 1",title:"Narrow the time window",prompt:"Display Name and Minute for visitors who entered the Gallery more than 30 minutes after 14:00. Return the fields in that order.",guide:"The trophy was still visible at 14:30. Search for later visits only.",starter:"",answer:"SELECT Name, Minute FROM Visits WHERE Room = 'Gallery' AND Minute > 30",hint:"Use two conditions joined with AND. More than 30 excludes exactly 30.",match:r=>r[2]==="Gallery"&&r[3]>30,clue:"Three later Gallery visits remain: Drew, Ellis and Georgie."},
+{stage:"You Do 2",title:"Check the pass type",prompt:"Display Name and PassType for Gallery visitors who entered more than 30 minutes after 14:00 and had a Guest pass. Return the fields in that order.",guide:"A witness remembers a Guest pass. Combine the three conditions.",starter:"",answer:"SELECT Name, PassType FROM Visits WHERE Room = 'Gallery' AND Minute > 30 AND PassType = 'Guest'",hint:"Use AND between all three conditions. Check the spelling of each field.",match:r=>r[2]==="Gallery"&&r[3]>30&&r[4]==="Guest",clue:"Ellis and Georgie match the room, time and pass clues."},
+{stage:"You Do 3",title:"Identify the final lead",prompt:"Display Name for Guest visitors to the Gallery who arrived at least 40 minutes after 14:00.",guide:"The final clue narrows the time to 14:40 or later.",starter:"",answer:"SELECT Name FROM Visits WHERE Room = 'Gallery' AND Minute >= 40 AND PassType = 'Guest'",hint:"At least 40 includes 40 itself. Use >=, not >.",match:r=>r[2]==="Gallery"&&r[3]>=40&&r[4]==="Guest",clue:"Ellis is the final lead. Ask Ellis where the trophy was moved. A database match is not proof of responsibility."}
+];
+const $=id=>document.getElementById(id);
+let index=0,completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
+function makeTable(target,heads,values,match){
+  const table=document.createElement("table"),thead=table.createTHead(),hr=thead.insertRow();
+  heads.forEach(h=>{const th=document.createElement("th");th.scope="col";th.textContent=h;hr.append(th)});
+  const tbody=table.createTBody();values.forEach(r=>{const tr=tbody.insertRow();if(match&&match(r))tr.className="match";r.forEach(v=>{const td=tr.insertCell();td.textContent=v===null?"NULL":String(v)})});target.replaceChildren(table);
+}
+function status(text,kind=""){const el=$("status");el.textContent=text;el.className="status "+kind}
+function updateProgress(){ $("progress").textContent=[2,3,4].filter(i=>completed.has(i)).length+" / 3 independent challenges"; [...$("steps").children].forEach((b,i)=>{b.textContent=tasks[i].stage+(completed.has(i)?" ✓":"");b.classList.toggle("active",i===index);if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}); }
+function show(i){if(busy)return;drafts[index]=$("query").value;index=i;const t=tasks[i];$("stage").textContent=t.stage;$("title").textContent=t.title;$("prompt").textContent=t.prompt;$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;makeTable($("source"),columns,rows,i===0?t.match:null);$("results").textContent="Your results will appear here.";$("prev").disabled=i===0;$("next").disabled=i===tasks.length-1;$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
+function workerMain(){
+  const base="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/";
+  let SQL;
+  function dataset(data){const db=new SQL.Database();db.run("CREATE TABLE Visits (VisitID INTEGER PRIMARY KEY, Name TEXT, Room TEXT, Minute INTEGER, PassType TEXT)");const stmt=db.prepare("INSERT INTO Visits VALUES (?, ?, ?, ?, ?)");try{for(const row of data)stmt.run(row)}finally{stmt.free()}db.run("PRAGMA query_only=ON");return db}
+  function execute(db,q){const stmt=db.prepare(q);try{const result={columns:stmt.getColumnNames(),values:[]};while(stmt.step()){if(result.values.length>=1000)throw Error("Too many result rows.");result.values.push(stmt.get())}return result}finally{stmt.free()}}
+  function equivalent(a,b){return JSON.stringify(a.columns.map(x=>x.toLowerCase()))===JSON.stringify(b.columns.map(x=>x.toLowerCase()))&&JSON.stringify(a.values.map(r=>JSON.stringify(r)).sort())===JSON.stringify(b.values.map(r=>JSON.stringify(r)).sort())}
+  self.onmessage=e=>{const {query,answer,rows,alternate}=e.data;let a,b;try{
+    const q=query.trim().replace(/;\s*$/,"").trim();
+    if(!/^SELECT\b/i.test(q)||q.includes(";"))throw Error("Use one SELECT query only. This lab does not change data.");
+    if(q.length>2000)throw Error("Please use a shorter query.");
+    a=dataset(rows);b=dataset(alternate);
+    const actual=execute(a,q),expected=execute(a,answer);
+    const visiblePass=equivalent(actual,expected),hiddenPass=visiblePass&&equivalent(execute(b,q),execute(b,answer));
+    self.postMessage({type:"result",actual,visiblePass,hiddenPass});
+  }catch(err){self.postMessage({type:"error",message:String(err.message||err)})}finally{a?.close();b?.close()}};
+  (async()=>{try{importScripts(base+"sql-wasm.js");SQL=await initSqlJs({locateFile:f=>base+f});self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"loadError",message:String(err.message||err)})}})();
+}
+function setBusy(value){busy=value;$("run").disabled=value||!ready;$("reset").disabled=value;$("prev").disabled=value||index===0;$("next").disabled=value||index===tasks.length-1;[...$("steps").children].forEach(b=>b.disabled=value)}
+function stopWorker(){clearTimeout(timer);if(worker)worker.terminate();worker=null;ready=false;setBusy(false)}
+function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));worker=new Worker(url);URL.revokeObjectURL(url)}catch(err){status("Unable to start SQLite: "+err.message,"bad");return}
+  timer=setTimeout(()=>{stopWorker();status("SQLite could not load. Check your internet connection or school filtering, then reload this page.","bad")},20000);
+  worker.onerror=()=>{stopWorker();status("SQLite worker failed to load or run. Check school filtering, then reload.","bad")};
+  worker.onmessage=e=>{const msg=e.data;clearTimeout(timer);
+    if(msg.type==="ready"){ready=true;setBusy(false);status("Ready — run your SQL.");return}
+    if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
+    setBusy(false);
+    if(msg.type==="error"){status("SQL error: "+msg.message,"bad");return}
+    if(msg.type==="result"){makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
+      if(msg.hiddenPass){completed.add(index);updateProgress();status("Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
+      else status(msg.visiblePass?"The visible records match, but a second dataset failed. Check your conditions.":"Not quite — check the selected fields and the records returned.","bad");
+    }
+  };
+}
+function run(){if(!ready||busy)return;const query=$("query").value;if(!query.trim()){status("Write a SELECT query first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";makeTable($("source"),columns,rows,index===0?tasks[index].match:null);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);worker.postMessage({query,answer:tasks[index].answer,rows,alternate})}
+tasks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>show(i));$("steps").append(b)});
+$("run").addEventListener("click",run);
+$("reset").addEventListener("click",()=>{$("query").value=tasks[index].starter;$("results").textContent="Your results will appear here.";$("clue").hidden=true;makeTable($("source"),columns,rows,index===0?tasks[index].match:null);status(ready?"Query reset.":"SQLite is not ready.");$("query").focus()});
+$("hint").addEventListener("click",()=>{const el=$("hintText");el.textContent=tasks[index].hint;el.hidden=!el.hidden;$("hint").textContent=el.hidden?"Show hint":"Hide hint"});
+$("prev").addEventListener("click",()=>show(index-1));$("next").addEventListener("click",()=>show(index+1));
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+$("query").value=tasks[0].starter;show(0);startWorker();
+</script></body></html>
