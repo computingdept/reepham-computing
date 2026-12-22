@@ -1,0 +1,84 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H446 Coding Lab · SQL</title><style>
+:root{--ink:#1d2925;--muted:#62716b;--green:#285348;--line:#e1e7e3;--wash:#f5f7f6;--soft:#e8f0ec}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:0 auto;padding:24px 28px 44px}a{color:var(--green);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header a{display:inline-flex;align-items:center;gap:7px;font-size:13px}header .course{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.6px;line-height:1.1;font-weight:720}h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.8px;line-height:1.2;font-weight:700}h3{font-size:14px;font-weight:700}button,select{font:inherit;color:inherit;border:1px solid #cdd8d1;border-radius:8px;background:white;min-height:40px;padding:8px 12px}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}button:hover{background:var(--wash)}button.primary{background:var(--green);border-color:var(--green);color:#fff}button.primary:hover{background:#183c31}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #b38c41;outline-offset:3px}.icon{width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.mast{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast p{font-size:14px;color:var(--muted)}.controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;padding:18px 0 20px;border-bottom:1px solid var(--line)}label.control{font-size:12px;font-weight:650;color:var(--muted)}select{display:block;margin-top:4px;width:100%;font-weight:500;color:var(--ink)}.challenge{padding-top:25px}.eyebrow{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.intro{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:30px;align-items:center;margin:14px 0 17px}.story{font-size:16px;line-height:1.5}.topics{font-size:12px;color:var(--muted);margin-top:8px}.visual{margin:0;width:100%;text-align:center}.visual svg{display:block;width:100%;max-height:132px;margin:auto}.visual figcaption{color:var(--muted);font-size:11px;margin-top:3px}.requirements-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer}.check input{flex:none;width:17px;height:17px;accent-color:var(--green);margin:3px 0 0}.check input:checked+span{color:var(--muted);text-decoration:line-through}.support{margin-top:17px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary .chevron{margin-left:auto;transition:transform .15s}details[open]>summary .chevron{transform:rotate(90deg)}.detail-body{padding:0 0 14px 26px}.detail-body p{margin:0 0 8px}.hint-list p{margin:0 0 9px}.muted{color:var(--muted);font-size:12px}.hint-actions{display:flex;gap:12px;align-items:center}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:var(--wash)}th:first-child{width:48%}pre{background:var(--wash);border-radius:8px;padding:14px;overflow:auto;max-height:480px;margin:8px 0 0;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}.bottom a,.bottom button{font-size:13px}.bottom button{border:0;padding:5px 8px;min-height:32px}.bottom .actions{display:flex;gap:8px;align-items:center}.status{font-size:12px;color:var(--muted)}footer{margin-top:18px;font-size:11px;color:var(--muted)}
+@media(max-width:650px){main{padding:18px 18px 32px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.intro{grid-template-columns:1fr;gap:12px}.visual{max-width:250px;justify-self:start}.detail-body{padding-left:0}.mast{gap:5px}.bottom{align-items:flex-start}}
+@media print{main{max-width:none;padding:0}header,.controls,.bottom,footer,#hintWrap,#solutionWrap{display:none!important}.challenge{padding-top:12px}.intro{grid-template-columns:1fr 190px}.support details{break-inside:avoid}.check{padding:4px 0}body{font-size:12px}}
+
+/* Compact task-first layout: diagram occupies the side of the task, not its own row. */
+main{max-width:1080px;padding:16px 24px 24px}
+header{margin-bottom:12px}
+.mast h1{font-size:30px;letter-spacing:-1px}
+.controls{padding:10px 0 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+select,button{min-height:35px;padding:6px 10px}
+.challenge{padding-top:16px}
+.eyebrow{margin-bottom:4px;font-size:10px}
+h2{font-size:26px;letter-spacing:-.6px}
+.task-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,235px);gap:22px;align-items:start;margin-top:10px}
+.story{font-size:15px;line-height:1.45;margin:0 0 12px}
+.requirements-head{margin-bottom:2px}
+.check{padding:4px 0;font-size:14px;line-height:1.42;gap:9px}
+.check input{width:15px;height:15px;margin-top:3px}
+.visual{align-self:start;margin:5px 0 0;padding:4px 0;width:100%}
+.visual svg{width:100%;height:auto;max-height:150px;max-width:235px}
+.visual figcaption{font-size:11px;margin-top:5px;line-height:1.3}
+.support{margin-top:15px;border-top:1px solid var(--line)}
+.resource-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.resource-button{border:0;background:transparent;font-size:13px;min-height:32px;padding:5px 9px;gap:6px}
+.resource-button[aria-expanded=true]{background:var(--soft);color:var(--green)}
+.resource-button .icon{width:16px;height:16px}
+.resource-panel{padding:12px 0 0}
+.resource-panel[hidden]{display:none}
+.detail-body{padding:0 0 5px}
+.bottom{margin-top:10px;gap:8px}
+.bottom .status:empty{display:none}
+footer{margin-top:10px}
+@media(max-width:650px){main{padding:14px 16px 20px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.task-grid{grid-template-columns:1fr;gap:8px}.visual{max-width:220px;justify-self:start;margin:4px 0}.resource-bar{gap:2px}.resource-button{padding:5px 7px}.challenge{padding-top:12px}}
+@media print{main{padding:0;max-width:none}.resource-bar,#hintWrap,#solutionWrap{display:none!important}#testWrap{display:block!important}.resource-panel{break-inside:avoid}.resource-panel#testWrap:before{content:"Test cases";font-weight:700}.task-grid{grid-template-columns:1fr 180px}.visual svg{max-height:115px}.check{padding:3px 0}}
+
+/* Readable classroom scale: less empty space, not smaller text. */
+main{max-width:1320px;padding:22px 32px 28px}
+body{font-size:17px;line-height:1.5}
+header{margin-bottom:12px}header a{font-size:15px}header .course{font-size:13px}
+.mast h1{font-size:38px;letter-spacing:-1.3px}
+.controls{padding:12px 0 16px;gap:12px}
+label.control{font-size:14px}
+select,button{min-height:44px;font-size:16px;padding:8px 14px}
+.challenge{padding-top:18px}
+.eyebrow{font-size:12px;margin-bottom:5px}
+h2{font-size:32px;line-height:1.16;letter-spacing:-.7px}
+h3{font-size:18px}
+.task-grid{grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:32px;margin-top:15px}
+.story{font-size:19px;line-height:1.45;margin-bottom:16px}
+.requirements-head{margin-bottom:4px}.count{font-size:15px}
+.check{font-size:18px;line-height:1.45;padding:5px 0;gap:12px}.check input{width:20px;height:20px;margin-top:3px}
+.task-side{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:16px;padding-top:2px}
+.visual{margin:0;padding:0}.visual svg{max-width:340px;max-height:185px}.visual figcaption{font-size:14px;line-height:1.35;margin-top:7px}
+.editor-action{display:flex;align-items:center;justify-content:center;gap:12px;color:white;background:var(--green);border:1px solid var(--green);border-radius:10px;padding:15px 18px;min-height:56px;font-size:18px;font-weight:700;text-decoration:none}
+.editor-action:hover{background:#183c31;text-decoration:none}.editor-action .icon{width:22px;height:22px}.editor-action .external{width:16px;height:16px;margin-left:auto}.editor-action span{margin-right:auto}
+.support{margin-top:19px}.resource-bar{gap:8px;padding:9px 0}.resource-button{font-size:16px;min-height:42px;padding:8px 13px;gap:8px}.resource-button .icon{width:19px;height:19px}
+.muted{font-size:14px}table{font-size:16px}pre{font-size:16px;line-height:1.55}.bottom{margin-top:9px}.bottom button{font-size:14px;min-height:38px}.status{font-size:14px}footer{font-size:12px;margin-top:8px}
+@media(max-width:760px){main{padding:16px 20px 22px}.task-grid{grid-template-columns:1fr;gap:14px}.task-side{max-width:420px}.visual{max-width:none}.visual svg{max-width:300px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.mast h1{font-size:32px}h2{font-size:28px}.story,.check{font-size:17px}.resource-button{padding:7px 10px;font-size:15px}}
+@media print{main{max-width:none;padding:0}.editor-action{display:none!important}.task-grid{grid-template-columns:1fr 180px;gap:16px}.story,.check{font-size:12px}h2{font-size:22px}h3{font-size:14px}.visual svg{max-height:115px}table{font-size:11px}}
+
+
+.controls{grid-template-columns:minmax(0,1fr) auto}.language{display:flex;align-items:center;gap:8px}.language select{width:auto;margin:0}.level-description{display:block;font-size:12px;margin-top:4px}.editor-action{width:100%}.preview-list{padding-left:23px;margin:5px 0}.preview-list li{font-size:18px}.source-scroll{overflow:auto}.source-scroll table{table-layout:auto}.source-scroll th:first-child{width:auto}.source-scroll th,.source-scroll td{white-space:nowrap}.task-side{min-width:0}.error{color:#9a3324}.editor-action[aria-disabled=true]{opacity:.5;pointer-events:none}@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.task-side{max-width:none}.language{flex-wrap:wrap}}</style></head><body><main>
+<header><a href="./index.html">← Coding Lab</a><span class="course">RHS Computing · H446</span></header>
+<div class="mast"><h1>H446 Coding Lab</h1><label class="language">Language <select id="language"><option value="csharp">C#</option><option value="sql" selected>SQL</option></select></label></div>
+<section class="controls" aria-label="Generate a challenge"><label class="control">Challenge level<select id="level"></select><span id="levelDescription" class="level-description"></span></label><button id="generate" class="primary">New challenge</button></section>
+<article class="challenge" aria-labelledby="title"><p class="eyebrow" id="number" aria-live="polite"></p><h2 id="title">Loading SQL challenges…</h2><div class="task-grid"><div class="task-text"><p class="story" id="scenario"></p><h3>Your query must</h3><ul class="preview-list"><li id="prompt"></li></ul></div><div class="task-side"><h3>Source database <span id="tableName"></span></h3><div class="source-scroll" id="source"></div><a class="editor-action" id="startChallenge" aria-disabled="true">Start challenge ↗</a></div></div></article><footer>SQL pilot · Build your skills at your own pace.</footer></main>
+<script type="module">
+const $=id=>document.getElementById(id),p=new URLSearchParams(location.search),levels=["","Level 1 – Starter","Level 2 – Developer","Level 3 – Advanced","Level 4 – Expert"],descriptions=["","One table — SELECT and LIKE.","Two tables — INNER JOIN.","Three tables — multiple INNER JOINs.","Nested SELECT and database changes (planned)."];
+const opts=(select,items,desired)=>{select.replaceChildren(...items.map(([v,label,disabled])=>{const o=document.createElement("option");o.value=v;o.textContent=label;o.disabled=!!disabled;return o}));if([...select.options].some(o=>o.value===desired&&!o.disabled))select.value=desired};
+function returnUrl(){try{const u=new URL(p.get("return")||"./index.html",location.href);if(u.origin===location.origin&&u.pathname===new URL("./index.html",location.href).pathname)return u}catch{}return new URL("./index.html",location.href)}
+$("language").addEventListener("change",()=>{const u=returnUrl();u.searchParams.set("lang",$("language").value);u.searchParams.delete("python-pilot");location.assign(u.href)});
+try{
+ const res=await fetch("../../../data/database/coding_lab/sql/h446-sql-pilot.json",{cache:"no-cache"});if(!res.ok)throw Error("Question bank HTTP "+res.status);const bank=await res.json();const tasks=bank.tasks;if(!tasks?.length||tasks.some(t=>!t.level||!t.skill||!t.topic))throw Error("Invalid SQL navigation data");
+ const seen=new Set();let current=null;
+ const eligible=()=>tasks.filter(t=>String(t.level)===$("level").value);
+ function show(t){const d=bank.datasets[t.dataset];$("scenario").textContent=d.story;$("tableName").textContent="· "+d.tables.length+" table(s)";renderSource(d);current=t;seen.add(t.id);$("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;$("prompt").textContent=t.prompt;const u=new URL("./sql-pilot.html",location.href);u.searchParams.set("id",t.id);u.searchParams.set("level",$("level").value);if(p.has("return"))u.searchParams.set("return",p.get("return"));$("startChallenge").href=u.href;$("startChallenge").removeAttribute("aria-disabled")}
+ function generate(){const pool=eligible();if(!pool.length){$("title").textContent="No challenges for this level";$("prompt").textContent="Choose another level.";$("startChallenge").removeAttribute("href");$("startChallenge").setAttribute("aria-disabled","true");return}let fresh=pool.filter(t=>!seen.has(t.id));if(!fresh.length){pool.forEach(t=>seen.delete(t.id));fresh=pool.filter(t=>t.id!==current?.id);if(!fresh.length)fresh=pool}show(fresh[Math.floor(Math.random()*fresh.length)])}
+ opts($("level"),levels.slice(1).map((label,i)=>[String(i+1),label+(tasks.some(t=>t.level===i+1)?"":" (coming soon)"),!tasks.some(t=>t.level===i+1)]),p.get("level")||"1");$("levelDescription").textContent=descriptions[Number($("level").value)];
+ $("level").addEventListener("change",()=>{$("levelDescription").textContent=descriptions[Number($("level").value)];generate()});$("generate").addEventListener("click",generate);
+ function renderSource(d){const root=$("source");root.replaceChildren();for(const t of d.tables){const h=document.createElement("h3");h.textContent=t.table;const table=document.createElement("table"),head=table.createTHead().insertRow();for(const col of t.columns){const th=document.createElement("th");th.scope="col";th.textContent=col+(t.pk.includes(col)?" (PK)":"")+(t.fk.some(f=>f.field===col)?" (FK)":"");head.append(th)}const body=table.createTBody();for(const row of t.rows){const tr=body.insertRow();for(const val of row)tr.insertCell().textContent=String(val)}root.append(h,table)}}generate();
+}catch(e){$("title").textContent="Unable to load SQL challenges";$("prompt").textContent=e.message;$("generate").disabled=true}
+</script></body></html>

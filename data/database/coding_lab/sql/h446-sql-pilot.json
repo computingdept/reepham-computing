@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "language": "sql",
+  "curriculum": "h446",
+  "datasets": {
+    "single": {
+      "story": "A college uses a relational database to store student details, course enrolments and grades.",
+      "tables": [
+        {
+          "table": "Students",
+          "columns": [
+            "StudentID",
+            "Name"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "pk": [
+            "StudentID"
+          ],
+          "fk": [],
+          "rows": [
+            [
+              1,
+              "Alex"
+            ],
+            [
+              2,
+              "Beth"
+            ],
+            [
+              3,
+              "Charlie"
+            ],
+            [
+              4,
+              "Dana"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              "Aisha"
+            ],
+            [
+              12,
+              "Ben"
+            ],
+            [
+              13,
+              "Amira"
+            ],
+            [
+              14,
+              "Jo"
+            ]
+          ]
+        }
+      ],
+      "note": "StudentID is the primary key."
+    },
+    "double": {
+      "story": "A college uses a relational database to store student details, course enrolments and grades.",
+      "tables": [
+        {
+          "table": "Students",
+          "columns": [
+            "StudentID",
+            "Name"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "pk": [
+            "StudentID"
+          ],
+          "fk": [],
+          "rows": [
+            [
+              1,
+              "Alex"
+            ],
+            [
+              2,
+              "Beth"
+            ],
+            [
+              3,
+              "Charlie"
+            ],
+            [
+              4,
+              "Dana"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              "Aisha"
+            ],
+            [
+              12,
+              "Ben"
+            ],
+            [
+              13,
+              "Amira"
+            ],
+            [
+              14,
+              "Jo"
+            ]
+          ]
+        },
+        {
+          "table": "Enrolments",
+          "columns": [
+            "StudentID",
+            "CourseID",
+            "Grade"
+          ],
+          "types": [
+            "INTEGER",
+            "INTEGER",
+            "TEXT"
+          ],
+          "pk": [
+            "StudentID",
+            "CourseID"
+          ],
+          "fk": [
+            {
+              "field": "StudentID",
+              "table": "Students",
+              "column": "StudentID"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "A"
+            ],
+            [
+              1,
+              103,
+              "B"
+            ],
+            [
+              2,
+              102,
+              "B"
+            ],
+            [
+              3,
+              101,
+              "C"
+            ],
+            [
+              4,
+              103,
+              "A"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              201,
+              "B"
+            ],
+            [
+              12,
+              202,
+              "A"
+            ],
+            [
+              13,
+              202,
+              "C"
+            ],
+            [
+              14,
+              203,
+              "B"
+            ],
+            [
+              14,
+              202,
+              "D"
+            ]
+          ]
+        }
+      ],
+      "note": "Students.StudentID links to Enrolments.StudentID. CourseID identifies a course; its lookup table is not needed here."
+    },
+    "triple": {
+      "story": "A college uses a relational database to store student details, course enrolments and grades.",
+      "tables": [
+        {
+          "table": "Students",
+          "columns": [
+            "StudentID",
+            "Name"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "pk": [
+            "StudentID"
+          ],
+          "fk": [],
+          "rows": [
+            [
+              1,
+              "Alex"
+            ],
+            [
+              2,
+              "Beth"
+            ],
+            [
+              3,
+              "Charlie"
+            ],
+            [
+              4,
+              "Dana"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              "Aisha"
+            ],
+            [
+              12,
+              "Ben"
+            ],
+            [
+              13,
+              "Amira"
+            ],
+            [
+              14,
+              "Jo"
+            ]
+          ]
+        },
+        {
+          "table": "Enrolments",
+          "columns": [
+            "StudentID",
+            "CourseID",
+            "Grade"
+          ],
+          "types": [
+            "INTEGER",
+            "INTEGER",
+            "TEXT"
+          ],
+          "pk": [
+            "StudentID",
+            "CourseID"
+          ],
+          "fk": [
+            {
+              "field": "StudentID",
+              "table": "Students",
+              "column": "StudentID"
+            },
+            {
+              "field": "CourseID",
+              "table": "Courses",
+              "column": "CourseID"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "A"
+            ],
+            [
+              1,
+              103,
+              "B"
+            ],
+            [
+              2,
+              102,
+              "B"
+            ],
+            [
+              3,
+              101,
+              "C"
+            ],
+            [
+              4,
+              103,
+              "A"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              201,
+              "B"
+            ],
+            [
+              12,
+              202,
+              "A"
+            ],
+            [
+              13,
+              202,
+              "C"
+            ],
+            [
+              14,
+              203,
+              "B"
+            ],
+            [
+              14,
+              202,
+              "D"
+            ]
+          ]
+        },
+        {
+          "table": "Courses",
+          "columns": [
+            "CourseID",
+            "Subject"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "pk": [
+            "CourseID"
+          ],
+          "fk": [],
+          "rows": [
+            [
+              101,
+              "Computing"
+            ],
+            [
+              102,
+              "Physics"
+            ],
+            [
+              103,
+              "Maths"
+            ]
+          ],
+          "alternate": [
+            [
+              201,
+              "Physics"
+            ],
+            [
+              202,
+              "Computing"
+            ],
+            [
+              203,
+              "Maths"
+            ]
+          ]
+        }
+      ],
+      "note": "StudentID and CourseID link the tables. Enrolments has a composite primary key."
+    }
+  },
+  "tasks": [
+    {
+      "id": "h446-sql-001",
+      "title": "Find students by name",
+      "level": 1,
+      "stage": "I Do",
+      "dataset": "single",
+      "skill": "LIKE",
+      "topic": "1.3.2 Databases",
+      "prompt": "Display the Name of every student whose name begins with A.",
+      "guide": "Use LIKE to match a pattern rather than an exact text value. The % wildcard matches zero or more characters.",
+      "starter": "",
+      "answer": "SELECT Name FROM Students WHERE Name LIKE 'A%'",
+      "hint": "The pattern starts with A, followed by a % wildcard inside quotation marks.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Choose Name, not the primary key.",
+          "SELECT ___"
+        ],
+        [
+          "2. FROM — source table",
+          "The table is Students.",
+          "FROM Students"
+        ],
+        [
+          "3. WHERE — pattern matching",
+          "Use LIKE and % after the initial letter.",
+          "WHERE Name LIKE '___'"
+        ]
+      ]
+    },
+    {
+      "id": "h446-sql-002",
+      "title": "Match students to grades",
+      "level": 2,
+      "stage": "We Do",
+      "dataset": "double",
+      "skill": "JOIN",
+      "topic": "1.3.2 Databases",
+      "prompt": "Display the Name and Grade of every student enrolment with grade A.",
+      "guide": "Link the primary key in Students to the corresponding foreign key in Enrolments. Then filter the joined records by Grade.",
+      "starter": "",
+      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'A'",
+      "hint": "Join on StudentID; filter Enrolments.Grade using a quoted text value.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Name belongs to Students and Grade belongs to Enrolments. Use Table.Field to identify each.",
+          "SELECT Students.___, Enrolments.___"
+        ],
+        [
+          "2. FROM and JOIN — link the tables",
+          "StudentID is the shared field. Match the primary key to the foreign key.",
+          "FROM Students\nINNER JOIN Enrolments\nON Students.___ = Enrolments.___"
+        ],
+        [
+          "3. WHERE — filter the joined records",
+          "Grade belongs to Enrolments. Use an equality test.",
+          "WHERE Enrolments.Grade = '___'"
+        ]
+      ]
+    },
+    {
+      "id": "h446-sql-003",
+      "title": "Find Computing students and grades",
+      "level": 3,
+      "stage": "You Do",
+      "dataset": "triple",
+      "skill": "Multiple JOINs",
+      "topic": "1.3.2 Databases",
+      "prompt": "Display the Name and Grade of every student studying Computing.",
+      "guide": "Enrolments links Students to Courses. Join on StudentID first, then on CourseID, before filtering by Subject.",
+      "starter": "",
+      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Courses.Subject = 'Computing'",
+      "hint": "Use two INNER JOIN clauses. The Subject field belongs to Courses.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Name belongs to Students; Grade belongs to Enrolments.",
+          "SELECT Students.___, Enrolments.___"
+        ],
+        [
+          "2. First JOIN — match student records",
+          "Link Students and Enrolments using StudentID.",
+          "FROM Students\nINNER JOIN Enrolments\nON Students.___ = Enrolments.___"
+        ],
+        [
+          "3. Second JOIN — match course records",
+          "CourseID in Enrolments references Courses.CourseID.",
+          "INNER JOIN Courses\nON Enrolments.___ = Courses.___"
+        ],
+        [
+          "4. WHERE — select Computing",
+          "Subject belongs to Courses. Use an equality condition.",
+          "WHERE Courses.Subject = '___'"
+        ]
+      ]
+    }
+  ]
+}
