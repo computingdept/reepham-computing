@@ -61,7 +61,7 @@ export function addLanguageToggle({python,bar}){
  select.addEventListener("change",()=>{
   if(!confirm("Switch programming language? Save any unfinished editor code first. Test and trace evidence is kept separately.")){select.value=python?"python":"ocr-erl";return;}
   if(select.value==="sql"){
-   const target=new URL("./sql-pilot.html",location.href);
+   const target=new URL("./sql-select.html",location.href);
    target.searchParams.set("return",location.pathname+location.search+location.hash);
    location.assign(target.href);return;
   }
