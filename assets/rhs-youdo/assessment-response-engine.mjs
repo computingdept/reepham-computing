@@ -12,14 +12,14 @@ export function responseIndex(data){
  const map=new Map();
  for(const g of data.groups){
   requireValid(nonempty(g.question_id)&&!map.has(g.question_id),"Duplicate or missing question ID");
-  const policy=data.policies[g.framework];
+  const policy=Object.hasOwn(data.policies,g.framework)?data.policies[g.framework]:null;
   requireValid(policy&&["point","labels"].includes(policy.kind)&&Array.isArray(policy.labels)&&Array.isArray(g.criteria)&&g.criteria.length&&g.criteria.every(nonempty)&&new Set(g.criteria).size===g.criteria.length,"Invalid response policy");
   if(policy.kind==="labels")requireValid(policy.labels.length===g.criteria.length&&new Set(policy.labels.map(l=>l.key)).size===policy.labels.length&&policy.labels.every(l=>g.criteria.includes(l.key)&&nonempty(l.short)&&nonempty(l.name)&&["point","example","explain"].includes(l.tone)),"Invalid label policy");
   requireValid(/^[0-9a-f]{8}$/.test(g.canonical_fingerprint)&&Array.isArray(g.variants),"Invalid response group");
-  const ids=new Set(),kinds=new Set();
+  const ids=new Set();
   for(const v of g.variants){
-   requireValid(nonempty(v.id)&&!ids.has(v.id)&&["alternative_correct","misconception","missing_evidence"].includes(v.kind)&&!kinds.has(v.kind)&&nonempty(v.answer)&&Array.isArray(v.evidence)&&Array.isArray(v.issues)&&nonempty(v.review_status),"Invalid response variant");
-   ids.add(v.id);kinds.add(v.kind);anchors(g,v);
+   requireValid(nonempty(v.id)&&!ids.has(v.id)&&["alternative_correct","misconception","missing_evidence"].includes(v.kind)&&nonempty(v.answer)&&Array.isArray(v.evidence)&&Array.isArray(v.issues)&&nonempty(v.review_status),"Invalid response variant");
+   ids.add(v.id);anchors(g,v);
    requireValid(v.kind!=="alternative_correct"||!v.issues.length,"Correct alternative contains issues");
    requireValid(v.kind!=="misconception"||v.issues.some(i=>i.type==="misconception"),"Misconception missing");
    requireValid(v.kind!=="missing_evidence"||v.issues.some(i=>i.type==="missing"),"Missing evidence not identified");
@@ -46,16 +46,25 @@ export function resolveResponse(index,record){
 }
 // Canonical records stay in their existing source. Imports can add new source
 // adapters without changing response policies or the renderer.
+// Neutral question contract for future imports. Legacy source adapters stay intact.
+export function normalizeQuestion(q){
+ requireValid(nonempty(q?.id)&&nonempty(q.question)&&nonempty(q.model_answer)&&nonempty(q.marking_guidance)&&Number.isInteger(Number(q.marks))&&Number(q.marks)>0,"Invalid canonical question");
+ return {rhs_question_id:q.id,marks:String(q.marks),rhs_question_text:q.question,model_student_answer:q.model_answer,rhs_verified_marking_rule:q.marking_guidance};
+}
+const dataPath=p=>typeof p==="string"&&p.startsWith("data/")&&!p.split("/").some(x=>x===".."||x===".")&&!/[?#\\]/.test(p);
 export async function loadCanonicalResponse(index,id,read){
  const source=index.get(id)?.group.canonical_source;
- requireValid(source&&nonempty(source.path),"Canonical source not registered");
+ requireValid(source&&dataPath(source.path),"Canonical source not registered");
  let record,config,entry=null;
  if(source.kind==="original_lesson"){
   const rows=JSON.parse(await read("/"+source.path)).records.filter(e=>e.record_id===id);
   requireValid(rows.length===1,"Canonical lesson source not unique");entry=rows[0];({record,config}=entry);
  }else if(source.kind==="exam_bank"){
   record=parseBank(await read("/"+source.path)).get(id);
-  config=JSON.parse(await read("/"+source.config))[id];
+  requireValid(dataPath(source.config),"Invalid configuration path");config=JSON.parse(await read("/"+source.config))[id];
+ }else if(source.kind==="question_record"){
+  const rows=JSON.parse(await read("/"+source.path)).records.filter(q=>q.id===id);
+  requireValid(rows.length===1,"Canonical question source not unique");entry=rows[0];record=normalizeQuestion(entry);config=entry.annotation_config;
  }else throw Error("Unsupported canonical source");
  requireValid(record?.rhs_question_id===id&&config,"Canonical question or annotation configuration missing");
  resolveResponse(index,record);
@@ -81,11 +90,11 @@ export function buildResponseStages(record,config,index,{canonicalMarkup}={}){
  // an explicit canonical evidence list using their own policy, without course-ID logic.
  let canonical;
  if(canonicalMarkup)canonical=canonicalMarkup(record,config,policy);
- else if(policy.kind==="point")canonical=feedbackMarkup(record,config,{includeFeedback:false});
  else if(Array.isArray(config?.canonical_evidence)){
   requireValid(config.fingerprint===fingerprint(record),"Canonical evidence requires review");
   canonical=variantMarkup(group,{answer:record.model_student_answer,evidence:config.canonical_evidence,issues:[]},policy);
- }else canonical=bandedResponseMarkup(record,config);
+ }else if(policy.kind==="point")canonical=feedbackMarkup(record,config,{includeFeedback:false});
+ else canonical=bandedResponseMarkup(record,config);
  requireValid(nonempty(record.rhs_verified_marking_rule),"Existing mark scheme missing");
  const responses=[{title:"Model answer",html:canonical},...group.variants.map(v=>({title:TITLES[v.kind],html:variantMarkup(group,v,policy)}))];
  return {responses,scheme:record.rhs_verified_marking_rule};
