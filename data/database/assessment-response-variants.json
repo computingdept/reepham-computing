@@ -1,0 +1,457 @@
+{
+  "schema_version": 2,
+  "purpose": "Central assessment response extensions keyed by authoritative question ID. Existing question, canonical model and marking guidance remain in their current sources; no duplication. No automatic grading.",
+  "groups": [
+    {
+      "question_id": "H446-116-YD-03",
+      "canonical_fingerprint": "26e1c276",
+      "framework": "point",
+      "criteria": [
+        "compile_translation",
+        "compile_runtime_availability",
+        "link_external_reference",
+        "link_separate_dependency",
+        "loader_runtime_dependency",
+        "loader_compatibility",
+        "mitigation_packaging",
+        "mitigation_version"
+      ],
+      "variants": [
+        {
+          "id": "alternative",
+          "kind": "alternative_correct",
+          "answer": "Each module is converted into object code by the compiler. Successful compilation does not guarantee the target system has the required library. Dynamic linking records a reference to the library instead of embedding its code. When the program starts, the loader must locate the library in a compatible version. Include the library in the installation package and verify its version before release.",
+          "evidence": [
+            {
+              "criterion": "compile_translation",
+              "anchor": "converted into object code"
+            },
+            {
+              "criterion": "compile_runtime_availability",
+              "anchor": "does not guarantee the target system has the required library"
+            },
+            {
+              "criterion": "link_external_reference",
+              "anchor": "records a reference to the library"
+            },
+            {
+              "criterion": "link_separate_dependency",
+              "anchor": "instead of embedding its code"
+            },
+            {
+              "criterion": "loader_runtime_dependency",
+              "anchor": "loader must locate the library"
+            },
+            {
+              "criterion": "loader_compatibility",
+              "anchor": "in a compatible version"
+            },
+            {
+              "criterion": "mitigation_packaging",
+              "anchor": "Include the library in the installation package"
+            },
+            {
+              "criterion": "mitigation_version",
+              "anchor": "verify its version before release"
+            }
+          ],
+          "issues": [],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "misconception",
+          "kind": "misconception",
+          "answer": "The compiler converts each module into object code. Dynamic linking copies all library code into the executable, so a missing library cannot be responsible for the failure.",
+          "evidence": [
+            {
+              "criterion": "compile_translation",
+              "anchor": "converts each module into object code"
+            }
+          ],
+          "issues": [
+            {
+              "type": "misconception",
+              "criterion": "link_separate_dependency",
+              "anchor": "Dynamic linking copies all library code into the executable",
+              "explanation": "Dynamic linking normally leaves an external dependency; embedding library code is associated with static linking."
+            },
+            {
+              "type": "misconception",
+              "criterion": "loader_runtime_dependency",
+              "anchor": "a missing library cannot be responsible for the failure",
+              "explanation": "The runtime loader can fail if the required library is unavailable."
+            },
+            {
+              "type": "missing",
+              "criterion": "mitigation_packaging",
+              "anchor": null,
+              "explanation": "No packaging mitigation is offered."
+            },
+            {
+              "type": "missing",
+              "criterion": "mitigation_version",
+              "anchor": null,
+              "explanation": "No compatibility/version check is offered."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "missing",
+          "kind": "missing_evidence",
+          "answer": "Each module is translated into object code. Compilation does not guarantee that the target computer has the library. Dynamic linking stores a reference to an external library rather than including its code in the executable.",
+          "evidence": [
+            {
+              "criterion": "compile_translation",
+              "anchor": "translated into object code"
+            },
+            {
+              "criterion": "compile_runtime_availability",
+              "anchor": "does not guarantee that the target computer has the library"
+            },
+            {
+              "criterion": "link_external_reference",
+              "anchor": "stores a reference to an external library"
+            },
+            {
+              "criterion": "link_separate_dependency",
+              "anchor": "rather than including its code in the executable"
+            }
+          ],
+          "issues": [
+            {
+              "type": "missing",
+              "criterion": "loader_runtime_dependency",
+              "anchor": null,
+              "explanation": "Explain that the loader needs the library at runtime."
+            },
+            {
+              "type": "missing",
+              "criterion": "loader_compatibility",
+              "anchor": null,
+              "explanation": "Explain the need for a compatible library version."
+            },
+            {
+              "type": "missing",
+              "criterion": "mitigation_packaging",
+              "anchor": null,
+              "explanation": "Suggest bundling or installing the dependency."
+            },
+            {
+              "type": "missing",
+              "criterion": "mitigation_version",
+              "anchor": null,
+              "explanation": "Suggest verifying or controlling the required version."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        }
+      ]
+    },
+    {
+      "question_id": "RHS-J277-015",
+      "canonical_fingerprint": "be0feb11",
+      "framework": "PEE",
+      "criteria": [
+        "P",
+        "Example",
+        "Explain"
+      ],
+      "variants": [
+        {
+          "id": "alternative",
+          "kind": "alternative_correct",
+          "answer": "Automated moderation can improve safety. For instance, the system could flag threats against a student before they spread, allowing staff to intervene sooner. It could also flag suspected copyright infringement for review. However, an algorithm may misread sarcasm and block a harmless message, restricting fair expression. Checking personal posts also creates privacy risks. Under data protection law, the platform should explain the purpose of monitoring and protect the data collected. I would use AI to identify potentially harmful posts, with human review and an appeal process, to balance student safety against privacy and fairness.",
+          "evidence": [
+            {
+              "criterion": "P",
+              "anchor": "Automated moderation can improve safety"
+            },
+            {
+              "criterion": "Example",
+              "anchor": "flag threats against a student"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "allowing staff to intervene sooner"
+            },
+            {
+              "criterion": "P",
+              "anchor": "an algorithm may misread sarcasm"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "restricting fair expression"
+            },
+            {
+              "criterion": "P",
+              "anchor": "creates privacy risks"
+            },
+            {
+              "criterion": "Example",
+              "anchor": "Under data protection law"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "balance student safety against privacy and fairness"
+            }
+          ],
+          "issues": [],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "misconception",
+          "kind": "misconception",
+          "answer": "AI can flag bullying quickly, so staff can intervene. Because the platform uses AI, it is always accurate and data protection law no longer applies.",
+          "evidence": [
+            {
+              "criterion": "P",
+              "anchor": "AI can flag bullying quickly"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "so staff can intervene"
+            }
+          ],
+          "issues": [
+            {
+              "type": "misconception",
+              "criterion": "Explain",
+              "anchor": "it is always accurate",
+              "explanation": "AI can misclassify posts; decisions may need human review."
+            },
+            {
+              "type": "misconception",
+              "criterion": "P",
+              "anchor": "data protection law no longer applies",
+              "explanation": "Automated processing of personal data remains subject to applicable data protection law."
+            },
+            {
+              "type": "missing",
+              "criterion": "Example",
+              "anchor": null,
+              "explanation": "No developed contextual example or balanced viewpoint."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "missing",
+          "kind": "missing_evidence",
+          "answer": "AI can detect bullying and help staff act sooner. Monitoring could also affect privacy.",
+          "evidence": [
+            {
+              "criterion": "P",
+              "anchor": "AI can detect bullying"
+            },
+            {
+              "criterion": "Explain",
+              "anchor": "help staff act sooner"
+            },
+            {
+              "criterion": "P",
+              "anchor": "Monitoring could also affect privacy"
+            }
+          ],
+          "issues": [
+            {
+              "type": "missing",
+              "criterion": "Example",
+              "anchor": null,
+              "explanation": "Develop a specific social-media example."
+            },
+            {
+              "type": "missing",
+              "criterion": "Explain",
+              "anchor": null,
+              "explanation": "Explain the privacy impact, legal considerations and a balanced judgement."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        }
+      ]
+    },
+    {
+      "question_id": "RHS-H446-014",
+      "canonical_fingerprint": "5b95d59e",
+      "framework": "AO",
+      "criteria": [
+        "AO1",
+        "AO2",
+        "AO3"
+      ],
+      "variants": [
+        {
+          "id": "alternative",
+          "kind": "alternative_correct",
+          "answer": "A virtual machine is a software-defined computer that uses a physical host's hardware and can run its own operating system. Virtual storage presents underlying storage resources as a logical device, such as a virtual disk. With thin clients, the charity can process intensive queries on shared servers and restrict confidential records to centrally managed systems. Low-specification endpoints reduce purchase costs, but the server needs adequate capacity and remote researchers depend on network availability. Thick clients process queries locally, reducing server load and enabling authorised offline analysis in poorly connected field offices. More powerful endpoints cost more and local data copies increase the security and patching burden. I would favour thin clients where connectivity is dependable, with managed thick clients for field researchers who genuinely require offline access. Encryption and restricted local copies would reduce the additional confidentiality risks.",
+          "evidence": [
+            {
+              "criterion": "AO1",
+              "anchor": "software-defined computer"
+            },
+            {
+              "criterion": "AO1",
+              "anchor": "presents underlying storage resources as a logical device"
+            },
+            {
+              "criterion": "AO2",
+              "anchor": "process intensive queries on shared servers"
+            },
+            {
+              "criterion": "AO2",
+              "anchor": "restrict confidential records to centrally managed systems"
+            },
+            {
+              "criterion": "AO2",
+              "anchor": "remote researchers depend on network availability"
+            },
+            {
+              "criterion": "AO2",
+              "anchor": "authorised offline analysis in poorly connected field offices"
+            },
+            {
+              "criterion": "AO3",
+              "anchor": "favour thin clients where connectivity is dependable"
+            },
+            {
+              "criterion": "AO3",
+              "anchor": "Encryption and restricted local copies would reduce the additional confidentiality risks"
+            }
+          ],
+          "issues": [],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "misconception",
+          "kind": "misconception",
+          "answer": "A virtual machine is a software-defined computer running on a host. Virtual storage is extra RAM created using the hard drive. Thin clients keep the charity's confidential data on the central server. They will continue querying that server even when the network disconnects.",
+          "evidence": [
+            {
+              "criterion": "AO1",
+              "anchor": "software-defined computer running on a host"
+            },
+            {
+              "criterion": "AO2",
+              "anchor": "keep the charity's confidential data on the central server"
+            }
+          ],
+          "issues": [
+            {
+              "type": "misconception",
+              "criterion": "AO1",
+              "anchor": "extra RAM created using the hard drive",
+              "explanation": "This confuses virtual storage with virtual memory."
+            },
+            {
+              "type": "misconception",
+              "criterion": "AO2",
+              "anchor": "continue querying that server even when the network disconnects",
+              "explanation": "Remote server access requires connectivity."
+            },
+            {
+              "type": "missing",
+              "criterion": "AO3",
+              "anchor": null,
+              "explanation": "No justified comparison or conclusion."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        },
+        {
+          "id": "missing",
+          "kind": "missing_evidence",
+          "answer": "A virtual machine is a software-defined computer that runs on a physical host. Virtual storage presents storage as a logical device. Thin clients rely on a central server, whereas thick clients do most processing locally.",
+          "evidence": [
+            {
+              "criterion": "AO1",
+              "anchor": "software-defined computer that runs on a physical host"
+            },
+            {
+              "criterion": "AO1",
+              "anchor": "presents storage as a logical device"
+            },
+            {
+              "criterion": "AO1",
+              "anchor": "Thin clients rely on a central server"
+            },
+            {
+              "criterion": "AO1",
+              "anchor": "thick clients do most processing locally"
+            }
+          ],
+          "issues": [
+            {
+              "type": "missing",
+              "criterion": "AO2",
+              "anchor": null,
+              "explanation": "Apply both approaches to confidential data, intensive queries and field connectivity."
+            },
+            {
+              "type": "missing",
+              "criterion": "AO3",
+              "anchor": null,
+              "explanation": "Weigh costs, risks and benefits and justify the choice."
+            }
+          ],
+          "review_status": "candidate_teacher_review"
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "point": {
+      "kind": "point",
+      "heading": "Marking evidence",
+      "labels": []
+    },
+    "PEE": {
+      "kind": "labels",
+      "heading": "Writing scaffold",
+      "labels": [
+        {
+          "key": "P",
+          "short": "P",
+          "name": "Point",
+          "tone": "point"
+        },
+        {
+          "key": "Example",
+          "short": "E",
+          "name": "Evidence / example",
+          "tone": "example"
+        },
+        {
+          "key": "Explain",
+          "short": "E",
+          "name": "Explain",
+          "tone": "explain"
+        }
+      ]
+    },
+    "AO": {
+      "kind": "labels",
+      "heading": "Assessment objectives",
+      "labels": [
+        {
+          "key": "AO1",
+          "short": "AO1",
+          "name": "Knowledge and understanding",
+          "tone": "point"
+        },
+        {
+          "key": "AO2",
+          "short": "AO2",
+          "name": "Application",
+          "tone": "example"
+        },
+        {
+          "key": "AO3",
+          "short": "AO3",
+          "name": "Evaluation",
+          "tone": "explain"
+        }
+      ]
+    }
+  }
+}
