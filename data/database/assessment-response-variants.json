@@ -2953,6 +2953,928 @@
         "config": "embedded"
       },
       "variants": []
+    },
+    {
+      "question_id": "H446-072-YD-03",
+      "canonical_fingerprint": "0496641f",
+      "framework": "point",
+      "criteria": [
+        "After each iteration, count is the number of passing scores",
+        "among the items examined so far",
+        "The loop visits each item once, giving O(n) time",
+        "It uses O(1) extra space for a counter and loop state",
+        "Test scores 39 and 40 to check the pass boundary",
+        "and an empty input to check that the result is zero"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-073-YD-03",
+      "canonical_fingerprint": "449e0b19",
+      "framework": "point",
+      "criteria": [
+        "Zero is a valid array index",
+        "so returning zero could incorrectly suggest that the first element is even",
+        "Return a distinct sentinel such as −1 when no match exists",
+        "since −1 is outside the valid index range",
+        "Test an empty array expecting −1",
+        "and an array whose first item is even expecting zero"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-074-YD-01",
+      "canonical_fingerprint": "e38bc667",
+      "framework": "point",
+      "criteria": [
+        "Direct array access takes O(1) time",
+        "because the element address is calculated without scanning earlier elements",
+        "A full array scan takes O(n) time",
+        "since every item is examined once",
+        "Repeated halving takes O(log n) time",
+        "as the remaining problem size halves at each step"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-074-YD-03",
+      "canonical_fingerprint": "b9f7919e",
+      "framework": "point",
+      "criteria": [
+        "Binary search requires data ordered by the search key",
+        "so applying it to an unsorted list cannot reliably locate a target",
+        "Sorting first introduces preprocessing work",
+        "which can exceed the cost of a single linear scan",
+        "For one lookup in an unsorted list I would normally use linear search",
+        "For repeated lookups, sorting once may justify subsequent binary searches"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-075-YD-02",
+      "canonical_fingerprint": "25fbf8b5",
+      "framework": "point",
+      "criteria": [
+        "The outer loop executes n times",
+        "and for each outer iteration the inner loop performs n operations",
+        "The inner loop restarts for every outer iteration",
+        "so the work is multiplied rather than added",
+        "The total number of inner operations is n²",
+        "giving O(n²) time complexity"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-076-YD-01",
+      "canonical_fingerprint": "8f84894c",
+      "framework": "point",
+      "criteria": [
+        "Use linear search",
+        "checking items in order until the target is found",
+        "Binary search requires a sorted sequence",
+        "and the supplied list is not sorted"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-076-YD-03",
+      "canonical_fingerprint": "037d46e1",
+      "framework": "point",
+      "criteria": [
+        "For one search in a short unsorted list, linear search avoids preprocessing",
+        "and can stop when the target is found",
+        "For a large fixed dataset that will be searched repeatedly, sort it once",
+        "typically in O(n log n) time using an efficient comparison sort",
+        "Each subsequent binary search takes O(log n) time",
+        "so the sorting cost can be justified across many searches"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-077-YD-03",
+      "canonical_fingerprint": "135608cf",
+      "framework": "point",
+      "criteria": [
+        "The best case is O(1) when the first item matches",
+        "The worst case occurs when the target is absent",
+        "requiring O(n) comparisons",
+        "An iterative linear search uses O(1) extra space",
+        "An empty array is an edge case: no comparisons should occur",
+        "and the method should return −1"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-079-YD-03",
+      "canonical_fingerprint": "54a9d1df",
+      "framework": "point",
+      "criteria": [
+        "Bubble sort may need n−1 passes",
+        "each involving comparisons of adjacent elements, giving O(n²) worst-case time",
+        "It can swap elements within the existing array",
+        "so its extra-space complexity is O(1)",
+        "A pass with no swaps establishes that the list is sorted",
+        "allowing an optimised version to terminate without further passes"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-080-YD-03",
+      "canonical_fingerprint": "5c586190",
+      "framework": "point",
+      "criteria": [
+        "Insertion sort takes each next key and compares it with preceding items",
+        "shifting larger items to make room",
+        "On sorted input it needs only one comparison per insertion, giving O(n) best-case time",
+        "Bubble sort compares adjacent items",
+        "making repeated passes and swapping out-of-order pairs",
+        "It achieves O(n) best-case time only if it stops after a no-swap pass"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-081-YD-03",
+      "canonical_fingerprint": "9b7fda9c",
+      "framework": "point",
+      "criteria": [
+        "Bottom-up merge sort combines sorted runs of increasing length",
+        "giving O(n log n) worst-case time",
+        "An ordinary array-based merge implementation uses O(n) auxiliary storage",
+        "Insertion sort may need to shift many elements for each key",
+        "giving O(n²) worst-case time",
+        "An in-place insertion sort needs O(1) extra storage"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-082-YD-03",
+      "canonical_fingerprint": "d4e88018",
+      "framework": "point",
+      "criteria": [
+        "A poor pivot may split a subarray into one empty partition",
+        "and another containing n−1 elements",
+        "Repeated unbalanced partitions produce quadratic total work",
+        "so quicksort has O(n²) worst-case time",
+        "They can also create a chain of recursive calls of length proportional to n",
+        "giving O(n) worst-case recursive stack depth for a simple implementation"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-083-YD-03",
+      "canonical_fingerprint": "615ae7c0",
+      "framework": "point",
+      "criteria": [
+        "Suppose A connects to B with cost 2 and C with cost 5",
+        "Dijkstra would settle B before C because B has the smaller tentative distance",
+        "If C connects to B with weight −4",
+        "the route through C to B costs only 1",
+        "The previously settled distance of 2 is therefore not final",
+        "Use an algorithm supporting negative weights, such as Bellman–Ford when there is no reachable negative cycle"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-084-YD-03",
+      "canonical_fingerprint": "168f2cae",
+      "framework": "point",
+      "criteria": [
+        "A* prioritises vertices using f = g + h",
+        "If h is zero everywhere, f equals g",
+        "Vertices are then prioritised by their accumulated path cost",
+        "the same priority basis as Dijkstra's algorithm",
+        "An overestimating heuristic may make a genuinely good route appear too expensive",
+        "so the algorithm may return a non-optimal path"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-085-YD-01",
+      "canonical_fingerprint": "9dd734fd",
+      "framework": "point",
+      "criteria": [
+        "Use linear search for an unsorted collection",
+        "since it checks items without requiring order",
+        "Use binary search for a sorted collection",
+        "since it can discard half the remaining search area at each comparison",
+        "Use Dijkstra's algorithm for a shortest-path problem with non-negative edge weights",
+        "as it selects and settles vertices by tentative distance"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-085-YD-02",
+      "canonical_fingerprint": "98d64a5d",
+      "framework": "point",
+      "criteria": [
+        "Bubble sort has O(n²) worst-case time",
+        "and O(1) extra space in its in-place form",
+        "Insertion sort has O(n²) worst-case time",
+        "and O(1) extra space when shifting within the array",
+        "Merge sort has O(n log n) worst-case time",
+        "and typically O(n) extra space for array merging",
+        "Quicksort has O(n²) worst-case time",
+        "and its recursive stack can range from O(log n) for balanced partitions to O(n) in the worst case"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-085-YD-03",
+      "canonical_fingerprint": "8310b201",
+      "framework": "point",
+      "criteria": [
+        "For a single lookup in the million unsorted records, use a linear scan",
+        "rather than sorting solely for one search",
+        "Sorting or constructing an index involves preprocessing cost",
+        "For repeated searches of sorted reports, use binary search",
+        "which needs O(log n) comparisons per lookup",
+        "If records change regularly, maintaining the order or index adds update cost"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-086-YD-02",
+      "canonical_fingerprint": "9b140e58",
+      "framework": "point",
+      "criteria": [
+        "Array indexing starts at zero",
+        "so the last valid index is a.Length − 1",
+        "The condition allows i to equal a.Length",
+        "which would attempt to access an element outside the array",
+        "Change the loop condition to i < a.Length",
+        "so it stops before the first invalid index"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-087-YD-03",
+      "canonical_fingerprint": "66764cfe",
+      "framework": "point",
+      "criteria": [
+        "A maximum scan visits each item once",
+        "giving O(n) time",
+        "Sorting first using an efficient comparison sort typically takes O(n log n) time",
+        "which is unnecessary work just to find the maximum",
+        "Test an empty array to check the defined no-result behaviour",
+        "and an all-negative array to detect incorrect initialisation to zero"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-089-YD-01",
+      "canonical_fingerprint": "5a58561e",
+      "framework": "point",
+      "criteria": [
+        "The arithmetic logic unit (ALU) performs arithmetic operations",
+        "and logical operations such as comparisons",
+        "The control unit decodes instructions",
+        "and coordinates their execution using control signals",
+        "Registers are small, fast storage locations within the processor",
+        "holding working values, addresses or instructions"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-089-YD-02",
+      "canonical_fingerprint": "a1e0f660",
+      "framework": "point",
+      "criteria": [
+        "The address bus carries the address of the memory location requested",
+        "from the processor to memory",
+        "The control bus carries a memory-read signal",
+        "indicating that the selected location should be read rather than written",
+        "The data bus carries the contents of that location",
+        "back to the processor"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-089-YD-03",
+      "canonical_fingerprint": "ffca2588",
+      "framework": "point",
+      "criteria": [
+        "The Processor City analogy can distinguish component roles",
+        "and illustrate the routes used to move information",
+        "For example, registers represent local working storage",
+        "and buses represent the paths carrying addresses, data and control signals",
+        "However, a Von Neumann system shares memory for instructions and data",
+        "and a simplified city model may hide contention and the complexity of physical processor circuitry"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-090-YD-02",
+      "canonical_fingerprint": "6678f59b",
+      "framework": "point",
+      "criteria": [
+        "The program counter (PC) holds the address of the next instruction to fetch",
+        "which is copied into the memory address register during a fetch",
+        "The MAR holds the selected memory location's address",
+        "so memory knows which location to read",
+        "The current instruction register (CIR) receives the fetched instruction",
+        "allowing it to be decoded and executed"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-090-YD-03",
+      "canonical_fingerprint": "6ae1c1c5",
+      "framework": "point",
+      "criteria": [
+        "The ALU performs arithmetic",
+        "as well as logical operations",
+        "The control unit decodes the instruction",
+        "and generates signals coordinating execution rather than performing the arithmetic itself",
+        "The program counter holds the address of the next instruction",
+        "not the ALU"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-092-YD-03",
+      "canonical_fingerprint": "de9fb1b2",
+      "framework": "point",
+      "criteria": [
+        "The PC contains the address of the next instruction",
+        "The MAR receives the memory address to be read",
+        "The data stored at that address is transferred to the MDR",
+        "so the MDR contains the instruction bits rather than the location used to fetch them",
+        "The CIR holds the instruction copied from the MDR",
+        "and the control unit decodes it; treating an address as instruction contents would fetch or decode the wrong value"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-093-YD-01",
+      "canonical_fingerprint": "e38a0ade",
+      "framework": "point",
+      "criteria": [
+        "In Von Neumann architecture, instructions and data share memory",
+        "and the route used to access it",
+        "In Harvard architecture, instruction and data storage is separate",
+        "with separate access pathways"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-093-YD-02",
+      "canonical_fingerprint": "14f9db17",
+      "framework": "point",
+      "criteria": [
+        "Instructions and data use a shared memory access pathway",
+        "rather than independent instruction and data routes",
+        "An instruction fetch and an operand read may compete for that shared pathway",
+        "so both transfers cannot necessarily occur simultaneously",
+        "One transfer may need to wait",
+        "reducing the rate at which instructions can be completed"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-093-YD-03",
+      "canonical_fingerprint": "b332d22e",
+      "framework": "point",
+      "criteria": [
+        "Harvard architecture can access instructions and data through separate pathways",
+        "reducing contention between the two transfers",
+        "Many modern processors use separate instruction and data caches",
+        "even when their main memory follows a unified Von Neumann organisation",
+        "Performance also depends on cache behaviour and clock speed",
+        "as well as workload, so Harvard organisation does not guarantee faster execution"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-094-YD-01",
+      "canonical_fingerprint": "60c7c497",
+      "framework": "point",
+      "criteria": [
+        "A higher clock frequency provides more clock cycles per second",
+        "potentially allowing more instructions to be processed in a given time",
+        "More cores can execute multiple tasks or threads concurrently",
+        "when the workload can be parallelised",
+        "Cache stores frequently or recently used instructions and data close to the CPU",
+        "reducing the need for slower main-memory accesses"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-094-YD-03",
+      "canonical_fingerprint": "2b800f78",
+      "framework": "point",
+      "criteria": [
+        "Video rendering can often divide frames or tiles into independent tasks",
+        "so additional cores may increase rendering throughput",
+        "A sequential marking script may not benefit from extra cores",
+        "so higher single-thread performance may improve its execution time more",
+        "A suitable cache and greater instructions per cycle can also reduce processing time",
+        "but the best upgrade depends on measured workload bottlenecks"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-095-YD-03",
+      "canonical_fingerprint": "87f55f40",
+      "framework": "point",
+      "criteria": [
+        "A data dependency may require an instruction to wait for an earlier result",
+        "inserting a stall into the pipeline",
+        "A branch can change which instructions should be executed",
+        "so incorrectly fetched or predicted instructions may be discarded",
+        "These delays reduce the average number of instructions completed per unit of time",
+        "even though pipelining does not necessarily reduce the latency of an individual instruction"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-096-YD-03",
+      "canonical_fingerprint": "e59fdd56",
+      "framework": "point",
+      "criteria": [
+        "LDA FIRST copies the contents of mailbox FIRST",
+        "into the accumulator, replacing its previous value",
+        "STA FIRST copies the accumulator value",
+        "into mailbox FIRST without changing the accumulator",
+        "ADD FIRST adds the value stored in FIRST to the accumulator's current value",
+        "and stores the sum in the accumulator"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-097-YD-03",
+      "canonical_fingerprint": "fcd41ac7",
+      "framework": "point",
+      "criteria": [
+        "BRA is an unconditional branch",
+        "so it transfers control to END regardless of the accumulator value",
+        "The loop therefore exits immediately",
+        "before its output instruction is reached",
+        "Restore BRZ END to test whether the accumulator is zero",
+        "allowing nonzero counts to continue through the output and decrement steps"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-099-YD-01",
+      "canonical_fingerprint": "215a545b",
+      "framework": "point",
+      "criteria": [
+        "RISC commonly uses simple, regularly encoded instructions",
+        "and a load/store architecture",
+        "CISC commonly provides more complex instructions",
+        "with potentially variable lengths and operations combining several tasks"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-099-YD-03",
+      "canonical_fingerprint": "fe4a168e",
+      "framework": "point",
+      "criteria": [
+        "Both RISC and CISC processors can employ pipelining",
+        "because pipelining is a microarchitectural implementation technique",
+        "A RISC program may require several simpler instructions",
+        "to perform a task available as one more complex CISC instruction",
+        "Actual performance depends on the processor implementation",
+        "the compiler and the workload, not solely on instruction-set classification"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-100-YD-01",
+      "canonical_fingerprint": "d42c6853",
+      "framework": "point",
+      "criteria": [
+        "A GPU contains many processing lanes",
+        "allowing a large number of similar operations to be performed concurrently",
+        "Applying the same filter to separate pixels can often be decomposed into independent tasks",
+        "so different processing lanes can work on different pixels",
+        "This makes effective use of parallel execution",
+        "increasing the throughput of completed pixel operations"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-100-YD-02",
+      "canonical_fingerprint": "5368c93e",
+      "framework": "point",
+      "criteria": [
+        "Machine learning can require operations on large matrices or tensors",
+        "such as multiplying weight matrices by input values",
+        "which a GPU can perform across many elements in parallel",
+        "Scientific modelling may involve calculating many independent cases or grid cells",
+        "where the same numerical operation is repeated over large datasets",
+        "allowing GPU processing lanes to execute several calculations concurrently"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-100-YD-03",
+      "canonical_fingerprint": "b54cbb00",
+      "framework": "point",
+      "criteria": [
+        "For only twelve sequential operations, a CPU is likely to be preferable",
+        "because transferring work to the GPU and organising parallel execution may cost more than the work itself",
+        "A million independent matrix operations can be distributed across many GPU processing lanes",
+        "potentially delivering much higher throughput",
+        "Irregular branches or dependencies can reduce GPU parallel efficiency",
+        "and data-transfer or memory-bandwidth limits may constrain the overall speedup"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-101-YD-02",
+      "canonical_fingerprint": "631b04fa",
+      "framework": "point",
+      "criteria": [
+        "Independent frames or tiles can be assigned to separate processor cores",
+        "so several parts of the rendering task are processed at once",
+        "This can increase total rendering throughput",
+        "reducing completion time compared with one core",
+        "However, serial dependencies restrict how much of the job can run concurrently",
+        "so adding cores does not guarantee proportional speedup",
+        "Cores may compete for shared memory bandwidth",
+        "and coordinating threads introduces processing overhead"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-102-YD-01",
+      "canonical_fingerprint": "f5955c6e",
+      "framework": "point",
+      "criteria": [
+        "RISC and CISC classify instruction-set characteristics",
+        "such as instruction complexity and encoding",
+        "Multicore describes the number of processing cores in a processor",
+        "allowing work to be executed concurrently",
+        "A processor using a RISC instruction set can contain multiple cores",
+        "as can a processor implementing a CISC instruction set"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-102-YD-02",
+      "canonical_fingerprint": "8c4277ca",
+      "framework": "point",
+      "criteria": [
+        "For a battery-powered sensor I would choose a low-power embedded CPU",
+        "capable of performing its modest control tasks",
+        "while limiting energy consumption to extend battery life",
+        "For large-scale parallel graphics processing I would choose a GPU",
+        "because many similar pixel or vertex operations can be distributed",
+        "across its numerous parallel processing lanes"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-102-YD-03",
+      "canonical_fingerprint": "e5da0811",
+      "framework": "point",
+      "criteria": [
+        "Interactive office applications generally need responsive CPU execution",
+        "rather than a large increase in graphics-processing throughput",
+        "A GPU can accelerate supported video effects and rendering operations",
+        "by processing many similar operations concurrently",
+        "However, a suitable GPU costs money and consumes power",
+        "and the editing software must support its acceleration features",
+        "I would prioritise suitable CPU performance for general office machines",
+        "and invest in GPUs for workstations with demonstrated parallel video workloads"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-103-YD-01",
+      "canonical_fingerprint": "2cefeb72",
+      "framework": "point",
+      "criteria": [
+        "A temperature sensor measures the room's temperature",
+        "providing an input value to the controller",
+        "The processor compares the reading with the required threshold",
+        "and determines whether heating or cooling is needed",
+        "An actuator such as a controlled relay switches the heater or fan",
+        "changing the room temperature in response to the decision"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-103-YD-02",
+      "canonical_fingerprint": "31bea31e",
+      "framework": "point",
+      "criteria": [
+        "Barcode labels are inexpensive",
+        "but the reader generally needs optical line of sight",
+        "so library books may need to be positioned for individual scanning",
+        "RFID tags can be detected without direct optical line of sight",
+        "potentially allowing several tagged books to be read together",
+        "although tags and readers cost more and radio interference may affect detection"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-104-YD-01",
+      "canonical_fingerprint": "b698cdaa",
+      "framework": "point",
+      "criteria": [
+        "An HDD uses magnetic storage",
+        "representing data through magnetic patterns on rotating platters",
+        "A DVD uses optical storage",
+        "with a laser detecting differences in the disc's optical properties",
+        "A USB SSD uses flash memory",
+        "storing data electronically in non-volatile memory cells"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-104-YD-03",
+      "canonical_fingerprint": "152ccf1c",
+      "framework": "point",
+      "criteria": [
+        "For the 100 offline revision packs, removable flash storage is a possible choice",
+        "as pupils could access files without an internet connection",
+        "Optical discs could provide an alternative low-cost distribution medium",
+        "if pupils have compatible optical drives",
+        "For a multi-terabyte editable video archive, high-capacity HDD storage may provide better cost per gigabyte",
+        "while SSDs can improve access speed for actively edited material",
+        "Keep independent backups to protect against loss",
+        "and check that the selected interfaces and formats are compatible with the school's equipment"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
     }
   ],
   "policies": {
@@ -3962,6 +4884,374 @@
     {
       "lesson_path": "/lessons/h446/lesson-156/",
       "question_id": "H446-156-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-072/",
+      "question_id": "H446-072-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-073/",
+      "question_id": "H446-073-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-074/",
+      "question_id": "H446-074-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-074/",
+      "question_id": "H446-074-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-075/",
+      "question_id": "H446-075-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-076/",
+      "question_id": "H446-076-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-076/",
+      "question_id": "H446-076-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-077/",
+      "question_id": "H446-077-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-079/",
+      "question_id": "H446-079-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-080/",
+      "question_id": "H446-080-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-081/",
+      "question_id": "H446-081-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-082/",
+      "question_id": "H446-082-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-083/",
+      "question_id": "H446-083-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-084/",
+      "question_id": "H446-084-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-085/",
+      "question_id": "H446-085-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-085/",
+      "question_id": "H446-085-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-085/",
+      "question_id": "H446-085-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-086/",
+      "question_id": "H446-086-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-087/",
+      "question_id": "H446-087-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-089/",
+      "question_id": "H446-089-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-089/",
+      "question_id": "H446-089-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-089/",
+      "question_id": "H446-089-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-090/",
+      "question_id": "H446-090-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-090/",
+      "question_id": "H446-090-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-092/",
+      "question_id": "H446-092-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-093/",
+      "question_id": "H446-093-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-093/",
+      "question_id": "H446-093-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-093/",
+      "question_id": "H446-093-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-094/",
+      "question_id": "H446-094-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-094/",
+      "question_id": "H446-094-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-095/",
+      "question_id": "H446-095-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-096/",
+      "question_id": "H446-096-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-097/",
+      "question_id": "H446-097-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-099/",
+      "question_id": "H446-099-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-099/",
+      "question_id": "H446-099-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-100/",
+      "question_id": "H446-100-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-100/",
+      "question_id": "H446-100-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-100/",
+      "question_id": "H446-100-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-101/",
+      "question_id": "H446-101-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-102/",
+      "question_id": "H446-102-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-102/",
+      "question_id": "H446-102-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-102/",
+      "question_id": "H446-102-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-103/",
+      "question_id": "H446-103-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-103/",
+      "question_id": "H446-103-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-104/",
+      "question_id": "H446-104-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-104/",
+      "question_id": "H446-104-YD-03",
       "source": "original_lesson",
       "question_index": 2,
       "expected_question_count": 3,
