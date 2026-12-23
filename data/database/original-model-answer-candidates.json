@@ -16930,6 +16930,564 @@
           ]
         ]
       }
+    },
+    {
+      "record_id": "H446-039-YD-02",
+      "lesson_id": "039",
+      "source_prompt": "CORE · QUESTION 2 OF 4 · 3 MARKS Two parking meters have separate balances. Meter a = new Meter(); Meter b = new Meter(); a.Credit = 5; b.Credit = 8; a.Add(2); Console.WriteLine(a.Credit); Console.WriteLine(b.Credit); class Meter { public int Credit; public void Add(int n) { Credit += n; } } State both printed values and explain the result. [3]",
+      "source_question": "CORE · QUESTION 2 OF 4 · 3 MARKS Two parking meters have separate balances. Meter a = new Meter(); Meter b = new Meter(); a.Credit = 5; b.Credit = 8; a.Add(2); Console.WriteLine(a.Credit); Console.WriteLine(b.Credit); class Meter { public int Credit; public void Add(int n) { Credit += n; } } State both printed values and explain the result. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS 7 8 First output is 7. [1] Second output is 8. [1] Add changes only the receiving meter a. [1]",
+      "source_question_code": [
+        "Meter a = new Meter();\nMeter b = new Meter();\na.Credit = 5;\nb.Credit = 8;\na.Add(2);\nConsole.WriteLine(a.Credit);\nConsole.WriteLine(b.Credit);\nclass Meter {\n    public int Credit;\n    public void Add(int n) { Credit += n; }\n}"
+      ],
+      "source_answer_code": [
+        "7\n8"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-039-YD-02",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 2 OF 4 · 3 MARKS Two parking meters have separate balances. Meter a = new Meter(); Meter b = new Meter(); a.Credit = 5; b.Credit = 8; a.Add(2); Console.WriteLine(a.Credit); Console.WriteLine(b.Credit); class Meter { public int Credit; public void Add(int n) { Credit += n; } } State both printed values and explain the result. [3]",
+        "model_student_answer": "7\n8\nAdd changes only the receiving meter a.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS 7 8 First output is 7. [1] Second output is 8. [1] Add changes only the receiving meter a. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 2,
+        "fingerprint": "e7a93ee1",
+        "groups": [
+          [
+            "First output is 7.",
+            "7",
+            "7",
+            0
+          ],
+          [
+            "Second output is 8.",
+            "8",
+            "8",
+            0
+          ],
+          [
+            "Add changes only the receiving meter a.",
+            "Add changes only the receiving meter a.",
+            "Add changes only the receiving meter a.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-039-YD-03",
+      "lesson_id": "039",
+      "source_prompt": "CORE · QUESTION 3 OF 4 · 3 MARKS A water tank has a Volume attribute. class Tank { public int Volume; } Write a public method Fill(int amount) that increases Volume by amount. State Volume after adding 5 to 12. [3]",
+      "source_question": "CORE · QUESTION 3 OF 4 · 3 MARKS A water tank has a Volume attribute. class Tank { public int Volume; } Write a public method Fill(int amount) that increases Volume by amount. State Volume after adding 5 to 12. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS public void Fill(int amount) { Volume += amount; } Valid public void method with int amount parameter. [1] Adds amount to existing Volume. [1] Result: 17. [1]",
+      "source_question_code": [
+        "class Tank { public int Volume; }"
+      ],
+      "source_answer_code": [
+        "public void Fill(int amount) {\n    Volume += amount;\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-039-YD-03",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 3 OF 4 · 3 MARKS A water tank has a Volume attribute. class Tank { public int Volume; } Write a public method Fill(int amount) that increases Volume by amount. State Volume after adding 5 to 12. [3]",
+        "model_student_answer": "public void Fill(int amount) {\n    Volume += amount;\n}\nResult: 17.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS public void Fill(int amount) { Volume += amount; } Valid public void method with int amount parameter. [1] Adds amount to existing Volume. [1] Result: 17. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 3,
+        "fingerprint": "7e69ec68",
+        "groups": [
+          [
+            "Valid public void method with int amount parameter.",
+            "public void Fill(int amount)",
+            "public void Fill(int amount)",
+            0
+          ],
+          [
+            "Adds amount to existing Volume.",
+            "Volume += amount;",
+            "Volume += amount;",
+            0
+          ],
+          [
+            "Result: 17.",
+            "Result: 17.",
+            "Result: 17.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-039-YD-04",
+      "lesson_id": "039",
+      "source_prompt": "CHALLENGE · QUESTION 4 OF 4 · 4 MARKS Two robot objects each have Energy and a supplied Hit(Robot other) method that reduces the other robot's Energy. A round must start only if both have positive Energy; a defeated robot cannot hit back. while (a.Energy > 0 || b.Energy > 0) { a.Hit(b); b.Hit(a); } Explain two errors and correct the loop. [4]",
+      "source_question": "CHALLENGE · QUESTION 4 OF 4 · 4 MARKS Two robot objects each have Energy and a supplied Hit(Robot other) method that reduces the other robot's Energy. A round must start only if both have positive Energy; a defeated robot cannot hit back. while (a.Energy > 0 || b.Energy > 0) { a.Hit(b); b.Hit(a); } Explain two errors and correct the loop. [4]",
+      "source_rule": "WORKED ANSWER · 4 MARKS while (a.Energy > 0 && b.Energy > 0) { a.Hit(b); if (b.Energy > 0) b.Hit(a); } OR allows another round when only one robot remains active. [1] b may hit back after being defeated. [1] Use && to require both to be active. [1] Check b.Energy > 0 before its counterattack. [1]",
+      "source_question_code": [
+        "while (a.Energy > 0 || b.Energy > 0) {\n    a.Hit(b);\n    b.Hit(a);\n}"
+      ],
+      "source_answer_code": [
+        "while (a.Energy > 0 && b.Energy > 0) {\n    a.Hit(b);\n    if (b.Energy > 0) b.Hit(a);\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-039-YD-04",
+        "marks": "4",
+        "rhs_question_text": "CHALLENGE · QUESTION 4 OF 4 · 4 MARKS Two robot objects each have Energy and a supplied Hit(Robot other) method that reduces the other robot's Energy. A round must start only if both have positive Energy; a defeated robot cannot hit back. while (a.Energy > 0 || b.Energy > 0) { a.Hit(b); b.Hit(a); } Explain two errors and correct the loop. [4]",
+        "model_student_answer": "while (a.Energy > 0 && b.Energy > 0) {\n    a.Hit(b);\n    if (b.Energy > 0) b.Hit(a);\n}\nOR allows another round when only one robot remains active.\nb may hit back after being defeated.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 4 MARKS while (a.Energy > 0 && b.Energy > 0) { a.Hit(b); if (b.Energy > 0) b.Hit(a); } OR allows another round when only one robot remains active. [1] b may hit back after being defeated. [1] Use && to require both to be active. [1] Check b.Energy > 0 before its counterattack. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 4,
+        "fingerprint": "343c0f09",
+        "groups": [
+          [
+            "OR allows another round when only one robot remains active.",
+            "OR allows another round when only one robot remains active.",
+            "OR allows another round when only one robot remains active.",
+            0
+          ],
+          [
+            "b may hit back after being defeated.",
+            "b may hit back after being defeated.",
+            "b may hit back after being defeated.",
+            0
+          ],
+          [
+            "Use && to require both to be active.",
+            "a.Energy > 0 && b.Energy > 0",
+            "a.Energy > 0 && b.Energy > 0",
+            0
+          ],
+          [
+            "Check b.Energy > 0 before its counterattack.",
+            "if (b.Energy > 0) b.Hit(a);",
+            "if (b.Energy > 0) b.Hit(a);",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-040-YD-02",
+      "lesson_id": "040",
+      "source_prompt": "CORE · QUESTION 2 OF 4 · 3 MARKS Two bookings are created. Booking a = new Booking(\"A12\"); Booking b = new Booking(\"B07\"); Console.WriteLine(a.Code); Console.WriteLine(b.Code); class Booking { public string Code; public Booking(string code) { Code = code; } } State both output lines and explain how the values are assigned. [3]",
+      "source_question": "CORE · QUESTION 2 OF 4 · 3 MARKS Two bookings are created. Booking a = new Booking(\"A12\"); Booking b = new Booking(\"B07\"); Console.WriteLine(a.Code); Console.WriteLine(b.Code); class Booking { public string Code; public Booking(string code) { Code = code; } } State both output lines and explain how the values are assigned. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS A12 B07 First output A12. [1] Second output B07. [1] Each constructor call assigns its argument to that object's Code. [1]",
+      "source_question_code": [
+        "Booking a = new Booking(\"A12\");\nBooking b = new Booking(\"B07\");\nConsole.WriteLine(a.Code);\nConsole.WriteLine(b.Code);\nclass Booking {\n    public string Code;\n    public Booking(string code) { Code = code; }\n}"
+      ],
+      "source_answer_code": [
+        "A12\nB07"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-040-YD-02",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 2 OF 4 · 3 MARKS Two bookings are created. Booking a = new Booking(\"A12\"); Booking b = new Booking(\"B07\"); Console.WriteLine(a.Code); Console.WriteLine(b.Code); class Booking { public string Code; public Booking(string code) { Code = code; } } State both output lines and explain how the values are assigned. [3]",
+        "model_student_answer": "A12\nB07\nEach constructor call assigns its argument to that object's Code.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS A12 B07 First output A12. [1] Second output B07. [1] Each constructor call assigns its argument to that object's Code. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 2,
+        "fingerprint": "3554241a",
+        "groups": [
+          [
+            "First output A12.",
+            "A12",
+            "A12",
+            0
+          ],
+          [
+            "Second output B07.",
+            "B07",
+            "B07",
+            0
+          ],
+          [
+            "Each constructor call assigns its argument to that object's Code.",
+            "Each constructor call assigns its argument to that object's Code.",
+            "Each constructor call assigns its argument to that object's Code.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-040-YD-03",
+      "lesson_id": "040",
+      "source_prompt": "CORE · QUESTION 3 OF 4 · 3 MARKS A temperature sensor must receive its starting temperature when created. class Temperature { public int Celsius; } Write a public Temperature constructor that accepts int start and initialises Celsius. [3]",
+      "source_question": "CORE · QUESTION 3 OF 4 · 3 MARKS A temperature sensor must receive its starting temperature when created. class Temperature { public int Celsius; } Write a public Temperature constructor that accepts int start and initialises Celsius. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS public Temperature(int start) { Celsius = start; } Valid public constructor with matching class name and no return type. [1] Accepts int start. [1] Assigns Celsius = start. [1]",
+      "source_question_code": [
+        "class Temperature {\n    public int Celsius;\n}"
+      ],
+      "source_answer_code": [
+        "public Temperature(int start) {\n    Celsius = start;\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-040-YD-03",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 3 OF 4 · 3 MARKS A temperature sensor must receive its starting temperature when created. class Temperature { public int Celsius; } Write a public Temperature constructor that accepts int start and initialises Celsius. [3]",
+        "model_student_answer": "public Temperature(int start) {\n    Celsius = start;\n}",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS public Temperature(int start) { Celsius = start; } Valid public constructor with matching class name and no return type. [1] Accepts int start. [1] Assigns Celsius = start. [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "02743370",
+        "groups": [
+          [
+            "Valid public constructor with matching class name and no return type.",
+            "public Temperature",
+            "public Temperature",
+            0
+          ],
+          [
+            "Accepts int start.",
+            "int start",
+            "int start",
+            0
+          ],
+          [
+            "Assigns Celsius = start.",
+            "Celsius = start;",
+            "Celsius = start;",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-040-YD-04",
+      "lesson_id": "040",
+      "source_prompt": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The intended constructor below fails. class Book { public string Title; public Library(string title) { Title = title; } } Explain why and correct its signature. [2]",
+      "source_question": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The intended constructor below fails. class Book { public string Title; public Library(string title) { Title = title; } } Explain why and correct its signature. [2]",
+      "source_rule": "WORKED ANSWER · 2 MARKS public Book(string title) The constructor name must match its class; Library does not match Book. [1] Correct signature: public Book(string title), with no return type. [1]",
+      "source_question_code": [
+        "class Book {\n    public string Title;\n    public Library(string title) {\n        Title = title;\n    }\n}"
+      ],
+      "source_answer_code": [
+        "public Book(string title)"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-040-YD-04",
+        "marks": "2",
+        "rhs_question_text": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The intended constructor below fails. class Book { public string Title; public Library(string title) { Title = title; } } Explain why and correct its signature. [2]",
+        "model_student_answer": "public Book(string title)\nThe constructor name must match its class; Library does not match Book.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 2 MARKS public Book(string title) The constructor name must match its class; Library does not match Book. [1] Correct signature: public Book(string title), with no return type. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 1,
+        "fingerprint": "b1feb6ad",
+        "groups": [
+          [
+            "The constructor name must match its class; Library does not match Book.",
+            "The constructor name must match its class; Library does not match Book.",
+            "The constructor name must match its class; Library does not match Book.",
+            0
+          ],
+          [
+            "Correct signature: public Book(string title), with no return type.",
+            "public Book(string title)",
+            "public Book(string title)",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-041-YD-03",
+      "lesson_id": "041",
+      "source_prompt": "CORE · QUESTION 3 OF 4 · 3 MARKS A score must only increase by positive values. class Scoreboard { private int score; // Add public void Add(int n). } Complete the Add method. [3]",
+      "source_question": "CORE · QUESTION 3 OF 4 · 3 MARKS A score must only increase by positive values. class Scoreboard { private int score; // Add public void Add(int n). } Complete the Add method. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS public void Add(int n) { if (n > 0) score += n; } Correct public void Add(int n) declaration. [1] Checks n > 0. [1] Adds n to score only if valid. [1]",
+      "source_question_code": [
+        "class Scoreboard {\n    private int score;\n    // Add public void Add(int n).\n}"
+      ],
+      "source_answer_code": [
+        "public void Add(int n) {\n    if (n > 0) score += n;\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-041-YD-03",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 3 OF 4 · 3 MARKS A score must only increase by positive values. class Scoreboard { private int score; // Add public void Add(int n). } Complete the Add method. [3]",
+        "model_student_answer": "public void Add(int n) {\n    if (n > 0) score += n;\n}",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS public void Add(int n) { if (n > 0) score += n; } Correct public void Add(int n) declaration. [1] Checks n > 0. [1] Adds n to score only if valid. [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "8bedaecb",
+        "groups": [
+          [
+            "Correct public void Add(int n) declaration.",
+            "public void Add(int n)",
+            "public void Add(int n)",
+            0
+          ],
+          [
+            "Checks n > 0.",
+            "n > 0",
+            "n > 0",
+            0
+          ],
+          [
+            "Adds n to score only if valid.",
+            "score += n;",
+            "score += n;",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-042-YD-03",
+      "lesson_id": "042",
+      "source_prompt": "CORE · QUESTION 3 OF 4 · 3 MARKS A school stores people. class Person { public string Name = \"\"; } Write Teacher inheriting Person, with a public void Teach() method that prints Teaching. [3]",
+      "source_question": "CORE · QUESTION 3 OF 4 · 3 MARKS A school stores people. class Person { public string Name = \"\"; } Write Teacher inheriting Person, with a public void Teach() method that prints Teaching. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS class Teacher : Person { public void Teach() { Console.WriteLine(\"Teaching\"); } } Correct class Teacher : Person. [1] Correct public void Teach() declaration. [1] Prints Teaching inside Teach. [1]",
+      "source_question_code": [
+        "class Person {\n    public string Name = \"\";\n}"
+      ],
+      "source_answer_code": [
+        "class Teacher : Person {\n    public void Teach() {\n        Console.WriteLine(\"Teaching\");\n    }\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-042-YD-03",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 3 OF 4 · 3 MARKS A school stores people. class Person { public string Name = \"\"; } Write Teacher inheriting Person, with a public void Teach() method that prints Teaching. [3]",
+        "model_student_answer": "class Teacher : Person {\n    public void Teach() {\n        Console.WriteLine(\"Teaching\");\n    }\n}",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS class Teacher : Person { public void Teach() { Console.WriteLine(\"Teaching\"); } } Correct class Teacher : Person. [1] Correct public void Teach() declaration. [1] Prints Teaching inside Teach. [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "00afbdb3",
+        "groups": [
+          [
+            "Correct class Teacher : Person.",
+            "class Teacher : Person",
+            "class Teacher : Person",
+            0
+          ],
+          [
+            "Correct public void Teach() declaration.",
+            "public void Teach()",
+            "public void Teach()",
+            0
+          ],
+          [
+            "Prints Teaching inside Teach.",
+            "Console.WriteLine(\"Teaching\");",
+            "Console.WriteLine(\"Teaching\");",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-043-YD-03",
+      "lesson_id": "043",
+      "source_prompt": "CORE · QUESTION 3 OF 4 · 3 MARKS A report class supports a virtual Title method. class Report { public virtual string Title() { return \"Report\"; } } Write a SalesReport derived class overriding Title to return Sales. [3]",
+      "source_question": "CORE · QUESTION 3 OF 4 · 3 MARKS A report class supports a virtual Title method. class Report { public virtual string Title() { return \"Report\"; } } Write a SalesReport derived class overriding Title to return Sales. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS class SalesReport : Report { public override string Title() { return \"Sales\"; } } Correct class SalesReport : Report. [1] Correct public override string Title() signature. [1] Returns Sales. [1]",
+      "source_question_code": [
+        "class Report {\n    public virtual string Title() { return \"Report\"; }\n}"
+      ],
+      "source_answer_code": [
+        "class SalesReport : Report {\n    public override string Title() {\n        return \"Sales\";\n    }\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-043-YD-03",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 3 OF 4 · 3 MARKS A report class supports a virtual Title method. class Report { public virtual string Title() { return \"Report\"; } } Write a SalesReport derived class overriding Title to return Sales. [3]",
+        "model_student_answer": "class SalesReport : Report {\n    public override string Title() {\n        return \"Sales\";\n    }\n}",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS class SalesReport : Report { public override string Title() { return \"Sales\"; } } Correct class SalesReport : Report. [1] Correct public override string Title() signature. [1] Returns Sales. [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "5b016c0e",
+        "groups": [
+          [
+            "Correct class SalesReport : Report.",
+            "class SalesReport : Report",
+            "class SalesReport : Report",
+            0
+          ],
+          [
+            "Correct public override string Title() signature.",
+            "public override string Title()",
+            "public override string Title()",
+            0
+          ],
+          [
+            "Returns Sales.",
+            "return \"Sales\";",
+            "return \"Sales\";",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-043-YD-04",
+      "lesson_id": "043",
+      "source_prompt": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The following derived class fails to compile. class Alert { public string Text() { return \"Base\"; } } class EmailAlert : Alert { public override string Text() { return \"Email\"; } } Explain the error and correct the base method declaration. [2]",
+      "source_question": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The following derived class fails to compile. class Alert { public string Text() { return \"Base\"; } } class EmailAlert : Alert { public override string Text() { return \"Email\"; } } Explain the error and correct the base method declaration. [2]",
+      "source_rule": "WORKED ANSWER · 2 MARKS public virtual string Text() { return \"Base\"; } The base Text method is not virtual, so the override is invalid. [1] Declare the base method public virtual string Text(). [1]",
+      "source_question_code": [
+        "class Alert {\n    public string Text() { return \"Base\"; }\n}\nclass EmailAlert : Alert {\n    public override string Text() { return \"Email\"; }\n}"
+      ],
+      "source_answer_code": [
+        "public virtual string Text() { return \"Base\"; }"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-043-YD-04",
+        "marks": "2",
+        "rhs_question_text": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The following derived class fails to compile. class Alert { public string Text() { return \"Base\"; } } class EmailAlert : Alert { public override string Text() { return \"Email\"; } } Explain the error and correct the base method declaration. [2]",
+        "model_student_answer": "public virtual string Text() { return \"Base\"; }\nThe base Text method is not virtual, so the override is invalid.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 2 MARKS public virtual string Text() { return \"Base\"; } The base Text method is not virtual, so the override is invalid. [1] Declare the base method public virtual string Text(). [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 1,
+        "fingerprint": "4ec71b70",
+        "groups": [
+          [
+            "The base Text method is not virtual, so the override is invalid.",
+            "The base Text method is not virtual, so the override is invalid.",
+            "The base Text method is not virtual, so the override is invalid.",
+            0
+          ],
+          [
+            "Declare the base method public virtual string Text().",
+            "public virtual string Text()",
+            "public virtual string Text()",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-044-YD-02",
+      "lesson_id": "044",
+      "source_prompt": "CORE · QUESTION 2 OF 4 · 4 MARKS A seat bank must reject non-positive requests or requests above remaining seats. class SeatBank { private int remaining = 20; // Write public bool Reserve(int requested). } Complete Reserve; return false if rejected and true after reducing remaining seats. [4]",
+      "source_question": "CORE · QUESTION 2 OF 4 · 4 MARKS A seat bank must reject non-positive requests or requests above remaining seats. class SeatBank { private int remaining = 20; // Write public bool Reserve(int requested). } Complete Reserve; return false if rejected and true after reducing remaining seats. [4]",
+      "source_rule": "WORKED ANSWER · 4 MARKS public bool Reserve(int requested) { if (requested <= 0 || requested > remaining) return false; remaining -= requested; return true; } Correct public bool Reserve(int requested) declaration. [1] Rejects requested <= 0 or requested > remaining with false. [1] Subtracts requested from remaining when valid. [1] Returns true after a successful reservation. [1]",
+      "source_question_code": [
+        "class SeatBank {\n    private int remaining = 20;\n    // Write public bool Reserve(int requested).\n}"
+      ],
+      "source_answer_code": [
+        "public bool Reserve(int requested) {\n    if (requested <= 0 || requested > remaining)\n        return false;\n    remaining -= requested;\n    return true;\n}"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-044-YD-02",
+        "marks": "4",
+        "rhs_question_text": "CORE · QUESTION 2 OF 4 · 4 MARKS A seat bank must reject non-positive requests or requests above remaining seats. class SeatBank { private int remaining = 20; // Write public bool Reserve(int requested). } Complete Reserve; return false if rejected and true after reducing remaining seats. [4]",
+        "model_student_answer": "public bool Reserve(int requested) {\n    if (requested <= 0 || requested > remaining)\n        return false;\n    remaining -= requested;\n    return true;\n}",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 4 MARKS public bool Reserve(int requested) { if (requested <= 0 || requested > remaining) return false; remaining -= requested; return true; } Correct public bool Reserve(int requested) declaration. [1] Rejects requested <= 0 or requested > remaining with false. [1] Subtracts requested from remaining when valid. [1] Returns true after a successful reservation. [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "7d0e3e53",
+        "groups": [
+          [
+            "Correct public bool Reserve(int requested) declaration.",
+            "public bool Reserve(int requested)",
+            "public bool Reserve(int requested)",
+            0
+          ],
+          [
+            "Rejects requested <= 0 or requested > remaining with false.",
+            "if (requested <= 0 || requested > remaining)\n        return false;",
+            "if (requested <= 0 || requested > remaining)",
+            0
+          ],
+          [
+            "Subtracts requested from remaining when valid.",
+            "remaining -= requested;",
+            "remaining -= requested;",
+            0
+          ],
+          [
+            "Returns true after a successful reservation.",
+            "return true;",
+            "return true;",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-051-YD-02",
+      "lesson_id": "051",
+      "source_prompt": "CORE · QUESTION 2 OF 4 · 1 MARKS A C# list holds integers. var l = new LinkedList<int>(); l.AddLast(2); l.AddLast(4); Write the line that inserts 3 between the existing nodes. [1]",
+      "source_question": "CORE · QUESTION 2 OF 4 · 1 MARKS A C# list holds integers. var l = new LinkedList<int>(); l.AddLast(2); l.AddLast(4); Write the line that inserts 3 between the existing nodes. [1]",
+      "source_rule": "WORKED ANSWER · 1 MARKS l.AddAfter(l.First!, 3); l.AddAfter(l.First!, 3); (or equivalent). [1]",
+      "source_question_code": [
+        "var l = new LinkedList<int>();\nl.AddLast(2);\nl.AddLast(4);"
+      ],
+      "source_answer_code": [
+        "l.AddAfter(l.First!, 3);"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per explicit original local [1] marking criterion.",
+      "record": {
+        "rhs_question_id": "H446-051-YD-02",
+        "marks": "1",
+        "rhs_question_text": "CORE · QUESTION 2 OF 4 · 1 MARKS A C# list holds integers. var l = new LinkedList<int>(); l.AddLast(2); l.AddLast(4); Write the line that inserts 3 between the existing nodes. [1]",
+        "model_student_answer": "l.AddAfter(l.First!, 3);",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 1 MARKS l.AddAfter(l.First!, 3); l.AddAfter(l.First!, 3); (or equivalent). [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "d8822ec1",
+        "groups": [
+          [
+            "l.AddAfter(l.First!, 3); (or equivalent).",
+            "l.AddAfter(l.First!, 3);",
+            "l.AddAfter(l.First!, 3);",
+            0
+          ]
+        ]
+      }
     }
   ]
 }
