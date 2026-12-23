@@ -728,6 +728,14 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "ADD",
+          "OUT"
+        ],
+        "concept": "The accumulator holds the current calculation. A memory operand refers to stored data, not the literal address number."
       }
     },
     {
@@ -842,6 +850,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "STA",
+          "ADD",
+          "OUT"
+        ],
+        "concept": "The accumulator can hold only one value at a time. Use memory when a value must survive another input."
       }
     },
     {
@@ -944,6 +961,15 @@
           }
         ],
         "totalMarks": 3
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "STA",
+          "LDA",
+          "SUB"
+        ],
+        "concept": "Subtraction is order-sensitive. Distinguish the current accumulator value from values retained in memory."
       }
     },
     {
@@ -1067,6 +1093,14 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "STA",
+          "OUT"
+        ],
+        "concept": "Distinguish the value in a mailbox from the current accumulator contents. Tracing each instruction helps identify which value is displayed."
       }
     },
     {
@@ -1160,6 +1194,14 @@
           }
         ],
         "totalMarks": 2
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "ADD",
+          "OUT"
+        ],
+        "concept": "Arithmetic instructions operate on the accumulator and a memory operand. They do not automatically change the operand's mailbox."
       }
     },
     {
@@ -1282,6 +1324,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "STA",
+          "LDA",
+          "OUT"
+        ],
+        "concept": "The order of instructions matters. Keep a separate record of memory contents and the accumulator."
       }
     },
     {
@@ -1405,6 +1456,14 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "ADD",
+          "OUT"
+        ],
+        "concept": "A running calculation can use a stored intermediate result. Track changes to the accumulator separately from memory."
       }
     },
     {
@@ -1507,6 +1566,14 @@
           }
         ],
         "totalMarks": 3
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "OUT"
+        ],
+        "concept": "Loading a value and changing the contents of a mailbox are different operations. A data declaration is not executed as an instruction."
       }
     },
     {
@@ -1596,6 +1663,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "LDA",
+          "OUT",
+          "HLT"
+        ],
+        "concept": "A conditional branch can select between different paths. A path must terminate without executing unintended instructions."
       }
     },
     {
@@ -1685,6 +1761,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "SUB",
+          "BRZ",
+          "BRP",
+          "LDA"
+        ],
+        "concept": "A subtraction gives a comparison result. Consider negative, zero and positive values when interpreting a branch condition."
       }
     },
     {
@@ -1777,6 +1862,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "SUB",
+          "BRP"
+        ],
+        "concept": "Comparisons use the accumulator. Memory can retain the original values while the accumulator is used for other calculations."
       }
     },
     {
@@ -1869,6 +1963,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "SUB",
+          "BRZ",
+          "LDA"
+        ],
+        "concept": "Equality is a comparison case. A conditional branch chooses a path according to the current accumulator state."
       }
     },
     {
@@ -1961,6 +2064,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "SUB",
+          "BRP"
+        ],
+        "concept": "The order of operands affects the sign of a subtraction. Original data and a calculated result are distinct."
       }
     },
     {
@@ -2050,6 +2162,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "SUB",
+          "BRP"
+        ],
+        "concept": "A comparison can change the accumulator while memory retains a value. Branches may lead to different calculations."
       }
     },
     {
@@ -2147,6 +2268,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "SUB",
+          "BRZ",
+          "BRP",
+          "LDA"
+        ],
+        "concept": "Threshold comparisons require attention to equality as well as values on either side of the boundary."
       }
     },
     {
@@ -2272,6 +2402,15 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "SUB",
+          "BRP"
+        ],
+        "concept": "Each comparison is a separate calculation. Follow the actual branch path rather than assuming every line executes."
       }
     },
     {
@@ -2367,6 +2506,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "SUB",
+          "OUT"
+        ],
+        "concept": "When a program displays several values, the sequence of output operations determines the order in which they appear."
       }
     },
     {
@@ -2459,6 +2607,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "SUB",
+          "BRP"
+        ],
+        "concept": "A comparison result describes a relationship between values; it is not necessarily the value a program should display."
       }
     },
     {
@@ -2576,6 +2733,14 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "SUB",
+          "LDA",
+          "OUT"
+        ],
+        "concept": "Conditional paths are evaluated in execution order. Track the accumulator value at each decision."
       }
     },
     {
@@ -2711,6 +2876,14 @@
           }
         ],
         "totalMarks": 6
+      },
+      "iDo": {
+        "commands": [
+          "SUB",
+          "LDA",
+          "OUT"
+        ],
+        "concept": "A threshold comparison may produce a negative, zero or positive result. Trace each possible case before judging the program."
       }
     },
     {
@@ -2829,6 +3002,15 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "LDA",
+          "SUB",
+          "STA",
+          "BRA"
+        ],
+        "concept": "A loop revisits instructions. Track the accumulator and memory on each pass, including the condition for leaving the loop."
       }
     },
     {
@@ -2946,6 +3128,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "STA",
+          "ADD",
+          "SUB"
+        ],
+        "concept": "A loop can maintain more than one changing value. Each memory variable has its own role."
       }
     },
     {
@@ -3068,6 +3259,15 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "ADD",
+          "STA",
+          "OUT"
+        ],
+        "concept": "A loop can process a stream of inputs. Trace which operations execute on the final pass."
       }
     },
     {
@@ -3177,6 +3377,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "LDA",
+          "STA",
+          "BRA"
+        ],
+        "concept": "An iteration can update a variable independently of the input value. Follow the branch condition and memory changes."
       }
     },
     {
@@ -3286,6 +3495,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "ADD",
+          "STA",
+          "BRA"
+        ],
+        "concept": "Separate the state of a loop from the calculation performed inside it. The accumulator can be reused for different operations."
       }
     },
     {
@@ -3414,6 +3632,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "LDA",
+          "ADD",
+          "SUB",
+          "STA"
+        ],
+        "concept": "A loop may repeat an arithmetic operation. Trace the number of passes and changes to stored values."
       }
     },
     {
@@ -3533,6 +3760,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "BRP",
+          "STA",
+          "BRA"
+        ],
+        "concept": "More than one branch may affect a loop. Trace the decisions in execution order and keep track of updated memory."
       }
     },
     {
@@ -3654,6 +3890,14 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "ADD",
+          "STA",
+          "BRA"
+        ],
+        "concept": "The accumulator and a stored running value can change during iteration. Follow the position of each instruction in the loop."
       }
     },
     {
@@ -3771,6 +4015,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "INP",
+          "LDA",
+          "STA",
+          "OUT"
+        ],
+        "concept": "A program can reuse a mailbox across different phases. Identify which values belong to each phase of execution."
       }
     },
     {
@@ -3894,6 +4147,14 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "LDA",
+          "SUB",
+          "BRA"
+        ],
+        "concept": "The accumulator and memory are separate parts of the machine state. Trace both across repeated loop iterations."
       }
     },
     {
@@ -3963,6 +4224,15 @@
           }
         ],
         "totalMarks": 4
+      },
+      "iDo": {
+        "commands": [
+          "LDA",
+          "SUB",
+          "STA",
+          "HLT"
+        ],
+        "concept": "Arithmetic changes the accumulator, whereas a write to memory changes stored data. Not every program needs input or output."
       }
     },
     {
@@ -4093,6 +4363,15 @@
           }
         ],
         "totalMarks": 5
+      },
+      "iDo": {
+        "commands": [
+          "STA",
+          "LDA",
+          "ADD",
+          "SUB"
+        ],
+        "concept": "Different execution paths can change a value before it contributes to an accumulator calculation. Trace the path actually taken."
       }
     },
     {
@@ -4231,6 +4510,15 @@
           }
         ],
         "totalMarks": 7
+      },
+      "iDo": {
+        "commands": [
+          "SUB",
+          "BRZ",
+          "BRP",
+          "LDA"
+        ],
+        "concept": "A comparison changes the accumulator; the original values may remain in memory. A branch changes which instruction executes next."
       }
     },
     {
@@ -4373,6 +4661,15 @@
           }
         ],
         "totalMarks": 7
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "LDA",
+          "ADD",
+          "SUB"
+        ],
+        "concept": "A sequence program can maintain a current value and a loop counter independently. Trace both variables."
       }
     },
     {
@@ -4537,6 +4834,15 @@
           }
         ],
         "totalMarks": 8
+      },
+      "iDo": {
+        "commands": [
+          "LDA",
+          "STA",
+          "ADD",
+          "OUT"
+        ],
+        "concept": "Changing a mailbox can destroy its previous value. Consider which original values are still needed for later calculations."
       }
     },
     {
@@ -4664,6 +4970,15 @@
           }
         ],
         "totalMarks": 9
+      },
+      "iDo": {
+        "commands": [
+          "LDA",
+          "STA",
+          "ADD",
+          "SUB"
+        ],
+        "concept": "Each instruction changes machine state in execution order. When several values are updated, track their old and new contents separately."
       }
     },
     {
@@ -4814,6 +5129,15 @@
           }
         ],
         "totalMarks": 7
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "BRP",
+          "LDA",
+          "OUT"
+        ],
+        "concept": "Follow branch conditions at each iteration. Keep a record of the value selected for display and the state of memory."
       }
     },
     {
@@ -4951,6 +5275,15 @@
           }
         ],
         "totalMarks": 6
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "STA",
+          "LDA",
+          "SUB"
+        ],
+        "concept": "An initial value affects later comparisons. Consider what happens when no valid data is processed."
       }
     },
     {
@@ -5105,6 +5438,15 @@
           }
         ],
         "totalMarks": 7
+      },
+      "iDo": {
+        "commands": [
+          "BRZ",
+          "BRP",
+          "ADD",
+          "OUT"
+        ],
+        "concept": "A program can maintain independent accumulators in memory. Follow which operations execute on each branch path."
       }
     },
     {
@@ -5263,6 +5605,15 @@
           }
         ],
         "totalMarks": 8
+      },
+      "iDo": {
+        "commands": [
+          "ADD",
+          "STA",
+          "LDA",
+          "SUB"
+        ],
+        "concept": "A program may keep several independent state variables. Track when each is updated and how execution eventually stops."
       }
     }
   ],
@@ -5280,6 +5631,20 @@
     "examMarks": 192,
     "objectiveParts": 38,
     "selfAssessmentParts": 32,
-    "workedExampleCount": 40
+    "workedExampleCount": 40,
+    "instructionReferenceCount": 40
+  },
+  "instructionReference": {
+    "INP": "Reads the next input into the accumulator (ACC), replacing its previous value.",
+    "OUT": "Displays the current accumulator value without changing it.",
+    "LDA": "Copies the contents of a specified mailbox into the accumulator.",
+    "STA": "Copies the accumulator value into a specified mailbox.",
+    "ADD": "Adds the contents of a specified mailbox to the accumulator.",
+    "SUB": "Subtracts the contents of a specified mailbox from the accumulator.",
+    "BRA": "Continues execution at a specified address or label unconditionally.",
+    "BRZ": "Continues at a specified address or label if the accumulator is zero.",
+    "BRP": "Continues at a specified address or label if the accumulator is zero or positive.",
+    "HLT": "Stops program execution.",
+    "DAT": "Declares a data mailbox, optionally with an initial value."
   }
 }

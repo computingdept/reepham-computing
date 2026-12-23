@@ -33,3 +33,7 @@ Replaced all 120 We Do prompts with challenge-specific guided questions, using a
 ## Context-specific I Do worked examples
 
 Replaced four level-wide examples with 40 technique-aligned examples, one per challenge. Each has a distinct scenario, standard LMC code, representative input/output and three numbered explanatory steps. All 40 outputs validated using the independent reference interpreter before commit. Original examination questions, assessed programs, marks, marking criteria, scaffolds and response definitions unchanged; only workedExampleId references changed on tasks. Existing I Do renderer preserves explanation line breaks. External simulator execution remains a separate live check.
+
+## Simplified I Do instruction teaching
+
+Following teacher feedback, I Do now displays only 3–4 relevant standard mnemonic definitions and a concise challenge-specific concept, using a database instructionReference and per-task iDo records. No executable worked example, actual operands, input/output answer or full solution is displayed. Directly assessed single mnemonics are omitted from their I Do command lists, and explanatory question concepts are kept general. The 40 previously validated programs remain stored for possible future teacher resources but are no longer rendered in I Do. Existing We Do, You Do, answers, marking, screenshot workflow, layout and other languages unchanged. Added bank and browser assertions for the replacement content.
