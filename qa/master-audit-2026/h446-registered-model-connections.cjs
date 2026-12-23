@@ -1,7 +1,7 @@
 const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");
 const data=JSON.parse(fs.readFileSync("data/database/assessment-response-variants.json","utf8"));
 const models=JSON.parse(fs.readFileSync("data/database/original-model-answer-candidates.json","utf8")).records;
-(async()=>{const browser=await chromium.launch({headless:true});let count=0;const failures=[];
+(async()=>{const {displayMarkScheme}=await import("../../assets/rhs-youdo/assessment-response-engine.mjs");const browser=await chromium.launch({headless:true});let count=0;const failures=[];
 try{for(const lesson of [...new Set(data.bindings.filter(b=>b.layout==="registered_prose").map(b=>b.lesson_path.split("-").at(-1).replace("/","")))])for(const [width,height] of [[1600,900]]){
  const bindings=data.bindings.filter(b=>b.lesson_path==="/lessons/h446/lesson-"+lesson+"/").sort((a,b)=>a.question_index-b.question_index);
  const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
@@ -29,7 +29,7 @@ try{for(const lesson of [...new Set(data.bindings.filter(b=>b.layout==="register
    assert.deepEqual(await prompt.boundingBox(),geometry);assert.equal(await prompt.textContent(),text);
    assert.equal(await step.locator(".assessment-annotation-label").count(),Number(m.record.marks));
    assert.equal(await step.locator(".assessment-variant-scheme").isVisible(),n===2);
-   if(n===2){const norm=s=>String(s).replace(/[\s;,.]/g,"");assert.equal(norm(await step.locator(".assessment-variant-scheme p").textContent()),norm(m.source_rule));}
+   if(n===2){const norm=s=>String(s).replace(/[\s;,.]/g,"");assert.equal(norm(await step.locator(".assessment-variant-scheme p").textContent()),norm(displayMarkScheme(m.record)));}
    count++;
   }
  }

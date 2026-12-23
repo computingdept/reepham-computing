@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {responseIndex,resolveResponse,buildResponseStages,variantMarkup,loadCanonicalResponse,normalizeQuestion} from "../../assets/rhs-youdo/assessment-response-engine.mjs";
+import {responseIndex,resolveResponse,buildResponseStages,variantMarkup,loadCanonicalResponse,normalizeQuestion,displayMarkScheme} from "../../assets/rhs-youdo/assessment-response-engine.mjs";
 import {fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 const read=p=>fs.readFileSync(p,"utf8"),json=p=>JSON.parse(read(p));
@@ -20,7 +20,7 @@ for(const g of data.groups){
   config=json(src.config)[g.question_id];
  }
  assert.deepEqual(loaded.record,record);assert.deepEqual(loaded.config,config);assert.ok(record&&config);assert.equal(fingerprint(record),g.canonical_fingerprint);
- const stages=buildResponseStages(record,config,index);assert.equal(stages.responses.length,1+g.variants.length);assert.equal(stages.scheme,record.rhs_verified_marking_rule);
+ const stages=buildResponseStages(record,config,index);assert.equal(stages.responses.length,1+g.variants.length);assert.equal(stages.scheme,record.rhs_verified_marking_rule);assert.equal(stages.displayScheme,displayMarkScheme(record));
  assert.throws(()=>resolveResponse(index,{...record,rhs_question_text:record.rhs_question_text+" changed"}),/source changed/);
  assert.throws(()=>resolveResponse(index,{...record,rhs_verified_marking_rule:"changed"}),/source changed/);
 }
@@ -37,3 +37,14 @@ const duplicate=structuredClone(fixture);duplicate.groups.push(duplicate.groups[
 const bad=structuredClone(fixture);bad.groups[0].variants[0].evidence[0].criterion="other";assert.throws(()=>responseIndex(bad),/criterion/);
 const more=structuredClone(fixture);more.groups[0].variants.push({...more.groups[0].variants[0],id:"alt-2"});assert.equal(buildResponseStages(record,cfg,responseIndex(more)).responses.length,3);
 console.log("Central question links and 12 variants validated; point, PEE, AO and custom history policy; stale source, invalid anchor, duplicate ID and unknown criterion rejected.");
+
+const reviewRows=json("data/database/original-model-answer-candidates.json").records;
+const duplicated=reviewRows.filter(m=>displayMarkScheme(m.record)!==m.record.rhs_verified_marking_rule);
+assert.equal(duplicated.length,66);
+for(const m of duplicated){const suffix=m.source_rule.split(" Marking: ")[1];assert.equal(displayMarkScheme(m.record),suffix.trim());assert.equal(m.record.rhs_verified_marking_rule,m.source_rule);}
+const example=reviewRows.find(m=>m.record_id==="H446-288-YD-03").record;
+assert.equal(displayMarkScheme(example),"One mark for the recipient's public key, one for the recipient's private key, one for the private key remaining secret.");
+assert.equal(displayMarkScheme({...example,model_student_answer:"Different answer"}),example.rhs_verified_marking_rule);
+assert.equal(displayMarkScheme({...example,marks:"4"}),example.rhs_verified_marking_rule);
+assert.equal(displayMarkScheme({...example,rhs_verified_marking_rule:example.rhs_verified_marking_rule+" Marking: extra"}),example.rhs_verified_marking_rule+" Marking: extra");
+console.log("66 exact repeated answer prefixes suppressed without changing canonical source; ambiguous formats preserved.");
