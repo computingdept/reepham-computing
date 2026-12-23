@@ -27,3 +27,19 @@ See qa/clarity-level-1-natural-language.json for second-pass decisions. Apply th
 
 ## Optional Python implementations (22 December 2026)
 Python is registered as a language. The optional Python implementation table is indexed by shared challenge ID under manifest.optional_implementations.python and stored in implementations/python/. The 515 records are the canonical language-specific pilot payloads (python-pilot-v1), not copies of the shared challenge stories or OCR ERL question bank. The normal loader and manifest.counts continue to describe the unchanged OCR ERL baseline; Python has its own optional count. python-loader.mjs resolves the requested variant on demand. The existing preview remains opt-in; no automatic cutover. The first 15 traces/references still use existing runtime derivation pending later normalisation. The full validation runner reads the central optional table, not old exercise-directory copies.
+
+## H446 specialist banks (23 December 2026)
+
+The central manifest registers SQL, LMC and Web Technologies under `specialist_banks`.
+The common `loadSpecialistCodingLab(bankId, readJSON)` loader resolves the canonical
+file, checks registered curriculum and languages, stable challenge/part IDs,
+level counts and native relationships, and returns the unchanged native payload.
+The optional reader makes the same validation usable in Node and the browser.
+The specialist banks remain the sole source of their approved questions and
+answers; SQL datasets, LMC exam parts/worked examples, and Web multi-language parts
+retain their native formats. SQL SQLite, external LMC and isolated Web runtimes
+remain separate. LMC fixtures are not automatic browser marking.
+The original J277 manifest totals and C# validation/runtime are unchanged.
+To add a compatible bank for another curriculum, register its curriculum and
+languages, add its native bank and manifest entry, and use the shared loader.
+A new native format needs its own explicit validation adapter.
