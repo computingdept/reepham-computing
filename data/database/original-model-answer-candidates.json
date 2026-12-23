@@ -12210,6 +12210,941 @@
           ]
         ]
       }
+    },
+    {
+      "record_id": "H446-216-YD-03",
+      "lesson_id": "216",
+      "source_prompt": "Stretch · 4 marks · QUESTION 3 OF 3 Explain why the first-element pivot can produce O(n²) time on already sorted data. Suggest an improvement.",
+      "source_question": "Stretch · 4 marks · QUESTION 3 OF 3 Explain why the first-element pivot can produce O(n²) time on already sorted data. Suggest an improvement.",
+      "source_rule": "MODEL ANSWER [4] Each pivot can be an extreme value [1]; partitions become 0 and n−1 elements [1]; repeated unbalanced recursion causes O(n²) comparisons [1]; choosing a random or middle/median pivot can reduce the risk [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-216-YD-03",
+        "marks": "4",
+        "rhs_question_text": "Stretch · 4 marks · QUESTION 3 OF 3 Explain why the first-element pivot can produce O(n²) time on already sorted data. Suggest an improvement.",
+        "model_student_answer": "The first item of an already sorted list is an extreme value. Partitioning then produces one empty sublist and another with n−1 items. Repeated highly unbalanced partitions require O(n²) comparisons. Choosing a random pivot can reduce the risk of repeatedly choosing an extreme value.",
+        "rhs_verified_marking_rule": "MODEL ANSWER [4] Each pivot can be an extreme value [1]; partitions become 0 and n−1 elements [1]; repeated unbalanced recursion causes O(n²) comparisons [1]; choosing a random or middle/median pivot can reduce the risk [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "3eb02f8a",
+        "groups": [
+          [
+            "The first item of an already sorted list is an extreme value",
+            "The first item of an already sorted list is an extreme value",
+            "The first item of an already sorted list is an extreme value",
+            0
+          ],
+          [
+            "Partitioning then produces one empty sublist and another with n−1 items",
+            "Partitioning then produces one empty sublist and another with n−1 items",
+            "Partitioning then produces one empty sublist and another with n−1 items",
+            0
+          ],
+          [
+            "Repeated highly unbalanced partitions require O(n²) comparisons",
+            "Repeated highly unbalanced partitions require O(n²) comparisons",
+            "Repeated highly unbalanced partitions require O(n²) comparisons",
+            0
+          ],
+          [
+            "Choosing a random pivot can reduce the risk of repeatedly choosing an extreme value",
+            "Choosing a random pivot can reduce the risk of repeatedly choosing an extreme value",
+            "Choosing a random pivot can reduce the risk of repeatedly choosing an extreme value",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-218-YD-02",
+      "lesson_id": "218",
+      "source_prompt": "EXAM EXTENSION · 3 MARKS Explain why Dijkstra's algorithm is appropriate for a road network whose distances are all non-negative. [3]",
+      "source_question": "EXAM EXTENSION · 3 MARKS Explain why Dijkstra's algorithm is appropriate for a road network whose distances are all non-negative. [3]",
+      "source_rule": "MARK SCHEME [3] A road network can be represented as a weighted graph [1]. Dijkstra finds a shortest route using the weights [1]. It works correctly when edge weights are non-negative [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-218-YD-02",
+        "marks": "3",
+        "rhs_question_text": "EXAM EXTENSION · 3 MARKS Explain why Dijkstra's algorithm is appropriate for a road network whose distances are all non-negative. [3]",
+        "model_student_answer": "A road network can be represented by a weighted graph, with roads as weighted edges. Dijkstra's algorithm finds a route with minimum total edge weight. Its shortest-path guarantee applies when all edge weights are non-negative.",
+        "rhs_verified_marking_rule": "MARK SCHEME [3] A road network can be represented as a weighted graph [1]. Dijkstra finds a shortest route using the weights [1]. It works correctly when edge weights are non-negative [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "50ac094b",
+        "groups": [
+          [
+            "A road network can be represented by a weighted graph, with roads as weighted edges",
+            "A road network can be represented by a weighted graph, with roads as weighted edges",
+            "A road network can be represented by a weighted graph, with roads as weighted edges",
+            0
+          ],
+          [
+            "Dijkstra's algorithm finds a route with minimum total edge weight",
+            "Dijkstra's algorithm finds a route with minimum total edge weight",
+            "Dijkstra's algorithm finds a route with minimum total edge weight",
+            0
+          ],
+          [
+            "Its shortest-path guarantee applies when all edge weights are non-negative",
+            "Its shortest-path guarantee applies when all edge weights are non-negative",
+            "Its shortest-path guarantee applies when all edge weights are non-negative",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-219-YD-02",
+      "lesson_id": "219",
+      "source_prompt": "PART 2 · OCR-STYLE EFFICIENCY QUESTION · 4 MARKS Explain why using a queue ordered by distance may be more suitable than repeatedly scanning every node when applying Dijkstra to a large, network with relatively few edges. [4]",
+      "source_question": "PART 2 · OCR-STYLE EFFICIENCY QUESTION · 4 MARKS Explain why using a queue ordered by distance may be more suitable than repeatedly scanning every node when applying Dijkstra to a large, network with relatively few edges. [4]",
+      "source_rule": "MARK SCHEME [4] A full scan repeatedly examines many nodes to find the next smallest distance [1]. A queue ordered by distance places the smallest distance first [1]. This can reduce the work needed to choose the next node [1], making the approach more efficient for large, graphs with relatively few edges [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-219-YD-02",
+        "marks": "4",
+        "rhs_question_text": "PART 2 · OCR-STYLE EFFICIENCY QUESTION · 4 MARKS Explain why using a queue ordered by distance may be more suitable than repeatedly scanning every node when applying Dijkstra to a large, network with relatively few edges. [4]",
+        "model_student_answer": "Scanning all unvisited vertices repeatedly can require many comparisons to find the next minimum distance. A suitable priority queue keeps the smallest tentative distance available for removal. This reduces the work of selecting the next vertex compared with repeatedly scanning the entire set. The improvement can be particularly useful in a large sparse graph with relatively few edges.",
+        "rhs_verified_marking_rule": "MARK SCHEME [4] A full scan repeatedly examines many nodes to find the next smallest distance [1]. A queue ordered by distance places the smallest distance first [1]. This can reduce the work needed to choose the next node [1], making the approach more efficient for large, graphs with relatively few edges [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "85695fcb",
+        "groups": [
+          [
+            "Scanning all unvisited vertices repeatedly can require many comparisons to find the next minimum distance",
+            "Scanning all unvisited vertices repeatedly can require many comparisons to find the next minimum distance",
+            "Scanning all unvisited vertices repeatedly can require many comparisons to find the next minimum distance",
+            0
+          ],
+          [
+            "A suitable priority queue keeps the smallest tentative distance available for removal",
+            "A suitable priority queue keeps the smallest tentative distance available for removal",
+            "A suitable priority queue keeps the smallest tentative distance available for removal",
+            0
+          ],
+          [
+            "This reduces the work of selecting the next vertex compared with repeatedly scanning the entire set",
+            "This reduces the work of selecting the next vertex compared with repeatedly scanning the entire set",
+            "This reduces the work of selecting the next vertex compared with repeatedly scanning the entire set",
+            0
+          ],
+          [
+            "The improvement can be particularly useful in a large sparse graph with relatively few edges",
+            "The improvement can be particularly useful in a large sparse graph with relatively few edges",
+            "The improvement can be particularly useful in a large sparse graph with relatively few edges",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-243-YD-01",
+      "lesson_id": "243",
+      "source_prompt": "EXAM QUESTION 1 OF 4 · 2 MARKS Define backtracking. [2]",
+      "source_question": "EXAM QUESTION 1 OF 4 · 2 MARKS Define backtracking. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Explore a possible solution [1]; undo a failed choice and try an alternative [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-243-YD-01",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 1 OF 4 · 2 MARKS Define backtracking. [2]",
+        "model_student_answer": "Backtracking explores a possible solution by making a series of choices. When a choice cannot lead to a valid solution, it is undone so an alternative can be tried.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Explore a possible solution [1]; undo a failed choice and try an alternative [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "7486a5dd",
+        "groups": [
+          [
+            "Backtracking explores a possible solution by making a series of choices",
+            "Backtracking explores a possible solution by making a series of choices",
+            "Backtracking explores a possible solution by making a series of choices",
+            0
+          ],
+          [
+            "When a choice cannot lead to a valid solution, it is undone so an alternative can be tried",
+            "When a choice cannot lead to a valid solution, it is undone so an alternative can be tried",
+            "When a choice cannot lead to a valid solution, it is undone so an alternative can be tried",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-243-YD-02",
+      "lesson_id": "243",
+      "source_prompt": "EXAM QUESTION 2 OF 4 · 2 MARKS Explain why the recursive maze solver records visited cells. [2]",
+      "source_question": "EXAM QUESTION 2 OF 4 · 2 MARKS Explain why the recursive maze solver records visited cells. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Identifies cells already explored [1]; prevents repeatedly visiting the same cells / infinite recursion in cycles [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-243-YD-02",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 2 OF 4 · 2 MARKS Explain why the recursive maze solver records visited cells. [2]",
+        "model_student_answer": "Recording visited cells identifies positions already explored. This prevents revisiting the same cells indefinitely when the maze contains cycles.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Identifies cells already explored [1]; prevents repeatedly visiting the same cells / infinite recursion in cycles [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2822766b",
+        "groups": [
+          [
+            "Recording visited cells identifies positions already explored",
+            "Recording visited cells identifies positions already explored",
+            "Recording visited cells identifies positions already explored",
+            0
+          ],
+          [
+            "This prevents revisiting the same cells indefinitely when the maze contains cycles",
+            "This prevents revisiting the same cells indefinitely when the maze contains cycles",
+            "This prevents revisiting the same cells indefinitely when the maze contains cycles",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-243-YD-03",
+      "lesson_id": "243",
+      "source_prompt": "EXAM QUESTION 3 OF 4 · 3 MARKS Describe what happens to the call stack when a recursive maze solver reaches a dead end. [3]",
+      "source_question": "EXAM QUESTION 3 OF 4 · 3 MARKS Describe what happens to the call stack when a recursive maze solver reaches a dead end. [3]",
+      "source_rule": "MODEL ANSWER · 3 MARKS The current call returns false [1]; its frame is popped [1]; the caller resumes and tries another valid unvisited move (or returns false if none remain) [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-243-YD-03",
+        "marks": "3",
+        "rhs_question_text": "EXAM QUESTION 3 OF 4 · 3 MARKS Describe what happens to the call stack when a recursive maze solver reaches a dead end. [3]",
+        "model_student_answer": "The call for the dead-end cell returns false. Its stack frame is removed from the call stack. The caller resumes and tries a different valid unvisited move, or returns false if none remains.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 3 MARKS The current call returns false [1]; its frame is popped [1]; the caller resumes and tries another valid unvisited move (or returns false if none remain) [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "b365b187",
+        "groups": [
+          [
+            "The call for the dead-end cell returns false",
+            "The call for the dead-end cell returns false",
+            "The call for the dead-end cell returns false",
+            0
+          ],
+          [
+            "Its stack frame is removed from the call stack",
+            "Its stack frame is removed from the call stack",
+            "Its stack frame is removed from the call stack",
+            0
+          ],
+          [
+            "The caller resumes and tries a different valid unvisited move, or returns false if none remains",
+            "The caller resumes and tries a different valid unvisited move, or returns false if none remains",
+            "The caller resumes and tries a different valid unvisited move, or returns false if none remains",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-243-YD-04",
+      "lesson_id": "243",
+      "source_prompt": "EXAM QUESTION 4 OF 4 · 2 MARKS Explain how reaching the exit stops the recursive search. [2]",
+      "source_question": "EXAM QUESTION 4 OF 4 · 2 MARKS Explain how reaching the exit stops the recursive search. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS The base case returns true [1]; each waiting caller also returns true, without trying remaining directions [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-243-YD-04",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 4 OF 4 · 2 MARKS Explain how reaching the exit stops the recursive search. [2]",
+        "model_student_answer": "Reaching the exit satisfies the base case, which returns true. Each waiting caller propagates that result without exploring further directions.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS The base case returns true [1]; each waiting caller also returns true, without trying remaining directions [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "3b4397fe",
+        "groups": [
+          [
+            "Reaching the exit satisfies the base case, which returns true",
+            "Reaching the exit satisfies the base case, which returns true",
+            "Reaching the exit satisfies the base case, which returns true",
+            0
+          ],
+          [
+            "Each waiting caller propagates that result without exploring further directions",
+            "Each waiting caller propagates that result without exploring further directions",
+            "Each waiting caller propagates that result without exploring further directions",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-244-YD-01",
+      "lesson_id": "244",
+      "source_prompt": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term performance modelling. [2]",
+      "source_question": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term performance modelling. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Use a simplified representation or simulation of a system [1] to predict its performance under different conditions [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-244-YD-01",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term performance modelling. [2]",
+        "model_student_answer": "Performance modelling uses a simplified representation or simulation of a system. It predicts how the system will perform under different operating conditions.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Use a simplified representation or simulation of a system [1] to predict its performance under different conditions [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "83b335d0",
+        "groups": [
+          [
+            "Performance modelling uses a simplified representation or simulation of a system",
+            "Performance modelling uses a simplified representation or simulation of a system",
+            "Performance modelling uses a simplified representation or simulation of a system",
+            0
+          ],
+          [
+            "It predicts how the system will perform under different operating conditions",
+            "It predicts how the system will perform under different operating conditions",
+            "It predicts how the system will perform under different operating conditions",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-244-YD-03",
+      "lesson_id": "244",
+      "source_prompt": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain how performance modelling can help a company choose between two hardware upgrades. [2]",
+      "source_question": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain how performance modelling can help a company choose between two hardware upgrades. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Predict and compare the performance of each configuration under the expected workload [1]; choose an option that meets the performance requirements before spending money [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-244-YD-03",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain how performance modelling can help a company choose between two hardware upgrades. [2]",
+        "model_student_answer": "Model each hardware configuration under the expected workload and compare predicted performance. Select the configuration that meets requirements before committing money to the upgrade.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Predict and compare the performance of each configuration under the expected workload [1]; choose an option that meets the performance requirements before spending money [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "cf12362e",
+        "groups": [
+          [
+            "Model each hardware configuration under the expected workload and compare predicted performance",
+            "Model each hardware configuration under the expected workload and compare predicted performance",
+            "Model each hardware configuration under the expected workload and compare predicted performance",
+            0
+          ],
+          [
+            "Select the configuration that meets requirements before committing money to the upgrade",
+            "Select the configuration that meets requirements before committing money to the upgrade",
+            "Select the configuration that meets requirements before committing money to the upgrade",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-244-YD-04",
+      "lesson_id": "244",
+      "source_prompt": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why predictions from a performance model may differ from the performance of the real system. [2]",
+      "source_question": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why predictions from a performance model may differ from the performance of the real system. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS The model may simplify conditions or use inaccurate assumptions [1]; for example, fluctuating workloads or network delays may reduce real performance [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-244-YD-04",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why predictions from a performance model may differ from the performance of the real system. [2]",
+        "model_student_answer": "A model may simplify real conditions or rely on inaccurate assumptions. For example, changing traffic levels or network delays may make the real system slower than predicted.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS The model may simplify conditions or use inaccurate assumptions [1]; for example, fluctuating workloads or network delays may reduce real performance [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "a8b5013b",
+        "groups": [
+          [
+            "A model may simplify real conditions or rely on inaccurate assumptions",
+            "A model may simplify real conditions or rely on inaccurate assumptions",
+            "A model may simplify real conditions or rely on inaccurate assumptions",
+            0
+          ],
+          [
+            "For example, changing traffic levels or network delays may make the real system slower than predicted",
+            "For example, changing traffic levels or network delays may make the real system slower than predicted",
+            "For example, changing traffic levels or network delays may make the real system slower than predicted",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-245-YD-01",
+      "lesson_id": "245",
+      "source_prompt": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term data mining. [2]",
+      "source_question": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term data mining. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Analysing large data sets [1] to discover useful patterns, trends or relationships [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-245-YD-01",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term data mining. [2]",
+        "model_student_answer": "Data mining involves analysing large datasets. Its purpose is to discover useful patterns, trends or relationships.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Analysing large data sets [1] to discover useful patterns, trends or relationships [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "8a8224dd",
+        "groups": [
+          [
+            "Data mining involves analysing large datasets",
+            "Data mining involves analysing large datasets",
+            "Data mining involves analysing large datasets",
+            0
+          ],
+          [
+            "Its purpose is to discover useful patterns, trends or relationships",
+            "Its purpose is to discover useful patterns, trends or relationships",
+            "Its purpose is to discover useful patterns, trends or relationships",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-245-YD-02",
+      "lesson_id": "245",
+      "source_prompt": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES An online retailer records millions of customer purchases. Explain how data mining could help it increase sales. [3]",
+      "source_question": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES An online retailer records millions of customer purchases. Explain how data mining could help it increase sales. [3]",
+      "source_rule": "MODEL ANSWER · 3 MARKS Analyse transaction records [1]; identify products frequently purchased together [1]; recommend related products or target combined offers to encourage additional purchases [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-245-YD-02",
+        "marks": "3",
+        "rhs_question_text": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES An online retailer records millions of customer purchases. Explain how data mining could help it increase sales. [3]",
+        "model_student_answer": "Analyse the retailer's transaction records. Identify products that customers frequently buy together. Use these associations to recommend related items or target offers, encouraging further purchases.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 3 MARKS Analyse transaction records [1]; identify products frequently purchased together [1]; recommend related products or target combined offers to encourage additional purchases [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "b569d52c",
+        "groups": [
+          [
+            "Analyse the retailer's transaction records",
+            "Analyse the retailer's transaction records",
+            "Analyse the retailer's transaction records",
+            0
+          ],
+          [
+            "Identify products that customers frequently buy together",
+            "Identify products that customers frequently buy together",
+            "Identify products that customers frequently buy together",
+            0
+          ],
+          [
+            "Use these associations to recommend related items or target offers, encouraging further purchases",
+            "Use these associations to recommend related items or target offers, encouraging further purchases",
+            "Use these associations to recommend related items or target offers, encouraging further purchases",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-245-YD-03",
+      "lesson_id": "245",
+      "source_prompt": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain why finding a relationship between two products does not prove that buying one causes customers to buy the other. [2]",
+      "source_question": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain why finding a relationship between two products does not prove that buying one causes customers to buy the other. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS A relationship between the data values does not prove cause and effect [1]; another factor, such as a seasonal event, could influence purchases of both products [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-245-YD-03",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain why finding a relationship between two products does not prove that buying one causes customers to buy the other. [2]",
+        "model_student_answer": "An association between purchases does not establish that one causes the other. A common factor, such as a seasonal event, could explain increased demand for both.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS A relationship between the data values does not prove cause and effect [1]; another factor, such as a seasonal event, could influence purchases of both products [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "0a13c4ef",
+        "groups": [
+          [
+            "An association between purchases does not establish that one causes the other",
+            "An association between purchases does not establish that one causes the other",
+            "An association between purchases does not establish that one causes the other",
+            0
+          ],
+          [
+            "A common factor, such as a seasonal event, could explain increased demand for both",
+            "A common factor, such as a seasonal event, could explain increased demand for both",
+            "A common factor, such as a seasonal event, could explain increased demand for both",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-245-YD-04",
+      "lesson_id": "245",
+      "source_prompt": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES A supermarket discovers that demand for a product increases each December. Describe how it could use this trend to improve stock management. [2]",
+      "source_question": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES A supermarket discovers that demand for a product increases each December. Describe how it could use this trend to improve stock management. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Forecast higher demand in December [1]; order additional stock in advance to reduce the risk of running out [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-245-YD-04",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES A supermarket discovers that demand for a product increases each December. Describe how it could use this trend to improve stock management. [2]",
+        "model_student_answer": "Use the observed pattern to forecast higher demand in December. Order additional stock ahead of that period to reduce the risk of shortages.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Forecast higher demand in December [1]; order additional stock in advance to reduce the risk of running out [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "c02fa584",
+        "groups": [
+          [
+            "Use the observed pattern to forecast higher demand in December",
+            "Use the observed pattern to forecast higher demand in December",
+            "Use the observed pattern to forecast higher demand in December",
+            0
+          ],
+          [
+            "Order additional stock ahead of that period to reduce the risk of shortages",
+            "Order additional stock ahead of that period to reduce the risk of shortages",
+            "Order additional stock ahead of that period to reduce the risk of shortages",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-246-YD-01",
+      "lesson_id": "246",
+      "source_prompt": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term heuristic. [2]",
+      "source_question": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term heuristic. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS A practical rule or strategy to find a satisfactory solution [1], without guaranteeing the optimal solution [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-246-YD-01",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term heuristic. [2]",
+        "model_student_answer": "A heuristic is a practical rule of thumb used to find a satisfactory solution. It does not necessarily guarantee an optimal solution.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS A practical rule or strategy to find a satisfactory solution [1], without guaranteeing the optimal solution [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2cdba160",
+        "groups": [
+          [
+            "A heuristic is a practical rule of thumb used to find a satisfactory solution",
+            "A heuristic is a practical rule of thumb used to find a satisfactory solution",
+            "A heuristic is a practical rule of thumb used to find a satisfactory solution",
+            0
+          ],
+          [
+            "It does not necessarily guarantee an optimal solution",
+            "It does not necessarily guarantee an optimal solution",
+            "It does not necessarily guarantee an optimal solution",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-246-YD-02",
+      "lesson_id": "246",
+      "source_prompt": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES Explain how a nearest-neighbour heuristic can be used to plan a delivery route. [3]",
+      "source_question": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES Explain how a nearest-neighbour heuristic can be used to plan a delivery route. [3]",
+      "source_rule": "MODEL ANSWER · 3 MARKS Start at the depot [1]; repeatedly visit the closest unvisited location [1]; return to the depot when all stops have been visited [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-246-YD-02",
+        "marks": "3",
+        "rhs_question_text": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES Explain how a nearest-neighbour heuristic can be used to plan a delivery route. [3]",
+        "model_student_answer": "Begin the route at the depot. At each step, travel to the closest location not yet visited. Once all delivery locations have been visited, return to the depot.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 3 MARKS Start at the depot [1]; repeatedly visit the closest unvisited location [1]; return to the depot when all stops have been visited [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "ffc1c5e4",
+        "groups": [
+          [
+            "Begin the route at the depot",
+            "Begin the route at the depot",
+            "Begin the route at the depot",
+            0
+          ],
+          [
+            "At each step, travel to the closest location not yet visited",
+            "At each step, travel to the closest location not yet visited",
+            "At each step, travel to the closest location not yet visited",
+            0
+          ],
+          [
+            "Once all delivery locations have been visited, return to the depot",
+            "Once all delivery locations have been visited, return to the depot",
+            "Once all delivery locations have been visited, return to the depot",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-246-YD-03",
+      "lesson_id": "246",
+      "source_prompt": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain one benefit of using a heuristic for a problem with many possible solutions. [2]",
+      "source_question": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain one benefit of using a heuristic for a problem with many possible solutions. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS It avoids examining every possible solution [1], reducing the time or computational resources needed to find a satisfactory answer [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-246-YD-03",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain one benefit of using a heuristic for a problem with many possible solutions. [2]",
+        "model_student_answer": "A heuristic can avoid checking every possible solution. This can reduce the processing time or computational resources needed to obtain a satisfactory result.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS It avoids examining every possible solution [1], reducing the time or computational resources needed to find a satisfactory answer [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f07c4b2f",
+        "groups": [
+          [
+            "A heuristic can avoid checking every possible solution",
+            "A heuristic can avoid checking every possible solution",
+            "A heuristic can avoid checking every possible solution",
+            0
+          ],
+          [
+            "This can reduce the processing time or computational resources needed to obtain a satisfactory result",
+            "This can reduce the processing time or computational resources needed to obtain a satisfactory result",
+            "This can reduce the processing time or computational resources needed to obtain a satisfactory result",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-246-YD-04",
+      "lesson_id": "246",
+      "source_prompt": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why a route produced by a heuristic may be longer than another valid route. [2]",
+      "source_question": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why a route produced by a heuristic may be longer than another valid route. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS A locally best choice may lead to poor later choices [1]; the heuristic does not compare every complete route and may miss the optimum [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-246-YD-04",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why a route produced by a heuristic may be longer than another valid route. [2]",
+        "model_student_answer": "Choosing the nearest stop now may leave a particularly long journey between later stops. Because the heuristic does not examine every complete route, it may miss a shorter overall solution.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS A locally best choice may lead to poor later choices [1]; the heuristic does not compare every complete route and may miss the optimum [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "8f260597",
+        "groups": [
+          [
+            "Choosing the nearest stop now may leave a particularly long journey between later stops",
+            "Choosing the nearest stop now may leave a particularly long journey between later stops",
+            "Choosing the nearest stop now may leave a particularly long journey between later stops",
+            0
+          ],
+          [
+            "Because the heuristic does not examine every complete route, it may miss a shorter overall solution",
+            "Because the heuristic does not examine every complete route, it may miss a shorter overall solution",
+            "Because the heuristic does not examine every complete route, it may miss a shorter overall solution",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-247-YD-01",
+      "lesson_id": "247",
+      "source_prompt": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term pipelining. [2]",
+      "source_question": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term pipelining. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Divide processing into stages [1]; overlap stages for different items or instructions [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-247-YD-01",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define the term pipelining. [2]",
+        "model_student_answer": "Pipelining divides processing into stages. Different items can occupy different stages simultaneously, overlapping their processing.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Divide processing into stages [1]; overlap stages for different items or instructions [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "c363ad5b",
+        "groups": [
+          [
+            "Pipelining divides processing into stages",
+            "Pipelining divides processing into stages",
+            "Pipelining divides processing into stages",
+            0
+          ],
+          [
+            "Different items can occupy different stages simultaneously, overlapping their processing",
+            "Different items can occupy different stages simultaneously, overlapping their processing",
+            "Different items can occupy different stages simultaneously, overlapping their processing",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-247-YD-03",
+      "lesson_id": "247",
+      "source_prompt": "EXAM QUESTION 3 OF 4 · 3 MARKS · 3 MINUTES Explain how Unix pipes use pipelining to process data. [3]",
+      "source_question": "EXAM QUESTION 3 OF 4 · 3 MARKS · 3 MINUTES Explain how Unix pipes use pipelining to process data. [3]",
+      "source_rule": "MODEL ANSWER · 3 MARKS The output of one program becomes the input of the next [1]; data can pass between programs as it becomes available [1]; programs can process different portions of the data concurrently [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-247-YD-03",
+        "marks": "3",
+        "rhs_question_text": "EXAM QUESTION 3 OF 4 · 3 MARKS · 3 MINUTES Explain how Unix pipes use pipelining to process data. [3]",
+        "model_student_answer": "A Unix pipe connects one program's output to the next program's input. Data can be passed along as it becomes available, rather than waiting for the entire output. The programs can therefore process different portions of the data concurrently.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 3 MARKS The output of one program becomes the input of the next [1]; data can pass between programs as it becomes available [1]; programs can process different portions of the data concurrently [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2d043a0d",
+        "groups": [
+          [
+            "A Unix pipe connects one program's output to the next program's input",
+            "A Unix pipe connects one program's output to the next program's input",
+            "A Unix pipe connects one program's output to the next program's input",
+            0
+          ],
+          [
+            "Data can be passed along as it becomes available, rather than waiting for the entire output",
+            "Data can be passed along as it becomes available, rather than waiting for the entire output",
+            "Data can be passed along as it becomes available, rather than waiting for the entire output",
+            0
+          ],
+          [
+            "The programs can therefore process different portions of the data concurrently",
+            "The programs can therefore process different portions of the data concurrently",
+            "The programs can therefore process different portions of the data concurrently",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-247-YD-04",
+      "lesson_id": "247",
+      "source_prompt": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why a data dependency can reduce the benefit of pipelining. [2]",
+      "source_question": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why a data dependency can reduce the benefit of pipelining. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS An instruction may need a result from an earlier instruction [1]; it may have to wait, causing a delay and reducing throughput [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-247-YD-04",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Explain why a data dependency can reduce the benefit of pipelining. [2]",
+        "model_student_answer": "A later instruction may require a result from an earlier instruction that has not yet finished. It may have to stall until the result is available, reducing pipeline throughput.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS An instruction may need a result from an earlier instruction [1]; it may have to wait, causing a delay and reducing throughput [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "fa75a68d",
+        "groups": [
+          [
+            "A later instruction may require a result from an earlier instruction that has not yet finished",
+            "A later instruction may require a result from an earlier instruction that has not yet finished",
+            "A later instruction may require a result from an earlier instruction that has not yet finished",
+            0
+          ],
+          [
+            "It may have to stall until the result is available, reducing pipeline throughput",
+            "It may have to stall until the result is available, reducing pipeline throughput",
+            "It may have to stall until the result is available, reducing pipeline throughput",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-248-YD-01",
+      "lesson_id": "248",
+      "source_prompt": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define visualisation in the context of computational problem solving. [2]",
+      "source_question": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define visualisation in the context of computational problem solving. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Represent information or data graphically [1] to make patterns, relationships or problems easier to understand [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-248-YD-01",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 1 OF 4 · 2 MARKS · 2 MINUTES Define visualisation in the context of computational problem solving. [2]",
+        "model_student_answer": "Visualisation presents data or information graphically. It helps users recognise patterns, relationships or problems in the data.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Represent information or data graphically [1] to make patterns, relationships or problems easier to understand [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "74c5325d",
+        "groups": [
+          [
+            "Visualisation presents data or information graphically",
+            "Visualisation presents data or information graphically",
+            "Visualisation presents data or information graphically",
+            0
+          ],
+          [
+            "It helps users recognise patterns, relationships or problems in the data",
+            "It helps users recognise patterns, relationships or problems in the data",
+            "It helps users recognise patterns, relationships or problems in the data",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-248-YD-02",
+      "lesson_id": "248",
+      "source_prompt": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES Explain how a colour-coded table of traffic congestion could help a town council plan road improvements. [3]",
+      "source_question": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES Explain how a colour-coded table of traffic congestion could help a town council plan road improvements. [3]",
+      "source_rule": "MODEL ANSWER · 3 MARKS Display congestion by location and time [1]; identify hotspots using colours and values [1]; target improvements at the busiest locations or times [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-248-YD-02",
+        "marks": "3",
+        "rhs_question_text": "EXAM QUESTION 2 OF 4 · 3 MARKS · 3 MINUTES Explain how a colour-coded table of traffic congestion could help a town council plan road improvements. [3]",
+        "model_student_answer": "Display traffic congestion for different locations and times using a colour-coded table. The council can identify hotspots from the colours and recorded values. It can then prioritise road improvements at locations or times with the greatest congestion.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 3 MARKS Display congestion by location and time [1]; identify hotspots using colours and values [1]; target improvements at the busiest locations or times [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "fc08bb6b",
+        "groups": [
+          [
+            "Display traffic congestion for different locations and times using a colour-coded table",
+            "Display traffic congestion for different locations and times using a colour-coded table",
+            "Display traffic congestion for different locations and times using a colour-coded table",
+            0
+          ],
+          [
+            "The council can identify hotspots from the colours and recorded values",
+            "The council can identify hotspots from the colours and recorded values",
+            "The council can identify hotspots from the colours and recorded values",
+            0
+          ],
+          [
+            "It can then prioritise road improvements at locations or times with the greatest congestion",
+            "It can then prioritise road improvements at locations or times with the greatest congestion",
+            "It can then prioritise road improvements at locations or times with the greatest congestion",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-248-YD-03",
+      "lesson_id": "248",
+      "source_prompt": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain why a clear legend and scale are important in a visualisation. [2]",
+      "source_question": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain why a clear legend and scale are important in a visualisation. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS They explain what colours or values represent [1], helping users interpret and compare the data accurately [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-248-YD-03",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 3 OF 4 · 2 MARKS · 2 MINUTES Explain why a clear legend and scale are important in a visualisation. [2]",
+        "model_student_answer": "A legend and scale explain what the displayed colours and numerical values mean. This allows users to interpret the visualisation and compare values accurately.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS They explain what colours or values represent [1], helping users interpret and compare the data accurately [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "66526d49",
+        "groups": [
+          [
+            "A legend and scale explain what the displayed colours and numerical values mean",
+            "A legend and scale explain what the displayed colours and numerical values mean",
+            "A legend and scale explain what the displayed colours and numerical values mean",
+            0
+          ],
+          [
+            "This allows users to interpret the visualisation and compare values accurately",
+            "This allows users to interpret the visualisation and compare values accurately",
+            "This allows users to interpret the visualisation and compare values accurately",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-248-YD-04",
+      "lesson_id": "248",
+      "source_prompt": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Describe how visualisation could help evaluate a change made to reduce queues. [2]",
+      "source_question": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Describe how visualisation could help evaluate a change made to reduce queues. [2]",
+      "source_rule": "MODEL ANSWER · 2 MARKS Collect comparable queue data before and after the change [1]; compare the visual patterns or peak values to assess improvement [1].",
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "pending_final_classroom_connection",
+      "annotation_basis": "One evidence anchor per explicit original local [1] marking point; not independently verified OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-248-YD-04",
+        "marks": "2",
+        "rhs_question_text": "EXAM QUESTION 4 OF 4 · 2 MARKS · 2 MINUTES Describe how visualisation could help evaluate a change made to reduce queues. [2]",
+        "model_student_answer": "Collect comparable queue data before and after implementing the change. Visualise both datasets and compare the peaks or overall patterns to assess whether queues have decreased.",
+        "rhs_verified_marking_rule": "MODEL ANSWER · 2 MARKS Collect comparable queue data before and after the change [1]; compare the visual patterns or peak values to assess improvement [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "1e13e6d9",
+        "groups": [
+          [
+            "Collect comparable queue data before and after implementing the change",
+            "Collect comparable queue data before and after implementing the change",
+            "Collect comparable queue data before and after implementing the change",
+            0
+          ],
+          [
+            "Visualise both datasets and compare the peaks or overall patterns to assess whether queues have decreased",
+            "Visualise both datasets and compare the peaks or overall patterns to assess whether queues have decreased",
+            "Visualise both datasets and compare the peaks or overall patterns to assess whether queues have decreased",
+            0
+          ]
+        ]
+      }
     }
   ]
 }
