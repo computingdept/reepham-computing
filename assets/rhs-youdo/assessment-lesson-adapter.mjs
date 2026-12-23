@@ -11,6 +11,7 @@ async function installOnce({ready=[]}={}){
  const [csv,v]=await Promise.all([get("/data/database/you_do.csv"),get(RESPONSE_DATA_URL)]);
  const data=JSON.parse(v),path=location.pathname.replace(/index\.html$/,""),bindings=data.bindings.filter(b=>b.lesson_path===path&&b.activation==="teacher_preview"&&b.source==="original_lesson");
  if(!bindings.length)return {connected:[]};
+ const legacy=bindings.some(b=>b.layout==="credited_points")?JSON.parse(await get("/data/database/h446-original-youdo-register.json")).placements:[];
  const all=parseCurriculumCsv(csv,["record_id","question_text","answer_text","marks_label"]),index=responseIndex(data),root=document.querySelector("#you-do"),cards=[...root.querySelectorAll(".youdo-question")],plans=[],seen=new Set();
  // Validate every requested card before any mutation; binding order is not identity.
  for(const binding of bindings){
@@ -19,8 +20,20 @@ async function installOnce({ready=[]}={}){
   const rows=all.filter(r=>r.record_id===id),row=rows[0];
   const {entry,record,config}=await loadCanonicalResponse(index,id,get);
   const card=cards[binding.question_index],prompt=card?.querySelector(".youdo-question-prompt h2"),solution=card?.querySelector(".youdo-solution");
-  need(rows.length===1&&"/"+row.source_path.replace(/index\.html$/,"")===path&&row.question_stage===String(binding.question_index+1)&&row.marks_label==="["+entry?.record?.marks+"]"&&row.question_text===entry?.source_question&&row.answer_text===entry.source_rule&&entry.record.rhs_verified_marking_rule===row.answer_text&&entry.record.rhs_question_text===row.question_text&&resolveResponse(index,entry.record),"Source changed");
-  need(cards.length===binding.expected_question_count&&norm(prompt?.textContent)===entry.source_prompt&&compact(solution?.textContent)===compact(row.answer_text)&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed");
+  need(rows.length===1&&"/"+row.source_path.replace(/index\.html$/,"")===path&&row.question_stage===String(binding.question_index+1)&&row.marks_label===(binding.layout==="credited_points"?entry?.record?.marks+" MARKS":"["+entry?.record?.marks+"]")&&row.question_text===entry?.source_question&&row.answer_text===entry.source_rule&&entry.record.rhs_verified_marking_rule===row.answer_text&&entry.record.rhs_question_text===row.question_text&&resolveResponse(index,entry.record),"Source changed");
+  need(cards.length===binding.expected_question_count&&card&&prompt&&solution&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed");
+  if(binding.layout==="credited_points"){
+   const registered=legacy.filter(p=>p.recordId===id),p=registered[0];
+   need(registered.length===1&&p.lesson===entry.lesson_id&&p.stage===binding.question_index+1&&p.cardCount===cards.length&&p.question===row.question_text&&p.answer===row.answer_text,"Legacy source registration changed");
+   need(Object.entries(p.identity).every(([k,v])=>row[k]===v),"Legacy source identity changed");
+   const heading=solution.querySelector(":scope > strong"),list=solution.querySelector(":scope > ul.rhs-credited-points"),points=[...(list?.querySelectorAll(":scope > li")??[])];
+   const prefix="WORKED ANSWER · "+record.marks+" MARKS ";
+   const parts=row.answer_text.startsWith(prefix)?row.answer_text.slice(prefix.length).split(/\s*\[1\]\s*/):[];
+   need(parts.length===Number(record.marks)+1&&parts.pop()===""&&heading&&list&&solution.children.length===2&&norm(heading.textContent)===prefix.trim()&&points.length===parts.length&&points.every((li,i)=>norm(li.querySelector(".rhs-credited-text")?.textContent)===norm(parts[i])&&norm(li.querySelector(".rhs-credited-mark")?.textContent)==="[1]"),"Legacy marking points changed");
+   need(norm(card.querySelector(".youdo-question-prompt")?.textContent)===norm(p.prompt.text)&&norm(solution.textContent)===norm(p.solution.text),"Legacy classroom source changed");
+  }else{
+   need(!binding.layout&&norm(prompt.textContent)===entry.source_prompt&&compact(solution.textContent)===compact(row.answer_text),"Original lesson changed");
+  }
   // Precompute to validate evidence before any card changes.
   const stages=buildResponseStages(record,config,index);
   plans.push({id,card,solution,stages});
