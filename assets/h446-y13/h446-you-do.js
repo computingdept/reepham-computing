@@ -443,6 +443,14 @@
       .catch(error=>({error:String(error),connected:[]}));
   }
 
+  // Shared original model preview: eligibility comes only from central bindings.
+  // The legacy L116 entry point calls the same idempotent module.
+  if(year12&&pointFlags.get("assessment-variants")==="1"){
+    window.H446AssessmentVariantsReady=import("/assets/rhs-youdo/assessment-lesson-adapter.mjs")
+      .then(module=>module.install({ready:[window.H446OriginalYouDoReady,window.H446PlainBankReady]}))
+      .catch(error=>({error:String(error)}));
+  }
+
   // Original Year 12 lesson record; no invented exam-bank mapping.
   if(year12&&["053","070"].includes(pointPreviewLesson)&&mappedAnswersEnabled){
     import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")

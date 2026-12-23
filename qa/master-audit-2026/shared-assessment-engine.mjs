@@ -5,7 +5,7 @@ import {fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 const read=p=>fs.readFileSync(p,"utf8"),json=p=>JSON.parse(read(p));
 const data=json("data/database/assessment-response-variants.json"),index=responseIndex(data);
-assert.equal(index.size,4);assert.equal(data.groups.flatMap(g=>g.variants).length,12);
+assert.equal(index.size,10);assert.equal(data.groups.flatMap(g=>g.variants).length,12);
 assert.ok(!fs.existsSync("qa/assessment-response-variants/variants.json"),"Duplicate pilot source");
 for(const g of data.groups){
  const src=g.canonical_source;
@@ -20,7 +20,7 @@ for(const g of data.groups){
   config=json(src.config)[g.question_id];
  }
  assert.deepEqual(loaded.record,record);assert.deepEqual(loaded.config,config);assert.ok(record&&config);assert.equal(fingerprint(record),g.canonical_fingerprint);
- const stages=buildResponseStages(record,config,index);assert.equal(stages.responses.length,4);assert.equal(stages.scheme,record.rhs_verified_marking_rule);
+ const stages=buildResponseStages(record,config,index);assert.equal(stages.responses.length,1+g.variants.length);assert.equal(stages.scheme,record.rhs_verified_marking_rule);
  assert.throws(()=>resolveResponse(index,{...record,rhs_question_text:record.rhs_question_text+" changed"}),/source changed/);
  assert.throws(()=>resolveResponse(index,{...record,rhs_verified_marking_rule:"changed"}),/source changed/);
 }
