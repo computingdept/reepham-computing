@@ -13,3 +13,7 @@ Replaced tasks 031–033 (remainder, quotient, parity) with memory reset, condit
 ## OneNote evidence workflow
 
 Copy to OneNote exports the database-driven question sheet, given code where applicable, practice marks, blank spaces for student answers, a manual screenshot prompt and self-assessment fields. Students complete answers directly in OneNote to avoid duplicate data entry. No model solution or mark scheme is included as student evidence. Formatted clipboard with plain-text and manual fallback; no external iframe access, fabricated student code or automatic mark. PDF deferred to shared H446 portfolio. Browser checks use a mocked clipboard and external simulator; real OneNote paste and classroom embedding remain to verify.
+
+## Screenshot evidence extension
+
+Copy to OneNote now requests explicit browser-tab screen sharing, following the existing H446 C# capture approach. Requires matching same-origin capture handle and browser tab, not a window or monitor. Expands the visible LMC iframe, uses region capture or verified tab geometry, combines the actual screenshot with challenge question parts and self-assessment guidance in a PNG, stops all tracks and restores layout. Image copy/save and editable question-sheet text remain fallback options; no automatic verification or direct iframe access. Only visible simulator pixels are captured; actual code and outputs must be visible. Browser tests cover PNG composition, clipboard text fallbacks and rejecting another tab; real screen sharing and OneNote paste remain manual checks.

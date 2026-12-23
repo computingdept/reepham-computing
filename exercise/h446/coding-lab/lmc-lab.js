@@ -27,12 +27,99 @@ function evidenceHtml(doc){
  const esc=escapeEvidence;
  return '<div style="font:11pt Calibri,Arial,sans-serif;color:#222;max-width:480px"><h2>'+esc(doc.title)+'</h2><p>'+esc(doc.meta)+'</p>'+doc.sections.map(s=>'<h3>'+esc(s.heading)+'</h3>'+(s.code?'<pre style="white-space:pre-wrap;font-family:Consolas,monospace">'+esc(s.text)+'</pre>':'<p style="white-space:pre-wrap">'+esc(s.text)+'</p>')+(s.answer?'<p><strong>My answer:</strong></p><p>&nbsp;</p>':'')).join("")+'</div>';
 }
+let evidenceBusy=false,evidenceImage=null,evidenceUrl=null;
+const captureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
+function clearEvidenceImage(){
+ if(evidenceUrl)URL.revokeObjectURL(evidenceUrl);
+ evidenceUrl=null;evidenceImage=null;$("capturePreview").removeAttribute("src");$("capturePreview").hidden=true;$("copyCapturedImage").hidden=true;$("saveCapturedImage").hidden=true;$("captureFallback").hidden=true;
+}
+function evidenceFallback(message,blob=null){
+ $("captureFallback").hidden=false;$("captureNote").textContent=message;
+ if(blob){evidenceImage=blob;evidenceUrl=URL.createObjectURL(blob);$("capturePreview").src=evidenceUrl;$("capturePreview").hidden=false;$("copyCapturedImage").hidden=false;$("saveCapturedImage").hidden=false;}
+}
+function writeEvidenceImage(blob){
+ if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");
+ return navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+}
+function animationFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
+function waitForVideo(video){
+ return new Promise((resolve,reject)=>{
+  let timer=setTimeout(()=>{cleanup();reject(Error("No captured video frame received"));},5000);
+  function cleanup(){clearTimeout(timer);video.removeEventListener("loadeddata",ready);}
+  function ready(){if(video.readyState>=2&&video.videoWidth>0){cleanup();resolve();}}
+  video.addEventListener("loadeddata",ready);ready();
+ });
+}
+function makeEvidencePng(video,rect,cropped,t){
+ const vw=video.videoWidth,vh=video.videoHeight,sx=vw/window.innerWidth,sy=vh/window.innerHeight;
+ if(!cropped&&(Math.abs(sx/sy-1)>.04||rect.left<0||rect.top<0||rect.right>window.innerWidth+.5||rect.bottom>window.innerHeight+.5))throw Error("Cannot safely crop this capture");
+ const x=cropped?0:Math.round(rect.left*sx),y=cropped?0:Math.round(rect.top*sy);
+ const w=cropped?vw:Math.min(vw-x,Math.round(rect.width*sx)),h=cropped?vh:Math.min(vh-y,Math.round(rect.height*sy));
+ if(w<100||h<100)throw Error("Simulator area is too small");
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),scale=Math.min(1,1800/w),imageW=Math.round(w*scale),imageH=Math.round(h*scale),pad=24,width=Math.max(900,imageW)+pad*2;
+ const doc=evidenceDocument(t),items=[];let top=pad;
+ function block(text,font,color,lineHeight,gap){
+  ctx.font=font;for(const paragraph of String(text).split("\n")){
+   let line="";for(const word of paragraph.split(/\s+/)){const candidate=line?line+" "+word:word;if(ctx.measureText(candidate).width>width-2*pad&&line){items.push({line,font,color,top});top+=lineHeight;line=word;}else line=candidate;}items.push({line,font,color,top});top+=lineHeight;
+  }top+=gap;
+ }
+ block(doc.title,"bold 25px Arial","#215846",32,3);block(doc.meta,"16px Arial","#52645a",22,12);
+ block(t.prompt,"19px Arial","#1d2925",26,10);
+ for(const [i,part] of t.exam.parts.entries())block("("+String.fromCharCode(97+i)+") "+part.prompt+" ["+part.marks+"]","18px Arial","#1d2925",25,7);
+ block("Student program and visible output","bold 20px Arial","#215846",28,8);
+ const screenshotTop=top;top+=imageH+16;
+ block("Type your answers below this evidence in OneNote. Self-assessed mark: _____ / "+t.exam.totalMarks+" (not automatically marked).","18px Arial","#1d2925",25,8);
+ canvas.width=width;canvas.height=top+pad;ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.textBaseline="top";for(const item of items){ctx.fillStyle=item.color;ctx.font=item.font;ctx.fillText(item.line,pad,item.top);}
+ ctx.drawImage(video,x,y,w,h,pad,screenshotTop,imageW,imageH);
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Could not create evidence image")),"image/png"));
+}
+async function captureEvidence(t){
+ if(evidenceBusy)return;
+ clearEvidenceImage();$("manualEvidence").hidden=true;
+ if(!navigator.mediaDevices?.getDisplayMedia){$("copyStatus").textContent="Screen capture unavailable.";evidenceFallback("Use the question sheet or manually capture the simulator.");return;}
+ evidenceBusy=true;$("notebook").disabled=true;$("copyEvidenceText").disabled=true;$("copyStatus").textContent="Choose this Coding Lab tab when Chrome asks what to share.";
+ let stream=null,video=null,blob=null,reason="";
+ try{
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:"browser"},audio:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",monitorTypeSurfaces:"exclude"});
+  const track=stream.getVideoTracks()[0];
+  if(!track||track.getSettings().displaySurface!=="browser")throw Error("Select this browser tab, not a window or screen.");
+  const handle=track.getCaptureHandle?.();
+  if(!handle||handle.handle!==captureHandle||handle.origin!==location.origin)throw Error("Select this exact Coding Lab tab. If your browser cannot verify it, use the manual alternative.");
+  document.body.classList.add("evidence-capture");
+  await animationFrame();await animationFrame();
+  const iframe=$("simulator"),rect=iframe.getBoundingClientRect();
+  let cropped=false;
+  if(globalThis.CropTarget?.fromElement&&typeof track.cropTo==="function"){
+   try{await track.cropTo(await CropTarget.fromElement(iframe));cropped=true;}catch{}
+  }
+  video=document.createElement("video");video.muted=true;video.playsInline=true;video.srcObject=stream;
+  await video.play();await waitForVideo(video);
+  await animationFrame();await animationFrame();
+  if(typeof video.requestVideoFrameCallback==="function")await new Promise(resolve=>{const timeout=setTimeout(resolve,400);video.requestVideoFrameCallback(()=>{clearTimeout(timeout);resolve();});});
+  if(track.readyState!=="live")throw Error("Screen sharing ended before capture");
+  blob=await makeEvidencePng(video,rect,cropped,t);
+ }catch(e){reason=e?.name==="NotAllowedError"?"Capture cancelled or blocked.":String(e?.message||"Capture unavailable.");}
+ finally{
+  stream?.getTracks().forEach(t=>t.stop());if(video){video.pause();video.srcObject=null;}
+  document.body.classList.remove("evidence-capture");evidenceBusy=false;$("notebook").disabled=false;$("copyEvidenceText").disabled=false;
+ }
+ if(!blob){$("copyStatus").textContent=reason;evidenceFallback("No image was copied. Try again, or manually capture your editor and copy the text template.");return;}
+ try{await writeEvidenceImage(blob);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";}
+ catch{$("copyStatus").textContent="Image captured. Use Copy image to copy it.";}
+ evidenceFallback("Only the visible simulator is captured, with the question sheet above it. Check that code and output are visible before pasting.",blob);
+}
 function bindEvidence(t){
+ try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:captureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}
+ $("copyCapturedImage").onclick=async()=>{if(!evidenceImage)return;try{await writeEvidenceImage(evidenceImage);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";}catch{$("copyStatus").textContent="Image copying blocked. Save the image and insert it in OneNote.";}};
+ $("saveCapturedImage").onclick=()=>{if(!evidenceUrl)return;const a=el("a");a.href=evidenceUrl;a.download="H446-LMC-"+t.id.split("-").pop()+"-evidence.png";a.click();};
+
  const button=$("notebook"),status=$("copyStatus"),manual=$("manualEvidence");
  button.disabled=false;
- button.onclick=async()=>{
+ button.onclick=()=>captureEvidence(t);
+ $("copyEvidenceText").onclick=async()=>{
   const doc=evidenceDocument(t),plain=evidenceText(doc),rich=evidenceHtml(doc);
-  manual.hidden=true;button.disabled=true;
+  manual.hidden=true;$("copyEvidenceText").disabled=true;
   try{
    if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Formatted clipboard unavailable");
    await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([rich],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]);
@@ -40,7 +127,7 @@ function bindEvidence(t){
   }catch{
    try{await navigator.clipboard.writeText(plain);status.textContent="Text evidence copied. Paste into OneNote and complete your answers.";}
    catch{manual.value=plain;manual.hidden=false;manual.focus();manual.select();status.textContent="Clipboard unavailable. Press Ctrl+C or Cmd+C, then paste into OneNote.";}
-  }finally{button.disabled=false;}
+  }finally{$("copyEvidenceText").disabled=false;}
  };
 }
 async function workspace(){const meanings={INP:"Input",OUT:"Output",LDA:"Load accumulator",STA:"Store accumulator",ADD:"Add",SUB:"Subtract",BRA:"Branch unconditionally",BRZ:"Branch if zero",BRP:"Branch if zero or positive",HLT:"Halt",DAT:"Reserve a data mailbox"};const bank=await loadBank();const requested=p.get("id");const t=requested?bank.tasks.find(t=>t.id===requested):bank.tasks.find(t=>t.level===Number(p.get("level")||1));if(!t)throw Error("Challenge not found. Return to the selector.");const group=bank.tasks.filter(x=>x.level===t.level),i=group.indexOf(t),ex=bank.workedExamples[t.workedExampleId];
