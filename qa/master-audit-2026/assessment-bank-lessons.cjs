@@ -8,8 +8,11 @@ try{for(const [course,lesson,global,id,promptSelector] of [["j277","141","Assess
  await page.goto(url+"?assessment-variants=1#you-do",{waitUntil:"networkidle"});await page.waitForFunction(g=>!!window[g],global,{timeout:20000});
  assert.equal((await page.evaluate(g=>window[g],global)).id,id);
  const card=page.locator(".assessment-variant-card"),step=card.locator(".lesson-stepper"),prompt=card.locator(promptSelector);
- for(let i=0;i<40&&!(await step.isVisible());i++)await page.keyboard.press("PageDown");
- assert.ok(await step.isVisible(),"Preview not reached");assert.equal(await step.getAttribute("data-variant-stage"),"0");
+ // Stage zero has no visible children by design. Detect the active host,
+ // not the zero-height stepper; otherwise the test advances one reveal too far.
+ const active=()=>step.evaluate(n=>!n.closest("[hidden]")&&n.closest("#you-do").classList.contains("active"));
+ for(let i=0;i<40&&!(await active());i++)await page.keyboard.press("PageDown");
+ assert.ok(await active(),"Preview not reached");assert.equal(await step.getAttribute("data-variant-stage"),"0");
  const geometry=await prompt.boundingBox(),question=await prompt.textContent();
  for(let n=1;n<=5;n++){
  await page.keyboard.press("PageDown");await page.waitForFunction(s=>document.querySelector(".assessment-variant-card .lesson-stepper")?.dataset.variantStage===String(s),n);
