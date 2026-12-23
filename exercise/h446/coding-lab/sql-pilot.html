@@ -95,6 +95,7 @@ WHERE TableB.Field3 = 'value';</pre><p class="note">Text values use single quota
 <script type="module">
 "use strict";
 import {createSqlEvidenceExport} from "../../../data/database/coding_lab/sql/evidence-adapter.mjs";
+import {renderProgrammingPortfolio,createH446SqlPortfolio} from "../../../data/database/coding_lab/portfolio.mjs";
 let bank;
 try {
  const {loadSpecialistCodingLab}=await import("../../../data/database/coding_lab/loader.mjs");
@@ -317,32 +318,7 @@ async function copyEvidence(format){
 // A4 portfolio uses the same verified evidence as OneNote, never the model answer.
 const originalPageTitle=document.title;
 function renderPortfolio(x){
- const root=$("portfolioPrint");root.replaceChildren();
- const add=(parent,tag,value,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;parent.append(n);return n;};
- if(!x){add(root,"p","Complete the challenge and achieve 1/1 before printing portfolio evidence.");return;}
- const t=tasks[index],doc=x.doc;
- add(root,"p","OCR H446 | Programming Portfolio","portfolio-kicker");
- add(root,"h1","SQL "+t.id.split("-").pop()+" — "+doc.heading);
- add(root,"p","Level "+t.level+" | H446 1.3.2 Databases / Appendix 5d | "+x.snapshot.date,"portfolio-meta");
- const table=(parent,s)=>{const grid=add(parent,"table"),head=add(grid,"thead"),row=add(head,"tr");s.headers.forEach(v=>add(row,"th",v));const body=add(grid,"tbody");s.rows.forEach(r=>{const tr=add(body,"tr");r.forEach(v=>add(tr,"td",v));});if(!s.rows.length)add(parent,"p","No matching records.");};
- const sources=doc.sections.filter(s=>s.title.startsWith("1. Source table: "));
- add(root,"h2","Source database");
- const group=add(root,"div",undefined,"portfolio-tables");group.style.setProperty("--portfolio-cols",Math.min(2,sources.length));
- for(const s of sources){const box=add(group,"section",undefined,"portfolio-source");add(box,"h3",s.title.replace("1. Source table: ",""));table(box,s);}
- for(const s of doc.sections.filter(s=>!s.title.startsWith("1. Source table: "))){
-  const verdict=s.title.startsWith("5."),section=add(root,"section",undefined,verdict?"portfolio-verdict":"portfolio-section");
-  add(section,"h2",verdict?"Automatic verification — 1/1":s.title.replace(/^\d+\. /,""));
-  if(s.headers)table(section,s);else add(section,s.code?"pre":"p",s.text);
- }
- if(Array.isArray(t.portfolioReview)&&t.portfolioReview.length===2){
-  const review=add(root,"section",undefined,"portfolio-review");add(review,"h2","Examination practice");
-  t.portfolioReview.forEach((question,i)=>{
-   const item=add(review,"div",undefined,"portfolio-review-item");
-   add(item,"p",(i+1)+". "+question,"portfolio-review-question");
-   const answer=add(item,"div",undefined,"portfolio-answer");answer.setAttribute("aria-label","Handwritten answer space");
-   for(let line=0;line<3;line++)add(answer,"span");
-  });
- }
+ renderProgrammingPortfolio($("portfolioPrint"),createH446SqlPortfolio(tasks[index],x));
 }
 $("printPortfolio").addEventListener("click",()=>{
  const x=currentExport();if(!x)return;

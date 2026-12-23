@@ -85,6 +85,8 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    assert.equal(await portfolio.locator(".portfolio-source table").count(),bank.datasets[task.dataset].tables.length);
    assert.equal(await portfolio.locator(".portfolio-review-item").count(),2);
    assert.equal(await portfolio.locator(".portfolio-answer span").count(),6);
+    assert.equal(await portfolio.locator(".portfolio-verdict h2").textContent(),"Automatic verification — 1/1");
+    assert.equal(await portfolio.locator(".portfolio-kicker").textContent(),"OCR H446 | Programming Portfolio");
    for(const question of task.portfolioReview)assert.ok((await portfolio.textContent()).includes(question));
    const pdf=await page.pdf({format:"A4",preferCSSPageSize:true,displayHeaderFooter:false});
    assert.equal(pdf.subarray(0,5).toString(),"%PDF-");

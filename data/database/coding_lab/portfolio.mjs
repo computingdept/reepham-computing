@@ -1,0 +1,44 @@
+// Shared A4 presentation. No marking, student storage, capture or network access.
+export function renderProgrammingPortfolio(root,model){
+ const document=root.ownerDocument;
+ root.replaceChildren();
+ const add=(parent,tag,value,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;parent.append(n);return n;};
+ if(!model){add(root,"p","Complete the challenge and achieve 1/1 before printing portfolio evidence.");return;}
+ add(root,"p",model.kicker,"portfolio-kicker");
+ add(root,"h1",model.heading);
+ add(root,"p",model.meta,"portfolio-meta");
+ const table=(parent,s)=>{const grid=add(parent,"table"),head=add(grid,"thead"),row=add(head,"tr");s.headers.forEach(v=>add(row,"th",v));const body=add(grid,"tbody");s.rows.forEach(r=>{const tr=add(body,"tr");r.forEach(v=>add(tr,"td",v));});if(!s.rows.length)add(parent,"p",s.emptyText||"No matching records.");};
+ if(model.sources?.length){
+  add(root,"h2",model.sourceHeading||"Source database");
+  const group=add(root,"div",undefined,"portfolio-tables");group.style.setProperty("--portfolio-cols",Math.min(2,model.sources.length));
+  for(const s of model.sources){const box=add(group,"section",undefined,"portfolio-source");add(box,"h3",s.heading);table(box,s);}
+ }
+ for(const s of model.sections){
+  const section=add(root,"section",undefined,s.verdict?"portfolio-verdict":"portfolio-section");
+  add(section,"h2",s.heading);
+  if(s.headers)table(section,s);else add(section,s.code?"pre":"p",s.text);
+ }
+ if(model.review?.length){
+  const review=add(root,"section",undefined,"portfolio-review");add(review,"h2",model.reviewHeading||"Examination practice");
+  model.review.forEach((question,i)=>{
+   const item=add(review,"div",undefined,"portfolio-review-item");
+   add(item,"p",(i+1)+". "+question,"portfolio-review-question");
+   const answer=add(item,"div",undefined,"portfolio-answer");answer.setAttribute("aria-label","Handwritten answer space");
+   for(let line=0;line<3;line++)add(answer,"span");
+  });
+ }
+}
+export function createH446SqlPortfolio(task,exported){
+ if(!exported)return null;
+ const {record,doc,snapshot}=exported;
+ if(record?.reference?.bank_id!=="h446-sql"||record.reference.challenge_id!==task.id||!record.assessments.some(a=>a.scope==="program"&&a.method==="automatic-execution"&&a.status==="passed"&&a.earned===1&&a.maximum===1))throw Error("SQL portfolio requires current verified evidence");
+ const sources=doc.sections.filter(s=>s.title.startsWith("1. Source table: "));
+ return {
+  kicker:"OCR H446 | Programming Portfolio",
+  heading:"SQL "+task.id.split("-").pop()+" — "+doc.heading,
+  meta:"Level "+task.level+" | H446 1.3.2 Databases / Appendix 5d | "+snapshot.date,
+  sources:sources.map(s=>({heading:s.title.replace("1. Source table: ",""),headers:s.headers,rows:s.rows})),
+  sections:doc.sections.filter(s=>!s.title.startsWith("1. Source table: ")).map(s=>{const verdict=s.title.startsWith("5.");return {heading:verdict?"Automatic verification — 1/1":s.title.replace(/^\d+\. /,""),verdict,headers:s.headers,rows:s.rows,code:s.code,text:s.text};}),
+  review:Array.isArray(task.portfolioReview)&&task.portfolioReview.length===2?task.portfolioReview:[]
+ };
+}

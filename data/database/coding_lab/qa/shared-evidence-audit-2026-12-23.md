@@ -72,3 +72,7 @@ Both Procedural and OOP independent workspaces now create a shared record from t
 ## GCSE programming evidence connection
 
 The existing ERL and Python workspaces resolve references from the loaded database and build a common local record from student-entered testing, existing trace checks and authorised screenshot metadata. Text and composite evidence retain existing renderers, progress gates, session keys, diagrams and screenshots. Student-reported tests remain unscored as program execution; only the native trace score is recorded automatically. Embedded/legacy fallback remains unchanged and has no new database reference. CI covers 515 challenges in both languages and compares exact existing rich/plain evidence in representative browser workspaces.
+
+## Shared printable portfolio — first connection
+
+Extracted the existing H446 SQL A4 renderer into reusable presentation primitives, preserving the native SQL evidence gate, source-table arrangement, headings, code and result tables, review questions, handwritten space and print CSS. The SQL model requires the current shared verified execution record. Structural parity checked against the previous renderer for all 40 task definitions and the locked state using synthetic outputs; live browser/PDF validation remains required. No new print buttons or other CodeLab changes.
