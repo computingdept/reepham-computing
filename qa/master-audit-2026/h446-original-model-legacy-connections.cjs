@@ -28,10 +28,11 @@ try{for(const lesson of ["038","040","041","042","043","044","045","046","048","
    assert.deepEqual(await prompt.boundingBox(),geometry);assert.equal(await prompt.textContent(),text);
    assert.equal(await step.locator(".assessment-annotation-label").count(),Number(m.record.marks));
    assert.equal(await step.locator(".assessment-variant-scheme").isVisible(),n===2);
-   if(n===2){const norm=s=>String(s).replace(/[\s;,.]/g,"");assert.equal(norm(await step.locator(".assessment-variant-scheme p").textContent()),norm(before.rules[b.question_index]));}
+   if(n===2){const norm=s=>String(s).replace(/[\s;,.]/g,"");assert.equal(norm(await step.locator(".assessment-variant-scheme p").textContent()),norm(m.source_rule));}
+   if(b.layout==="credited_code"){const lines=step.locator(".rhs-feedback-code-line");assert.ok(await lines.count()>0);assert.ok(await lines.first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=20));assert.deepEqual(await lines.evaluateAll(ns=>ns.map(n=>n.textContent)),m.source_answer_code[0].split("\n"));assert.equal(await step.locator(".rhs-feedback-answer").getAttribute("data-annotation-unresolved"),"0");}
    count++;
   }
  }
  assert.deepEqual(errors,[]);await page.close();
-}}finally{await browser.close()}assert.equal(count,136);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
+}}finally{await browser.close()}assert.equal(count,154);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
