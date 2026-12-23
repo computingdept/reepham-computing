@@ -5,7 +5,7 @@ import {fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 const read=p=>fs.readFileSync(p,"utf8"),json=p=>JSON.parse(read(p));
 const data=json("data/database/assessment-response-variants.json"),index=responseIndex(data);
-assert.equal(index.size,10);assert.equal(data.groups.flatMap(g=>g.variants).length,12);
+assert.equal(index.size,22);assert.equal(data.groups.flatMap(g=>g.variants).length,12);
 assert.ok(!fs.existsSync("qa/assessment-response-variants/variants.json"),"Duplicate pilot source");
 for(const g of data.groups){
  const src=g.canonical_source;
