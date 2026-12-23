@@ -16787,6 +16787,149 @@
           ]
         ]
       }
+    },
+    {
+      "record_id": "H446-038-YD-02",
+      "lesson_id": "038",
+      "source_prompt": "CORE · QUESTION 2 OF 4 · 3 MARKS Two separate counters are created. Counter a = new Counter(); Counter b = new Counter(); a.Value = 4; b.Value = 9; a.Value += 2; Console.WriteLine(a.Value); Console.WriteLine(b.Value); class Counter { public int Value; } State the two printed values and explain why they differ. [3]",
+      "source_question": "CORE · QUESTION 2 OF 4 · 3 MARKS Two separate counters are created. Counter a = new Counter(); Counter b = new Counter(); a.Value = 4; b.Value = 9; a.Value += 2; Console.WriteLine(a.Value); Console.WriteLine(b.Value); class Counter { public int Value; } State the two printed values and explain why they differ. [3]",
+      "source_rule": "WORKED ANSWER · 3 MARKS 6 9 First output: 6. [1] Second output: 9. [1] Updating a does not update the independent object b. [1]",
+      "source_question_code": [
+        "Counter a = new Counter();\nCounter b = new Counter();\na.Value = 4;\nb.Value = 9;\na.Value += 2;\nConsole.WriteLine(a.Value);\nConsole.WriteLine(b.Value);\nclass Counter { public int Value; }"
+      ],
+      "source_answer_code": [
+        "6\n9"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per original local explicit [1] criterion.",
+      "record": {
+        "rhs_question_id": "H446-038-YD-02",
+        "marks": "3",
+        "rhs_question_text": "CORE · QUESTION 2 OF 4 · 3 MARKS Two separate counters are created. Counter a = new Counter(); Counter b = new Counter(); a.Value = 4; b.Value = 9; a.Value += 2; Console.WriteLine(a.Value); Console.WriteLine(b.Value); class Counter { public int Value; } State the two printed values and explain why they differ. [3]",
+        "model_student_answer": "6\n9\nUpdating a does not update the independent object b.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 3 MARKS 6 9 First output: 6. [1] Second output: 9. [1] Updating a does not update the independent object b. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 2,
+        "fingerprint": "110fa2da",
+        "groups": [
+          [
+            "First output: 6.",
+            "6",
+            "6",
+            0
+          ],
+          [
+            "Second output: 9.",
+            "9",
+            "9",
+            0
+          ],
+          [
+            "Updating a does not update the independent object b.",
+            "Updating a does not update the independent object b.",
+            "Updating a does not update the independent object b.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-038-YD-03",
+      "lesson_id": "038",
+      "source_prompt": "CORE · QUESTION 3 OF 4 · 4 MARKS A library stores books. class Book { public string Title = \"\"; } Write C# to instantiate two Book objects named first and second, with titles Dune and 1984. [4]",
+      "source_question": "CORE · QUESTION 3 OF 4 · 4 MARKS A library stores books. class Book { public string Title = \"\"; } Write C# to instantiate two Book objects named first and second, with titles Dune and 1984. [4]",
+      "source_rule": "WORKED ANSWER · 4 MARKS Book first = new Book(); Book second = new Book(); first.Title = \"Dune\"; second.Title = \"1984\"; Instantiates first. [1] Instantiates a separate second Book. [1] Assigns first.Title correctly. [1] Assigns second.Title correctly. [1]",
+      "source_question_code": [
+        "class Book { public string Title = \"\"; }"
+      ],
+      "source_answer_code": [
+        "Book first = new Book();\nBook second = new Book();\nfirst.Title = \"Dune\";\nsecond.Title = \"1984\";"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per original local explicit [1] criterion.",
+      "record": {
+        "rhs_question_id": "H446-038-YD-03",
+        "marks": "4",
+        "rhs_question_text": "CORE · QUESTION 3 OF 4 · 4 MARKS A library stores books. class Book { public string Title = \"\"; } Write C# to instantiate two Book objects named first and second, with titles Dune and 1984. [4]",
+        "model_student_answer": "Book first = new Book();\nBook second = new Book();\nfirst.Title = \"Dune\";\nsecond.Title = \"1984\";",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 4 MARKS Book first = new Book(); Book second = new Book(); first.Title = \"Dune\"; second.Title = \"1984\"; Instantiates first. [1] Instantiates a separate second Book. [1] Assigns first.Title correctly. [1] Assigns second.Title correctly. [1]"
+      },
+      "config": {
+        "format": "code",
+        "fingerprint": "c4873978",
+        "groups": [
+          [
+            "Instantiates first.",
+            "Book first = new Book();",
+            "Book first = new Book();",
+            0
+          ],
+          [
+            "Instantiates a separate second Book.",
+            "Book second = new Book();",
+            "Book second = new Book();",
+            0
+          ],
+          [
+            "Assigns first.Title correctly.",
+            "first.Title = \"Dune\";",
+            "first.Title = \"Dune\";",
+            0
+          ],
+          [
+            "Assigns second.Title correctly.",
+            "second.Title = \"1984\";",
+            "second.Title = \"1984\";",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-038-YD-04",
+      "lesson_id": "038",
+      "source_prompt": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The following code fails. Badge p; p.Label = \"STAFF\"; class Badge { public string Label = \"\"; } Explain the error and correct the declaration. [2]",
+      "source_question": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The following code fails. Badge p; p.Label = \"STAFF\"; class Badge { public string Label = \"\"; } Explain the error and correct the declaration. [2]",
+      "source_rule": "WORKED ANSWER · 2 MARKS Badge p = new Badge(); p is declared but has not been assigned an object. [1] Use new Badge() to instantiate and assign the object. [1]",
+      "source_question_code": [
+        "Badge p;\np.Label = \"STAFF\";\nclass Badge { public string Label = \"\"; }"
+      ],
+      "source_answer_code": [
+        "Badge p = new Badge();"
+      ],
+      "review_status": "candidate_teacher_review",
+      "delivery_status": "teacher_preview_code_pending_validation",
+      "annotation_basis": "Original code preserved verbatim; one evidence anchor per original local explicit [1] criterion.",
+      "record": {
+        "rhs_question_id": "H446-038-YD-04",
+        "marks": "2",
+        "rhs_question_text": "CHALLENGE · QUESTION 4 OF 4 · 2 MARKS The following code fails. Badge p; p.Label = \"STAFF\"; class Badge { public string Label = \"\"; } Explain the error and correct the declaration. [2]",
+        "model_student_answer": "Badge p = new Badge();\np is declared but has not been assigned an object.",
+        "rhs_verified_marking_rule": "WORKED ANSWER · 2 MARKS Badge p = new Badge(); p is declared but has not been assigned an object. [1] Use new Badge() to instantiate and assign the object. [1]"
+      },
+      "config": {
+        "format": "mixed",
+        "code_lines": 1,
+        "fingerprint": "be0d5a2e",
+        "groups": [
+          [
+            "p is declared but has not been assigned an object.",
+            "p is declared but has not been assigned an object.",
+            "p is declared but has not been assigned an object.",
+            0
+          ],
+          [
+            "Use new Badge() to instantiate and assign the object.",
+            "Badge p = new Badge();",
+            "Badge p = new Badge();",
+            0
+          ]
+        ]
+      }
     }
   ]
 }
