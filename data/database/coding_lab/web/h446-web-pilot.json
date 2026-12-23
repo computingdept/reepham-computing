@@ -1,0 +1,1551 @@
+{
+  "version": 1,
+  "curriculum": "H446",
+  "language": "web",
+  "specification": "1.3.4 / Appendix 5d",
+  "tasks": [
+    {
+      "id": "WEB01",
+      "title": "Museum webpage",
+      "level": 1,
+      "marks": 7,
+      "source": "Appendix 5d; June 2018 Q2(b)(i) assessed reconstructing a body fragment from a visual. This task is a specification-led extension to full document structure, not a direct match.",
+      "scenario": "A museum needs a complete HTML document. (a) Set the browser title to Rail museum and create the head and body structure. [4] (b) Inside the body display level 1, 2 and 3 headings Visit us, Exhibits and Engines. [3]",
+      "guide": "Explain that <title>History</title> belongs in head, whereas <h1>History</h1> appears on the page. Reveal nesting before adding content.",
+      "scaffold": "<html><___><title>Rail museum</title></___><___><!-- headings --></___></html>; use h1, h2 and h3 in the stated order.",
+      "marking": "(a) html wrapper, head, title with text, body (1 each); (b) one per correct heading and content. Tests: document title; heading levels and exact text/order; source check for explicit structural tags because the browser inserts missing tags automatically. Misconception: title is a visible heading.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<html>\n<head><title>Rail museum</title></head>\n<body>\n</body>\n</html>",
+          "prompt": "Set the browser title to Rail museum and create the html, head and body structure.",
+          "marks": 4,
+          "checks": [
+            [
+              "HTML wrapper",
+              "tag",
+              "html",
+              true
+            ],
+            [
+              "Head",
+              "tag",
+              "head",
+              true
+            ],
+            [
+              "Title",
+              "text",
+              "title",
+              "Rail museum"
+            ],
+            [
+              "Body",
+              "tag",
+              "body",
+              true
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "<html>\n<head>\n    <!-- title -->\n</head>\n<body>\n</body>\n</html>",
+          "reference": "",
+          "id": "WEB01-a"
+        },
+        {
+          "language": "html",
+          "model": "<h1>Visit us</h1>\n<h2>Exhibits</h2>\n<h3>Engines</h3>",
+          "prompt": "Inside the body display level 1, 2 and 3 headings: Visit us, Exhibits and Engines.",
+          "marks": 3,
+          "checks": [
+            [
+              "Level 1 heading",
+              "text",
+              "h1",
+              "Visit us"
+            ],
+            [
+              "Level 2 heading",
+              "text",
+              "h2",
+              "Exhibits"
+            ],
+            [
+              "Level 3 heading",
+              "text",
+              "h3",
+              "Engines"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB01-b"
+        }
+      ]
+    },
+    {
+      "id": "WEB02",
+      "title": "Visitor information",
+      "level": 1,
+      "marks": 7,
+      "source": "Appendix 5d; June 2023 Q4(d)(i) list skill identified in earlier audit.",
+      "scenario": "A wildlife centre displays a paragraph Open weekends, a bulleted list of Otters, Owls, and a numbered list of Arrive, Collect map. Write the body fragment, grouping the paragraph and both lists inside one div. [7]",
+      "guide": "Demonstrate <ul><li>Example</li></ul> and explain how ol changes list numbering. Demonstrate grouping related elements using a div.",
+      "scaffold": "<___><p>___</p><___><li>Otters</li><li>Owls</li></___><___><li>Arrive</li><li>Collect map</li></___></___>.",
+      "marking": "paragraph [1]; unordered-list container [1]; correct unordered list items [1]; ordered-list container [1]; correct ordered list item text [1]; ordered items in specified sequence [1]; all content grouped within one div [1]. Test DOM hierarchy and text; reject list-like text not using li. Misconception: reversing ol and ul.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<div>\n    <p>Open weekends</p>\n    <ul><li>Otters</li><li>Owls</li></ul>\n    <ol><li>Arrive</li><li>Collect map</li></ol>\n</div>",
+          "prompt": "A wildlife centre displays a paragraph `Open weekends`, a bulleted list of `Otters`, `Owls`, and a numbered list of `Arrive`, `Collect map`. Write the body fragment, grouping the paragraph and both lists inside one div.",
+          "marks": 7,
+          "checks": [
+            [
+              "Paragraph",
+              "text",
+              "div>p",
+              "Open weekends"
+            ],
+            [
+              "Unordered list",
+              "exists",
+              "div>ul",
+              true
+            ],
+            [
+              "Unordered items",
+              "texts",
+              "div>ul>li",
+              [
+                "Otters",
+                "Owls"
+              ]
+            ],
+            [
+              "Ordered list",
+              "exists",
+              "div>ol",
+              true
+            ],
+            [
+              "Ordered items",
+              "texts",
+              "div>ol>li",
+              [
+                "Arrive",
+                "Collect map"
+              ]
+            ],
+            [
+              "Single containing div",
+              "exists",
+              "div:has(>p):has(>ul):has(>ol)",
+              true
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB02-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB03",
+      "title": "Gallery",
+      "level": 1,
+      "marks": 5,
+      "source": "Appendix 5d.",
+      "scenario": "Display local image hall.jpg, with alternative text Main hall, 200 pixels wide and 100 pixels high. Use an HTML image element and its attributes. [5]",
+      "guide": "Demonstrate <img src=\"map.png\" alt=\"Map\">; distinguish alternative text from the image filename.",
+      "scaffold": "<img src=\"___\" alt=\"___\" width=\"___\" height=\"___\">.",
+      "marking": "img, src, alt, width, height (1 each). Fixture supplies hall.jpg. Check attributes, not just rendered dimensions. Accept attribute order changes and valid quotation variants. Misconception: href instead of src.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<img src=\"hall.jpg\" alt=\"Main hall\" width=\"200\" height=\"100\">",
+          "prompt": "Display local image `hall.jpg`, with alternative text `Main hall`, 200 pixels wide and 100 pixels high. Use an HTML image element and its attributes.",
+          "marks": 5,
+          "checks": [
+            [
+              "Image element",
+              "exists",
+              "img",
+              true
+            ],
+            [
+              "Source",
+              "attr",
+              "img",
+              "hall.jpg",
+              "src"
+            ],
+            [
+              "Alternative text",
+              "attr",
+              "img",
+              "Main hall",
+              "alt"
+            ],
+            [
+              "Width",
+              "attr",
+              "img",
+              "200",
+              "width"
+            ],
+            [
+              "Height",
+              "attr",
+              "img",
+              "100",
+              "height"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB03-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB04",
+      "title": "Website navigation",
+      "level": 1,
+      "marks": 5,
+      "source": "November 2021 Q3(b) clickable-image skill identified in earlier audit.",
+      "scenario": "A garden centre needs (a) a text link Opening times to times.html [2]; (b) make the supplied image <img src=\"plants.jpg\" alt=\"Plants\"> clickable so it leads to stock.html. [3]",
+      "guide": "Demonstrate <a href=\"help.html\">Help</a>; explain the linked content is inside the anchor.",
+      "scaffold": "<a href=\"___\">Opening times</a>; <a ___><img src=\"plants.jpg\" alt=\"Plants\"></a>.",
+      "marking": "(a) anchor/text and href; (b) anchor wrapper, correct href, image nested inside. Test resolved local destination without navigation. Misconception: href on image.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<a href=\"times.html\">Opening times</a>",
+          "prompt": "Write a text link Opening times to times.html.",
+          "marks": 2,
+          "checks": [
+            [
+              "Link text",
+              "text",
+              "a",
+              "Opening times"
+            ],
+            [
+              "Destination",
+              "attr",
+              "a",
+              "times.html",
+              "href"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB04-a"
+        },
+        {
+          "language": "html",
+          "model": "<a href=\"stock.html\"><img src=\"plants.jpg\" alt=\"Plants\"></a>",
+          "prompt": "Make the supplied image <img src=\"plants.jpg\" alt=\"Plants\"> clickable so it leads to stock.html.",
+          "marks": 3,
+          "checks": [
+            [
+              "Anchor wrapper",
+              "exists",
+              "a",
+              true
+            ],
+            [
+              "Destination",
+              "attr",
+              "a",
+              "stock.html",
+              "href"
+            ],
+            [
+              "Nested image",
+              "attr",
+              "a img",
+              "plants.jpg",
+              "src"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "<img src=\"plants.jpg\" alt=\"Plants\">",
+          "reference": "",
+          "id": "WEB04-b"
+        }
+      ]
+    },
+    {
+      "id": "WEB05",
+      "title": "Registration form",
+      "level": 2,
+      "marks": 5,
+      "source": "June 2023 Q4(d)(i) form skill identified in earlier audit.",
+      "scenario": "A library registration page requires a form with two textboxes named reader and postcode, followed by a submit button. The question supplies action=\"register.html\" as the destination attribute. [5]",
+      "guide": "Demonstrate <input type=\"text\" name=\"member\">; explain type controls the input kind, name identifies submitted data.",
+      "scaffold": "<form action=\"register.html\"><input type=\"___\" name=\"___\"><input type=\"___\" name=\"___\"><input type=\"___\"></form>.",
+      "marking": "form and action 1; text type/name for each field 2; submit type 1; both fields and submit inside form 1. DOM check only; do not submit to an external page. Misconception: textbox instead of text; name on wrong element.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<form action=\"register.html\">\n    <input type=\"text\" name=\"reader\">\n    <input type=\"text\" name=\"postcode\">\n    <input type=\"submit\">\n</form>",
+          "prompt": "A library registration page requires a form with two textboxes named `reader` and `postcode`, followed by a submit button. The question supplies `action=\"register.html\"` as the destination attribute.",
+          "marks": 5,
+          "checks": [
+            [
+              "Form destination",
+              "attr",
+              "form",
+              "register.html",
+              "action"
+            ],
+            [
+              "Named text field: reader",
+              "exists",
+              "form input[type=\"text\"][name=\"reader\"]",
+              true
+            ],
+            [
+              "Named text field: postcode",
+              "exists",
+              "form input[type=\"text\"][name=\"postcode\"]",
+              true
+            ],
+            [
+              "Submit control",
+              "exists",
+              "form input[type=\"submit\"]",
+              true
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB05-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB06",
+      "title": "Stylesheet",
+      "level": 2,
+      "marks": 5,
+      "source": "June 2023 Q4(d)(ii) external CSS skill, June 2017 Q9(b) stylesheet selectors and formatting.",
+      "scenario": "Write an external CSS rule for every h2 heading: text colour using hexadecimal #000080, white background, Arial font, size 20 pixels. [5]",
+      "guide": "Demonstrate h1 { color: red; }; selector then property/value pair. Explain hexadecimal colours and named equivalents.",
+      "scaffold": "h2 { color: ___; ___: white; font-family: ___; font-size: ___; }.",
+      "marking": "element selector and block 1; each of four properties 1. Fixture two h2 and one unrelated p; check actual styles and non-target unaffected. Accept equivalent hexadecimal notation (case-insensitive); named navy renders correctly but does not meet the explicit hexadecimal requirement. Misconception: font-color; omitted px.",
+      "parts": [
+        {
+          "language": "css",
+          "model": "h2 {\n    color: #000080;\n    background-color: white;\n    font-family: Arial;\n    font-size: 20px;\n}",
+          "prompt": "Write an external CSS rule for every h2 heading: text colour using hexadecimal `#000080`, white background, Arial font, size 20 pixels.",
+          "marks": 5,
+          "checks": [
+            [
+              "Hexadecimal colour notation",
+              "regex",
+              "#000080\\b",
+              true
+            ],
+            [
+              "Heading colour",
+              "css",
+              "h2",
+              "rgb(0, 0, 128)",
+              "color"
+            ],
+            [
+              "White background",
+              "css",
+              "h2",
+              "rgb(255, 255, 255)",
+              "backgroundColor"
+            ],
+            [
+              "Arial font",
+              "css",
+              "h2",
+              "Arial",
+              "fontFamily"
+            ],
+            [
+              "Font size",
+              "css",
+              "h2",
+              "20px",
+              "fontSize"
+            ],
+            [
+              "Unrelated paragraph unchanged",
+              "css",
+              "p",
+              "rgb(0, 0, 0)",
+              "color"
+            ]
+          ],
+          "fixture": "<h2>One</h2><h2>Two</h2><p>Other</p>",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB06-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB07",
+      "title": "Information panels",
+      "level": 2,
+      "marks": 7,
+      "source": "June 2019 Q11(c) class/border skill, Appendix 5d.",
+      "scenario": "Given two div elements with class offer and one div with ID featured, (a) style every offer with a red solid 2px border [4]; (b) make only featured 250px wide and 100px high [3]. Explain in the stem that class identifies a group and ID identifies one element if needed for the scaffold, not the independent answer.",
+      "guide": "Compare .note { color: blue; } with #intro { color: green; }.",
+      "scaffold": ".offer { border-color: ___; border-style: ___; border-width: ___; } and #featured { width: ___; height: ___; }.",
+      "marking": "(a) class selector 1, colour/style/width 1 each; (b) ID selector 1, width/height 1 each. Accept equivalent border shorthand in independent response. Test matching and non-matching elements, computed values. Misconception: #offer or .featured.",
+      "parts": [
+        {
+          "language": "css",
+          "model": ".offer {\n    border-color: red;\n    border-style: solid;\n    border-width: 2px;\n}",
+          "prompt": "Style every div with class offer with a red, solid, 2px border.",
+          "marks": 4,
+          "checks": [
+            [
+              "Border colour",
+              "css",
+              ".offer",
+              "rgb(255, 0, 0)",
+              "borderTopColor"
+            ],
+            [
+              "Border style",
+              "css",
+              ".offer",
+              "solid",
+              "borderTopStyle"
+            ],
+            [
+              "Border width",
+              "css",
+              ".offer",
+              "2px",
+              "borderTopWidth"
+            ],
+            [
+              "Other element unchanged",
+              "css",
+              "#featured",
+              "none",
+              "borderTopStyle"
+            ]
+          ],
+          "fixture": "<div class=\"offer\">Offer A</div><div class=\"offer\">Offer B</div><div id=\"featured\">Featured</div>",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB07-a"
+        },
+        {
+          "language": "css",
+          "model": "#featured {\n    width: 250px;\n    height: 100px;\n}",
+          "prompt": "Make only the div with ID featured 250px wide and 100px high.",
+          "marks": 3,
+          "checks": [
+            [
+              "Width",
+              "css",
+              "#featured",
+              "250px",
+              "width"
+            ],
+            [
+              "Height",
+              "css",
+              "#featured",
+              "100px",
+              "height"
+            ],
+            [
+              "Other panels not 100px high",
+              "cssNot",
+              ".offer",
+              "100px",
+              "height"
+            ]
+          ],
+          "fixture": "<div class=\"offer\">Offer A</div><div class=\"offer\">Offer B</div><div id=\"featured\">Featured</div>",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB07-b"
+        }
+      ]
+    },
+    {
+      "id": "WEB08",
+      "title": "Correct a webpage",
+      "level": 2,
+      "marks": 5,
+      "source": "Appendix 5d; debugging style identified in earlier audit.",
+      "scenario": "Correct these three lines: <link rel=\"stylesheet\" src=\"film.css\">, <h1 style=\"font-color:red; font-size:20\">Films</h1> and <script href=\"times.js\"></script>. (a) Correct stylesheet reference [1]. (b) Correct text colour and size to red and 20px, adding Arial [3]. (c) Correct script reference [1]. The stem explains rel and the supplied script-file convention.",
+      "guide": "Contrast href for linked CSS with src for script; demonstrate style=\"color:blue;\".",
+      "scaffold": "Underline wrong attribute/property and missing unit; reveal one hint at a time.",
+      "marking": "href 1; color 1; valid font-size 1; font-family 1; script src 1. Test local fixture stylesheet/script loading or inspect attributes and inline computed styles. No external network. Misconception: British spelling of color; interchange src and href.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<link rel=\"stylesheet\" href=\"film.css\">",
+          "prompt": "Correct the stylesheet reference.",
+          "marks": 1,
+          "checks": [
+            [
+              "Stylesheet destination",
+              "attr",
+              "link[rel=stylesheet]",
+              "film.css",
+              "href"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "<link rel=\"stylesheet\" src=\"film.css\">",
+          "reference": "",
+          "id": "WEB08-a"
+        },
+        {
+          "language": "html",
+          "model": "<h1 style=\"color:red; font-size:20px; font-family:Arial;\">Films</h1>",
+          "prompt": "Correct text colour to red and size to 20px; add Arial.",
+          "marks": 3,
+          "checks": [
+            [
+              "Red text",
+              "css",
+              "h1",
+              "rgb(255, 0, 0)",
+              "color"
+            ],
+            [
+              "Font size",
+              "css",
+              "h1",
+              "20px",
+              "fontSize"
+            ],
+            [
+              "Arial font",
+              "css",
+              "h1",
+              "Arial",
+              "fontFamily"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "<h1 style=\"font-color:red; font-size:20\">Films</h1>",
+          "reference": "",
+          "id": "WEB08-b"
+        },
+        {
+          "language": "html",
+          "model": "<script src=\"times.js\"></script>",
+          "prompt": "Correct the script reference.",
+          "marks": 1,
+          "checks": [
+            [
+              "Script source",
+              "attr",
+              "script",
+              "times.js",
+              "src"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "<script href=\"times.js\"></script>",
+          "reference": "",
+          "id": "WEB08-c"
+        }
+      ]
+    },
+    {
+      "id": "WEB09",
+      "title": "Registration validation",
+      "level": 3,
+      "marks": 4,
+      "source": "specification-led form processing.",
+      "scenario": "A form supplies a username string. Complete check(name) to display Accepted if it contains 4 to 10 characters inclusive, otherwise Invalid, using the supplied message element. [4]",
+      "guide": "Explain inclusive boundaries with n >= 2 && n <= 5 and an output assignment.",
+      "scaffold": "function check(name) { if (name.length >= ___ && name.length <= ___) { message.innerHTML = ___; } else { message.innerHTML = ___; } }.",
+      "marking": "lower bound [1], upper bound [1], conjunction/equivalent logic [1], both correctly assigned outputs [1]. Tests: empty, abc -> Invalid; abcd, abcdefghij -> Accepted; abcdefghijk -> Invalid. Alternative reject outside range using OR and swapped branches. Misconception: OR between acceptable bounds.",
+      "parts": [
+        {
+          "language": "javascript",
+          "model": "function check(name) {\n    if (name.length >= 4 && name.length <= 10) {\n        message.innerHTML = \"Accepted\";\n    } else {\n        message.innerHTML = \"Invalid\";\n    }\n}",
+          "prompt": "A form supplies a username string. Complete `check(name)` to display `Accepted` if it contains 4 to 10 characters inclusive, otherwise `Invalid`, using the supplied message element.",
+          "marks": 4,
+          "checks": [
+            [
+              "[''] → Invalid",
+              "js",
+              [
+                ""
+              ],
+              "Invalid",
+              "message"
+            ],
+            [
+              "['abc'] → Invalid",
+              "js",
+              [
+                "abc"
+              ],
+              "Invalid",
+              "message"
+            ],
+            [
+              "['abcd'] → Accepted",
+              "js",
+              [
+                "abcd"
+              ],
+              "Accepted",
+              "message"
+            ],
+            [
+              "['abcdefghij'] → Accepted",
+              "js",
+              [
+                "abcdefghij"
+              ],
+              "Accepted",
+              "message"
+            ],
+            [
+              "['abcdefghijk'] → Invalid",
+              "js",
+              [
+                "abcdefghijk"
+              ],
+              "Invalid",
+              "message"
+            ]
+          ],
+          "fixture": "",
+          "fn": "check",
+          "inputs": [
+            [
+              "name",
+              "text",
+              "abcd"
+            ]
+          ],
+          "starter": "function check(name) {\n    // Complete the code\n}",
+          "reference": "String length: name.length; substring: name.substring(0, 3); Boolean NOT: !valid; concatenation: a + b.",
+          "id": "WEB09-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB10",
+      "title": "Booking validation",
+      "level": 3,
+      "marks": 5,
+      "source": "specification-led form processing.",
+      "scenario": "A form supplies integer age and integer tickets. Use check(age,tickets) to display Allowed if age is at least 16 and tickets is 1–6 inclusive, otherwise Invalid. [5]",
+      "guide": "Show how independent rules combine with AND; use a boundary table before coding.",
+      "scaffold": "if (age ___ 16 && tickets ___ 1 && tickets ___ 6) { message.innerHTML = ___; } else { message.innerHTML = ___; }.",
+      "marking": "age, ticket lower, ticket upper, AND logic, outputs. Tests (15,2) Invalid; (16,1) Allowed; (16,6) Allowed; (18,0)/(18,7) Invalid. Accept nested selections. Misconception: strict comparison at age 16.",
+      "parts": [
+        {
+          "language": "javascript",
+          "model": "function check(age, tickets) {\n    if (age >= 16 && tickets >= 1 && tickets <= 6) {\n        message.innerHTML = \"Allowed\";\n    } else {\n        message.innerHTML = \"Invalid\";\n    }\n}",
+          "prompt": "A form supplies integer `age` and integer `tickets`. Use `check(age,tickets)` to display `Allowed` if age is at least 16 and tickets is 1–6 inclusive, otherwise `Invalid`.",
+          "marks": 5,
+          "checks": [
+            [
+              "[15, 2] → Invalid",
+              "js",
+              [
+                15,
+                2
+              ],
+              "Invalid",
+              "message"
+            ],
+            [
+              "[16, 1] → Allowed",
+              "js",
+              [
+                16,
+                1
+              ],
+              "Allowed",
+              "message"
+            ],
+            [
+              "[16, 6] → Allowed",
+              "js",
+              [
+                16,
+                6
+              ],
+              "Allowed",
+              "message"
+            ],
+            [
+              "[18, 0] → Invalid",
+              "js",
+              [
+                18,
+                0
+              ],
+              "Invalid",
+              "message"
+            ],
+            [
+              "[18, 7] → Invalid",
+              "js",
+              [
+                18,
+                7
+              ],
+              "Invalid",
+              "message"
+            ]
+          ],
+          "fixture": "",
+          "fn": "check",
+          "inputs": [
+            [
+              "age",
+              "number",
+              16
+            ],
+            [
+              "tickets",
+              "number",
+              2
+            ]
+          ],
+          "starter": "function check(age, tickets) {\n    // Complete the code\n}",
+          "reference": "",
+          "id": "WEB10-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB11",
+      "title": "Order form",
+      "level": 3,
+      "marks": 5,
+      "source": "November 2021 Q3(c) calculation-function skill identified in earlier audit.",
+      "scenario": "The form supplies a string of digits text representing a non-negative whole number of items. Convert it to a number, calculate £8 per item and deduct £5 when at least 5 items are purchased. Display the total using the supplied message element. [5]",
+      "guide": "Demonstrate var n = parseInt(text,10); and var total = n * 3;; distinguish a single discount from a per-item reduction.",
+      "scaffold": "var n = parseInt(___,10); var total = ___; if (___) { total = ___; } message.innerHTML = ___;.",
+      "marking": "conversion, multiplication, inclusive condition, fixed deduction, output. Test \"0\" -> 0; \"4\" -> 32; \"5\" -> 35; \"9\" -> 67. Accept Number(text) for stated digit-only input. Misconception: discount applied per item. Invalid text is outside the stated input contract.",
+      "parts": [
+        {
+          "language": "javascript",
+          "model": "function order(text) {\n    var n = parseInt(text, 10);\n    var total = n * 8;\n    if (n >= 5) { total = total - 5; }\n    message.innerHTML = total;\n}",
+          "prompt": "The form supplies a string of digits `text` representing a non-negative whole number of items. Convert it to a number, calculate £8 per item and deduct £5 when at least 5 items are purchased. Display the total using the supplied message element.",
+          "marks": 5,
+          "checks": [
+            [
+              "['0'] → 0",
+              "js",
+              [
+                "0"
+              ],
+              0,
+              "message"
+            ],
+            [
+              "['4'] → 32",
+              "js",
+              [
+                "4"
+              ],
+              32,
+              "message"
+            ],
+            [
+              "['5'] → 35",
+              "js",
+              [
+                "5"
+              ],
+              35,
+              "message"
+            ],
+            [
+              "['9'] → 67",
+              "js",
+              [
+                "9"
+              ],
+              67,
+              "message"
+            ]
+          ],
+          "fixture": "",
+          "fn": "order",
+          "inputs": [
+            [
+              "text",
+              "text",
+              "5"
+            ]
+          ],
+          "starter": "function order(text) {\n    // Complete the code\n}",
+          "reference": "Conversion: parseInt(text, 10), parseFloat(text), String(n); remainder: n % 2; integer division (non-negative): Math.floor(n / 2); exponent: n ** 2.",
+          "id": "WEB11-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB12",
+      "title": "Correct a validation script",
+      "level": 3,
+      "marks": 4,
+      "source": "debugging technique in June 2017 Q9(c)(ii); original scenario.",
+      "scenario": "A form supplies integer distance. A valid value is 5 to 20 inclusive. Correct if (distance > 5 || distance < 20) { alert(\"Invalid\"); } else { alert(\"Accepted\"); } so an alert displays the correct result. [4]",
+      "guide": "Test 5 and 20 first. Demonstrate why using OR for an acceptable interval is incorrect.",
+      "scaffold": "if (distance ___ 5 && distance ___ 20) { alert(\"___\"); } else { alert(\"___\"); }.",
+      "marking": "inclusive lower/upper, correct connective, correct outputs. Tests 4/21 Invalid, 5/12/20 Accepted. Accept outside-range OR with corresponding outputs. Capture alerts in test harness rather than blocking dialogs. Misconception: fixing only the comparison operators.",
+      "parts": [
+        {
+          "language": "javascript",
+          "model": "function check(distance) {\n    if (distance >= 5 && distance <= 20) {\n        alert(\"Accepted\");\n    } else {\n        alert(\"Invalid\");\n    }\n}",
+          "prompt": "A form supplies integer `distance`. A valid value is 5 to 20 inclusive. Correct `if (distance > 5 || distance < 20) { alert(\"Invalid\"); } else { alert(\"Accepted\"); }` so an alert displays the correct result.",
+          "marks": 4,
+          "checks": [
+            [
+              "[4] → Invalid",
+              "js",
+              [
+                4
+              ],
+              "Invalid",
+              "alert"
+            ],
+            [
+              "[5] → Accepted",
+              "js",
+              [
+                5
+              ],
+              "Accepted",
+              "alert"
+            ],
+            [
+              "[12] → Accepted",
+              "js",
+              [
+                12
+              ],
+              "Accepted",
+              "alert"
+            ],
+            [
+              "[20] → Accepted",
+              "js",
+              [
+                20
+              ],
+              "Accepted",
+              "alert"
+            ],
+            [
+              "[21] → Invalid",
+              "js",
+              [
+                21
+              ],
+              "Invalid",
+              "alert"
+            ]
+          ],
+          "fixture": "",
+          "fn": "check",
+          "inputs": [
+            [
+              "distance",
+              "number",
+              5
+            ]
+          ],
+          "starter": "function check(distance) {\n    if (distance > 5 || distance < 20) { alert(\"Invalid\"); }\n    else { alert(\"Accepted\"); }\n}",
+          "reference": "",
+          "id": "WEB12-a"
+        }
+      ]
+    },
+    {
+      "id": "WEB13",
+      "title": "Membership website",
+      "level": 4,
+      "marks": 12,
+      "source": "combined form and stylesheet structure of June 2023 Q4(d); original JavaScript extension.",
+      "scenario": "A club requires a membership page. (a) Write form containing a textbox named member and submit control; destination supplied as join.html. [3] (b) Write external CSS for the provided <div class=\"notice\">: green text, white background, 16px. [4] (c) The form supplies member as a string; write validate(member) to output Enter name when empty, Too short when fewer than 3 characters, otherwise Accepted, into supplied message. [5]",
+      "guide": "Identify markup, style and behaviour as separate tasks. Demonstrate a single named textbox, a class rule, then an empty-string branch.",
+      "scaffold": "Reveal form pattern, .notice { color:___; background-color:___; font-size:___; }, then a three-branch if/else if/else skeleton.",
+      "marking": "(a) form/action, named text field, submit; (b) class selector, each property; (c) empty check, short check, priority/three exclusive branches, correct messages, element output. Tests empty -> Enter name; A/Jo -> Too short; Sam -> Accepted. Whitespace not trimmed unless requested. Supply correct HTML for (b)/(c) separately. Misconception: two independent ifs overwrite error.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<form action=\"join.html\"><input type=\"text\" name=\"member\"><input type=\"submit\"></form>",
+          "prompt": "Write a form containing a textbox named member and submit control, with destination join.html.",
+          "marks": 3,
+          "checks": [
+            [
+              "Form destination",
+              "attr",
+              "form",
+              "join.html",
+              "action"
+            ],
+            [
+              "Named text field: member",
+              "exists",
+              "form input[type=\"text\"][name=\"member\"]",
+              true
+            ],
+            [
+              "Submit control",
+              "exists",
+              "form input[type=\"submit\"]",
+              true
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB13-a"
+        },
+        {
+          "language": "css",
+          "model": ".notice { color: green; background-color: white; font-size: 16px; }",
+          "prompt": "Write external CSS for the supplied div class notice: green text, white background, 16px.",
+          "marks": 4,
+          "checks": [
+            [
+              "Text colour",
+              "css",
+              ".notice",
+              "rgb(0, 128, 0)",
+              "color"
+            ],
+            [
+              "Background",
+              "css",
+              ".notice",
+              "rgb(255, 255, 255)",
+              "backgroundColor"
+            ],
+            [
+              "Font size",
+              "css",
+              ".notice",
+              "16px",
+              "fontSize"
+            ],
+            [
+              "Other element unchanged",
+              "css",
+              "div:not(.notice)",
+              "rgb(0, 0, 0)",
+              "color"
+            ]
+          ],
+          "fixture": "<div class=\"notice\">Membership</div><div>Other</div>",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB13-b"
+        },
+        {
+          "language": "javascript",
+          "model": "function validate(member) {\n    if (member.length === 0) { message.innerHTML = \"Enter name\"; }\n    else if (member.length < 3) { message.innerHTML = \"Too short\"; }\n    else { message.innerHTML = \"Accepted\"; }\n}",
+          "prompt": "Write validate(member) to output Enter name if empty, Too short if fewer than 3 characters, otherwise Accepted, into message.",
+          "marks": 5,
+          "checks": [
+            [
+              "[''] → Enter name",
+              "js",
+              [
+                ""
+              ],
+              "Enter name",
+              "message"
+            ],
+            [
+              "['A'] → Too short",
+              "js",
+              [
+                "A"
+              ],
+              "Too short",
+              "message"
+            ],
+            [
+              "['Jo'] → Too short",
+              "js",
+              [
+                "Jo"
+              ],
+              "Too short",
+              "message"
+            ],
+            [
+              "['Sam'] → Accepted",
+              "js",
+              [
+                "Sam"
+              ],
+              "Accepted",
+              "message"
+            ]
+          ],
+          "fixture": "",
+          "fn": "validate",
+          "inputs": [
+            [
+              "member",
+              "text",
+              "Sam"
+            ]
+          ],
+          "starter": "function validate(member) {\n    // Complete the code\n}",
+          "reference": "Multiway selection can use switch(value) { case 1: ...; break; default: ...; }.",
+          "id": "WEB13-c"
+        }
+      ]
+    },
+    {
+      "id": "WEB14",
+      "title": "Ticket booking website",
+      "level": 4,
+      "marks": 10,
+      "source": "November 2021 Q3(b–c) hyperlink/function structure; original scenario.",
+      "scenario": "(a) Make supplied arena.jpg image link to book.html. [3] (b) Write charge(quantity,express) returning £6 per ticket and a single £4 booking surcharge when express is true. [4] (c) Given integer quantity, Boolean express and the function, write code to display Invalid in an alert for quantity outside 1–10, otherwise alert the returned charge. [3]",
+      "guide": "Show image inside anchor, then a return-value function and a conditional caller. Keep output separate from calculation.",
+      "scaffold": "Anchor wrapper blank; var total = quantity * ___; if (express) { total += ___; } return total;; range decision and two alert branches.",
+      "marking": "(a) anchor, href, image nested; (b) multiplication, decision, fixed surcharge, return; (c) invalid range, error alert, valid function result alert. Tests charge(1,false)=6, charge(3,true)=22; quantity 0/11 Invalid; 1 false ->6, 10 true ->64. Supply correct charge for (c). Misconception: surcharge multiplied by quantity.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<a href=\"book.html\"><img src=\"arena.jpg\" alt=\"Arena\"></a>",
+          "prompt": "Make supplied arena.jpg image link to book.html.",
+          "marks": 3,
+          "checks": [
+            [
+              "Anchor",
+              "exists",
+              "a",
+              true
+            ],
+            [
+              "Destination",
+              "attr",
+              "a",
+              "book.html",
+              "href"
+            ],
+            [
+              "Nested image",
+              "attr",
+              "a img",
+              "arena.jpg",
+              "src"
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "<img src=\"arena.jpg\" alt=\"Arena\">",
+          "reference": "",
+          "id": "WEB14-a"
+        },
+        {
+          "language": "javascript",
+          "model": "function charge(quantity, express) {\n    var total = quantity * 6;\n    if (express) { total = total + 4; }\n    return total;\n}",
+          "prompt": "Write charge(quantity,express) returning £6 per ticket plus a single £4 booking surcharge when express is true.",
+          "marks": 4,
+          "checks": [
+            [
+              "[1, False] → 6",
+              "js",
+              [
+                1,
+                false
+              ],
+              6,
+              "return"
+            ],
+            [
+              "[3, True] → 22",
+              "js",
+              [
+                3,
+                true
+              ],
+              22,
+              "return"
+            ],
+            [
+              "[3, False] → 18",
+              "js",
+              [
+                3,
+                false
+              ],
+              18,
+              "return"
+            ],
+            [
+              "[10, True] → 64",
+              "js",
+              [
+                10,
+                true
+              ],
+              64,
+              "return"
+            ]
+          ],
+          "fixture": "",
+          "fn": "charge",
+          "inputs": [
+            [
+              "quantity",
+              "number",
+              3
+            ],
+            [
+              "express",
+              "boolean",
+              true
+            ]
+          ],
+          "starter": "function charge(quantity, express) {\n    // Complete the code\n}",
+          "reference": "Parameters supply values; return sends a result to the caller. Variables declared inside a function are local. // introduces a comment.",
+          "id": "WEB14-b"
+        },
+        {
+          "language": "javascript",
+          "model": "if (quantity < 1 || quantity > 10) { alert(\"Invalid\"); }\nelse { alert(charge(quantity, express)); }",
+          "prompt": "Given integer quantity, Boolean express and supplied charge(), alert Invalid for quantity outside 1–10, otherwise alert the returned charge.",
+          "marks": 3,
+          "checks": [
+            [
+              "[0, False] → Invalid",
+              "js",
+              [
+                0,
+                false
+              ],
+              "Invalid",
+              "alert"
+            ],
+            [
+              "[11, False] → Invalid",
+              "js",
+              [
+                11,
+                false
+              ],
+              "Invalid",
+              "alert"
+            ],
+            [
+              "[1, False] → 6",
+              "js",
+              [
+                1,
+                false
+              ],
+              "6",
+              "alert"
+            ],
+            [
+              "[10, True] → 64",
+              "js",
+              [
+                10,
+                true
+              ],
+              "64",
+              "alert"
+            ]
+          ],
+          "fixture": "",
+          "fn": "caller",
+          "inputs": [
+            [
+              "quantity",
+              "number",
+              3
+            ],
+            [
+              "express",
+              "boolean",
+              true
+            ]
+          ],
+          "starter": "",
+          "reference": "",
+          "id": "WEB14-c"
+        }
+      ]
+    },
+    {
+      "id": "WEB15",
+      "title": "Online response processing",
+      "level": 4,
+      "marks": 8,
+      "source": "June 2025 H446/01 Q8(d), array traversal, selection, returned count and updating individual HTML elements; original ratings scenario.",
+      "scenario": "A website collects integer ratings 1–5 from a form. The supplied array ratings holds these values; feedbackIds holds the IDs of corresponding feedback elements. Both arrays have the same length and may be empty. (a) Complete review(ratings, feedbackIds) so that each corresponding element displays High for a rating of at least 4 or Standard otherwise, and return the number of high ratings. [6] (b) In a separate supplied page fragment, use document.write() to display High ratings:  followed by the returned count stored in total. [2] Input retrieval and the feedback-element lookup in the starter are supplied.",
+      "guide": "Trace ratings [2,4,5] and three corresponding feedback elements. Show how the index connects the data to the output element; increment the count only for a high rating.",
+      "scaffold": "Reveal one blank at a time: initial count, loop bound, condition, increment, return. The lookup document.getElementById(feedbackIds[i]) is supplied; use innerHTML to set the appropriate feedback.",
+      "marking": "(a) initialise count [1]; traverse each rating [1]; correct threshold [1]; correct increment [1]; correct feedback on both branches [1]; return count [1]. (b) document.write call [1]; correct label and total [1]. Accept equivalent while loop or conditional structure. Test [] -> 0; [3,4,5] -> 2 and Standard/High/High; [4,4] -> 2; [1,2] -> 0; repeat on the same elements to ensure old feedback is replaced. Supply total independently for (b). Misconceptions: off-by-one loop; updating only a total; stale feedback after repeated form submission. No MCQ activity. Execute document.write only in a disposable preview; capture it in tests.",
+      "parts": [
+        {
+          "language": "javascript",
+          "model": "function review(ratings, feedbackIds) {\n    var count = 0;\n    for (var i = 0; i < ratings.length; i++) {\n        var feedback = document.getElementById(feedbackIds[i]);\n        if (ratings[i] >= 4) {\n            feedback.innerHTML = \"High\";\n            count = count + 1;\n        } else {\n            feedback.innerHTML = \"Standard\";\n        }\n    }\n    return count;\n}",
+          "prompt": "Complete review(ratings, feedbackIds): display High for each rating at least 4, Standard otherwise, and return the number of high ratings. Arrays may be empty.",
+          "marks": 6,
+          "checks": [
+            [
+              "[]",
+              "js",
+              [
+                []
+              ],
+              {
+                "returned": 0,
+                "feedback": []
+              },
+              "review"
+            ],
+            [
+              "[3, 4, 5]",
+              "js",
+              [
+                [
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              {
+                "returned": 2,
+                "feedback": [
+                  "Standard",
+                  "High",
+                  "High"
+                ]
+              },
+              "review"
+            ],
+            [
+              "[4, 4]",
+              "js",
+              [
+                [
+                  4,
+                  4
+                ]
+              ],
+              {
+                "returned": 2,
+                "feedback": [
+                  "High",
+                  "High"
+                ]
+              },
+              "review"
+            ],
+            [
+              "[1, 2]",
+              "js",
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              {
+                "returned": 0,
+                "feedback": [
+                  "Standard",
+                  "Standard"
+                ]
+              },
+              "review"
+            ]
+          ],
+          "fixture": "",
+          "fn": "review",
+          "inputs": [
+            [
+              "ratings",
+              "array",
+              "3,4,5"
+            ]
+          ],
+          "starter": "function review(ratings, feedbackIds) {\n    var count = ___;\n    for (var i = 0; i < ___; i++) {\n        var feedback = document.getElementById(feedbackIds[i]);\n        if (___) {\n            feedback.innerHTML = ___;\n            count = ___;\n        } else {\n            feedback.innerHTML = ___;\n        }\n    }\n    return ___;\n}",
+          "reference": "while (condition) { ... }; do { ... } while (condition); two-dimensional arrays: rows[i][j].",
+          "id": "WEB15-a"
+        },
+        {
+          "language": "javascript",
+          "model": "document.write(\"High ratings: \" + total);",
+          "prompt": "Use document.write() to display High ratings: followed by the supplied returned count total.",
+          "marks": 2,
+          "checks": [
+            [
+              "[0] → High ratings: 0",
+              "js",
+              [
+                0
+              ],
+              "High ratings: 0",
+              "write"
+            ],
+            [
+              "[2] → High ratings: 2",
+              "js",
+              [
+                2
+              ],
+              "High ratings: 2",
+              "write"
+            ]
+          ],
+          "fixture": "",
+          "fn": "write",
+          "inputs": [
+            [
+              "total",
+              "number",
+              2
+            ]
+          ],
+          "starter": "",
+          "reference": "",
+          "id": "WEB15-b"
+        }
+      ]
+    },
+    {
+      "id": "WEB16",
+      "title": "Event registration website",
+      "level": 4,
+      "marks": 13,
+      "source": "combined examination-style form, CSS and processing; specification-led synthesis.",
+      "scenario": "(a) Create a form with two text fields age and sessions and a submit button. The destination event.html is supplied. [3] (b) Write a rule for only #result, with black text, yellow background and a solid blue 1px border. [6] (c) Complete register(age,sessions) with integer inputs already supplied. Accept ages at least 14 and 1–4 sessions inclusive, otherwise output Invalid; for a valid entry output the cost at £7 per session into message. [4]",
+      "guide": "Demonstrate named fields, a unique ID selector, and a valid-input branch preceding a calculation.",
+      "scaffold": "Form inputs with name blanks; #result { color:___; background-color:___; border-style:___; border-color:___; border-width:___; }; if(age ___ 14 && sessions ___ 1 && sessions ___ 4) { message.innerHTML=___; } else { message.innerHTML=___; }.",
+      "marking": "(a) form/action with fields inside, both correctly named text inputs, submit; (b) selector plus five properties; (c) inclusive age, inclusive session range with correct conjunctions, correct cost, correct branch outputs. Tests (13,2) Invalid; (14,1) 7; (14,4) 28; (15,0)/(15,5) Invalid. Supply correct fixture per part. Misconception: calculating cost before checking and displaying it despite invalid input.",
+      "parts": [
+        {
+          "language": "html",
+          "model": "<form action=\"event.html\">\n    <input type=\"text\" name=\"age\">\n    <input type=\"text\" name=\"sessions\">\n    <input type=\"submit\">\n</form>",
+          "prompt": "Create a form with text fields age and sessions and a submit button. Destination event.html is supplied.",
+          "marks": 3,
+          "checks": [
+            [
+              "Form destination",
+              "attr",
+              "form",
+              "event.html",
+              "action"
+            ],
+            [
+              "Named text field: age",
+              "exists",
+              "form input[type=\"text\"][name=\"age\"]",
+              true
+            ],
+            [
+              "Named text field: sessions",
+              "exists",
+              "form input[type=\"text\"][name=\"sessions\"]",
+              true
+            ],
+            [
+              "Submit control",
+              "exists",
+              "form input[type=\"submit\"]",
+              true
+            ]
+          ],
+          "fixture": "",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB16-a"
+        },
+        {
+          "language": "css",
+          "model": "#result {\n    color: black;\n    background-color: yellow;\n    border-style: solid;\n    border-color: blue;\n    border-width: 1px;\n}",
+          "prompt": "Write a rule for only #result, with black text, yellow background and solid blue 1px border.",
+          "marks": 6,
+          "checks": [
+            [
+              "Text colour",
+              "css",
+              "#result",
+              "rgb(0, 0, 0)",
+              "color"
+            ],
+            [
+              "Background",
+              "css",
+              "#result",
+              "rgb(255, 255, 0)",
+              "backgroundColor"
+            ],
+            [
+              "Border colour",
+              "css",
+              "#result",
+              "rgb(0, 0, 255)",
+              "borderTopColor"
+            ],
+            [
+              "Border style",
+              "css",
+              "#result",
+              "solid",
+              "borderTopStyle"
+            ],
+            [
+              "Border width",
+              "css",
+              "#result",
+              "1px",
+              "borderTopWidth"
+            ],
+            [
+              "Other element unchanged",
+              "css",
+              "div:not(#result)",
+              "none",
+              "borderTopStyle"
+            ]
+          ],
+          "fixture": "<div id=\"result\">Result</div><div>Other</div>",
+          "fn": "",
+          "inputs": [],
+          "starter": "",
+          "reference": "",
+          "id": "WEB16-b"
+        },
+        {
+          "language": "javascript",
+          "model": "function register(age, sessions) {\n    if (age >= 14 && sessions >= 1 && sessions <= 4) {\n        message.innerHTML = sessions * 7;\n    } else {\n        message.innerHTML = \"Invalid\";\n    }\n}",
+          "prompt": "Complete register(age,sessions). Accept ages at least 14 and 1–4 sessions inclusive, output Invalid otherwise, and output the valid cost at £7 per session into message.",
+          "marks": 4,
+          "checks": [
+            [
+              "[13, 2] → Invalid",
+              "js",
+              [
+                13,
+                2
+              ],
+              "Invalid",
+              "message"
+            ],
+            [
+              "[14, 1] → 7",
+              "js",
+              [
+                14,
+                1
+              ],
+              7,
+              "message"
+            ],
+            [
+              "[14, 4] → 28",
+              "js",
+              [
+                14,
+                4
+              ],
+              28,
+              "message"
+            ],
+            [
+              "[15, 0] → Invalid",
+              "js",
+              [
+                15,
+                0
+              ],
+              "Invalid",
+              "message"
+            ],
+            [
+              "[15, 5] → Invalid",
+              "js",
+              [
+                15,
+                5
+              ],
+              "Invalid",
+              "message"
+            ]
+          ],
+          "fixture": "",
+          "fn": "register",
+          "inputs": [
+            [
+              "age",
+              "number",
+              14
+            ],
+            [
+              "sessions",
+              "number",
+              2
+            ]
+          ],
+          "starter": "function register(age, sessions) {\n    // Complete the code\n}",
+          "reference": "",
+          "id": "WEB16-c"
+        }
+      ]
+    }
+  ]
+}
