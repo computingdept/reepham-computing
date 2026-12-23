@@ -10,7 +10,7 @@ async function loadBank(){const r=await fetch("../../../data/database/coding_lab
 // Question definitions and marking modes live in the LMC bank; student attempts stay in this tab session.
 let attempt=null;
 function attemptKey(t){return "rhs-h446-lmc-attempt-v1:"+t.id;}
-function attemptSignature(t){return JSON.stringify([t.prompt,t.exam.givenCode,t.exam.parts]);}
+function attemptSignature(t){return JSON.stringify([t.prompt,t.exam.givenCode,t.exam.parts.map(({modelAnswer,...part})=>part)]);}
 function loadAttempt(t){
  const signature=attemptSignature(t),fresh={signature,checked:false,answers:t.exam.parts.map(p=>p.response.fields.map(()=>"")),self:t.exam.parts.map(p=>p.response.type==="objective"?null:p.markScheme.map(()=>false))};
  try{const saved=JSON.parse(sessionStorage.getItem(attemptKey(t))||"null");if(saved?.signature===signature){fresh.checked=saved.checked===true;fresh.answers=fresh.answers.map((r,i)=>r.map((_,j)=>typeof saved.answers?.[i]?.[j]==="string"?saved.answers[i][j]:""));fresh.self=fresh.self.map((r,i)=>r&&r.map((_,j)=>saved.self?.[i]?.[j]===true));}}catch{}
@@ -54,8 +54,8 @@ function renderExam(t,withAnswers=false){
     input.addEventListener("input",()=>{attempt.answers[i][j]=input.value;attempt.checked=false;attempt.self=attempt.self.map(r=>r&&r.map(()=>false));saveAttempt(t);refresh();});
    });
    if(part.response.type!=="objective"){
-    const panel=el("div",undefined,"self-assessment");panel.hidden=true;panel.append(el("p","Self-assess against these marking points.","note"));
-    part.markScheme.forEach((point,j)=>{const label=el("label",undefined,"self-point"),check=el("input");check.type="checkbox";check.checked=attempt.self[i][j];check.addEventListener("change",()=>{attempt.self[i][j]=check.checked;saveAttempt(t);refresh();});label.append(check,el("span",point));panel.append(label);});
+    const panel=el("div",undefined,"self-assessment");panel.hidden=true;panel.append(el("p","Compare your response. Tick only marking points you have achieved.","note"));const model=el("details",undefined,"response-model");model.append(el("summary","Model answer"),el(part.response.type==="code"?"pre":"p",part.modelAnswer));panel.append(model);
+    part.markScheme.forEach((point,j)=>{const label=el("label",undefined,"self-point"),check=el("input");check.type="checkbox";check.checked=attempt.self[i][j];check.addEventListener("change",()=>{attempt.self[i][j]=check.checked;saveAttempt(t);refresh();});label.append(check,el("span",point),el("span","", "point-status"));panel.append(label);});
     section.append(panel);selfPanels.push({panel,i});
    }
   }
@@ -68,7 +68,7 @@ function renderExam(t,withAnswers=false){
  function refresh(){
   const score=responseScore(t,attempt);
   for(const {input,part,i,j,field} of widgets){delete input.dataset.mark;if(attempt.checked&&part.response.type==="objective"){input.dataset.mark=responseCorrect(field,attempt.answers[i][j])?"correct":"incorrect";input.setAttribute("aria-invalid",input.dataset.mark==="incorrect"?"true":"false");}else input.removeAttribute("aria-invalid");}
-  for(const {panel,i} of selfPanels){panel.hidden=!attempt.checked||!attempt.answers[i].some(a=>a.trim());panel.querySelectorAll("input").forEach((c,j)=>c.checked=attempt.self[i][j]);}
+  for(const {panel,i} of selfPanels){panel.hidden=!attempt.checked||!attempt.answers[i].some(a=>a.trim());panel.querySelectorAll("input").forEach((c,j)=>{c.checked=attempt.self[i][j];const row=c.closest(".self-point");row.dataset.mark=c.checked?"correct":"incorrect";row.querySelector(".point-status").textContent=c.checked?"Achieved":"Missing";});}
   $("responseStatus").textContent=attempt.checked?responseSummary(t,attempt):score.answered+" / "+score.fields+" response fields completed";
   $("checkResponses").disabled=score.answered!==score.fields;
  }

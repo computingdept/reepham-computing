@@ -169,16 +169,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try a reading of 10: what does INP place in ACC?"
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Find FIVE in memory. Which value does ADD read?"
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Follow OUT and HLT. Is FIVE ever changed?"
         }
       ],
       "examReview": {
@@ -289,16 +289,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Imagine the deliveries are 6 and 3. What would the second INP overwrite?"
         },
         {
-          "step": "Complete",
-          "prompt": "Store the first input before the second INP overwrites ACC."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Which mailbox can preserve the first count? Which instruction family writes to it?"
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "After the second input, decide which stored value needs to be added."
         }
       ],
       "examReview": {
@@ -349,7 +349,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "FIRST DAT 0 reserves a mailbox named FIRST and initialises its contents to zero."
           }
         ],
         "totalMarks": 4
@@ -402,16 +403,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Imagine stock 20 and sales 6. What must be preserved when both inputs arrive?"
         },
         {
-          "step": "Complete",
-          "prompt": "Reload stock before subtracting units sold."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Which of the stored values should be in ACC before a subtraction?"
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Check the order of the subtraction by considering a sale equal to the original stock."
         }
       ],
       "examReview": {
@@ -507,16 +508,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use an input of 12. Record ACC and READING after STA."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Compare the effect of OUT with the effect of LDA READING."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Follow the final load. Which mailbox supplies the last value?"
         }
       ],
       "examReview": {
@@ -573,7 +574,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "LDA ZERO copies the contents of the mailbox ZERO into the accumulator, so the accumulator becomes zero."
           }
         ],
         "totalMarks": 5
@@ -623,16 +625,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use a score of 6. Where could you keep a copy before changing ACC?"
         },
         {
-          "step": "Complete",
-          "prompt": "Store the input and add the stored value to itself."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "How can a stored copy and the value in ACC be combined without a multiplication instruction?"
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Check the resulting program for input zero."
         }
       ],
       "examReview": {
@@ -722,16 +724,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use inputs 3 and 11. Track what happens to FIRST after the first STA."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "After the second INP, follow the first OUT without changing the stored value."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "What does the next LDA retrieve? Describe the order of the two OUT operations."
         }
       ],
       "examReview": {
@@ -787,7 +789,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "It outputs the two values in the reverse order to which they were entered."
           }
         ],
         "totalMarks": 4
@@ -843,16 +846,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use inputs 2, 3 and 7. Record ACC and TOTAL after each input."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "When does the first partial sum replace the earlier stored value?"
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "At the last ADD, distinguish the stored total from the new reading."
         }
       ],
       "examReview": {
@@ -963,16 +966,16 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Imagine COUNT holds 9 after the first output. Does loading ZERO change COUNT?"
         },
         {
-          "step": "Complete",
-          "prompt": "Load zero and explicitly store it into COUNT."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Which operation family writes a value back to a mailbox?"
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Check which mailbox should be read immediately before the final OUT."
         }
       ],
       "examReview": {
@@ -1062,16 +1065,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "BRZ selects the empty case."
+          "step": "Step 1 — Inspect",
+          "prompt": "Compare an empty count with a count of 4. Which accumulator condition distinguishes them?"
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Sketch two paths with different output constants."
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Check whether either path can accidentally run into the other after output."
         }
       ],
       "examReview": {
@@ -1100,7 +1103,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nBRZ EMPTY\nLDA ZERO\nOUT\nHLT\nEMPTY LDA ONE\nOUT\nHLT\nONE DAT 1\nZERO DAT 0"
           }
         ],
         "totalMarks": 4
@@ -1150,16 +1154,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Subtract the threshold; BRP includes equality."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try ages 14 and 18. Consider age minus 16 rather than the age itself."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "What sign is obtained at the exact boundary? Which conditional branch includes that sign?"
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Plan the two output paths, including the halt and constants."
         }
       ],
       "examReview": {
@@ -1188,7 +1192,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSUB LIMIT\nBRP PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 16\nZERO DAT 0\nONE DAT 1"
           }
         ],
         "totalMarks": 4
@@ -1241,16 +1246,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Compare second minus first, then reload the selected original reading."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 9 and 2. Decide where to retain both original values."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Work out the sign of second minus first. Which original value is smaller on each path?"
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "At equality, would either original reading be acceptable?"
         }
       ],
       "examReview": {
@@ -1279,7 +1284,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP FIRST\nLDA B\nOUT\nHLT\nFIRST LDA A\nOUT\nHLT\nA DAT 0\nB DAT 0"
           }
         ],
         "totalMarks": 4
@@ -1332,16 +1338,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "A difference of zero indicates equal inputs."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use scores 6 and 6, then 6 and 7. What is different about the subtraction result?"
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Decide which branch condition distinguishes equal from unequal scores."
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Plan a flag for each path and ensure neither path falls through into the other."
         }
       ],
       "examReview": {
@@ -1370,7 +1376,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSTA FIRST\nINP\nSUB FIRST\nBRZ SAME\nLDA ZERO\nOUT\nHLT\nSAME LDA ONE\nOUT\nHLT\nFIRST DAT 0\nZERO DAT 0\nONE DAT 1"
           }
         ],
         "totalMarks": 4
@@ -1423,16 +1430,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Test the sign of the difference and reverse subtraction if necessary."
+          "step": "Step 1 — Inspect",
+          "prompt": "Compare inputs 4 and 10, then reverse their order."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "If the initial difference is negative, what subtraction order would produce a non-negative result?"
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Decide how to retain the original readings so either subtraction is possible."
         }
       ],
       "examReview": {
@@ -1461,7 +1468,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP RESULT\nLDA A\nSUB B\nRESULT OUT\nHLT\nA DAT 0\nB DAT 0"
           }
         ],
         "totalMarks": 4
@@ -1511,16 +1519,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Compare with the limit and reload the appropriate value."
+          "step": "Step 1 — Inspect",
+          "prompt": "Consider readings 40, 50 and 60. What is the required output in each category?"
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "What happens to ACC when the limit is subtracted? Where can the original reading be retained?"
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Check whether either branch gives an acceptable result when the reading equals the limit."
         }
       ],
       "examReview": {
@@ -1549,7 +1557,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSTA VALUE\nSUB LIMIT\nBRP CAP\nLDA VALUE\nOUT\nHLT\nCAP LDA LIMIT\nOUT\nHLT\nVALUE DAT 0\nLIMIT DAT 50"
           }
         ],
         "totalMarks": 4
@@ -1607,16 +1616,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Use a negative comparison to detect low stock."
+          "step": "Step 1 — Inspect",
+          "prompt": "Compare stock values 8 and 12 with the warning threshold of 10."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Which sign distinguishes the low-stock case? Consider exactly 10 separately."
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Decide which flag each path should load before output."
         }
       ],
       "examReview": {
@@ -1645,7 +1654,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSUB LIMIT\nBRP OK\nLDA ONE\nOUT\nHLT\nOK LDA ZERO\nOUT\nHLT\nLIMIT DAT 10\nONE DAT 1\nZERO DAT 0"
           }
         ],
         "totalMarks": 4
@@ -1703,16 +1713,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try input 15. Track VALUE and ACC at the first comparison."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "If execution reaches UPPER, calculate the second subtraction in the order shown."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Consider an input above 20 and identify where that branch path ends."
         }
       ],
       "examReview": {
@@ -1769,7 +1779,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "The program outputs 1 only when the input is at least 10 and at most 20, inclusive."
           }
         ],
         "totalMarks": 5
@@ -1825,16 +1836,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Use one comparison to select the order of loads and outputs."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try measurements 3 and 8, then 8 and 3. What sign does the comparison produce?"
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Plan which original mailbox is loaded first on each path."
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Check that both readings are output exactly once, including when equal."
         }
       ],
       "examReview": {
@@ -1863,7 +1874,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP ORDERED\nLDA B\nOUT\nLDA A\nOUT\nHLT\nORDERED LDA A\nOUT\nLDA B\nOUT\nHLT\nA DAT 0\nB DAT 0"
           }
         ],
         "totalMarks": 4
@@ -1916,16 +1928,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Compare second minus first, then load the greater value."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try inputs 11 and 4, then 4 and 11. Work out second minus first."
         },
         {
-          "step": "Build",
-          "prompt": "Choose standard mnemonics and preserve the values needed later."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Choose which original value is greater in each sign case."
         },
         {
-          "step": "Check",
-          "prompt": "Use the input sets to check the output and halt condition."
+          "step": "Step 3 — Check",
+          "prompt": "Check that the equal case still produces one valid output and halts."
         }
       ],
       "examReview": {
@@ -1954,7 +1966,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP SECOND\nLDA A\nOUT\nHLT\nSECOND LDA B\nOUT\nHLT\nA DAT 0\nB DAT 0"
           }
         ],
         "totalMarks": 4
@@ -2004,16 +2017,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try 95, 100 and 105. Track the sign of ACC after SUB LIMIT."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Follow BRZ first, then BRP only if execution continues."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Consider what would happen to the exact-boundary case if the branch tests were reversed."
         }
       ],
       "examReview": {
@@ -2070,7 +2083,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "BRP also branches when ACC is zero. BRZ must be tested first so the exact-threshold case takes its separate path."
           }
         ],
         "totalMarks": 5
@@ -2120,16 +2134,16 @@
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "The starter only accepts equality; select the branch that includes positive results."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try inputs 6 and 10. Track the accumulator after subtracting LIMIT."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Compare the required flag with the actual path for a positive difference."
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Which condition must include equality as well as positive differences?"
         }
       ],
       "examReview": {
@@ -2204,7 +2218,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "BRZ only branches when the difference is zero. BRP also branches for a positive difference, so inputs greater than 8 are accepted as well as 8."
           }
         ],
         "totalMarks": 6
@@ -2255,16 +2270,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use input 2. Record COUNT each time LOOP is reached."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Check the order of the zero test, output and subtraction."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Identify the condition that stops another pass through the loop."
         }
       ],
       "examReview": {
@@ -2321,7 +2336,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "It outputs the integers from the input down to 1 in descending order and halts without outputting zero."
           }
         ],
         "totalMarks": 5
@@ -2371,16 +2387,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "With a limit of 2, distinguish the number still to print from the number to print next."
         },
         {
-          "step": "Complete",
-          "prompt": "Use a remaining-count mailbox and an increasing current value."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "After adding ONE to CURRENT, which value must survive the next LDA?"
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Follow the COUNT update and check when the branch back to LOOP must stop."
         }
       ],
       "examReview": {
@@ -2493,16 +2509,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try inputs 2, 4 and 0. Keep a small table of ACC and TOTAL."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "At the zero input, follow the branch rather than executing the next line."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Identify which stored value the final output reads."
         }
       ],
       "examReview": {
@@ -2559,7 +2575,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "BRZ detects the zero terminator before it can enter the accumulation path. It branches to DONE, which loads and outputs TOTAL."
           }
         ],
         "totalMarks": 5
@@ -2613,16 +2630,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 6, 2 and 0. Should COUNT increase by the reading or by one?"
         },
         {
-          "step": "Complete",
-          "prompt": "Increment a count rather than add the input value."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "At each non-zero reading, decide which mailbox must be loaded before ADD ONE."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Check the store and branch needed to preserve the count for the next input."
         }
       ],
       "examReview": {
@@ -2722,16 +2739,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try N=2 and readings 5 and 8. Which mailbox holds the number of readings remaining?"
         },
         {
-          "step": "Complete",
-          "prompt": "Keep the remaining input count separate from the sum."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "After INP, decide which existing value needs adding to the new reading."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Trace the decrement of COUNT and the return to the start of the loop."
         }
       ],
       "examReview": {
@@ -2839,16 +2856,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try inputs 3 and 2. Track TOTAL and COUNT separately over two passes."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Compare the amount added to TOTAL with the amount subtracted from COUNT."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Describe the relationship between the two initial inputs and the final total."
         }
       ],
       "examReview": {
@@ -2904,7 +2921,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "Multiplication, implemented using repeated addition."
           }
         ],
         "totalMarks": 4
@@ -2968,16 +2986,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 6, 12 and 0. Identify the special input before considering the threshold."
         },
         {
-          "step": "Complete",
-          "prompt": "Check the sentinel first, then apply the threshold."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "For a non-zero value, use the sign of reading minus LIMIT to decide whether COUNT changes."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "After updating COUNT, decide where execution must return for another reading."
         }
       ],
       "examReview": {
@@ -3077,16 +3095,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 4, 1 and 0. Record the total just before each OUT."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Notice where OUT appears relative to BRA LOOP."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "When zero is read, follow DONE. Does execution encounter OUT again?"
         }
       ],
       "examReview": {
@@ -3143,7 +3161,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "OUT displays the updated running total after each positive reading. BRA LOOP then returns to the next input."
           }
         ],
         "totalMarks": 5
@@ -3205,16 +3224,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use batches 4, 0 and 6, 0. Follow the first zero to NEXT."
         },
         {
-          "step": "Complete",
-          "prompt": "After outputting the first sum, store zero before starting the second batch."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Which value must be displayed before the previous total is cleared?"
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Check that the second loop starts from an empty TOTAL and saves every new partial sum."
         }
       ],
       "examReview": {
@@ -3310,16 +3329,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "The decremented value must be written back to the counter mailbox."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try input 2 by tracing only the first two iterations; do not run the faulty loop indefinitely."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Compare ACC after SUB ONE with the value still in COUNT."
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "What must happen before BRA LOOP for the next LDA COUNT to see the smaller value?"
         }
       ],
       "examReview": {
@@ -3364,7 +3383,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "SUB ONE decreases ACC but the result is not stored in COUNT. When LOOP reloads COUNT, it retrieves the unchanged positive value, so the loop does not terminate."
           },
           {
             "kind": "amend",
@@ -3412,16 +3432,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Subtract a value from itself, store the zero and halt."
+          "step": "Step 1 — Inspect",
+          "prompt": "Imagine SCORE initially holds 11. What arithmetic operation produces zero from a value and itself?"
         },
         {
-          "step": "Build",
-          "prompt": "Choose standard mnemonics and preserve the values needed later."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Which instruction family changes SCORE rather than just ACC?"
         },
         {
-          "step": "Check",
-          "prompt": "Use the input sets to check the output and halt condition."
+          "step": "Step 3 — Check",
+          "prompt": "Check that the program halts without requiring an input or output."
         }
       ],
       "examReview": {
@@ -3450,7 +3470,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "LDA SCORE\nSUB SCORE\nSTA SCORE\nHLT\nSCORE DAT 27"
           }
         ],
         "totalMarks": 4
@@ -3513,16 +3534,16 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 4 and 9 before zero. Keep VALUE and TOTAL separate."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Trace reading minus LIMIT; identify the path that adds TWO."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Follow the selected path to ADDUP and distinguish the bonus-adjusted reading from the accumulated total."
         }
       ],
       "examReview": {
@@ -3579,7 +3600,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "The program subtracts the threshold 8 from the reading. BRP selects BONUS when the difference is zero or positive."
           }
         ],
         "totalMarks": 5
@@ -3632,16 +3654,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Trace the subtraction and identify which original value belongs on each branch."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try A=10 and B=3. Calculate ACC after SUB A."
         },
         {
-          "step": "Build",
-          "prompt": "Choose standard mnemonics and preserve the values needed later."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "For a negative difference, does BRP HIGH take the branch? Follow the actual next instruction."
         },
         {
-          "step": "Check",
-          "prompt": "Use the input sets to check the output and halt condition."
+          "step": "Step 3 — Check",
+          "prompt": "Repeat with A=3 and B=10; compare the selected mailbox on each path with the intended larger value."
         }
       ],
       "examReview": {
@@ -3698,7 +3720,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "When B minus A is zero or positive, the program loads A rather than B. When it is negative, it loads B rather than A. For unequal inputs it therefore outputs the smaller value."
           },
           {
             "kind": "amend",
@@ -3715,7 +3738,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "Fall-through: LDA A\nBranch target: HIGH LDA B"
           }
         ],
         "totalMarks": 7
@@ -3772,16 +3796,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use start 3, step 2 and count 2. Record TERM and COUNT separately."
         },
         {
-          "step": "Complete",
-          "prompt": "Store the current term, increment and decrement the remaining count."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Before OUT, decide which mailbox supplies the term; after OUT, identify the increment."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Check which value must be reloaded before subtracting ONE and looping."
         }
       ],
       "examReview": {
@@ -3930,16 +3954,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Use initial terms 1 and 4. Draw boxes for A, B and NEXT."
         },
         {
-          "step": "Complete",
-          "prompt": "Calculate the next term before overwriting either previous term."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Before overwriting either term, decide which two original values produce NEXT."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Trace how the older and newer terms shift, then how COUNT changes."
         }
       ],
       "examReview": {
@@ -4056,16 +4080,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Calculate A+B and preserve the result before shifting the terms."
+          "step": "Step 1 — Inspect",
+          "prompt": "Trace the faulty update with an alternative pair, A=1 and B=3."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "After LDA B and STA A, compare A with its original value. What will ADD B actually add?"
         },
         {
-          "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "step": "Step 3 — Check",
+          "prompt": "Plan the order of the temporary NEXT calculation and the two mailbox updates so neither original value is lost too early."
         }
       ],
       "examReview": {
@@ -4128,7 +4152,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "STA A overwrites the original A with B before the sum is calculated. ADD B consequently adds B to itself instead of adding the original two terms."
           },
           {
             "kind": "amend",
@@ -4146,7 +4171,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "LDA A\nADD B\nSTA NEXT\nLDA B\nSTA A\nLDA NEXT\nSTA B\n\nNEXT DAT 0"
           }
         ],
         "totalMarks": 9
@@ -4211,16 +4237,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 6, 2 and 0. Track VALUE, MAX and the comparison result."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Identify what happens when a new reading is smaller than MAX."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Follow the zero branch and inspect what MAX contains if zero arrives before any positive reading."
         }
       ],
       "examReview": {
@@ -4277,7 +4303,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "It finds the largest positive reading before the zero terminator. If the first input is zero, MAX remains zero and that is the output."
           },
           {
             "kind": "explain",
@@ -4294,7 +4321,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "SUB MAX changes ACC to the difference. Storing the original reading in VALUE lets the program reload it when replacing MAX."
           }
         ],
         "totalMarks": 7
@@ -4358,16 +4386,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 6, 3 and 0. Why is the first positive reading a useful starting value for MIN?"
         },
         {
-          "step": "Complete",
-          "prompt": "Initialise the minimum from the first valid reading, not zero."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "Compare MIN minus VALUE for the second reading; decide when the smaller value should replace MIN."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Consider an immediate zero and follow the separate empty-data path."
         }
       ],
       "examReview": {
@@ -4430,7 +4458,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "The valid readings are positive. Initialising MIN to zero would mean no positive value could be smaller than MIN, so it must start from the first positive reading."
           }
         ],
         "totalMarks": 6
@@ -4499,16 +4528,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Trace",
-          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try readings 4 and 12, then zero. Track LOWTOTAL and HIGHTOTAL separately."
         },
         {
-          "step": "Branch",
-          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "After comparing a reading with LIMIT, consider whether ACC still holds the original reading."
         },
         {
-          "step": "Check",
-          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
+          "step": "Step 3 — Check",
+          "prompt": "Follow each branch back to LOOP, then check the order of the two final loads."
         }
       ],
       "examReview": {
@@ -4565,7 +4594,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "The first output is the total of readings below 10; the second is the total of readings at least 10."
           },
           {
             "kind": "explain",
@@ -4582,7 +4612,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "SUB LIMIT overwrites ACC with the comparison result. VALUE retains the original reading so that the appropriate total can be updated."
           }
         ],
         "totalMarks": 7
@@ -4643,16 +4674,16 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Read",
-          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+          "step": "Step 1 — Inspect",
+          "prompt": "Try inputs 4, 0, 6, 0. Identify the difference between accumulating a reading and handling a report."
         },
         {
-          "step": "Complete",
-          "prompt": "Distinguish the total from the number of report commands remaining."
+          "step": "Step 2 — Trace or plan",
+          "prompt": "After the first OUT, decide which mailbox needs clearing and which needs decrementing."
         },
         {
-          "step": "Check",
-          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
+          "step": "Step 3 — Check",
+          "prompt": "Follow the final branch condition when COUNT reaches zero."
         }
       ],
       "examReview": {
@@ -4739,7 +4770,8 @@
                   "label": "Your answer"
                 }
               ]
-            }
+            },
+            "modelAnswer": "COUNT tracks the number of reports still to produce. TOTAL is cleared after each report, but COUNT must retain its independent remaining-report value."
           }
         ],
         "totalMarks": 8
