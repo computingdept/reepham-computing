@@ -2167,6 +2167,792 @@
         "config": "embedded"
       },
       "variants": []
+    },
+    {
+      "question_id": "H446-141-YD-01",
+      "canonical_fingerprint": "777f4d24",
+      "framework": "point",
+      "criteria": [
+        "A stands for Atomicity",
+        "C for Consistency",
+        "I for Isolation",
+        "and D for Durability",
+        "Atomicity means a transaction is completed in full or rolled back entirely",
+        "Durability means committed changes survive a subsequent system failure"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-141-YD-02",
+      "canonical_fingerprint": "6dbc93a6",
+      "framework": "point",
+      "criteria": [
+        "Both users may read the same original value",
+        "before either has committed a change",
+        "Each calculates an update from that old value",
+        "so the later write can overwrite the earlier user's change",
+        "Suitable transaction isolation can prevent the conflicting operations",
+        "for example by locking the record during the read-modify-write transaction"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-141-YD-03",
+      "canonical_fingerprint": "a5622ae6",
+      "framework": "point",
+      "criteria": [
+        "Replication maintains additional copies of database data",
+        "allowing another server to provide service if one fails",
+        "RAID can tolerate certain disk failures",
+        "but does not preserve an independent historical copy of the data",
+        "Replication may propagate an accidental deletion",
+        "so every replica could contain the same mistake",
+        "Independent versioned backups allow restoration of earlier uncorrupted data",
+        "provided recovery procedures have been tested"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-142-YD-01",
+      "canonical_fingerprint": "6a5626ce",
+      "framework": "point",
+      "criteria": [
+        "A LAN connects devices within a limited geographical area",
+        "typically using local network infrastructure",
+        "such as a school's computer network",
+        "A WAN connects networks across wider geographical areas",
+        "often using telecommunications-provider links",
+        "such as a network connecting company offices in different cities"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-142-YD-02",
+      "canonical_fingerprint": "0cc8d219",
+      "framework": "point",
+      "criteria": [
+        "Protocols specify common communication rules",
+        "including agreed message formats and responses",
+        "Devices implementing the same standards can interpret each other's messages",
+        "even when produced by different manufacturers",
+        "This makes data exchange predictable",
+        "because devices follow the same procedures for communication and error handling"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-142-YD-03",
+      "canonical_fingerprint": "1fe62c44",
+      "framework": "point",
+      "criteria": [
+        "A switch connects wired devices on the school LAN",
+        "forwarding frames to the appropriate local port",
+        "A wireless access point connects wireless devices",
+        "bridging their traffic onto the wired LAN",
+        "A router connects the school's network to other networks",
+        "forwarding IP packets towards the internet",
+        "The printer can connect to the switch so both wired and wireless users can access it",
+        "while traffic destined for the internet passes through the router"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-143-YD-01",
+      "canonical_fingerprint": "5160a13e",
+      "framework": "point",
+      "criteria": [
+        "The application layer",
+        "provides protocols for services such as web access",
+        "The transport layer",
+        "supports end-to-end communication between applications using port numbers",
+        "The internet layer",
+        "handles logical IP addressing and packet routing",
+        "The link layer",
+        "transfers frames across a local network link"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-143-YD-02",
+      "canonical_fingerprint": "a4afcf5b",
+      "framework": "point",
+      "criteria": [
+        "The application produces a message to send",
+        "TCP divides the data into segments",
+        "and adds a transport header containing information such as port numbers",
+        "IP adds its own header",
+        "with source and destination IP addresses to form a packet",
+        "Ethernet encapsulates that packet inside a frame for transmission on the local link"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-143-YD-03",
+      "canonical_fingerprint": "287d2726",
+      "framework": "point",
+      "criteria": [
+        "The router receives the frame from the incoming link",
+        "and removes its link-layer encapsulation",
+        "It examines the packet's destination IP address",
+        "consulting its routing information to select the next hop",
+        "It decreases the IPv4 TTL or IPv6 hop limit",
+        "and updates any required header fields, such as the IPv4 header checksum",
+        "The packet is encapsulated in a new frame",
+        "appropriate to the outgoing link and next-hop destination"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-144-YD-01",
+      "canonical_fingerprint": "2dd1a482",
+      "framework": "point",
+      "criteria": [
+        "The browser needs the IP address associated with the website's hostname",
+        "so a DNS lookup is requested",
+        "A resolver obtains the appropriate address record",
+        "possibly using a valid cached response",
+        "The resulting IP address identifies the server endpoint",
+        "allowing the browser to establish a connection to retrieve the website"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-144-YD-02",
+      "canonical_fingerprint": "3218ff81",
+      "framework": "point",
+      "criteria": [
+        "DNS resolves a domain name",
+        "by querying records associated with that name",
+        "and returning information such as an IP address",
+        "Routing forwards packets between networks",
+        "by examining their destination IP addresses",
+        "and selecting next hops using routing information"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-144-YD-03",
+      "canonical_fingerprint": "c2721bdd",
+      "framework": "point",
+      "criteria": [
+        "A DNS resolver may have cached the website's previous address",
+        "so it can return that answer without querying the authoritative server again",
+        "The cached record normally remains valid until its time to live expires",
+        "after which a fresh lookup can obtain the new address",
+        "Check that the authoritative address record was correctly updated",
+        "and that the new server is reachable",
+        "Compare DNS lookup results from affected and unaffected clients",
+        "and clear a local stale cache where appropriate to retest"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-145-YD-01",
+      "canonical_fingerprint": "c47d5d0e",
+      "framework": "point",
+      "criteria": [
+        "Packet switching divides a message into packets",
+        "which may be forwarded independently through the network",
+        "sharing link capacity with other traffic",
+        "Circuit switching establishes a dedicated logical or physical path before communication",
+        "reserves capacity for the connection",
+        "and releases the reserved resources when the session finishes"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-145-YD-02",
+      "canonical_fingerprint": "2459ecc1",
+      "framework": "point",
+      "criteria": [
+        "Packets from the same message may follow different routes",
+        "with different path lengths and transmission delays",
+        "Congestion can cause some packets to wait longer in queues",
+        "so a later packet can arrive before an earlier one",
+        "A reliable transport protocol can use sequence numbers to identify the data order",
+        "and reconstruct the original stream despite out-of-order arrival"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-145-YD-03",
+      "canonical_fingerprint": "f66244b7",
+      "framework": "point",
+      "criteria": [
+        "Packet switching shares network capacity among many calls",
+        "so unused bandwidth can serve other traffic",
+        "However, congestion can introduce variable delay",
+        "causing jitter or packet loss that affects a live video call",
+        "A reserved circuit can provide more predictable capacity",
+        "but unused reserved bandwidth may be wasted",
+        "I would normally choose packet switching with appropriate quality-of-service and buffering",
+        "because it supports efficient sharing while managing delay and loss for real-time traffic"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-146-YD-01",
+      "canonical_fingerprint": "d019311d",
+      "framework": "point",
+      "criteria": [
+        "Phishing is a social engineering attack",
+        "which deceives someone into revealing information or taking an unsafe action",
+        "such as following a fraudulent login link in an email",
+        "Malware is software designed to perform a malicious or unauthorised function",
+        "such as ransomware",
+        "which can encrypt files and demand payment"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-146-YD-02",
+      "canonical_fingerprint": "ff4ce3c4",
+      "framework": "point",
+      "criteria": [
+        "Confidentiality has been breached",
+        "because account information has been disclosed to unauthorised people",
+        "Restrict access to account records using least privilege",
+        "so users cannot retrieve information they do not need",
+        "Require multi-factor authentication for accounts with sensitive access",
+        "reducing the risk that a stolen password alone permits access"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-146-YD-03",
+      "canonical_fingerprint": "286cb6b5",
+      "framework": "point",
+      "criteria": [
+        "Arrange upstream DDoS filtering or mitigation",
+        "so malicious traffic can be reduced before it overwhelms the school's connection",
+        "Contain suspected compromised accounts by revoking sessions and resetting credentials",
+        "then require multi-factor authentication to reduce further unauthorised access",
+        "DDoS targets availability through excessive traffic",
+        "whereas password theft threatens account access and confidentiality",
+        "A single firewall rule cannot address both mechanisms",
+        "so separate network and identity protections are needed as part of defence in depth"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-147-YD-01",
+      "canonical_fingerprint": "fb604518",
+      "framework": "point",
+      "criteria": [
+        "A firewall permits or blocks traffic according to configured rules",
+        "for example blocking unsolicited connections to internal school systems",
+        "A forward proxy intermediates client requests to external services",
+        "for example filtering websites requested by pupils",
+        "Encryption transforms communicated data to protect confidentiality",
+        "for example protecting web traffic in transit using HTTPS"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-147-YD-02",
+      "canonical_fingerprint": "8749349b",
+      "framework": "point",
+      "criteria": [
+        "Encryption protects the confidentiality of data during transmission",
+        "making intercepted ciphertext difficult to interpret without the key",
+        "A malicious website can still establish an encrypted connection",
+        "so encryption alone does not guarantee that its content is safe or truthful",
+        "Check that the destination identity and credentials are trustworthy",
+        "and assess the content separately before providing sensitive information"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-147-YD-03",
+      "canonical_fingerprint": "3d5b1a49",
+      "framework": "point",
+      "criteria": [
+        "A firewall restricts unnecessary inbound connections",
+        "reducing exposure of internal services",
+        "A properly configured VPN encrypts authorised remote access traffic",
+        "protecting information travelling over external networks",
+        "Multi-factor authentication requires more than a password",
+        "reducing the risk of stolen credentials being used",
+        "Regular endpoint patching removes known software vulnerabilities",
+        "reducing the chance that connected devices become compromised"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-148-YD-01",
+      "canonical_fingerprint": "82ed00d8",
+      "framework": "point",
+      "criteria": [
+        "A switch connects devices within a LAN",
+        "forwarding frames using destination MAC addresses",
+        "A router connects different IP networks",
+        "forwarding packets according to destination IP addresses and routes",
+        "An access point connects wireless clients",
+        "bridging their traffic onto the local network"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-148-YD-02",
+      "canonical_fingerprint": "83dcebc9",
+      "framework": "point",
+      "criteria": [
+        "The destination IP address identifies the web server's network endpoint",
+        "allowing routers to select a path",
+        "across interconnected networks",
+        "A destination MAC address identifies the receiver on the current local link",
+        "such as the PC's default gateway",
+        "so the frame reaches the next hop"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-149-YD-01",
+      "canonical_fingerprint": "76d1b34b",
+      "framework": "point",
+      "criteria": [
+        "A client requests a service from another network device",
+        "such as a browser requesting a web page",
+        "A server provides and manages a network service",
+        "such as storing and returning web content",
+        "A peer can both request resources from other peers",
+        "and supply resources to them directly"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-149-YD-02",
+      "canonical_fingerprint": "067e68fd",
+      "framework": "point",
+      "criteria": [
+        "A client-server database stores student records centrally",
+        "allowing access permissions to be managed consistently",
+        "Backups and software updates can be performed centrally",
+        "rather than separately on each classroom device",
+        "However, failure of the central database service can interrupt access for many users",
+        "and maintaining reliable server infrastructure involves cost"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-149-YD-03",
+      "canonical_fingerprint": "47863ce4",
+      "framework": "point",
+      "criteria": [
+        "In peer-to-peer distribution, participants can share pieces of the archive",
+        "using their combined upload capacity",
+        "A client-server system distributes the archive from a managed source",
+        "making version control and access restrictions easier",
+        "P2P distribution can scale as more peers contribute resources",
+        "but availability depends on peers possessing and sharing the required data",
+        "Verify downloads using a trusted hash or digital signature",
+        "and choose centrally controlled distribution if access and consistent availability are the school's priorities"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-151-YD-02",
+      "canonical_fingerprint": "5659d0da",
+      "framework": "point",
+      "criteria": [
+        "The p selector is a type selector",
+        "so it has the lowest specificity of the three",
+        "The .intro selector is a class selector",
+        "which has greater specificity than a type selector",
+        "The #intro selector is an ID selector",
+        "so it wins among these matching rules when origin, importance and other cascade factors are equal"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-152-YD-01",
+      "canonical_fingerprint": "067bb359",
+      "framework": "point",
+      "criteria": [
+        "JavaScript can access elements through the document object model",
+        "for example by selecting an element using its ID",
+        "A user action such as clicking a button produces an event",
+        "which the browser dispatches to the relevant target",
+        "An event listener associates a function with that event",
+        "so the function executes when the registered event occurs"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-152-YD-03",
+      "canonical_fingerprint": "79f93bb4",
+      "framework": "point",
+      "criteria": [
+        "Client-side updates can show feedback immediately",
+        "without waiting for a server response",
+        "They can reduce unnecessary round trips to the server",
+        "reducing network traffic for routine interface operations",
+        "However, browser code can be modified or bypassed",
+        "and a user can submit a request without running the client check",
+        "The server must independently validate submitted values",
+        "before accepting them or updating stored data"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-153-YD-01",
+      "canonical_fingerprint": "f458b95c",
+      "framework": "point",
+      "criteria": [
+        "HTML defines the form's content and structure",
+        "including labels and input controls",
+        "CSS controls presentation",
+        "such as spacing, fonts and the appearance of fields",
+        "JavaScript adds client-side behaviour",
+        "such as responding to events and displaying immediate validation feedback"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-153-YD-02",
+      "canonical_fingerprint": "f9d651e8",
+      "framework": "point",
+      "criteria": [
+        "The required attribute is enforced by normal browser form validation",
+        "but this client-side check can be bypassed",
+        "A request can be constructed outside the form",
+        "including missing or invalid values",
+        "The server must independently check that required values exist and meet validation rules",
+        "before writing them to the database"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-153-YD-03",
+      "canonical_fingerprint": "c8d6d8f4",
+      "framework": "point",
+      "criteria": [
+        "Provide a visible label associated with a numeric age input",
+        "so users and assistive technologies can identify its purpose",
+        "Client-side validation can display immediate feedback",
+        "when the value is not a whole number from 16 to 19",
+        "The server must repeat the integer type check",
+        "and verify the permitted range before accepting the registration",
+        "Errors should be clearly associated with the field and accessible to screen readers",
+        "and only validated data should be stored safely"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-154-YD-01",
+      "canonical_fingerprint": "d25cd4de",
+      "framework": "point",
+      "criteria": [
+        "A web crawler discovers pages by following links",
+        "retrieves their content",
+        "and revisits pages to detect changes",
+        "Indexing processes the retrieved content",
+        "building searchable mappings from terms or other features to pages",
+        "so relevant pages can be retrieved efficiently for a search query"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-154-YD-03",
+      "canonical_fingerprint": "84bf18a5",
+      "framework": "point",
+      "criteria": [
+        "A newly published page may not yet have been discovered",
+        "especially if few other pages link to it",
+        "Indexing directives or content processing decisions may exclude the page",
+        "even after a crawler has retrieved it",
+        "Crawlers revisit sites at varying intervals",
+        "so updates may not appear immediately in search results",
+        "A robots.txt file communicates crawling preferences to cooperating crawlers",
+        "but does not prevent direct access and cannot replace authentication or access controls"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-155-YD-01",
+      "canonical_fingerprint": "f026fe4c",
+      "framework": "point",
+      "criteria": [
+        "An incoming link contributes some of the linking page's rank",
+        "so links from important pages can contribute more",
+        "A linking page distributes its contribution across its outgoing links",
+        "so more outgoing links reduce the contribution per link in the simplified model",
+        "PageRank repeatedly updates each page's score using incoming contributions",
+        "estimating relative importance from the link structure"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-156-YD-01",
+      "canonical_fingerprint": "f3aa72d1",
+      "framework": "point",
+      "criteria": [
+        "Client-side processing can respond immediately to user actions",
+        "reducing delays caused by waiting for a server",
+        "It can handle routine tasks locally",
+        "reducing the number of server requests",
+        "However, client-side code and data can be manipulated",
+        "so security-critical checks cannot rely on it alone"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-156-YD-02",
+      "canonical_fingerprint": "dbc1f063",
+      "framework": "point",
+      "criteria": [
+        "The client is controlled by the user and cannot be trusted",
+        "because requests may be altered outside the normal interface",
+        "The server must authenticate the requester and check their authorisation",
+        "including whether they may modify the specific assessment record",
+        "Only an authorised validated request should trigger the database update",
+        "keeping control of assessment changes on the trusted server"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-156-YD-03",
+      "canonical_fingerprint": "3bf97144",
+      "framework": "point",
+      "criteria": [
+        "Public quiz hints can be processed locally",
+        "giving rapid feedback without a server round trip",
+        "Private reports should be retrieved from an authenticated server",
+        "which checks whether the user is entitled to access each report",
+        "Public revision materials can be cached on the device",
+        "allowing study while the network is unavailable",
+        "This keeps sensitive data and access decisions server-side",
+        "while reducing latency for non-sensitive interactive tasks"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
     }
   ],
   "policies": {
@@ -2872,6 +3658,310 @@
     {
       "lesson_path": "/lessons/h446/lesson-140/",
       "question_id": "H446-140-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-141/",
+      "question_id": "H446-141-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-141/",
+      "question_id": "H446-141-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-141/",
+      "question_id": "H446-141-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-142/",
+      "question_id": "H446-142-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-142/",
+      "question_id": "H446-142-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-142/",
+      "question_id": "H446-142-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-143/",
+      "question_id": "H446-143-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-143/",
+      "question_id": "H446-143-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-143/",
+      "question_id": "H446-143-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-144/",
+      "question_id": "H446-144-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-144/",
+      "question_id": "H446-144-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-144/",
+      "question_id": "H446-144-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-145/",
+      "question_id": "H446-145-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-145/",
+      "question_id": "H446-145-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-145/",
+      "question_id": "H446-145-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-146/",
+      "question_id": "H446-146-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-146/",
+      "question_id": "H446-146-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-146/",
+      "question_id": "H446-146-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-147/",
+      "question_id": "H446-147-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-147/",
+      "question_id": "H446-147-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-147/",
+      "question_id": "H446-147-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-148/",
+      "question_id": "H446-148-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-148/",
+      "question_id": "H446-148-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-149/",
+      "question_id": "H446-149-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-149/",
+      "question_id": "H446-149-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-149/",
+      "question_id": "H446-149-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-151/",
+      "question_id": "H446-151-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-152/",
+      "question_id": "H446-152-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-152/",
+      "question_id": "H446-152-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-153/",
+      "question_id": "H446-153-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-153/",
+      "question_id": "H446-153-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-153/",
+      "question_id": "H446-153-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-154/",
+      "question_id": "H446-154-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-154/",
+      "question_id": "H446-154-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-155/",
+      "question_id": "H446-155-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-156/",
+      "question_id": "H446-156-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-156/",
+      "question_id": "H446-156-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-156/",
+      "question_id": "H446-156-YD-03",
       "source": "original_lesson",
       "question_index": 2,
       "expected_question_count": 3,
