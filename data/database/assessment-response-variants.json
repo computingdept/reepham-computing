@@ -664,6 +664,252 @@
         "config": "embedded"
       },
       "variants": []
+    },
+    {
+      "question_id": "H446-106-YD-01",
+      "canonical_fingerprint": "54896c3e",
+      "framework": "point",
+      "criteria": [
+        "allocate processor time to different processes",
+        "switch between a browser and a word processor",
+        "organises files and folders",
+        "save a document to a chosen location",
+        "controls communication with peripherals",
+        "send a document to a printer"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-106-YD-02",
+      "canonical_fingerprint": "6fcdbb65",
+      "framework": "point",
+      "criteria": [
+        "places the three print requests in a print queue",
+        "storing jobs until the printer is available",
+        "selects a job from the queue",
+        "sends jobs in turn",
+        "uses a printer device driver",
+        "translate standard OS requests into commands understood by the printer"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-106-YD-03",
+      "canonical_fingerprint": "a61f974d",
+      "framework": "point",
+      "criteria": [
+        "provides an abstraction of hardware",
+        "Device drivers translate those requests into instructions understood by particular peripherals",
+        "arbitrates access to shared hardware",
+        "preventing two applications from interfering with each other's print jobs",
+        "isolates process memory",
+        "enforces access permissions",
+        "the OS is needed to coordinate applications safely",
+        "several programs can share a printer through an OS-managed queue"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-107-YD-01",
+      "canonical_fingerprint": "849472d5",
+      "framework": "point",
+      "criteria": [
+        "fixed-size pages",
+        "equal-sized frames",
+        "variable-size logical regions",
+        "separate code and data segments",
+        "allocation to non-contiguous physical memory",
+        "protection to be applied to individual segments"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-107-YD-02",
+      "canonical_fingerprint": "0e132905",
+      "framework": "point",
+      "criteria": [
+        "three fixed-size pages",
+        "an equal-sized free frame in RAM",
+        "frames do not need to be adjacent",
+        "A page table maps the program's page numbers to their allocated physical frame numbers"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-107-YD-03",
+      "canonical_fingerprint": "f09b0780",
+      "framework": "point",
+      "criteria": [
+        "required pages are not in RAM",
+        "frequent page faults",
+        "repeatedly loads needed pages from secondary storage",
+        "evicts other pages to make room",
+        "Secondary storage has much higher access latency than RAM",
+        "processor spends time waiting for page transfers",
+        "less time is spent executing useful program instructions",
+        "Adding RAM or closing unnecessary programs can reduce the number of page faults"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-109-YD-01",
+      "canonical_fingerprint": "063675a6",
+      "framework": "point",
+      "criteria": [
+        "retains the CPU until it finishes or blocks",
+        "does not forcibly remove it while it is running",
+        "may interrupt a running process",
+        "allocate the CPU to another ready process",
+        "First-come, first-served is a non-preemptive example",
+        "round-robin is a preemptive example"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-110-YD-01",
+      "canonical_fingerprint": "43525ac8",
+      "framework": "point",
+      "criteria": [
+        "FIFO ready queue",
+        "taking the process at the front",
+        "up to a fixed time quantum",
+        "limiting how long it can hold the CPU",
+        "placed at the back of the queue",
+        "improving fairness and responsiveness"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-110-YD-03",
+      "canonical_fingerprint": "ee353bdd",
+      "framework": "point",
+      "criteria": [
+        "several ready queues with different priorities",
+        "highest-priority non-empty queue",
+        "repeatedly use their full CPU allocation may be moved to lower-priority queues",
+        "interactive tasks that block quickly can remain at higher priority",
+        "Short interactive bursts therefore receive CPU time sooner",
+        "reducing the delay seen by a user",
+        "A very short quantum can improve responsiveness",
+        "frequent context switches increase overhead and reduce time available for useful processing"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-111-YD-01",
+      "canonical_fingerprint": "36c8788c",
+      "framework": "point",
+      "criteria": [
+        "multiple users with separate accounts",
+        "sessions to operate concurrently with appropriate access controls",
+        "two pupils may log into a shared server using different accounts",
+        "multiple processes to share CPU execution",
+        "scheduling them so that they appear to run concurrently",
+        "edit a document while music plays"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-111-YD-02",
+      "canonical_fingerprint": "db6f303a",
+      "framework": "point",
+      "criteria": [
+        "initialises hardware",
+        "performs startup checks",
+        "begins loading the operating system via the boot process",
+        "interface between the OS and a particular peripheral",
+        "translating OS requests into device-specific commands",
+        "an application can use the device"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
+    },
+    {
+      "question_id": "H446-111-YD-03",
+      "canonical_fingerprint": "33814572",
+      "framework": "point",
+      "criteria": [
+        "presents virtual hardware",
+        "allows a guest operating system to run in an isolated virtual machine",
+        "executes intermediate instructions",
+        "same bytecode to run on compatible runtimes",
+        "result must be produced before its specified deadline",
+        "a late result can be incorrect even if its value is right",
+        "a safety controller must respond within a guaranteed time",
+        "unpredictable scheduling or virtualisation overhead would need to be controlled"
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      },
+      "variants": []
     }
   ],
   "policies": {
@@ -785,6 +1031,102 @@
     {
       "lesson_path": "/lessons/h446/lesson-108/",
       "question_id": "H446-108-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-106/",
+      "question_id": "H446-106-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-106/",
+      "question_id": "H446-106-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-106/",
+      "question_id": "H446-106-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-107/",
+      "question_id": "H446-107-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-107/",
+      "question_id": "H446-107-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-107/",
+      "question_id": "H446-107-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-109/",
+      "question_id": "H446-109-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-110/",
+      "question_id": "H446-110-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-110/",
+      "question_id": "H446-110-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-111/",
+      "question_id": "H446-111-YD-01",
+      "source": "original_lesson",
+      "question_index": 0,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-111/",
+      "question_id": "H446-111-YD-02",
+      "source": "original_lesson",
+      "question_index": 1,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
+    },
+    {
+      "lesson_path": "/lessons/h446/lesson-111/",
+      "question_id": "H446-111-YD-03",
       "source": "original_lesson",
       "question_index": 2,
       "expected_question_count": 3,
