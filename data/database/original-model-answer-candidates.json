@@ -7410,6 +7410,2686 @@
           ]
         ]
       }
+    },
+    {
+      "record_id": "H446-072-YD-03",
+      "lesson_id": "072",
+      "source_prompt": "Explain what count represents after each iteration, the time complexity and boundary tests for CountPasses. [6]",
+      "source_question": "CHALLENGE · Q3/3 Explain what count represents after each iteration, the time complexity and boundary tests for CountPasses. [6]",
+      "source_rule": "WORKED ANSWER Count equals passes in examined prefix [2]; O(n) time [1], O(1) extra memory [1], boundary39/40 and empty input [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-072-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Explain what count represents after each iteration, the time complexity and boundary tests for CountPasses. [6]",
+        "model_student_answer": "After each iteration, count is the number of passing scores among the items examined so far. The loop visits each item once, giving O(n) time. It uses O(1) extra space for a counter and loop state. Test scores 39 and 40 to check the pass boundary, and an empty input to check that the result is zero.",
+        "rhs_verified_marking_rule": "WORKED ANSWER Count equals passes in examined prefix [2]; O(n) time [1], O(1) extra memory [1], boundary39/40 and empty input [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "0496641f",
+        "groups": [
+          [
+            "After each iteration, count is the number of passing scores",
+            "After each iteration, count is the number of passing scores",
+            "After each iteration, count is the number of passing scores",
+            0
+          ],
+          [
+            "among the items examined so far",
+            "among the items examined so far",
+            "among the items examined so far",
+            0
+          ],
+          [
+            "The loop visits each item once, giving O(n) time",
+            "The loop visits each item once, giving O(n) time",
+            "The loop visits each item once, giving O(n) time",
+            0
+          ],
+          [
+            "It uses O(1) extra space for a counter and loop state",
+            "It uses O(1) extra space for a counter and loop state",
+            "It uses O(1) extra space for a counter and loop state",
+            0
+          ],
+          [
+            "Test scores 39 and 40 to check the pass boundary",
+            "Test scores 39 and 40 to check the pass boundary",
+            "Test scores 39 and 40 to check the pass boundary",
+            0
+          ],
+          [
+            "and an empty input to check that the result is zero",
+            "and an empty input to check that the result is zero",
+            "and an empty input to check that the result is zero",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-073-YD-03",
+      "lesson_id": "073",
+      "source_prompt": "A program incorrectly returns0 when there is no even value. Explain the ambiguity and propose a safer fix, with tests. [6]",
+      "source_question": "CHALLENGE · Q3/3 A program incorrectly returns0 when there is no even value. Explain the ambiguity and propose a safer fix, with tests. [6]",
+      "source_rule": "WORKED ANSWER 0 is valid first index [2]; absent must return distinct not-found value −1 [2]; test empty and first-item-even to distinguish [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-073-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 A program incorrectly returns0 when there is no even value. Explain the ambiguity and propose a safer fix, with tests. [6]",
+        "model_student_answer": "Zero is a valid array index, so returning zero could incorrectly suggest that the first element is even. Return a distinct sentinel such as −1 when no match exists, since −1 is outside the valid index range. Test an empty array expecting −1, and an array whose first item is even expecting zero.",
+        "rhs_verified_marking_rule": "WORKED ANSWER 0 is valid first index [2]; absent must return distinct not-found value −1 [2]; test empty and first-item-even to distinguish [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "449e0b19",
+        "groups": [
+          [
+            "Zero is a valid array index",
+            "Zero is a valid array index",
+            "Zero is a valid array index",
+            0
+          ],
+          [
+            "so returning zero could incorrectly suggest that the first element is even",
+            "so returning zero could incorrectly suggest that the first element is even",
+            "so returning zero could incorrectly suggest that the first element is even",
+            0
+          ],
+          [
+            "Return a distinct sentinel such as −1 when no match exists",
+            "Return a distinct sentinel such as −1 when no match exists",
+            "Return a distinct sentinel such as −1 when no match exists",
+            0
+          ],
+          [
+            "since −1 is outside the valid index range",
+            "since −1 is outside the valid index range",
+            "since −1 is outside the valid index range",
+            0
+          ],
+          [
+            "Test an empty array expecting −1",
+            "Test an empty array expecting −1",
+            "Test an empty array expecting −1",
+            0
+          ],
+          [
+            "and an array whose first item is even expecting zero",
+            "and an array whose first item is even expecting zero",
+            "and an array whose first item is even expecting zero",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-074-YD-01",
+      "lesson_id": "074",
+      "source_prompt": "Match direct array access, full array scan and repeated halving with Big O. [6]",
+      "source_question": "FOUNDATION · Q1/3 Match direct array access, full array scan and repeated halving with Big O. [6]",
+      "source_rule": "WORKED ANSWER O(1) constant [2], O(n) linear [2], O(log n) logarithmic [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-074-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · Q1/3 Match direct array access, full array scan and repeated halving with Big O. [6]",
+        "model_student_answer": "Direct array access takes O(1) time, because the element address is calculated without scanning earlier elements. A full array scan takes O(n) time, since every item is examined once. Repeated halving takes O(log n) time, as the remaining problem size halves at each step.",
+        "rhs_verified_marking_rule": "WORKED ANSWER O(1) constant [2], O(n) linear [2], O(log n) logarithmic [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "e38bc667",
+        "groups": [
+          [
+            "Direct array access takes O(1) time",
+            "Direct array access takes O(1) time",
+            "Direct array access takes O(1) time",
+            0
+          ],
+          [
+            "because the element address is calculated without scanning earlier elements",
+            "because the element address is calculated without scanning earlier elements",
+            "because the element address is calculated without scanning earlier elements",
+            0
+          ],
+          [
+            "A full array scan takes O(n) time",
+            "A full array scan takes O(n) time",
+            "A full array scan takes O(n) time",
+            0
+          ],
+          [
+            "since every item is examined once",
+            "since every item is examined once",
+            "since every item is examined once",
+            0
+          ],
+          [
+            "Repeated halving takes O(log n) time",
+            "Repeated halving takes O(log n) time",
+            "Repeated halving takes O(log n) time",
+            0
+          ],
+          [
+            "as the remaining problem size halves at each step",
+            "as the remaining problem size halves at each step",
+            "as the remaining problem size halves at each step",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-074-YD-03",
+      "lesson_id": "074",
+      "source_prompt": "Explain why O(log n) binary search may be unsuitable for unsorted data even if asymptotically faster than linear search. [6]",
+      "source_question": "CHALLENGE · Q3/3 Explain why O(log n) binary search may be unsuitable for unsorted data even if asymptotically faster than linear search. [6]",
+      "source_rule": "WORKED ANSWER Binary requires sorted data [2]; preprocessing sort costs time [2]; single lookup may favour linear scan [1], repeated searches justify sorting [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-074-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Explain why O(log n) binary search may be unsuitable for unsorted data even if asymptotically faster than linear search. [6]",
+        "model_student_answer": "Binary search requires data ordered by the search key, so applying it to an unsorted list cannot reliably locate a target. Sorting first introduces preprocessing work, which can exceed the cost of a single linear scan. For one lookup in an unsorted list I would normally use linear search. For repeated lookups, sorting once may justify subsequent binary searches.",
+        "rhs_verified_marking_rule": "WORKED ANSWER Binary requires sorted data [2]; preprocessing sort costs time [2]; single lookup may favour linear scan [1], repeated searches justify sorting [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "b9f7919e",
+        "groups": [
+          [
+            "Binary search requires data ordered by the search key",
+            "Binary search requires data ordered by the search key",
+            "Binary search requires data ordered by the search key",
+            0
+          ],
+          [
+            "so applying it to an unsorted list cannot reliably locate a target",
+            "so applying it to an unsorted list cannot reliably locate a target",
+            "so applying it to an unsorted list cannot reliably locate a target",
+            0
+          ],
+          [
+            "Sorting first introduces preprocessing work",
+            "Sorting first introduces preprocessing work",
+            "Sorting first introduces preprocessing work",
+            0
+          ],
+          [
+            "which can exceed the cost of a single linear scan",
+            "which can exceed the cost of a single linear scan",
+            "which can exceed the cost of a single linear scan",
+            0
+          ],
+          [
+            "For one lookup in an unsorted list I would normally use linear search",
+            "For one lookup in an unsorted list I would normally use linear search",
+            "For one lookup in an unsorted list I would normally use linear search",
+            0
+          ],
+          [
+            "For repeated lookups, sorting once may justify subsequent binary searches",
+            "For repeated lookups, sorting once may justify subsequent binary searches",
+            "For repeated lookups, sorting once may justify subsequent binary searches",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-075-YD-02",
+      "lesson_id": "075",
+      "source_prompt": "Explain time growth of a nested n×n loop and classify. [6]",
+      "source_question": "APPLY · Q2/3 Explain time growth of a nested n×n loop and classify. [6]",
+      "source_rule": "WORKED ANSWER Outer n iterations [2], inner n per outer [2], n² total [1], O(n²) [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-075-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLY · Q2/3 Explain time growth of a nested n×n loop and classify. [6]",
+        "model_student_answer": "The outer loop executes n times, and for each outer iteration the inner loop performs n operations. The inner loop restarts for every outer iteration, so the work is multiplied rather than added. The total number of inner operations is n², giving O(n²) time complexity.",
+        "rhs_verified_marking_rule": "WORKED ANSWER Outer n iterations [2], inner n per outer [2], n² total [1], O(n²) [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "25fbf8b5",
+        "groups": [
+          [
+            "The outer loop executes n times",
+            "The outer loop executes n times",
+            "The outer loop executes n times",
+            0
+          ],
+          [
+            "and for each outer iteration the inner loop performs n operations",
+            "and for each outer iteration the inner loop performs n operations",
+            "and for each outer iteration the inner loop performs n operations",
+            0
+          ],
+          [
+            "The inner loop restarts for every outer iteration",
+            "The inner loop restarts for every outer iteration",
+            "The inner loop restarts for every outer iteration",
+            0
+          ],
+          [
+            "so the work is multiplied rather than added",
+            "so the work is multiplied rather than added",
+            "so the work is multiplied rather than added",
+            0
+          ],
+          [
+            "The total number of inner operations is n²",
+            "The total number of inner operations is n²",
+            "The total number of inner operations is n²",
+            0
+          ],
+          [
+            "giving O(n²) time complexity",
+            "giving O(n²) time complexity",
+            "giving O(n²) time complexity",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-076-YD-01",
+      "lesson_id": "076",
+      "source_prompt": "Choose linear/binary for unsorted [8,2,5,9], target5. [4]",
+      "source_question": "FOUNDATION · Q1/3 Choose linear/binary for unsorted [8,2,5,9], target5. [4]",
+      "source_rule": "WORKED MODEL ANSWER Linear [2]; binary requires sorted data [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-076-YD-01",
+        "marks": "4",
+        "rhs_question_text": "FOUNDATION · Q1/3 Choose linear/binary for unsorted [8,2,5,9], target5. [4]",
+        "model_student_answer": "Use linear search, checking items in order until the target is found. Binary search requires a sorted sequence, and the supplied list is not sorted.",
+        "rhs_verified_marking_rule": "WORKED MODEL ANSWER Linear [2]; binary requires sorted data [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "8f84894c",
+        "groups": [
+          [
+            "Use linear search",
+            "Use linear search",
+            "Use linear search",
+            0
+          ],
+          [
+            "checking items in order until the target is found",
+            "checking items in order until the target is found",
+            "checking items in order until the target is found",
+            0
+          ],
+          [
+            "Binary search requires a sorted sequence",
+            "Binary search requires a sorted sequence",
+            "Binary search requires a sorted sequence",
+            0
+          ],
+          [
+            "and the supplied list is not sorted",
+            "and the supplied list is not sorted",
+            "and the supplied list is not sorted",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-076-YD-03",
+      "lesson_id": "076",
+      "source_prompt": "Compare one search in short unsorted list versus many searches in large fixed dataset. [6]",
+      "source_question": "CHALLENGE · Q3/3 Compare one search in short unsorted list versus many searches in large fixed dataset. [6]",
+      "source_rule": "WORKED MODEL ANSWER Linear single search avoids sort [2]; sort once O(n log n) [2], then binary O(log n) repeatedly [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-076-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Compare one search in short unsorted list versus many searches in large fixed dataset. [6]",
+        "model_student_answer": "For one search in a short unsorted list, linear search avoids preprocessing and can stop when the target is found. For a large fixed dataset that will be searched repeatedly, sort it once, typically in O(n log n) time using an efficient comparison sort. Each subsequent binary search takes O(log n) time, so the sorting cost can be justified across many searches.",
+        "rhs_verified_marking_rule": "WORKED MODEL ANSWER Linear single search avoids sort [2]; sort once O(n log n) [2], then binary O(log n) repeatedly [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "037d46e1",
+        "groups": [
+          [
+            "For one search in a short unsorted list, linear search avoids preprocessing",
+            "For one search in a short unsorted list, linear search avoids preprocessing",
+            "For one search in a short unsorted list, linear search avoids preprocessing",
+            0
+          ],
+          [
+            "and can stop when the target is found",
+            "and can stop when the target is found",
+            "and can stop when the target is found",
+            0
+          ],
+          [
+            "For a large fixed dataset that will be searched repeatedly, sort it once",
+            "For a large fixed dataset that will be searched repeatedly, sort it once",
+            "For a large fixed dataset that will be searched repeatedly, sort it once",
+            0
+          ],
+          [
+            "typically in O(n log n) time using an efficient comparison sort",
+            "typically in O(n log n) time using an efficient comparison sort",
+            "typically in O(n log n) time using an efficient comparison sort",
+            0
+          ],
+          [
+            "Each subsequent binary search takes O(log n) time",
+            "Each subsequent binary search takes O(log n) time",
+            "Each subsequent binary search takes O(log n) time",
+            0
+          ],
+          [
+            "so the sorting cost can be justified across many searches",
+            "so the sorting cost can be justified across many searches",
+            "so the sorting cost can be justified across many searches",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-077-YD-03",
+      "lesson_id": "077",
+      "source_prompt": "State linear search best/worst time, space and one edge test. [6]",
+      "source_question": "CHALLENGE · Q3/3 State linear search best/worst time, space and one edge test. [6]",
+      "source_rule": "WORKED MODEL ANSWER Best first item O(1) [1], worst absent O(n) [2], extra memory O(1) [1], empty array returns−1 [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-077-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 State linear search best/worst time, space and one edge test. [6]",
+        "model_student_answer": "The best case is O(1) when the first item matches. The worst case occurs when the target is absent, requiring O(n) comparisons. An iterative linear search uses O(1) extra space. An empty array is an edge case: no comparisons should occur, and the method should return −1.",
+        "rhs_verified_marking_rule": "WORKED MODEL ANSWER Best first item O(1) [1], worst absent O(n) [2], extra memory O(1) [1], empty array returns−1 [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "135608cf",
+        "groups": [
+          [
+            "The best case is O(1) when the first item matches",
+            "The best case is O(1) when the first item matches",
+            "The best case is O(1) when the first item matches",
+            0
+          ],
+          [
+            "The worst case occurs when the target is absent",
+            "The worst case occurs when the target is absent",
+            "The worst case occurs when the target is absent",
+            0
+          ],
+          [
+            "requiring O(n) comparisons",
+            "requiring O(n) comparisons",
+            "requiring O(n) comparisons",
+            0
+          ],
+          [
+            "An iterative linear search uses O(1) extra space",
+            "An iterative linear search uses O(1) extra space",
+            "An iterative linear search uses O(1) extra space",
+            0
+          ],
+          [
+            "An empty array is an edge case: no comparisons should occur",
+            "An empty array is an edge case: no comparisons should occur",
+            "An empty array is an edge case: no comparisons should occur",
+            0
+          ],
+          [
+            "and the method should return −1",
+            "and the method should return −1",
+            "and the method should return −1",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-079-YD-03",
+      "lesson_id": "079",
+      "source_prompt": "Explain bubble-sort worst-time and extra-space complexity and benefit of early-stop. [6]",
+      "source_question": "CHALLENGE · Q3/3 Explain bubble-sort worst-time and extra-space complexity and benefit of early-stop. [6]",
+      "source_rule": "WORKED MODEL ANSWER Worst O(n²) comparisons [2], O(1) in-place extra [2], no-swap pass can stop early [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-079-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Explain bubble-sort worst-time and extra-space complexity and benefit of early-stop. [6]",
+        "model_student_answer": "Bubble sort may need n−1 passes, each involving comparisons of adjacent elements, giving O(n²) worst-case time. It can swap elements within the existing array, so its extra-space complexity is O(1). A pass with no swaps establishes that the list is sorted, allowing an optimised version to terminate without further passes.",
+        "rhs_verified_marking_rule": "WORKED MODEL ANSWER Worst O(n²) comparisons [2], O(1) in-place extra [2], no-swap pass can stop early [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "54a9d1df",
+        "groups": [
+          [
+            "Bubble sort may need n−1 passes",
+            "Bubble sort may need n−1 passes",
+            "Bubble sort may need n−1 passes",
+            0
+          ],
+          [
+            "each involving comparisons of adjacent elements, giving O(n²) worst-case time",
+            "each involving comparisons of adjacent elements, giving O(n²) worst-case time",
+            "each involving comparisons of adjacent elements, giving O(n²) worst-case time",
+            0
+          ],
+          [
+            "It can swap elements within the existing array",
+            "It can swap elements within the existing array",
+            "It can swap elements within the existing array",
+            0
+          ],
+          [
+            "so its extra-space complexity is O(1)",
+            "so its extra-space complexity is O(1)",
+            "so its extra-space complexity is O(1)",
+            0
+          ],
+          [
+            "A pass with no swaps establishes that the list is sorted",
+            "A pass with no swaps establishes that the list is sorted",
+            "A pass with no swaps establishes that the list is sorted",
+            0
+          ],
+          [
+            "allowing an optimised version to terminate without further passes",
+            "allowing an optimised version to terminate without further passes",
+            "allowing an optimised version to terminate without further passes",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-080-YD-03",
+      "lesson_id": "080",
+      "source_prompt": "Compare insertion and bubble sort method/time on already sorted input. [6]",
+      "source_question": "CHALLENGE · Q3/3 Compare insertion and bubble sort method/time on already sorted input. [6]",
+      "source_rule": "WORKED MODEL ANSWER Insertion compares backward and shifts [2], O(n) best case [1]; bubble adjacent passes/swaps [2], early-stop optimisation needed for O(n) best [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-080-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Compare insertion and bubble sort method/time on already sorted input. [6]",
+        "model_student_answer": "Insertion sort takes each next key and compares it with preceding items, shifting larger items to make room. On sorted input it needs only one comparison per insertion, giving O(n) best-case time. Bubble sort compares adjacent items, making repeated passes and swapping out-of-order pairs. It achieves O(n) best-case time only if it stops after a no-swap pass.",
+        "rhs_verified_marking_rule": "WORKED MODEL ANSWER Insertion compares backward and shifts [2], O(n) best case [1]; bubble adjacent passes/swaps [2], early-stop optimisation needed for O(n) best [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "5c586190",
+        "groups": [
+          [
+            "Insertion sort takes each next key and compares it with preceding items",
+            "Insertion sort takes each next key and compares it with preceding items",
+            "Insertion sort takes each next key and compares it with preceding items",
+            0
+          ],
+          [
+            "shifting larger items to make room",
+            "shifting larger items to make room",
+            "shifting larger items to make room",
+            0
+          ],
+          [
+            "On sorted input it needs only one comparison per insertion, giving O(n) best-case time",
+            "On sorted input it needs only one comparison per insertion, giving O(n) best-case time",
+            "On sorted input it needs only one comparison per insertion, giving O(n) best-case time",
+            0
+          ],
+          [
+            "Bubble sort compares adjacent items",
+            "Bubble sort compares adjacent items",
+            "Bubble sort compares adjacent items",
+            0
+          ],
+          [
+            "making repeated passes and swapping out-of-order pairs",
+            "making repeated passes and swapping out-of-order pairs",
+            "making repeated passes and swapping out-of-order pairs",
+            0
+          ],
+          [
+            "It achieves O(n) best-case time only if it stops after a no-swap pass",
+            "It achieves O(n) best-case time only if it stops after a no-swap pass",
+            "It achieves O(n) best-case time only if it stops after a no-swap pass",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-081-YD-03",
+      "lesson_id": "081",
+      "source_prompt": "Compare bottom-up merge with insertion sort for large random data. Give worst time and extra memory needed. [6]",
+      "source_question": "CHALLENGE · Q3/3 Compare bottom-up merge with insertion sort for large random data. Give worst time and extra memory needed. [6]",
+      "source_rule": "MARK SCHEME / WORKING Merge O(n log n) [2], typical O(n) extra [1]; insertion O(n²) worst [2], O(1) extra [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-081-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Compare bottom-up merge with insertion sort for large random data. Give worst time and extra memory needed. [6]",
+        "model_student_answer": "Bottom-up merge sort combines sorted runs of increasing length, giving O(n log n) worst-case time. An ordinary array-based merge implementation uses O(n) auxiliary storage. Insertion sort may need to shift many elements for each key, giving O(n²) worst-case time. An in-place insertion sort needs O(1) extra storage.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING Merge O(n log n) [2], typical O(n) extra [1]; insertion O(n²) worst [2], O(1) extra [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "9b7fda9c",
+        "groups": [
+          [
+            "Bottom-up merge sort combines sorted runs of increasing length",
+            "Bottom-up merge sort combines sorted runs of increasing length",
+            "Bottom-up merge sort combines sorted runs of increasing length",
+            0
+          ],
+          [
+            "giving O(n log n) worst-case time",
+            "giving O(n log n) worst-case time",
+            "giving O(n log n) worst-case time",
+            0
+          ],
+          [
+            "An ordinary array-based merge implementation uses O(n) auxiliary storage",
+            "An ordinary array-based merge implementation uses O(n) auxiliary storage",
+            "An ordinary array-based merge implementation uses O(n) auxiliary storage",
+            0
+          ],
+          [
+            "Insertion sort may need to shift many elements for each key",
+            "Insertion sort may need to shift many elements for each key",
+            "Insertion sort may need to shift many elements for each key",
+            0
+          ],
+          [
+            "giving O(n²) worst-case time",
+            "giving O(n²) worst-case time",
+            "giving O(n²) worst-case time",
+            0
+          ],
+          [
+            "An in-place insertion sort needs O(1) extra storage",
+            "An in-place insertion sort needs O(1) extra storage",
+            "An in-place insertion sort needs O(1) extra storage",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-082-YD-03",
+      "lesson_id": "082",
+      "source_prompt": "Explain how pivot choice impacts quicksort worst-case time and recursive stack depth. [6]",
+      "source_question": "CHALLENGE · Q3/3 Explain how pivot choice impacts quicksort worst-case time and recursive stack depth. [6]",
+      "source_rule": "MARK SCHEME / WORKING Unbalanced partitions n−1 and0 [2], O(n²) time [2], up to O(n) recursion depth [2]; balanced partitions tend O(log n) depth.",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-082-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Explain how pivot choice impacts quicksort worst-case time and recursive stack depth. [6]",
+        "model_student_answer": "A poor pivot may split a subarray into one empty partition and another containing n−1 elements. Repeated unbalanced partitions produce quadratic total work, so quicksort has O(n²) worst-case time. They can also create a chain of recursive calls of length proportional to n, giving O(n) worst-case recursive stack depth for a simple implementation.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING Unbalanced partitions n−1 and0 [2], O(n²) time [2], up to O(n) recursion depth [2]; balanced partitions tend O(log n) depth."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "d4e88018",
+        "groups": [
+          [
+            "A poor pivot may split a subarray into one empty partition",
+            "A poor pivot may split a subarray into one empty partition",
+            "A poor pivot may split a subarray into one empty partition",
+            0
+          ],
+          [
+            "and another containing n−1 elements",
+            "and another containing n−1 elements",
+            "and another containing n−1 elements",
+            0
+          ],
+          [
+            "Repeated unbalanced partitions produce quadratic total work",
+            "Repeated unbalanced partitions produce quadratic total work",
+            "Repeated unbalanced partitions produce quadratic total work",
+            0
+          ],
+          [
+            "so quicksort has O(n²) worst-case time",
+            "so quicksort has O(n²) worst-case time",
+            "so quicksort has O(n²) worst-case time",
+            0
+          ],
+          [
+            "They can also create a chain of recursive calls of length proportional to n",
+            "They can also create a chain of recursive calls of length proportional to n",
+            "They can also create a chain of recursive calls of length proportional to n",
+            0
+          ],
+          [
+            "giving O(n) worst-case recursive stack depth for a simple implementation",
+            "giving O(n) worst-case recursive stack depth for a simple implementation",
+            "giving O(n) worst-case recursive stack depth for a simple implementation",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-083-YD-03",
+      "lesson_id": "083",
+      "source_prompt": "Explain why negative edge weights can invalidate Dijkstra's finalisation rule, using a counterexample. [6]",
+      "source_question": "CHALLENGE · Q3/3 Explain why negative edge weights can invalidate Dijkstra's finalisation rule, using a counterexample. [6]",
+      "source_rule": "MARK SCHEME / WORKING Finalise an apparently shortest vertex [2], later negative edge can improve it [2], so settled assumption false [1], use suitable negative-weight method instead [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-083-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Explain why negative edge weights can invalidate Dijkstra's finalisation rule, using a counterexample. [6]",
+        "model_student_answer": "Suppose A connects to B with cost 2 and C with cost 5. Dijkstra would settle B before C because B has the smaller tentative distance. If C connects to B with weight −4, the route through C to B costs only 1. The previously settled distance of 2 is therefore not final. Use an algorithm supporting negative weights, such as Bellman–Ford when there is no reachable negative cycle.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING Finalise an apparently shortest vertex [2], later negative edge can improve it [2], so settled assumption false [1], use suitable negative-weight method instead [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "615ae7c0",
+        "groups": [
+          [
+            "Suppose A connects to B with cost 2 and C with cost 5",
+            "Suppose A connects to B with cost 2 and C with cost 5",
+            "Suppose A connects to B with cost 2 and C with cost 5",
+            0
+          ],
+          [
+            "Dijkstra would settle B before C because B has the smaller tentative distance",
+            "Dijkstra would settle B before C because B has the smaller tentative distance",
+            "Dijkstra would settle B before C because B has the smaller tentative distance",
+            0
+          ],
+          [
+            "If C connects to B with weight −4",
+            "If C connects to B with weight −4",
+            "If C connects to B with weight −4",
+            0
+          ],
+          [
+            "the route through C to B costs only 1",
+            "the route through C to B costs only 1",
+            "the route through C to B costs only 1",
+            0
+          ],
+          [
+            "The previously settled distance of 2 is therefore not final",
+            "The previously settled distance of 2 is therefore not final",
+            "The previously settled distance of 2 is therefore not final",
+            0
+          ],
+          [
+            "Use an algorithm supporting negative weights, such as Bellman–Ford when there is no reachable negative cycle",
+            "Use an algorithm supporting negative weights, such as Bellman–Ford when there is no reachable negative cycle",
+            "Use an algorithm supporting negative weights, such as Bellman–Ford when there is no reachable negative cycle",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-084-YD-03",
+      "lesson_id": "084",
+      "source_prompt": "Compare A* with Dijkstra when h=0 everywhere, and explain risk of overestimation. [6]",
+      "source_question": "CHALLENGE · Q3/3 Compare A* with Dijkstra when h=0 everywhere, and explain risk of overestimation. [6]",
+      "source_rule": "MARK SCHEME / WORKING With h0, f=g [2], same priority basis as Dijkstra [2], overestimating h can prioritise unsuitable paths and undermine optimality [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-084-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 Compare A* with Dijkstra when h=0 everywhere, and explain risk of overestimation. [6]",
+        "model_student_answer": "A* prioritises vertices using f = g + h. If h is zero everywhere, f equals g. Vertices are then prioritised by their accumulated path cost, the same priority basis as Dijkstra's algorithm. An overestimating heuristic may make a genuinely good route appear too expensive, so the algorithm may return a non-optimal path.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING With h0, f=g [2], same priority basis as Dijkstra [2], overestimating h can prioritise unsuitable paths and undermine optimality [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "168f2cae",
+        "groups": [
+          [
+            "A* prioritises vertices using f = g + h",
+            "A* prioritises vertices using f = g + h",
+            "A* prioritises vertices using f = g + h",
+            0
+          ],
+          [
+            "If h is zero everywhere, f equals g",
+            "If h is zero everywhere, f equals g",
+            "If h is zero everywhere, f equals g",
+            0
+          ],
+          [
+            "Vertices are then prioritised by their accumulated path cost",
+            "Vertices are then prioritised by their accumulated path cost",
+            "Vertices are then prioritised by their accumulated path cost",
+            0
+          ],
+          [
+            "the same priority basis as Dijkstra's algorithm",
+            "the same priority basis as Dijkstra's algorithm",
+            "the same priority basis as Dijkstra's algorithm",
+            0
+          ],
+          [
+            "An overestimating heuristic may make a genuinely good route appear too expensive",
+            "An overestimating heuristic may make a genuinely good route appear too expensive",
+            "An overestimating heuristic may make a genuinely good route appear too expensive",
+            0
+          ],
+          [
+            "so the algorithm may return a non-optimal path",
+            "so the algorithm may return a non-optimal path",
+            "so the algorithm may return a non-optimal path",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-085-YD-01",
+      "lesson_id": "085",
+      "source_prompt": "Identify suitable algorithm for (a) unsorted match (b) sorted match (c) non-negative weighted shortest path. [6]",
+      "source_question": "FOUNDATION · Q1/3 Identify suitable algorithm for (a) unsorted match (b) sorted match (c) non-negative weighted shortest path. [6]",
+      "source_rule": "MARK SCHEME / WORKING Linear [2], binary [2], Dijkstra [2] with correct contexts.",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-085-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · Q1/3 Identify suitable algorithm for (a) unsorted match (b) sorted match (c) non-negative weighted shortest path. [6]",
+        "model_student_answer": "Use linear search for an unsorted collection, since it checks items without requiring order. Use binary search for a sorted collection, since it can discard half the remaining search area at each comparison. Use Dijkstra's algorithm for a shortest-path problem with non-negative edge weights, as it selects and settles vertices by tentative distance.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING Linear [2], binary [2], Dijkstra [2] with correct contexts."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "9dd734fd",
+        "groups": [
+          [
+            "Use linear search for an unsorted collection",
+            "Use linear search for an unsorted collection",
+            "Use linear search for an unsorted collection",
+            0
+          ],
+          [
+            "since it checks items without requiring order",
+            "since it checks items without requiring order",
+            "since it checks items without requiring order",
+            0
+          ],
+          [
+            "Use binary search for a sorted collection",
+            "Use binary search for a sorted collection",
+            "Use binary search for a sorted collection",
+            0
+          ],
+          [
+            "since it can discard half the remaining search area at each comparison",
+            "since it can discard half the remaining search area at each comparison",
+            "since it can discard half the remaining search area at each comparison",
+            0
+          ],
+          [
+            "Use Dijkstra's algorithm for a shortest-path problem with non-negative edge weights",
+            "Use Dijkstra's algorithm for a shortest-path problem with non-negative edge weights",
+            "Use Dijkstra's algorithm for a shortest-path problem with non-negative edge weights",
+            0
+          ],
+          [
+            "as it selects and settles vertices by tentative distance",
+            "as it selects and settles vertices by tentative distance",
+            "as it selects and settles vertices by tentative distance",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-085-YD-02",
+      "lesson_id": "085",
+      "source_prompt": "Compare bubble, insertion, merge and quick sort worst-case time and typical extra memory needed. [8]",
+      "source_question": "APPLICATION · Q2/3 Compare bubble, insertion, merge and quick sort worst-case time and typical extra memory needed. [8]",
+      "source_rule": "MARK SCHEME / WORKING Bubble O(n²), O(1) [2]; insertion O(n²),O(1) [2]; merge O(n log n),O(n) [2]; quick O(n²) worst, recursion stack depends on partitions [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-085-YD-02",
+        "marks": "8",
+        "rhs_question_text": "APPLICATION · Q2/3 Compare bubble, insertion, merge and quick sort worst-case time and typical extra memory needed. [8]",
+        "model_student_answer": "Bubble sort has O(n²) worst-case time and O(1) extra space in its in-place form. Insertion sort has O(n²) worst-case time and O(1) extra space when shifting within the array. Merge sort has O(n log n) worst-case time and typically O(n) extra space for array merging. Quicksort has O(n²) worst-case time and its recursive stack can range from O(log n) for balanced partitions to O(n) in the worst case.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING Bubble O(n²), O(1) [2]; insertion O(n²),O(1) [2]; merge O(n log n),O(n) [2]; quick O(n²) worst, recursion stack depends on partitions [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "98d64a5d",
+        "groups": [
+          [
+            "Bubble sort has O(n²) worst-case time",
+            "Bubble sort has O(n²) worst-case time",
+            "Bubble sort has O(n²) worst-case time",
+            0
+          ],
+          [
+            "and O(1) extra space in its in-place form",
+            "and O(1) extra space in its in-place form",
+            "and O(1) extra space in its in-place form",
+            0
+          ],
+          [
+            "Insertion sort has O(n²) worst-case time",
+            "Insertion sort has O(n²) worst-case time",
+            "Insertion sort has O(n²) worst-case time",
+            0
+          ],
+          [
+            "and O(1) extra space when shifting within the array",
+            "and O(1) extra space when shifting within the array",
+            "and O(1) extra space when shifting within the array",
+            0
+          ],
+          [
+            "Merge sort has O(n log n) worst-case time",
+            "Merge sort has O(n log n) worst-case time",
+            "Merge sort has O(n log n) worst-case time",
+            0
+          ],
+          [
+            "and typically O(n) extra space for array merging",
+            "and typically O(n) extra space for array merging",
+            "and typically O(n) extra space for array merging",
+            0
+          ],
+          [
+            "Quicksort has O(n²) worst-case time",
+            "Quicksort has O(n²) worst-case time",
+            "Quicksort has O(n²) worst-case time",
+            0
+          ],
+          [
+            "and its recursive stack can range from O(log n) for balanced partitions to O(n) in the worst case",
+            "and its recursive stack can range from O(log n) for balanced partitions to O(n) in the worst case",
+            "and its recursive stack can range from O(log n) for balanced partitions to O(n) in the worst case",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-085-YD-03",
+      "lesson_id": "085",
+      "source_prompt": "A college searches a million unsorted attendance records once and later queries sorted year-group reports repeatedly. Evaluate algorithms/data processing choices. [6]",
+      "source_question": "CHALLENGE · Q3/3 A college searches a million unsorted attendance records once and later queries sorted year-group reports repeatedly. Evaluate algorithms/data processing choices. [6]",
+      "source_rule": "MARK SCHEME / WORKING One-off linear or indexed lookup on original unsorted input [2], sorting/indexing requires preprocessing [1], repeated sorted searches permit binary O(log n) [2], data changes may demand index maintenance [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-085-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3/3 A college searches a million unsorted attendance records once and later queries sorted year-group reports repeatedly. Evaluate algorithms/data processing choices. [6]",
+        "model_student_answer": "For a single lookup in the million unsorted records, use a linear scan rather than sorting solely for one search. Sorting or constructing an index involves preprocessing cost. For repeated searches of sorted reports, use binary search, which needs O(log n) comparisons per lookup. If records change regularly, maintaining the order or index adds update cost.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKING One-off linear or indexed lookup on original unsorted input [2], sorting/indexing requires preprocessing [1], repeated sorted searches permit binary O(log n) [2], data changes may demand index maintenance [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "8310b201",
+        "groups": [
+          [
+            "For a single lookup in the million unsorted records, use a linear scan",
+            "For a single lookup in the million unsorted records, use a linear scan",
+            "For a single lookup in the million unsorted records, use a linear scan",
+            0
+          ],
+          [
+            "rather than sorting solely for one search",
+            "rather than sorting solely for one search",
+            "rather than sorting solely for one search",
+            0
+          ],
+          [
+            "Sorting or constructing an index involves preprocessing cost",
+            "Sorting or constructing an index involves preprocessing cost",
+            "Sorting or constructing an index involves preprocessing cost",
+            0
+          ],
+          [
+            "For repeated searches of sorted reports, use binary search",
+            "For repeated searches of sorted reports, use binary search",
+            "For repeated searches of sorted reports, use binary search",
+            0
+          ],
+          [
+            "which needs O(log n) comparisons per lookup",
+            "which needs O(log n) comparisons per lookup",
+            "which needs O(log n) comparisons per lookup",
+            0
+          ],
+          [
+            "If records change regularly, maintaining the order or index adds update cost",
+            "If records change regularly, maintaining the order or index adds update cost",
+            "If records change regularly, maintaining the order or index adds update cost",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-086-YD-02",
+      "lesson_id": "086",
+      "source_prompt": "Explain why i<=a.Length is unsafe in a loop indexing a[i], and repair. [6]",
+      "source_question": "APPLY · QUESTION 2/3 Explain why i<=a.Length is unsafe in a loop indexing a[i], and repair. [6]",
+      "source_rule": "WORKED ANSWER / MARKS Last index Length−1 [2], i=Length is invalid [2], use i<Length [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-086-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLY · QUESTION 2/3 Explain why i<=a.Length is unsafe in a loop indexing a[i], and repair. [6]",
+        "model_student_answer": "Array indexing starts at zero, so the last valid index is a.Length − 1. The condition allows i to equal a.Length, which would attempt to access an element outside the array. Change the loop condition to i < a.Length, so it stops before the first invalid index.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS Last index Length−1 [2], i=Length is invalid [2], use i<Length [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "9b140e58",
+        "groups": [
+          [
+            "Array indexing starts at zero",
+            "Array indexing starts at zero",
+            "Array indexing starts at zero",
+            0
+          ],
+          [
+            "so the last valid index is a.Length − 1",
+            "so the last valid index is a.Length − 1",
+            "so the last valid index is a.Length − 1",
+            0
+          ],
+          [
+            "The condition allows i to equal a.Length",
+            "The condition allows i to equal a.Length",
+            "The condition allows i to equal a.Length",
+            0
+          ],
+          [
+            "which would attempt to access an element outside the array",
+            "which would attempt to access an element outside the array",
+            "which would attempt to access an element outside the array",
+            0
+          ],
+          [
+            "Change the loop condition to i < a.Length",
+            "Change the loop condition to i < a.Length",
+            "Change the loop condition to i < a.Length",
+            0
+          ],
+          [
+            "so it stops before the first invalid index",
+            "so it stops before the first invalid index",
+            "so it stops before the first invalid index",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-087-YD-03",
+      "lesson_id": "087",
+      "source_prompt": "Compare O(n) maximum scan with sorting first and describe useful test coverage. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Compare O(n) maximum scan with sorting first and describe useful test coverage. [6]",
+      "source_rule": "WORKED ANSWER / MARKS Scan O(n) [2], sorting typically O(n log n) [2], test empty and all-negative cases [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-087-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Compare O(n) maximum scan with sorting first and describe useful test coverage. [6]",
+        "model_student_answer": "A maximum scan visits each item once, giving O(n) time. Sorting first using an efficient comparison sort typically takes O(n log n) time, which is unnecessary work just to find the maximum. Test an empty array to check the defined no-result behaviour, and an all-negative array to detect incorrect initialisation to zero.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS Scan O(n) [2], sorting typically O(n log n) [2], test empty and all-negative cases [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "66764cfe",
+        "groups": [
+          [
+            "A maximum scan visits each item once",
+            "A maximum scan visits each item once",
+            "A maximum scan visits each item once",
+            0
+          ],
+          [
+            "giving O(n) time",
+            "giving O(n) time",
+            "giving O(n) time",
+            0
+          ],
+          [
+            "Sorting first using an efficient comparison sort typically takes O(n log n) time",
+            "Sorting first using an efficient comparison sort typically takes O(n log n) time",
+            "Sorting first using an efficient comparison sort typically takes O(n log n) time",
+            0
+          ],
+          [
+            "which is unnecessary work just to find the maximum",
+            "which is unnecessary work just to find the maximum",
+            "which is unnecessary work just to find the maximum",
+            0
+          ],
+          [
+            "Test an empty array to check the defined no-result behaviour",
+            "Test an empty array to check the defined no-result behaviour",
+            "Test an empty array to check the defined no-result behaviour",
+            0
+          ],
+          [
+            "and an all-negative array to detect incorrect initialisation to zero",
+            "and an all-negative array to detect incorrect initialisation to zero",
+            "and an all-negative array to detect incorrect initialisation to zero",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-089-YD-01",
+      "lesson_id": "089",
+      "source_prompt": "Name and describe ALU, Control Unit, and registers in processor. [6]",
+      "source_question": "FOUNDATION · QUESTION 1/3 Name and describe ALU, Control Unit, and registers in processor. [6]",
+      "source_rule": "WORKED ANSWER / MARKS ALU arithmetic/logic [2], CU manages decoding/control [2], registers fast working storage [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-089-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1/3 Name and describe ALU, Control Unit, and registers in processor. [6]",
+        "model_student_answer": "The arithmetic logic unit (ALU) performs arithmetic operations and logical operations such as comparisons. The control unit decodes instructions and coordinates their execution using control signals. Registers are small, fast storage locations within the processor, holding working values, addresses or instructions.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS ALU arithmetic/logic [2], CU manages decoding/control [2], registers fast working storage [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "5a58561e",
+        "groups": [
+          [
+            "The arithmetic logic unit (ALU) performs arithmetic operations",
+            "The arithmetic logic unit (ALU) performs arithmetic operations",
+            "The arithmetic logic unit (ALU) performs arithmetic operations",
+            0
+          ],
+          [
+            "and logical operations such as comparisons",
+            "and logical operations such as comparisons",
+            "and logical operations such as comparisons",
+            0
+          ],
+          [
+            "The control unit decodes instructions",
+            "The control unit decodes instructions",
+            "The control unit decodes instructions",
+            0
+          ],
+          [
+            "and coordinates their execution using control signals",
+            "and coordinates their execution using control signals",
+            "and coordinates their execution using control signals",
+            0
+          ],
+          [
+            "Registers are small, fast storage locations within the processor",
+            "Registers are small, fast storage locations within the processor",
+            "Registers are small, fast storage locations within the processor",
+            0
+          ],
+          [
+            "holding working values, addresses or instructions",
+            "holding working values, addresses or instructions",
+            "holding working values, addresses or instructions",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-089-YD-02",
+      "lesson_id": "089",
+      "source_prompt": "Using correct names, explain address, data and control bus during memory read. [6]",
+      "source_question": "APPLY · QUESTION 2/3 Using correct names, explain address, data and control bus during memory read. [6]",
+      "source_rule": "WORKED ANSWER / MARKS Address bus carries requested memory location [2], control bus read request [2], data bus carries returned instruction/data bits [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-089-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLY · QUESTION 2/3 Using correct names, explain address, data and control bus during memory read. [6]",
+        "model_student_answer": "The address bus carries the address of the memory location requested, from the processor to memory. The control bus carries a memory-read signal, indicating that the selected location should be read rather than written. The data bus carries the contents of that location back to the processor.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS Address bus carries requested memory location [2], control bus read request [2], data bus carries returned instruction/data bits [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "a1e0f660",
+        "groups": [
+          [
+            "The address bus carries the address of the memory location requested",
+            "The address bus carries the address of the memory location requested",
+            "The address bus carries the address of the memory location requested",
+            0
+          ],
+          [
+            "from the processor to memory",
+            "from the processor to memory",
+            "from the processor to memory",
+            0
+          ],
+          [
+            "The control bus carries a memory-read signal",
+            "The control bus carries a memory-read signal",
+            "The control bus carries a memory-read signal",
+            0
+          ],
+          [
+            "indicating that the selected location should be read rather than written",
+            "indicating that the selected location should be read rather than written",
+            "indicating that the selected location should be read rather than written",
+            0
+          ],
+          [
+            "The data bus carries the contents of that location",
+            "The data bus carries the contents of that location",
+            "The data bus carries the contents of that location",
+            0
+          ],
+          [
+            "back to the processor",
+            "back to the processor",
+            "back to the processor",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-089-YD-03",
+      "lesson_id": "089",
+      "source_prompt": "Evaluate usefulness and limitation of Processor City analogy for Von Neumann architecture. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Evaluate usefulness and limitation of Processor City analogy for Von Neumann architecture. [6]",
+      "source_rule": "WORKED ANSWER / MARKS Supports separate roles/paths [2], names correctly map [2], warns shared memory/bus contention and simplification of complex physical hardware [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-089-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Evaluate usefulness and limitation of Processor City analogy for Von Neumann architecture. [6]",
+        "model_student_answer": "The Processor City analogy can distinguish component roles, and illustrate the routes used to move information. For example, registers represent local working storage and buses represent the paths carrying addresses, data and control signals. However, a Von Neumann system shares memory for instructions and data, and a simplified city model may hide contention and the complexity of physical processor circuitry.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS Supports separate roles/paths [2], names correctly map [2], warns shared memory/bus contention and simplification of complex physical hardware [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "ffca2588",
+        "groups": [
+          [
+            "The Processor City analogy can distinguish component roles",
+            "The Processor City analogy can distinguish component roles",
+            "The Processor City analogy can distinguish component roles",
+            0
+          ],
+          [
+            "and illustrate the routes used to move information",
+            "and illustrate the routes used to move information",
+            "and illustrate the routes used to move information",
+            0
+          ],
+          [
+            "For example, registers represent local working storage",
+            "For example, registers represent local working storage",
+            "For example, registers represent local working storage",
+            0
+          ],
+          [
+            "and buses represent the paths carrying addresses, data and control signals",
+            "and buses represent the paths carrying addresses, data and control signals",
+            "and buses represent the paths carrying addresses, data and control signals",
+            0
+          ],
+          [
+            "However, a Von Neumann system shares memory for instructions and data",
+            "However, a Von Neumann system shares memory for instructions and data",
+            "However, a Von Neumann system shares memory for instructions and data",
+            0
+          ],
+          [
+            "and a simplified city model may hide contention and the complexity of physical processor circuitry",
+            "and a simplified city model may hide contention and the complexity of physical processor circuitry",
+            "and a simplified city model may hide contention and the complexity of physical processor circuitry",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-090-YD-02",
+      "lesson_id": "090",
+      "source_prompt": "Explain different roles of PC, MAR and CIR in a memory fetch. [6]",
+      "source_question": "APPLY · QUESTION 2/3 Explain different roles of PC, MAR and CIR in a memory fetch. [6]",
+      "source_rule": "WORKED ANSWER / MARKS PC next instruction address [2], MAR selected memory address [2], CIR holds fetched instruction [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-090-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLY · QUESTION 2/3 Explain different roles of PC, MAR and CIR in a memory fetch. [6]",
+        "model_student_answer": "The program counter (PC) holds the address of the next instruction to fetch, which is copied into the memory address register during a fetch. The MAR holds the selected memory location's address, so memory knows which location to read. The current instruction register (CIR) receives the fetched instruction, allowing it to be decoded and executed.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS PC next instruction address [2], MAR selected memory address [2], CIR holds fetched instruction [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "6678f59b",
+        "groups": [
+          [
+            "The program counter (PC) holds the address of the next instruction to fetch",
+            "The program counter (PC) holds the address of the next instruction to fetch",
+            "The program counter (PC) holds the address of the next instruction to fetch",
+            0
+          ],
+          [
+            "which is copied into the memory address register during a fetch",
+            "which is copied into the memory address register during a fetch",
+            "which is copied into the memory address register during a fetch",
+            0
+          ],
+          [
+            "The MAR holds the selected memory location's address",
+            "The MAR holds the selected memory location's address",
+            "The MAR holds the selected memory location's address",
+            0
+          ],
+          [
+            "so memory knows which location to read",
+            "so memory knows which location to read",
+            "so memory knows which location to read",
+            0
+          ],
+          [
+            "The current instruction register (CIR) receives the fetched instruction",
+            "The current instruction register (CIR) receives the fetched instruction",
+            "The current instruction register (CIR) receives the fetched instruction",
+            0
+          ],
+          [
+            "allowing it to be decoded and executed",
+            "allowing it to be decoded and executed",
+            "allowing it to be decoded and executed",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-090-YD-03",
+      "lesson_id": "090",
+      "source_prompt": "Pupil claims CU performs calculations while ALU stores next instruction address. Correct both errors. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Pupil claims CU performs calculations while ALU stores next instruction address. Correct both errors. [6]",
+      "source_rule": "WORKED ANSWER / MARKS ALU calculates [2], CU controls/decodes [2], PC stores next instruction address [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-090-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Pupil claims CU performs calculations while ALU stores next instruction address. Correct both errors. [6]",
+        "model_student_answer": "The ALU performs arithmetic, as well as logical operations. The control unit decodes the instruction, and generates signals coordinating execution rather than performing the arithmetic itself. The program counter holds the address of the next instruction, not the ALU.",
+        "rhs_verified_marking_rule": "WORKED ANSWER / MARKS ALU calculates [2], CU controls/decodes [2], PC stores next instruction address [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "6ae1c1c5",
+        "groups": [
+          [
+            "The ALU performs arithmetic",
+            "The ALU performs arithmetic",
+            "The ALU performs arithmetic",
+            0
+          ],
+          [
+            "as well as logical operations",
+            "as well as logical operations",
+            "as well as logical operations",
+            0
+          ],
+          [
+            "The control unit decodes the instruction",
+            "The control unit decodes the instruction",
+            "The control unit decodes the instruction",
+            0
+          ],
+          [
+            "and generates signals coordinating execution rather than performing the arithmetic itself",
+            "and generates signals coordinating execution rather than performing the arithmetic itself",
+            "and generates signals coordinating execution rather than performing the arithmetic itself",
+            0
+          ],
+          [
+            "The program counter holds the address of the next instruction",
+            "The program counter holds the address of the next instruction",
+            "The program counter holds the address of the next instruction",
+            0
+          ],
+          [
+            "not the ALU",
+            "not the ALU",
+            "not the ALU",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-092-YD-03",
+      "lesson_id": "092",
+      "source_prompt": "Evaluate why confusing addresses with contents can break CPU fetch models; use PC,MAR,MDR,CIR in example. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Evaluate why confusing addresses with contents can break CPU fetch models; use PC,MAR,MDR,CIR in example. [6]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER PC points instruction address [1], MAR holds address [1], MDR carries instruction contents [2], CIR holds decoded/current instruction [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-092-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Evaluate why confusing addresses with contents can break CPU fetch models; use PC,MAR,MDR,CIR in example. [6]",
+        "model_student_answer": "The PC contains the address of the next instruction. The MAR receives the memory address to be read. The data stored at that address is transferred to the MDR, so the MDR contains the instruction bits rather than the location used to fetch them. The CIR holds the instruction copied from the MDR, and the control unit decodes it; treating an address as instruction contents would fetch or decode the wrong value.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER PC points instruction address [1], MAR holds address [1], MDR carries instruction contents [2], CIR holds decoded/current instruction [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "de9fb1b2",
+        "groups": [
+          [
+            "The PC contains the address of the next instruction",
+            "The PC contains the address of the next instruction",
+            "The PC contains the address of the next instruction",
+            0
+          ],
+          [
+            "The MAR receives the memory address to be read",
+            "The MAR receives the memory address to be read",
+            "The MAR receives the memory address to be read",
+            0
+          ],
+          [
+            "The data stored at that address is transferred to the MDR",
+            "The data stored at that address is transferred to the MDR",
+            "The data stored at that address is transferred to the MDR",
+            0
+          ],
+          [
+            "so the MDR contains the instruction bits rather than the location used to fetch them",
+            "so the MDR contains the instruction bits rather than the location used to fetch them",
+            "so the MDR contains the instruction bits rather than the location used to fetch them",
+            0
+          ],
+          [
+            "The CIR holds the instruction copied from the MDR",
+            "The CIR holds the instruction copied from the MDR",
+            "The CIR holds the instruction copied from the MDR",
+            0
+          ],
+          [
+            "and the control unit decodes it; treating an address as instruction contents would fetch or decode the wrong value",
+            "and the control unit decodes it; treating an address as instruction contents would fetch or decode the wrong value",
+            "and the control unit decodes it; treating an address as instruction contents would fetch or decode the wrong value",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-093-YD-01",
+      "lesson_id": "093",
+      "source_prompt": "State difference between Von Neumann and Harvard memory organisation. [4]",
+      "source_question": "FOUNDATION · QUESTION 1/3 State difference between Von Neumann and Harvard memory organisation. [4]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER Von Neumann shared instruction/data storage/path [2], Harvard separate instruction/data memory/pathways [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-093-YD-01",
+        "marks": "4",
+        "rhs_question_text": "FOUNDATION · QUESTION 1/3 State difference between Von Neumann and Harvard memory organisation. [4]",
+        "model_student_answer": "In Von Neumann architecture, instructions and data share memory and the route used to access it. In Harvard architecture, instruction and data storage is separate, with separate access pathways.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER Von Neumann shared instruction/data storage/path [2], Harvard separate instruction/data memory/pathways [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "e38a0ade",
+        "groups": [
+          [
+            "In Von Neumann architecture, instructions and data share memory",
+            "In Von Neumann architecture, instructions and data share memory",
+            "In Von Neumann architecture, instructions and data share memory",
+            0
+          ],
+          [
+            "and the route used to access it",
+            "and the route used to access it",
+            "and the route used to access it",
+            0
+          ],
+          [
+            "In Harvard architecture, instruction and data storage is separate",
+            "In Harvard architecture, instruction and data storage is separate",
+            "In Harvard architecture, instruction and data storage is separate",
+            0
+          ],
+          [
+            "with separate access pathways",
+            "with separate access pathways",
+            "with separate access pathways",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-093-YD-02",
+      "lesson_id": "093",
+      "source_prompt": "Explain Von Neumann bottleneck with instruction fetch and data read. [6]",
+      "source_question": "CORE · QUESTION 2/3 Explain Von Neumann bottleneck with instruction fetch and data read. [6]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER Shared route [2], competing transfers [2], stalls or throughput effect [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-093-YD-02",
+        "marks": "6",
+        "rhs_question_text": "CORE · QUESTION 2/3 Explain Von Neumann bottleneck with instruction fetch and data read. [6]",
+        "model_student_answer": "Instructions and data use a shared memory access pathway, rather than independent instruction and data routes. An instruction fetch and an operand read may compete for that shared pathway, so both transfers cannot necessarily occur simultaneously. One transfer may need to wait, reducing the rate at which instructions can be completed.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER Shared route [2], competing transfers [2], stalls or throughput effect [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "14f9db17",
+        "groups": [
+          [
+            "Instructions and data use a shared memory access pathway",
+            "Instructions and data use a shared memory access pathway",
+            "Instructions and data use a shared memory access pathway",
+            0
+          ],
+          [
+            "rather than independent instruction and data routes",
+            "rather than independent instruction and data routes",
+            "rather than independent instruction and data routes",
+            0
+          ],
+          [
+            "An instruction fetch and an operand read may compete for that shared pathway",
+            "An instruction fetch and an operand read may compete for that shared pathway",
+            "An instruction fetch and an operand read may compete for that shared pathway",
+            0
+          ],
+          [
+            "so both transfers cannot necessarily occur simultaneously",
+            "so both transfers cannot necessarily occur simultaneously",
+            "so both transfers cannot necessarily occur simultaneously",
+            0
+          ],
+          [
+            "One transfer may need to wait",
+            "One transfer may need to wait",
+            "One transfer may need to wait",
+            0
+          ],
+          [
+            "reducing the rate at which instructions can be completed",
+            "reducing the rate at which instructions can be completed",
+            "reducing the rate at which instructions can be completed",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-093-YD-03",
+      "lesson_id": "093",
+      "source_prompt": "Evaluate 'Harvard architecture always makes programs faster than Von Neumann' with contemporary caches and workload. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Evaluate 'Harvard architecture always makes programs faster than Von Neumann' with contemporary caches and workload. [6]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER Separate paths may reduce contention [2], real systems use separate instruction and data caches [2], speed still depends on cache, clock and workload [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-093-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Evaluate 'Harvard architecture always makes programs faster than Von Neumann' with contemporary caches and workload. [6]",
+        "model_student_answer": "Harvard architecture can access instructions and data through separate pathways, reducing contention between the two transfers. Many modern processors use separate instruction and data caches, even when their main memory follows a unified Von Neumann organisation. Performance also depends on cache behaviour and clock speed, as well as workload, so Harvard organisation does not guarantee faster execution.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER Separate paths may reduce contention [2], real systems use separate instruction and data caches [2], speed still depends on cache, clock and workload [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "b332d22e",
+        "groups": [
+          [
+            "Harvard architecture can access instructions and data through separate pathways",
+            "Harvard architecture can access instructions and data through separate pathways",
+            "Harvard architecture can access instructions and data through separate pathways",
+            0
+          ],
+          [
+            "reducing contention between the two transfers",
+            "reducing contention between the two transfers",
+            "reducing contention between the two transfers",
+            0
+          ],
+          [
+            "Many modern processors use separate instruction and data caches",
+            "Many modern processors use separate instruction and data caches",
+            "Many modern processors use separate instruction and data caches",
+            0
+          ],
+          [
+            "even when their main memory follows a unified Von Neumann organisation",
+            "even when their main memory follows a unified Von Neumann organisation",
+            "even when their main memory follows a unified Von Neumann organisation",
+            0
+          ],
+          [
+            "Performance also depends on cache behaviour and clock speed",
+            "Performance also depends on cache behaviour and clock speed",
+            "Performance also depends on cache behaviour and clock speed",
+            0
+          ],
+          [
+            "as well as workload, so Harvard organisation does not guarantee faster execution",
+            "as well as workload, so Harvard organisation does not guarantee faster execution",
+            "as well as workload, so Harvard organisation does not guarantee faster execution",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-094-YD-01",
+      "lesson_id": "094",
+      "source_prompt": "Explain effects of clock speed, number of cores and cache on performance. [6]",
+      "source_question": "FOUNDATION · QUESTION 1/3 Explain effects of clock speed, number of cores and cache on performance. [6]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER Clock affects cycles/sec [2], cores parallel tasks [2], cache reduces slower memory accesses [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-094-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1/3 Explain effects of clock speed, number of cores and cache on performance. [6]",
+        "model_student_answer": "A higher clock frequency provides more clock cycles per second, potentially allowing more instructions to be processed in a given time. More cores can execute multiple tasks or threads concurrently, when the workload can be parallelised. Cache stores frequently or recently used instructions and data close to the CPU, reducing the need for slower main-memory accesses.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER Clock affects cycles/sec [2], cores parallel tasks [2], cache reduces slower memory accesses [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "60c7c497",
+        "groups": [
+          [
+            "A higher clock frequency provides more clock cycles per second",
+            "A higher clock frequency provides more clock cycles per second",
+            "A higher clock frequency provides more clock cycles per second",
+            0
+          ],
+          [
+            "potentially allowing more instructions to be processed in a given time",
+            "potentially allowing more instructions to be processed in a given time",
+            "potentially allowing more instructions to be processed in a given time",
+            0
+          ],
+          [
+            "More cores can execute multiple tasks or threads concurrently",
+            "More cores can execute multiple tasks or threads concurrently",
+            "More cores can execute multiple tasks or threads concurrently",
+            0
+          ],
+          [
+            "when the workload can be parallelised",
+            "when the workload can be parallelised",
+            "when the workload can be parallelised",
+            0
+          ],
+          [
+            "Cache stores frequently or recently used instructions and data close to the CPU",
+            "Cache stores frequently or recently used instructions and data close to the CPU",
+            "Cache stores frequently or recently used instructions and data close to the CPU",
+            0
+          ],
+          [
+            "reducing the need for slower main-memory accesses",
+            "reducing the need for slower main-memory accesses",
+            "reducing the need for slower main-memory accesses",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-094-YD-03",
+      "lesson_id": "094",
+      "source_prompt": "Recommend improvements for school video rendering versus a sequential exam-marking script. Discuss CPU performance factors. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Recommend improvements for school video rendering versus a sequential exam-marking script. Discuss CPU performance factors. [6]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER Rendering often exploits cores [2], sequential script needs stronger single-thread performance [2], cache, instructions per cycle and workload caveats [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-094-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Recommend improvements for school video rendering versus a sequential exam-marking script. Discuss CPU performance factors. [6]",
+        "model_student_answer": "Video rendering can often divide frames or tiles into independent tasks, so additional cores may increase rendering throughput. A sequential marking script may not benefit from extra cores, so higher single-thread performance may improve its execution time more. A suitable cache and greater instructions per cycle can also reduce processing time, but the best upgrade depends on measured workload bottlenecks.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER Rendering often exploits cores [2], sequential script needs stronger single-thread performance [2], cache, instructions per cycle and workload caveats [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2b800f78",
+        "groups": [
+          [
+            "Video rendering can often divide frames or tiles into independent tasks",
+            "Video rendering can often divide frames or tiles into independent tasks",
+            "Video rendering can often divide frames or tiles into independent tasks",
+            0
+          ],
+          [
+            "so additional cores may increase rendering throughput",
+            "so additional cores may increase rendering throughput",
+            "so additional cores may increase rendering throughput",
+            0
+          ],
+          [
+            "A sequential marking script may not benefit from extra cores",
+            "A sequential marking script may not benefit from extra cores",
+            "A sequential marking script may not benefit from extra cores",
+            0
+          ],
+          [
+            "so higher single-thread performance may improve its execution time more",
+            "so higher single-thread performance may improve its execution time more",
+            "so higher single-thread performance may improve its execution time more",
+            0
+          ],
+          [
+            "A suitable cache and greater instructions per cycle can also reduce processing time",
+            "A suitable cache and greater instructions per cycle can also reduce processing time",
+            "A suitable cache and greater instructions per cycle can also reduce processing time",
+            0
+          ],
+          [
+            "but the best upgrade depends on measured workload bottlenecks",
+            "but the best upgrade depends on measured workload bottlenecks",
+            "but the best upgrade depends on measured workload bottlenecks",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-095-YD-03",
+      "lesson_id": "095",
+      "source_prompt": "Explain why branches and instructions waiting for earlier results can reduce actual improvement, distinguishing time for one instruction and instructions completed per unit of time. [6]",
+      "source_question": "CHALLENGE · QUESTION 3/3 Explain why branches and instructions waiting for earlier results can reduce actual improvement, distinguishing time for one instruction and instructions completed per unit of time. [6]",
+      "source_rule": "MARKING POINTS AND WORKED ANSWER Data dependency waiting [2], branches may cause delays or discarded instructions [2], average throughput drops though the time for one instruction need not improve [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-095-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · QUESTION 3/3 Explain why branches and instructions waiting for earlier results can reduce actual improvement, distinguishing time for one instruction and instructions completed per unit of time. [6]",
+        "model_student_answer": "A data dependency may require an instruction to wait for an earlier result, inserting a stall into the pipeline. A branch can change which instructions should be executed, so incorrectly fetched or predicted instructions may be discarded. These delays reduce the average number of instructions completed per unit of time, even though pipelining does not necessarily reduce the latency of an individual instruction.",
+        "rhs_verified_marking_rule": "MARKING POINTS AND WORKED ANSWER Data dependency waiting [2], branches may cause delays or discarded instructions [2], average throughput drops though the time for one instruction need not improve [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "87f55f40",
+        "groups": [
+          [
+            "A data dependency may require an instruction to wait for an earlier result",
+            "A data dependency may require an instruction to wait for an earlier result",
+            "A data dependency may require an instruction to wait for an earlier result",
+            0
+          ],
+          [
+            "inserting a stall into the pipeline",
+            "inserting a stall into the pipeline",
+            "inserting a stall into the pipeline",
+            0
+          ],
+          [
+            "A branch can change which instructions should be executed",
+            "A branch can change which instructions should be executed",
+            "A branch can change which instructions should be executed",
+            0
+          ],
+          [
+            "so incorrectly fetched or predicted instructions may be discarded",
+            "so incorrectly fetched or predicted instructions may be discarded",
+            "so incorrectly fetched or predicted instructions may be discarded",
+            0
+          ],
+          [
+            "These delays reduce the average number of instructions completed per unit of time",
+            "These delays reduce the average number of instructions completed per unit of time",
+            "These delays reduce the average number of instructions completed per unit of time",
+            0
+          ],
+          [
+            "even though pipelining does not necessarily reduce the latency of an individual instruction",
+            "even though pipelining does not necessarily reduce the latency of an individual instruction",
+            "even though pipelining does not necessarily reduce the latency of an individual instruction",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-096-YD-03",
+      "lesson_id": "096",
+      "source_prompt": "Compare LDA FIRST, STA FIRST and ADD FIRST in relation to ACC and mailbox; give distinct effects. [6]",
+      "source_question": "CHALLENGE · Q3 OF 3 Compare LDA FIRST, STA FIRST and ADD FIRST in relation to ACC and mailbox; give distinct effects. [6]",
+      "source_rule": "MARK SCHEME / WORKED METHOD LDA copies mailbox to ACC [2], STA copies ACC to mailbox [2], ADD adds mailbox value into ACC [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-096-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3 OF 3 Compare LDA FIRST, STA FIRST and ADD FIRST in relation to ACC and mailbox; give distinct effects. [6]",
+        "model_student_answer": "LDA FIRST copies the contents of mailbox FIRST into the accumulator, replacing its previous value. STA FIRST copies the accumulator value into mailbox FIRST without changing the accumulator. ADD FIRST adds the value stored in FIRST to the accumulator's current value, and stores the sum in the accumulator.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD LDA copies mailbox to ACC [2], STA copies ACC to mailbox [2], ADD adds mailbox value into ACC [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "e59fdd56",
+        "groups": [
+          [
+            "LDA FIRST copies the contents of mailbox FIRST",
+            "LDA FIRST copies the contents of mailbox FIRST",
+            "LDA FIRST copies the contents of mailbox FIRST",
+            0
+          ],
+          [
+            "into the accumulator, replacing its previous value",
+            "into the accumulator, replacing its previous value",
+            "into the accumulator, replacing its previous value",
+            0
+          ],
+          [
+            "STA FIRST copies the accumulator value",
+            "STA FIRST copies the accumulator value",
+            "STA FIRST copies the accumulator value",
+            0
+          ],
+          [
+            "into mailbox FIRST without changing the accumulator",
+            "into mailbox FIRST without changing the accumulator",
+            "into mailbox FIRST without changing the accumulator",
+            0
+          ],
+          [
+            "ADD FIRST adds the value stored in FIRST to the accumulator's current value",
+            "ADD FIRST adds the value stored in FIRST to the accumulator's current value",
+            "ADD FIRST adds the value stored in FIRST to the accumulator's current value",
+            0
+          ],
+          [
+            "and stores the sum in the accumulator",
+            "and stores the sum in the accumulator",
+            "and stores the sum in the accumulator",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-097-YD-03",
+      "lesson_id": "097",
+      "source_prompt": "A pupil replaces BRZ END with BRA END at LOOP. Explain effect and repair. [6]",
+      "source_question": "CHALLENGE · Q3 OF 3 A pupil replaces BRZ END with BRA END at LOOP. Explain effect and repair. [6]",
+      "source_rule": "MARK SCHEME / WORKED METHOD BRA always branches [2], so no values printed [2]; BRZ tests ACC zero to allow nonzero iterations [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-097-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3 OF 3 A pupil replaces BRZ END with BRA END at LOOP. Explain effect and repair. [6]",
+        "model_student_answer": "BRA is an unconditional branch, so it transfers control to END regardless of the accumulator value. The loop therefore exits immediately, before its output instruction is reached. Restore BRZ END to test whether the accumulator is zero, allowing nonzero counts to continue through the output and decrement steps.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD BRA always branches [2], so no values printed [2]; BRZ tests ACC zero to allow nonzero iterations [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "fcd41ac7",
+        "groups": [
+          [
+            "BRA is an unconditional branch",
+            "BRA is an unconditional branch",
+            "BRA is an unconditional branch",
+            0
+          ],
+          [
+            "so it transfers control to END regardless of the accumulator value",
+            "so it transfers control to END regardless of the accumulator value",
+            "so it transfers control to END regardless of the accumulator value",
+            0
+          ],
+          [
+            "The loop therefore exits immediately",
+            "The loop therefore exits immediately",
+            "The loop therefore exits immediately",
+            0
+          ],
+          [
+            "before its output instruction is reached",
+            "before its output instruction is reached",
+            "before its output instruction is reached",
+            0
+          ],
+          [
+            "Restore BRZ END to test whether the accumulator is zero",
+            "Restore BRZ END to test whether the accumulator is zero",
+            "Restore BRZ END to test whether the accumulator is zero",
+            0
+          ],
+          [
+            "allowing nonzero counts to continue through the output and decrement steps",
+            "allowing nonzero counts to continue through the output and decrement steps",
+            "allowing nonzero counts to continue through the output and decrement steps",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-099-YD-01",
+      "lesson_id": "099",
+      "source_prompt": "State two common RISC and two common CISC characteristics. [4]",
+      "source_question": "FOUNDATION · Q1 OF 3 State two common RISC and two common CISC characteristics. [4]",
+      "source_rule": "MARK SCHEME / WORKED METHOD RISC regular/simple instructions, load/store architecture [2]; CISC richer/variable instructions, potentially combined work [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-099-YD-01",
+        "marks": "4",
+        "rhs_question_text": "FOUNDATION · Q1 OF 3 State two common RISC and two common CISC characteristics. [4]",
+        "model_student_answer": "RISC commonly uses simple, regularly encoded instructions and a load/store architecture. CISC commonly provides more complex instructions with potentially variable lengths and operations combining several tasks.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD RISC regular/simple instructions, load/store architecture [2]; CISC richer/variable instructions, potentially combined work [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "215a545b",
+        "groups": [
+          [
+            "RISC commonly uses simple, regularly encoded instructions",
+            "RISC commonly uses simple, regularly encoded instructions",
+            "RISC commonly uses simple, regularly encoded instructions",
+            0
+          ],
+          [
+            "and a load/store architecture",
+            "and a load/store architecture",
+            "and a load/store architecture",
+            0
+          ],
+          [
+            "CISC commonly provides more complex instructions",
+            "CISC commonly provides more complex instructions",
+            "CISC commonly provides more complex instructions",
+            0
+          ],
+          [
+            "with potentially variable lengths and operations combining several tasks",
+            "with potentially variable lengths and operations combining several tasks",
+            "with potentially variable lengths and operations combining several tasks",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-099-YD-03",
+      "lesson_id": "099",
+      "source_prompt": "Evaluate statement 'CISC processors cannot use pipelining and RISC always uses fewer instructions'. [6]",
+      "source_question": "CHALLENGE · Q3 OF 3 Evaluate statement 'CISC processors cannot use pipelining and RISC always uses fewer instructions'. [6]",
+      "source_rule": "MARK SCHEME / WORKED METHOD Both can pipeline [2]; RISC often needs more simple instruction set instructions for complex task [2]; real microarchitecture and compiler/workload matter [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-099-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3 OF 3 Evaluate statement 'CISC processors cannot use pipelining and RISC always uses fewer instructions'. [6]",
+        "model_student_answer": "Both RISC and CISC processors can employ pipelining, because pipelining is a microarchitectural implementation technique. A RISC program may require several simpler instructions to perform a task available as one more complex CISC instruction. Actual performance depends on the processor implementation, the compiler and the workload, not solely on instruction-set classification.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD Both can pipeline [2]; RISC often needs more simple instruction set instructions for complex task [2]; real microarchitecture and compiler/workload matter [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "fe4a168e",
+        "groups": [
+          [
+            "Both RISC and CISC processors can employ pipelining",
+            "Both RISC and CISC processors can employ pipelining",
+            "Both RISC and CISC processors can employ pipelining",
+            0
+          ],
+          [
+            "because pipelining is a microarchitectural implementation technique",
+            "because pipelining is a microarchitectural implementation technique",
+            "because pipelining is a microarchitectural implementation technique",
+            0
+          ],
+          [
+            "A RISC program may require several simpler instructions",
+            "A RISC program may require several simpler instructions",
+            "A RISC program may require several simpler instructions",
+            0
+          ],
+          [
+            "to perform a task available as one more complex CISC instruction",
+            "to perform a task available as one more complex CISC instruction",
+            "to perform a task available as one more complex CISC instruction",
+            0
+          ],
+          [
+            "Actual performance depends on the processor implementation",
+            "Actual performance depends on the processor implementation",
+            "Actual performance depends on the processor implementation",
+            0
+          ],
+          [
+            "the compiler and the workload, not solely on instruction-set classification",
+            "the compiler and the workload, not solely on instruction-set classification",
+            "the compiler and the workload, not solely on instruction-set classification",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-100-YD-01",
+      "lesson_id": "100",
+      "source_prompt": "Explain two features that make a GPU useful for applying same filter to millions of pixels. [6]",
+      "source_question": "FOUNDATION · Q1 OF 3 Explain two features that make a GPU useful for applying same filter to millions of pixels. [6]",
+      "source_rule": "MARK SCHEME / WORKED METHOD Many parallel lanes/threads [2], pixels independent [2], throughput on similar operations [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-100-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · Q1 OF 3 Explain two features that make a GPU useful for applying same filter to millions of pixels. [6]",
+        "model_student_answer": "A GPU contains many processing lanes, allowing a large number of similar operations to be performed concurrently. Applying the same filter to separate pixels can often be decomposed into independent tasks, so different processing lanes can work on different pixels. This makes effective use of parallel execution, increasing the throughput of completed pixel operations.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD Many parallel lanes/threads [2], pixels independent [2], throughput on similar operations [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "d42c6853",
+        "groups": [
+          [
+            "A GPU contains many processing lanes",
+            "A GPU contains many processing lanes",
+            "A GPU contains many processing lanes",
+            0
+          ],
+          [
+            "allowing a large number of similar operations to be performed concurrently",
+            "allowing a large number of similar operations to be performed concurrently",
+            "allowing a large number of similar operations to be performed concurrently",
+            0
+          ],
+          [
+            "Applying the same filter to separate pixels can often be decomposed into independent tasks",
+            "Applying the same filter to separate pixels can often be decomposed into independent tasks",
+            "Applying the same filter to separate pixels can often be decomposed into independent tasks",
+            0
+          ],
+          [
+            "so different processing lanes can work on different pixels",
+            "so different processing lanes can work on different pixels",
+            "so different processing lanes can work on different pixels",
+            0
+          ],
+          [
+            "This makes effective use of parallel execution",
+            "This makes effective use of parallel execution",
+            "This makes effective use of parallel execution",
+            0
+          ],
+          [
+            "increasing the throughput of completed pixel operations",
+            "increasing the throughput of completed pixel operations",
+            "increasing the throughput of completed pixel operations",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-100-YD-02",
+      "lesson_id": "100",
+      "source_prompt": "Give two non-graphics GPU applications and explain how parallel processing helps. [6]",
+      "source_question": "CORE · Q2 OF 3 Give two non-graphics GPU applications and explain how parallel processing helps. [6]",
+      "source_rule": "MARK SCHEME / WORKED METHOD AI tensor/matrix workloads [3], scientific modelling independent calculations [3] or valid alternatives.",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-100-YD-02",
+        "marks": "6",
+        "rhs_question_text": "CORE · Q2 OF 3 Give two non-graphics GPU applications and explain how parallel processing helps. [6]",
+        "model_student_answer": "Machine learning can require operations on large matrices or tensors, such as multiplying weight matrices by input values, which a GPU can perform across many elements in parallel. Scientific modelling may involve calculating many independent cases or grid cells, where the same numerical operation is repeated over large datasets, allowing GPU processing lanes to execute several calculations concurrently.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD AI tensor/matrix workloads [3], scientific modelling independent calculations [3] or valid alternatives."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "5368c93e",
+        "groups": [
+          [
+            "Machine learning can require operations on large matrices or tensors",
+            "Machine learning can require operations on large matrices or tensors",
+            "Machine learning can require operations on large matrices or tensors",
+            0
+          ],
+          [
+            "such as multiplying weight matrices by input values",
+            "such as multiplying weight matrices by input values",
+            "such as multiplying weight matrices by input values",
+            0
+          ],
+          [
+            "which a GPU can perform across many elements in parallel",
+            "which a GPU can perform across many elements in parallel",
+            "which a GPU can perform across many elements in parallel",
+            0
+          ],
+          [
+            "Scientific modelling may involve calculating many independent cases or grid cells",
+            "Scientific modelling may involve calculating many independent cases or grid cells",
+            "Scientific modelling may involve calculating many independent cases or grid cells",
+            0
+          ],
+          [
+            "where the same numerical operation is repeated over large datasets",
+            "where the same numerical operation is repeated over large datasets",
+            "where the same numerical operation is repeated over large datasets",
+            0
+          ],
+          [
+            "allowing GPU processing lanes to execute several calculations concurrently",
+            "allowing GPU processing lanes to execute several calculations concurrently",
+            "allowing GPU processing lanes to execute several calculations concurrently",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-100-YD-03",
+      "lesson_id": "100",
+      "source_prompt": "Compare CPU and GPU for 12-item sequential task versus million-element independent matrix operations. [6]",
+      "source_question": "CHALLENGE · Q3 OF 3 Compare CPU and GPU for 12-item sequential task versus million-element independent matrix operations. [6]",
+      "source_rule": "MARK SCHEME / WORKED METHOD Short sequential: CPU avoids transfer/parallel overhead [2], massive independent: GPU throughput [2], branches/memory/bandwidth caveats [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-100-YD-03",
+        "marks": "6",
+        "rhs_question_text": "CHALLENGE · Q3 OF 3 Compare CPU and GPU for 12-item sequential task versus million-element independent matrix operations. [6]",
+        "model_student_answer": "For only twelve sequential operations, a CPU is likely to be preferable, because transferring work to the GPU and organising parallel execution may cost more than the work itself. A million independent matrix operations can be distributed across many GPU processing lanes, potentially delivering much higher throughput. Irregular branches or dependencies can reduce GPU parallel efficiency, and data-transfer or memory-bandwidth limits may constrain the overall speedup.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED METHOD Short sequential: CPU avoids transfer/parallel overhead [2], massive independent: GPU throughput [2], branches/memory/bandwidth caveats [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "b54cbb00",
+        "groups": [
+          [
+            "For only twelve sequential operations, a CPU is likely to be preferable",
+            "For only twelve sequential operations, a CPU is likely to be preferable",
+            "For only twelve sequential operations, a CPU is likely to be preferable",
+            0
+          ],
+          [
+            "because transferring work to the GPU and organising parallel execution may cost more than the work itself",
+            "because transferring work to the GPU and organising parallel execution may cost more than the work itself",
+            "because transferring work to the GPU and organising parallel execution may cost more than the work itself",
+            0
+          ],
+          [
+            "A million independent matrix operations can be distributed across many GPU processing lanes",
+            "A million independent matrix operations can be distributed across many GPU processing lanes",
+            "A million independent matrix operations can be distributed across many GPU processing lanes",
+            0
+          ],
+          [
+            "potentially delivering much higher throughput",
+            "potentially delivering much higher throughput",
+            "potentially delivering much higher throughput",
+            0
+          ],
+          [
+            "Irregular branches or dependencies can reduce GPU parallel efficiency",
+            "Irregular branches or dependencies can reduce GPU parallel efficiency",
+            "Irregular branches or dependencies can reduce GPU parallel efficiency",
+            0
+          ],
+          [
+            "and data-transfer or memory-bandwidth limits may constrain the overall speedup",
+            "and data-transfer or memory-bandwidth limits may constrain the overall speedup",
+            "and data-transfer or memory-bandwidth limits may constrain the overall speedup",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-101-YD-02",
+      "lesson_id": "101",
+      "source_prompt": "Explain two benefits and two limitations of multicore processing for video rendering. [8]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain two benefits and two limitations of multicore processing for video rendering. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Divide independent frames/tiles [2], throughput [2], serial dependencies [2], contention/overhead [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-101-YD-02",
+        "marks": "8",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain two benefits and two limitations of multicore processing for video rendering. [8]",
+        "model_student_answer": "Independent frames or tiles can be assigned to separate processor cores, so several parts of the rendering task are processed at once. This can increase total rendering throughput, reducing completion time compared with one core. However, serial dependencies restrict how much of the job can run concurrently, so adding cores does not guarantee proportional speedup. Cores may compete for shared memory bandwidth, and coordinating threads introduces processing overhead.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Divide independent frames/tiles [2], throughput [2], serial dependencies [2], contention/overhead [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "631b04fa",
+        "groups": [
+          [
+            "Independent frames or tiles can be assigned to separate processor cores",
+            "Independent frames or tiles can be assigned to separate processor cores",
+            "Independent frames or tiles can be assigned to separate processor cores",
+            0
+          ],
+          [
+            "so several parts of the rendering task are processed at once",
+            "so several parts of the rendering task are processed at once",
+            "so several parts of the rendering task are processed at once",
+            0
+          ],
+          [
+            "This can increase total rendering throughput",
+            "This can increase total rendering throughput",
+            "This can increase total rendering throughput",
+            0
+          ],
+          [
+            "reducing completion time compared with one core",
+            "reducing completion time compared with one core",
+            "reducing completion time compared with one core",
+            0
+          ],
+          [
+            "However, serial dependencies restrict how much of the job can run concurrently",
+            "However, serial dependencies restrict how much of the job can run concurrently",
+            "However, serial dependencies restrict how much of the job can run concurrently",
+            0
+          ],
+          [
+            "so adding cores does not guarantee proportional speedup",
+            "so adding cores does not guarantee proportional speedup",
+            "so adding cores does not guarantee proportional speedup",
+            0
+          ],
+          [
+            "Cores may compete for shared memory bandwidth",
+            "Cores may compete for shared memory bandwidth",
+            "Cores may compete for shared memory bandwidth",
+            0
+          ],
+          [
+            "and coordinating threads introduces processing overhead",
+            "and coordinating threads introduces processing overhead",
+            "and coordinating threads introduces processing overhead",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-102-YD-01",
+      "lesson_id": "102",
+      "source_prompt": "Explain why RISC/CISC and multicore are not competing mutually exclusive categories. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain why RISC/CISC and multicore are not competing mutually exclusive categories. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER RISC/CISC describe instruction set [2], multicore number of processing cores [2], a RISC or CISC implementation can be multicore [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-102-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain why RISC/CISC and multicore are not competing mutually exclusive categories. [6]",
+        "model_student_answer": "RISC and CISC classify instruction-set characteristics, such as instruction complexity and encoding. Multicore describes the number of processing cores in a processor, allowing work to be executed concurrently. A processor using a RISC instruction set can contain multiple cores, as can a processor implementing a CISC instruction set.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER RISC/CISC describe instruction set [2], multicore number of processing cores [2], a RISC or CISC implementation can be multicore [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f5955c6e",
+        "groups": [
+          [
+            "RISC and CISC classify instruction-set characteristics",
+            "RISC and CISC classify instruction-set characteristics",
+            "RISC and CISC classify instruction-set characteristics",
+            0
+          ],
+          [
+            "such as instruction complexity and encoding",
+            "such as instruction complexity and encoding",
+            "such as instruction complexity and encoding",
+            0
+          ],
+          [
+            "Multicore describes the number of processing cores in a processor",
+            "Multicore describes the number of processing cores in a processor",
+            "Multicore describes the number of processing cores in a processor",
+            0
+          ],
+          [
+            "allowing work to be executed concurrently",
+            "allowing work to be executed concurrently",
+            "allowing work to be executed concurrently",
+            0
+          ],
+          [
+            "A processor using a RISC instruction set can contain multiple cores",
+            "A processor using a RISC instruction set can contain multiple cores",
+            "A processor using a RISC instruction set can contain multiple cores",
+            0
+          ],
+          [
+            "as can a processor implementing a CISC instruction set",
+            "as can a processor implementing a CISC instruction set",
+            "as can a processor implementing a CISC instruction set",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-102-YD-02",
+      "lesson_id": "102",
+      "source_prompt": "Select suitable processor features for (a) small battery sensor (b) large parallel graphics processing. Justify. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Select suitable processor features for (a) small battery sensor (b) large parallel graphics processing. Justify. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Small low-power CPU/embedded processor [3]; GPU for many similar independent graphics operations [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-102-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Select suitable processor features for (a) small battery sensor (b) large parallel graphics processing. Justify. [6]",
+        "model_student_answer": "For a battery-powered sensor I would choose a low-power embedded CPU, capable of performing its modest control tasks, while limiting energy consumption to extend battery life. For large-scale parallel graphics processing I would choose a GPU, because many similar pixel or vertex operations can be distributed, across its numerous parallel processing lanes.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Small low-power CPU/embedded processor [3]; GPU for many similar independent graphics operations [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "8c4277ca",
+        "groups": [
+          [
+            "For a battery-powered sensor I would choose a low-power embedded CPU",
+            "For a battery-powered sensor I would choose a low-power embedded CPU",
+            "For a battery-powered sensor I would choose a low-power embedded CPU",
+            0
+          ],
+          [
+            "capable of performing its modest control tasks",
+            "capable of performing its modest control tasks",
+            "capable of performing its modest control tasks",
+            0
+          ],
+          [
+            "while limiting energy consumption to extend battery life",
+            "while limiting energy consumption to extend battery life",
+            "while limiting energy consumption to extend battery life",
+            0
+          ],
+          [
+            "For large-scale parallel graphics processing I would choose a GPU",
+            "For large-scale parallel graphics processing I would choose a GPU",
+            "For large-scale parallel graphics processing I would choose a GPU",
+            0
+          ],
+          [
+            "because many similar pixel or vertex operations can be distributed",
+            "because many similar pixel or vertex operations can be distributed",
+            "because many similar pixel or vertex operations can be distributed",
+            0
+          ],
+          [
+            "across its numerous parallel processing lanes",
+            "across its numerous parallel processing lanes",
+            "across its numerous parallel processing lanes",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-102-YD-03",
+      "lesson_id": "102",
+      "source_prompt": "Evaluate CPU vs GPU investment for a school's interactive office tasks and high-volume video editing. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Evaluate CPU vs GPU investment for a school's interactive office tasks and high-volume video editing. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Interactive CPU responsiveness [2], GPU parallel rendering benefit [2], power/cost/compatibility [2], balanced recommendation based on workload [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-102-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Evaluate CPU vs GPU investment for a school's interactive office tasks and high-volume video editing. [8]",
+        "model_student_answer": "Interactive office applications generally need responsive CPU execution, rather than a large increase in graphics-processing throughput. A GPU can accelerate supported video effects and rendering operations, by processing many similar operations concurrently. However, a suitable GPU costs money and consumes power, and the editing software must support its acceleration features. I would prioritise suitable CPU performance for general office machines, and invest in GPUs for workstations with demonstrated parallel video workloads.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Interactive CPU responsiveness [2], GPU parallel rendering benefit [2], power/cost/compatibility [2], balanced recommendation based on workload [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "e5da0811",
+        "groups": [
+          [
+            "Interactive office applications generally need responsive CPU execution",
+            "Interactive office applications generally need responsive CPU execution",
+            "Interactive office applications generally need responsive CPU execution",
+            0
+          ],
+          [
+            "rather than a large increase in graphics-processing throughput",
+            "rather than a large increase in graphics-processing throughput",
+            "rather than a large increase in graphics-processing throughput",
+            0
+          ],
+          [
+            "A GPU can accelerate supported video effects and rendering operations",
+            "A GPU can accelerate supported video effects and rendering operations",
+            "A GPU can accelerate supported video effects and rendering operations",
+            0
+          ],
+          [
+            "by processing many similar operations concurrently",
+            "by processing many similar operations concurrently",
+            "by processing many similar operations concurrently",
+            0
+          ],
+          [
+            "However, a suitable GPU costs money and consumes power",
+            "However, a suitable GPU costs money and consumes power",
+            "However, a suitable GPU costs money and consumes power",
+            0
+          ],
+          [
+            "and the editing software must support its acceleration features",
+            "and the editing software must support its acceleration features",
+            "and the editing software must support its acceleration features",
+            0
+          ],
+          [
+            "I would prioritise suitable CPU performance for general office machines",
+            "I would prioritise suitable CPU performance for general office machines",
+            "I would prioritise suitable CPU performance for general office machines",
+            0
+          ],
+          [
+            "and invest in GPUs for workstations with demonstrated parallel video workloads",
+            "and invest in GPUs for workstations with demonstrated parallel video workloads",
+            "and invest in GPUs for workstations with demonstrated parallel video workloads",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-103-YD-01",
+      "lesson_id": "103",
+      "source_prompt": "For a room-temperature controller, choose appropriate input and output devices and explain roles. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 For a room-temperature controller, choose appropriate input and output devices and explain roles. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Sensor measures temperature [2], CPU compares threshold [2], actuator controls fan/heater [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-103-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 For a room-temperature controller, choose appropriate input and output devices and explain roles. [6]",
+        "model_student_answer": "A temperature sensor measures the room's temperature, providing an input value to the controller. The processor compares the reading with the required threshold, and determines whether heating or cooling is needed. An actuator such as a controlled relay switches the heater or fan, changing the room temperature in response to the decision.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Sensor measures temperature [2], CPU compares threshold [2], actuator controls fan/heater [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2cefeb72",
+        "groups": [
+          [
+            "A temperature sensor measures the room's temperature",
+            "A temperature sensor measures the room's temperature",
+            "A temperature sensor measures the room's temperature",
+            0
+          ],
+          [
+            "providing an input value to the controller",
+            "providing an input value to the controller",
+            "providing an input value to the controller",
+            0
+          ],
+          [
+            "The processor compares the reading with the required threshold",
+            "The processor compares the reading with the required threshold",
+            "The processor compares the reading with the required threshold",
+            0
+          ],
+          [
+            "and determines whether heating or cooling is needed",
+            "and determines whether heating or cooling is needed",
+            "and determines whether heating or cooling is needed",
+            0
+          ],
+          [
+            "An actuator such as a controlled relay switches the heater or fan",
+            "An actuator such as a controlled relay switches the heater or fan",
+            "An actuator such as a controlled relay switches the heater or fan",
+            0
+          ],
+          [
+            "changing the room temperature in response to the decision",
+            "changing the room temperature in response to the decision",
+            "changing the room temperature in response to the decision",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-103-YD-02",
+      "lesson_id": "103",
+      "source_prompt": "Compare barcode reader and RFID for counting library books, linking benefits to context. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Compare barcode reader and RFID for counting library books, linking benefits to context. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Barcode cheap but line-of-sight [3], RFID can scan tags without direct optical sight but cost/interference [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-103-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Compare barcode reader and RFID for counting library books, linking benefits to context. [6]",
+        "model_student_answer": "Barcode labels are inexpensive, but the reader generally needs optical line of sight, so library books may need to be positioned for individual scanning. RFID tags can be detected without direct optical line of sight, potentially allowing several tagged books to be read together, although tags and readers cost more and radio interference may affect detection.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Barcode cheap but line-of-sight [3], RFID can scan tags without direct optical sight but cost/interference [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "31bea31e",
+        "groups": [
+          [
+            "Barcode labels are inexpensive",
+            "Barcode labels are inexpensive",
+            "Barcode labels are inexpensive",
+            0
+          ],
+          [
+            "but the reader generally needs optical line of sight",
+            "but the reader generally needs optical line of sight",
+            "but the reader generally needs optical line of sight",
+            0
+          ],
+          [
+            "so library books may need to be positioned for individual scanning",
+            "so library books may need to be positioned for individual scanning",
+            "so library books may need to be positioned for individual scanning",
+            0
+          ],
+          [
+            "RFID tags can be detected without direct optical line of sight",
+            "RFID tags can be detected without direct optical line of sight",
+            "RFID tags can be detected without direct optical line of sight",
+            0
+          ],
+          [
+            "potentially allowing several tagged books to be read together",
+            "potentially allowing several tagged books to be read together",
+            "potentially allowing several tagged books to be read together",
+            0
+          ],
+          [
+            "although tags and readers cost more and radio interference may affect detection",
+            "although tags and readers cost more and radio interference may affect detection",
+            "although tags and readers cost more and radio interference may affect detection",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-104-YD-01",
+      "lesson_id": "104",
+      "source_prompt": "Match HDD, DVD and USB SSD to magnetic, optical and flash storage, with mechanisms. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Match HDD, DVD and USB SSD to magnetic, optical and flash storage, with mechanisms. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER HDD magnetised platter [2], DVD laser optical disc [2], USB SSD flash electronic cells [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-104-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Match HDD, DVD and USB SSD to magnetic, optical and flash storage, with mechanisms. [6]",
+        "model_student_answer": "An HDD uses magnetic storage, representing data through magnetic patterns on rotating platters. A DVD uses optical storage, with a laser detecting differences in the disc's optical properties. A USB SSD uses flash memory, storing data electronically in non-volatile memory cells.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER HDD magnetised platter [2], DVD laser optical disc [2], USB SSD flash electronic cells [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "b698cdaa",
+        "groups": [
+          [
+            "An HDD uses magnetic storage",
+            "An HDD uses magnetic storage",
+            "An HDD uses magnetic storage",
+            0
+          ],
+          [
+            "representing data through magnetic patterns on rotating platters",
+            "representing data through magnetic patterns on rotating platters",
+            "representing data through magnetic patterns on rotating platters",
+            0
+          ],
+          [
+            "A DVD uses optical storage",
+            "A DVD uses optical storage",
+            "A DVD uses optical storage",
+            0
+          ],
+          [
+            "with a laser detecting differences in the disc's optical properties",
+            "with a laser detecting differences in the disc's optical properties",
+            "with a laser detecting differences in the disc's optical properties",
+            0
+          ],
+          [
+            "A USB SSD uses flash memory",
+            "A USB SSD uses flash memory",
+            "A USB SSD uses flash memory",
+            0
+          ],
+          [
+            "storing data electronically in non-volatile memory cells",
+            "storing data electronically in non-volatile memory cells",
+            "storing data electronically in non-volatile memory cells",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-104-YD-03",
+      "lesson_id": "104",
+      "source_prompt": "Evaluate storage choice for distributing 100 offline revision packs to pupils and for a multi-terabyte editable school video archive. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Evaluate storage choice for distributing 100 offline revision packs to pupils and for a multi-terabyte editable school video archive. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Offline packs optical/removable flash depending hardware access [4]; HDD/SSD archive depending cost/speed [2]; backups and compatibility [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-104-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Evaluate storage choice for distributing 100 offline revision packs to pupils and for a multi-terabyte editable school video archive. [8]",
+        "model_student_answer": "For the 100 offline revision packs, removable flash storage is a possible choice, as pupils could access files without an internet connection. Optical discs could provide an alternative low-cost distribution medium, if pupils have compatible optical drives. For a multi-terabyte editable video archive, high-capacity HDD storage may provide better cost per gigabyte, while SSDs can improve access speed for actively edited material. Keep independent backups to protect against loss, and check that the selected interfaces and formats are compatible with the school's equipment.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Offline packs optical/removable flash depending hardware access [4]; HDD/SSD archive depending cost/speed [2]; backups and compatibility [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "152ccf1c",
+        "groups": [
+          [
+            "For the 100 offline revision packs, removable flash storage is a possible choice",
+            "For the 100 offline revision packs, removable flash storage is a possible choice",
+            "For the 100 offline revision packs, removable flash storage is a possible choice",
+            0
+          ],
+          [
+            "as pupils could access files without an internet connection",
+            "as pupils could access files without an internet connection",
+            "as pupils could access files without an internet connection",
+            0
+          ],
+          [
+            "Optical discs could provide an alternative low-cost distribution medium",
+            "Optical discs could provide an alternative low-cost distribution medium",
+            "Optical discs could provide an alternative low-cost distribution medium",
+            0
+          ],
+          [
+            "if pupils have compatible optical drives",
+            "if pupils have compatible optical drives",
+            "if pupils have compatible optical drives",
+            0
+          ],
+          [
+            "For a multi-terabyte editable video archive, high-capacity HDD storage may provide better cost per gigabyte",
+            "For a multi-terabyte editable video archive, high-capacity HDD storage may provide better cost per gigabyte",
+            "For a multi-terabyte editable video archive, high-capacity HDD storage may provide better cost per gigabyte",
+            0
+          ],
+          [
+            "while SSDs can improve access speed for actively edited material",
+            "while SSDs can improve access speed for actively edited material",
+            "while SSDs can improve access speed for actively edited material",
+            0
+          ],
+          [
+            "Keep independent backups to protect against loss",
+            "Keep independent backups to protect against loss",
+            "Keep independent backups to protect against loss",
+            0
+          ],
+          [
+            "and check that the selected interfaces and formats are compatible with the school's equipment",
+            "and check that the selected interfaces and formats are compatible with the school's equipment",
+            "and check that the selected interfaces and formats are compatible with the school's equipment",
+            0
+          ]
+        ]
+      }
     }
   ]
 }
