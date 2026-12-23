@@ -16,6 +16,8 @@ export function originalYear10Candidates(csv){
   const marks=Number(m[1]),parts=segments[1].trim().split(/\[1\]/);
   if(parts.length!==marks+1||parts.pop().trim()||parts.some(p=>!p.trim()||/\[\d+\]/.test(p)))continue;
   const points=parts.map(p=>p.trim()),answer=points.join("\n");
+  // Original trace-code question is specialist even though inventory code fields are empty.
+  if(/^\d+ MARKS?\s*TRACE CODE\b/i.test(r.question_text)){holds.push(r.record_id);continue}
   if(points.some(p=>p.includes("\n")||answer.indexOf(p,answer.indexOf(p)+p.length)!==-1)){holds.push(r.record_id);continue}
   const record={rhs_question_id:r.record_id,marks:String(marks),rhs_question_text:r.question_text,model_student_answer:answer,rhs_verified_marking_rule:segments[1].trim()};
   const config={format:"prose",fingerprint:fingerprint(record),groups:points.map((p,i)=>["Existing marking point "+(i+1),p,p,0])};
