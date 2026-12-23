@@ -29,3 +29,7 @@ All 70 question parts have explicit database response definitions. 38 objective 
 ## Context-specific scaffold and extended-response moderation
 
 Replaced all 120 We Do prompts with challenge-specific guided questions, using alternative inputs when appropriate. Added contextual model answers for all 32 non-objective question parts; coding model answers reuse the validated reference program. Self-assessment shows achieved/missing marking criteria with green/red borders and explicit labels. Model answers are revealed only in the self-assessment panel after checking, or via the existing model/mark-scheme resource. Fixed a previous regression assertion that mistook a correctly entered objective answer for leaked mark-scheme content; retained the extended criteria leakage test. Existing task content, question marks, reference programs and other languages unchanged. Student session signatures deliberately ignore the added model answer field.
+
+## Context-specific I Do worked examples
+
+Replaced four level-wide examples with 40 technique-aligned examples, one per challenge. Each has a distinct scenario, standard LMC code, representative input/output and three numbered explanatory steps. All 40 outputs validated using the independent reference interpreter before commit. Original examination questions, assessed programs, marks, marking criteria, scaffolds and response definitions unchanged; only workedExampleId references changed on tasks. Existing I Do renderer preserves explanation line breaks. External simulator execution remains a separate live check.

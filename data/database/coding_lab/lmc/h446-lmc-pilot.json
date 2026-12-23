@@ -76,52 +76,540 @@
     }
   },
   "workedExamples": {
-    "1": {
-      "title": "Add a constant to an input",
-      "prompt": "Input a number from 0 to 996 and add three.",
-      "code": "INP\nADD THREE\nOUT\nHLT\nTHREE DAT 3",
+    "example-001": {
+      "title": "Adjust a points score",
+      "prompt": "Increase a score by 3.",
+      "code": "INP\nADD BONUS\nOUT\nHLT\nBONUS DAT 3",
       "input": [
         6
       ],
       "output": [
         9
       ],
-      "explanation": "INP loads 6. ADD THREE adds the stored constant. OUT displays 9. HLT stops."
+      "explanation": "1. INP loads 6.\n2. ADD BONUS adds 3 from memory.\n3. OUT displays 9; HLT stops."
     },
-    "2": {
-      "title": "Check a zero reading",
-      "prompt": "Output 2 if the input is zero; otherwise output 3.",
-      "code": "INP\nBRZ ZEROCASE\nLDA THREE\nOUT\nHLT\nZEROCASE LDA TWO\nOUT\nHLT\nTWO DAT 2\nTHREE DAT 3",
+    "example-002": {
+      "title": "Combine costs and a fee",
+      "prompt": "Add two costs and a fixed fee of 2.",
+      "code": "INP\nSTA COST\nINP\nADD COST\nADD FEE\nOUT\nHLT\nCOST DAT 0\nFEE DAT 2",
+      "input": [
+        4,
+        7
+      ],
+      "output": [
+        13
+      ],
+      "explanation": "1. Save the first cost 4 before INP overwrites ACC.\n2. Add the saved cost to 7, making 11.\n3. Add FEE and display 13."
+    },
+    "example-003": {
+      "title": "Journey distance",
+      "prompt": "Display the total journey distance followed by the distance remaining.",
+      "code": "INP\nSTA DIST\nINP\nSTA DONE\nLDA DIST\nOUT\nSUB DONE\nOUT\nHLT\nDIST DAT 0\nDONE DAT 0",
+      "input": [
+        15,
+        6
+      ],
+      "output": [
+        15,
+        9
+      ],
+      "explanation": "1. Store the total 15 and completed distance 6.\n2. Reload DIST and display 15.\n3. Subtract DONE to obtain and display 9."
+    },
+    "example-004": {
+      "title": "Recall a measurement",
+      "prompt": "Store a measurement, display zero, then recall the original.",
+      "code": "INP\nSTA SAVED\nLDA ZERO\nOUT\nLDA SAVED\nOUT\nHLT\nSAVED DAT 0\nZERO DAT 0",
+      "input": [
+        8
+      ],
+      "output": [
+        0,
+        8
+      ],
+      "explanation": "1. STA SAVED preserves 8.\n2. Loading zero changes ACC but not SAVED.\n3. Display zero, reload SAVED and display 8."
+    },
+    "example-005": {
+      "title": "Triple a quantity",
+      "prompt": "Triple an input between 0 and 333.",
+      "code": "INP\nSTA BASE\nADD BASE\nADD BASE\nOUT\nHLT\nBASE DAT 0",
+      "input": [
+        4
+      ],
+      "output": [
+        12
+      ],
+      "explanation": "1. Save 4 in BASE.\n2. The first ADD makes 8; the second makes 12.\n3. Display 12; BASE still holds 4."
+    },
+    "example-006": {
+      "title": "Display a pair around a separator",
+      "prompt": "Read two values; display the second, zero, then the first.",
+      "code": "INP\nSTA SAVED\nINP\nOUT\nLDA ZERO\nOUT\nLDA SAVED\nOUT\nHLT\nSAVED DAT 0\nZERO DAT 0",
+      "input": [
+        3,
+        11
+      ],
+      "output": [
+        11,
+        0,
+        3
+      ],
+      "explanation": "1. Save 3 before reading 11.\n2. Display 11, then load and display zero.\n3. Reload SAVED and display 3."
+    },
+    "example-007": {
+      "title": "Update a starting balance",
+      "prompt": "Start at 10, add two inputs and display each updated balance.",
+      "code": "INP\nADD BAL\nSTA BAL\nOUT\nINP\nADD BAL\nSTA BAL\nOUT\nHLT\nBAL DAT 10",
+      "input": [
+        2,
+        5
+      ],
+      "output": [
+        12,
+        17
+      ],
+      "explanation": "1. Add 2 to BAL, making 12.\n2. Store and display 12 before reading again.\n3. Add 5 to stored 12, save and display 17."
+    },
+    "example-008": {
+      "title": "Replace a setting",
+      "prompt": "Read and display a setting, replace it with 1 and display the new stored value.",
+      "code": "INP\nSTA SETTING\nOUT\nLDA ONE\nSTA SETTING\nLDA SETTING\nOUT\nHLT\nSETTING DAT 0\nONE DAT 1",
+      "input": [
+        9
+      ],
+      "output": [
+        9,
+        1
+      ],
+      "explanation": "1. Save and display 9.\n2. LDA ONE changes ACC; STA SETTING changes memory.\n3. Reload SETTING to confirm and display 1."
+    },
+    "example-009": {
+      "title": "Select a status code",
+      "prompt": "Display 2 for a zero reading and 3 otherwise.",
+      "code": "INP\nBRZ EMPTY\nLDA THREE\nOUT\nHLT\nEMPTY LDA TWO\nOUT\nHLT\nTHREE DAT 3\nTWO DAT 2",
       "input": [
         0
       ],
       "output": [
         2
       ],
-      "explanation": "BRZ selects the labelled zero case. Load the required output constant and halt."
+      "explanation": "1. INP loads zero.\n2. BRZ selects EMPTY, loading 2.\n3. OUT displays 2; non-zero would select 3."
     },
-    "3": {
-      "title": "Output a constant twice",
-      "prompt": "Use a counter to output 6 twice.",
-      "code": "LOOP LDA COUNT\nBRZ DONE\nLDA SIX\nOUT\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 2\nONE DAT 1\nSIX DAT 6",
+    "example-010": {
+      "title": "Qualify for a reward",
+      "prompt": "Display 5 if a score is at least 20; otherwise 2.",
+      "code": "INP\nSUB LIMIT\nBRP REWARD\nLDA TWO\nOUT\nHLT\nREWARD LDA FIVE\nOUT\nHLT\nLIMIT DAT 20\nTWO DAT 2\nFIVE DAT 5",
+      "input": [
+        20
+      ],
+      "output": [
+        5
+      ],
+      "explanation": "1. Subtract 20 from the score.\n2. ACC is zero, which BRP accepts.\n3. Load and display 5; a negative result would select 2."
+    },
+    "example-011": {
+      "title": "Cheaper item plus fee",
+      "prompt": "Display the lower of two prices plus a fee of 1; prices at most 998.",
+      "code": "INP\nSTA P\nINP\nSTA Q\nSUB P\nBRP CHEAP\nLDA Q\nBRA FEE\nCHEAP LDA P\nFEE ADD ONE\nOUT\nHLT\nP DAT 0\nQ DAT 0\nONE DAT 1",
+      "input": [
+        8,
+        4
+      ],
+      "output": [
+        5
+      ],
+      "explanation": "1. Store both prices.\n2. Q−P is negative, so reload Q.\n3. Add 1 to the selected 4 and display 5."
+    },
+    "example-012": {
+      "title": "Detect a changed reading",
+      "prompt": "Display 7 when two readings differ and 3 when they match.",
+      "code": "INP\nSTA OLD\nINP\nSUB OLD\nBRZ SAME\nLDA SEVEN\nOUT\nHLT\nSAME LDA THREE\nOUT\nHLT\nOLD DAT 0\nSEVEN DAT 7\nTHREE DAT 3",
+      "input": [
+        9,
+        5
+      ],
+      "output": [
+        7
+      ],
+      "explanation": "1. Save 9; subtract it from 5.\n2. ACC is −4, so BRZ does not branch.\n3. Display 7. Matching inputs would select 3."
+    },
+    "example-013": {
+      "title": "Distance from a target",
+      "prompt": "Display the non-negative distance from 10.",
+      "code": "INP\nSTA VALUE\nSUB TARGET\nBRP SHOW\nLDA TARGET\nSUB VALUE\nSHOW OUT\nHLT\nVALUE DAT 0\nTARGET DAT 10",
+      "input": [
+        6
+      ],
+      "output": [
+        4
+      ],
+      "explanation": "1. Preserve 6 in VALUE.\n2. 6−10 is negative, so reverse the subtraction.\n3. 10−6 gives the non-negative output 4."
+    },
+    "example-014": {
+      "title": "Limit a payment",
+      "prompt": "Display a payment capped at 30, then the original payment.",
+      "code": "INP\nSTA PAY\nSUB LIMIT\nBRP CAP\nLDA PAY\nBRA SHOW\nCAP LDA LIMIT\nSHOW OUT\nLDA PAY\nOUT\nHLT\nPAY DAT 0\nLIMIT DAT 30",
+      "input": [
+        42
+      ],
+      "output": [
+        30,
+        42
+      ],
+      "explanation": "1. Preserve the original 42.\n2. 42−30 is positive, selecting CAP.\n3. Display 30, then reload and display the unchanged 42."
+    },
+    "example-015": {
+      "title": "Battery warning",
+      "prompt": "Display 9 below 25 and 4 otherwise.",
+      "code": "INP\nSUB LEVEL\nBRP OK\nLDA NINE\nOUT\nHLT\nOK LDA FOUR\nOUT\nHLT\nLEVEL DAT 25\nNINE DAT 9\nFOUR DAT 4",
+      "input": [
+        24
+      ],
+      "output": [
+        9
+      ],
+      "explanation": "1. Subtract 25, giving −1.\n2. BRP is not taken, so load the warning code.\n3. Display 9; at exactly 25 the other path is selected."
+    },
+    "example-016": {
+      "title": "Permitted speed",
+      "prompt": "Display 7 for speeds 30–40 inclusive; otherwise zero.",
+      "code": "INP\nSTA SPEED\nSUB LOW\nBRP CHECK\nBRA FAIL\nCHECK LDA HIGH\nSUB SPEED\nBRP PASS\nFAIL LDA ZERO\nOUT\nHLT\nPASS LDA SEVEN\nOUT\nHLT\nSPEED DAT 0\nLOW DAT 30\nHIGH DAT 40\nZERO DAT 0\nSEVEN DAT 7",
+      "input": [
+        40
+      ],
+      "output": [
+        7
+      ],
+      "explanation": "1. Save 40; 40−30 passes the lower check.\n2. 40−40 gives zero at the upper check.\n3. BRP accepts equality and selects 7."
+    },
+    "example-017": {
+      "title": "Order two scores",
+      "prompt": "Display the higher score followed by the lower.",
+      "code": "INP\nSTA X\nINP\nSTA Y\nSUB X\nBRP YFIRST\nLDA X\nOUT\nLDA Y\nOUT\nHLT\nYFIRST LDA Y\nOUT\nLDA X\nOUT\nHLT\nX DAT 0\nY DAT 0",
+      "input": [
+        3,
+        8
+      ],
+      "output": [
+        8,
+        3
+      ],
+      "explanation": "1. Save both scores.\n2. 8−3 is positive, selecting YFIRST.\n3. Display Y then X; equal values work on either path."
+    },
+    "example-018": {
+      "title": "Higher score plus bonus",
+      "prompt": "Display the larger of two scores plus 2; scores at most 997.",
+      "code": "INP\nSTA X\nINP\nSTA Y\nSUB X\nBRP YHIGH\nLDA X\nBRA BONUS\nYHIGH LDA Y\nBONUS ADD TWO\nOUT\nHLT\nX DAT 0\nY DAT 0\nTWO DAT 2",
+      "input": [
+        9,
+        4
+      ],
+      "output": [
+        11
+      ],
+      "explanation": "1. Save both scores; difference is −5.\n2. BRP is not taken; reload X.\n3. Add 2 to 9 and display 11."
+    },
+    "example-019": {
+      "title": "Classify a measurement",
+      "prompt": "Display 4 below 50, 5 at 50 and 6 above 50.",
+      "code": "INP\nSUB TARGET\nBRZ EXACT\nBRP ABOVE\nLDA FOUR\nOUT\nHLT\nEXACT LDA FIVE\nOUT\nHLT\nABOVE LDA SIX\nOUT\nHLT\nTARGET DAT 50\nFOUR DAT 4\nFIVE DAT 5\nSIX DAT 6",
+      "input": [
+        50
+      ],
+      "output": [
+        5
+      ],
+      "explanation": "1. Subtract 50; ACC becomes zero.\n2. BRZ selects EXACT before BRP is tested.\n3. Display 5. Testing BRP first would misclassify equality."
+    },
+    "example-020": {
+      "title": "Capacity threshold",
+      "prompt": "Display 2 for a count at least 12; otherwise 3.",
+      "code": "INP\nSUB CAP\nBRP FULL\nLDA THREE\nOUT\nHLT\nFULL LDA TWO\nOUT\nHLT\nCAP DAT 12\nTHREE DAT 3\nTWO DAT 2",
+      "input": [
+        14
+      ],
+      "output": [
+        2
+      ],
+      "explanation": "1. 14−12 gives +2.\n2. BRP accepts positive and zero results, unlike BRZ.\n3. The FULL path displays 2; 12 also qualifies."
+    },
+    "example-021": {
+      "title": "Repeat a status message",
+      "prompt": "Output 9 exactly three times using a stored counter.",
+      "code": "LOOP LDA LEFT\nBRZ DONE\nLDA NINE\nOUT\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE HLT\nLEFT DAT 3\nNINE DAT 9\nONE DAT 1",
+      "input": [],
+      "output": [
+        9,
+        9,
+        9
+      ],
+      "explanation": "1. LEFT begins at 3; the zero test permits output.\n2. Reload LEFT, subtract one and store the new count.\n3. After three outputs LEFT is zero; BRZ halts."
+    },
+    "example-022": {
+      "title": "Increasing even numbers",
+      "prompt": "Read a count up to 20; output that many even numbers starting at 2.",
+      "code": "INP\nSTA LEFT\nLOOP LDA LEFT\nBRZ DONE\nLDA TERM\nOUT\nADD TWO\nSTA TERM\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE HLT\nLEFT DAT 0\nTERM DAT 2\nTWO DAT 2\nONE DAT 1",
+      "input": [
+        3
+      ],
+      "output": [
+        2,
+        4,
+        6
+      ],
+      "explanation": "1. LEFT tracks remaining outputs; TERM starts at 2.\n2. Output TERM, add 2 and store it.\n3. Decrement LEFT independently; after three outputs halt."
+    },
+    "example-023": {
+      "title": "Payment balance",
+      "prompt": "Start with 10, add positive payments until zero, then display the balance.",
+      "code": "LOOP INP\nBRZ DONE\nADD BAL\nSTA BAL\nBRA LOOP\nDONE LDA BAL\nOUT\nHLT\nBAL DAT 10",
+      "input": [
+        3,
+        2,
+        0
+      ],
+      "output": [
+        15
+      ],
+      "explanation": "1. Add 3 to 10 and save 13.\n2. Add 2 and save 15.\n3. Zero branches to DONE before addition; display 15."
+    },
+    "example-024": {
+      "title": "Count packages",
+      "prompt": "Start with two packages counted; count each positive input once until zero.",
+      "code": "LOOP INP\nBRZ END\nLDA TALLY\nADD ONE\nSTA TALLY\nBRA LOOP\nEND LDA TALLY\nOUT\nHLT\nTALLY DAT 2\nONE DAT 1",
+      "input": [
+        8,
+        4,
+        0
+      ],
+      "output": [
+        4
+      ],
+      "explanation": "1. Input 8 causes one increment, not an addition of 8.\n2. Input 4 adds another one to TALLY.\n3. Zero bypasses the increment and displays 4."
+    },
+    "example-025": {
+      "title": "Batch with a fee",
+      "prompt": "Read N payments after their count N, add a fee of 5 and display the total.",
+      "code": "INP\nSTA LEFT\nLOOP LDA LEFT\nBRZ DONE\nINP\nADD SUM\nSTA SUM\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE LDA SUM\nOUT\nHLT\nLEFT DAT 0\nSUM DAT 5\nONE DAT 1",
+      "input": [
+        2,
+        3,
+        4
+      ],
+      "output": [
+        12
+      ],
+      "explanation": "1. LEFT=2 and SUM=5 initially.\n2. Add 3 and 4 in successive passes, saving 8 then 12.\n3. Decrement LEFT each pass; when zero output SUM."
+    },
+    "example-026": {
+      "title": "Bundle size",
+      "prompt": "Read a bundle count up to 249. Each bundle has four items; display total items.",
+      "code": "INP\nSTA LEFT\nLOOP LDA LEFT\nBRZ DONE\nLDA SUM\nADD FOUR\nSTA SUM\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE LDA SUM\nOUT\nHLT\nLEFT DAT 0\nSUM DAT 0\nFOUR DAT 4\nONE DAT 1",
+      "input": [
+        3
+      ],
+      "output": [
+        12
+      ],
+      "explanation": "1. LEFT=3 and SUM=0.\n2. Add 4 each pass and decrement LEFT.\n3. SUM becomes 4,8,12; zero remaining bundles stops the loop."
+    },
+    "example-027": {
+      "title": "Count qualifying scores",
+      "prompt": "Count positive scores of at least 5 until zero.",
+      "code": "LOOP INP\nBRZ DONE\nSUB LIMIT\nBRP QUAL\nBRA LOOP\nQUAL LDA TALLY\nADD ONE\nSTA TALLY\nBRA LOOP\nDONE LDA TALLY\nOUT\nHLT\nLIMIT DAT 5\nTALLY DAT 0\nONE DAT 1",
+      "input": [
+        2,
+        5,
+        8,
+        0
+      ],
+      "output": [
+        2
+      ],
+      "explanation": "1. 2 is below LIMIT; do not increment.\n2. 5 and 8 take QUAL, incrementing once each.\n3. Zero ends the loop before comparison; display 2."
+    },
+    "example-028": {
+      "title": "Running item count",
+      "prompt": "Display the number of positive readings received so far; zero stops without output.",
+      "code": "LOOP INP\nBRZ DONE\nLDA TALLY\nADD ONE\nSTA TALLY\nOUT\nBRA LOOP\nDONE HLT\nTALLY DAT 0\nONE DAT 1",
+      "input": [
+        7,
+        4,
+        9,
+        0
+      ],
+      "output": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "1. Every positive input increments TALLY once.\n2. OUT follows the store on every pass, producing 1,2,3.\n3. Zero bypasses OUT and halts."
+    },
+    "example-029": {
+      "title": "Separate two order counts",
+      "prompt": "Count positive readings in two batches, each ending with zero; display each count separately.",
+      "code": "FIRST INP\nBRZ SWITCH\nLDA TALLY\nADD ONE\nSTA TALLY\nBRA FIRST\nSWITCH LDA TALLY\nOUT\nLDA ZERO\nSTA TALLY\nSECOND INP\nBRZ DONE\nLDA TALLY\nADD ONE\nSTA TALLY\nBRA SECOND\nDONE LDA TALLY\nOUT\nHLT\nTALLY DAT 0\nONE DAT 1\nZERO DAT 0",
+      "input": [
+        8,
+        7,
+        0,
+        3,
+        0
+      ],
+      "output": [
+        2,
+        1
+      ],
+      "explanation": "1. Count two readings before the first zero.\n2. Display 2 and clear the stored tally, not just ACC.\n3. Count one reading before the next zero; display 1."
+    },
+    "example-030": {
+      "title": "Keep a repeat counter updated",
+      "prompt": "Output 8 twice; observe how saving the decremented count prevents an endless loop.",
+      "code": "LOOP LDA LEFT\nBRZ DONE\nLDA EIGHT\nOUT\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE HLT\nLEFT DAT 2\nEIGHT DAT 8\nONE DAT 1",
+      "input": [],
+      "output": [
+        8,
+        8
+      ],
+      "explanation": "1. LEFT starts at 2; display 8 and reload LEFT.\n2. SUB ONE and STA LEFT save 1. Without STA, the original value would reload.\n3. The next pass saves zero, so the loop halts."
+    },
+    "example-031": {
+      "title": "Replace a stored credit",
+      "prompt": "Clear a credit of 12, add 3, save and display the new credit.",
+      "code": "LDA CREDIT\nSUB CREDIT\nADD THREE\nSTA CREDIT\nLDA CREDIT\nOUT\nHLT\nCREDIT DAT 12\nTHREE DAT 3",
+      "input": [],
+      "output": [
+        3
+      ],
+      "explanation": "1. Load 12 and subtract it from itself to make zero.\n2. Add 3 and store into CREDIT.\n3. Reload CREDIT to confirm the new value, 3."
+    },
+    "example-032": {
+      "title": "Low-reading supplement",
+      "prompt": "Read positive values until zero. Values below 5 get a supplement of 1. Display each updated total.",
+      "code": "LOOP INP\nBRZ DONE\nSTA VAL\nSUB LIMIT\nBRP NORMAL\nLDA VAL\nADD ONE\nBRA SUMUP\nNORMAL LDA VAL\nSUMUP ADD TOTAL\nSTA TOTAL\nOUT\nBRA LOOP\nDONE HLT\nVAL DAT 0\nLIMIT DAT 5\nONE DAT 1\nTOTAL DAT 0",
+      "input": [
+        2,
+        7,
+        0
+      ],
+      "output": [
+        3,
+        10
+      ],
+      "explanation": "1. Save 2; its negative comparison selects the supplement path.\n2. Add the adjusted 3 to TOTAL and output it.\n3. 7 takes NORMAL, reaching total 10; zero halts."
+    },
+    "example-033": {
+      "title": "Compare two journey times",
+      "prompt": "Display the lower time followed by the non-negative difference.",
+      "code": "INP\nSTA X\nINP\nSTA Y\nSUB X\nBRP XLOW\nLDA Y\nOUT\nLDA X\nSUB Y\nBRA SHOW\nXLOW LDA X\nOUT\nLDA Y\nSUB X\nSHOW OUT\nHLT\nX DAT 0\nY DAT 0",
+      "input": [
+        10,
+        3
+      ],
+      "output": [
+        3,
+        7
+      ],
+      "explanation": "1. Y−X is −7, so BRP is not taken.\n2. Reload Y, the lower time, instead of outputting the difference.\n3. Reload X and subtract Y to display 7; the other path reverses the roles."
+    },
+    "example-034": {
+      "title": "Fixed-step pattern",
+      "prompt": "Read a start at most 987; output three terms increasing by 4.",
+      "code": "INP\nSTA TERM\nLOOP LDA LEFT\nBRZ DONE\nLDA TERM\nOUT\nADD FOUR\nSTA TERM\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE HLT\nTERM DAT 0\nLEFT DAT 3\nFOUR DAT 4\nONE DAT 1",
+      "input": [
+        2
+      ],
+      "output": [
+        2,
+        6,
+        10
+      ],
+      "explanation": "1. TERM starts at 2; LEFT starts at 3.\n2. Output TERM, increment by four and store.\n3. LEFT decreases once per output and halts at zero."
+    },
+    "example-035": {
+      "title": "Short sum sequence",
+      "prompt": "Starting at 1 and 3, output three terms; each new term is the sum of the preceding pair.",
+      "code": "LOOP LDA LEFT\nBRZ DONE\nLDA P\nOUT\nADD Q\nSTA TEMP\nLDA Q\nSTA P\nLDA TEMP\nSTA Q\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRA LOOP\nDONE HLT\nP DAT 1\nQ DAT 3\nTEMP DAT 0\nLEFT DAT 3\nONE DAT 1",
+      "input": [],
+      "output": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "1. Output P=1; add Q=3 and save 4 in TEMP.\n2. Move Q into P, then TEMP into Q; the pair is 3,4.\n3. Repeat, preserving both originals until the sum is saved."
+    },
+    "example-036": {
+      "title": "Preserve a paired update",
+      "prompt": "Start with P=4,Q=6. Replace P with Q and Q with the original pair's sum; display both.",
+      "code": "LDA P\nADD Q\nSTA TEMP\nLDA Q\nSTA P\nLDA TEMP\nSTA Q\nLDA P\nOUT\nLDA Q\nOUT\nHLT\nP DAT 4\nQ DAT 6\nTEMP DAT 0",
       "input": [],
       "output": [
         6,
-        6
+        10
       ],
-      "explanation": "Test the remaining count, output the value, decrement and store the count, then repeat."
+      "explanation": "1. Calculate 4+6 before changing either mailbox.\n2. Save 10 in TEMP, then copy old Q into P.\n3. Copy TEMP into Q and output 6,10; updating P first loses the original 4."
     },
-    "4": {
-      "title": "Generate a fixed sequence",
-      "prompt": "Output three terms starting at 5 and increasing by 2.",
-      "code": "LOOP LDA COUNT\nBRZ DONE\nLDA TERM\nOUT\nADD TWO\nSTA TERM\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 3\nTERM DAT 5\nTWO DAT 2\nONE DAT 1",
-      "input": [],
-      "output": [
-        5,
-        7,
-        9
+    "example-037": {
+      "title": "Highest reading above a baseline",
+      "prompt": "Start at maximum 5; read positive values until zero and display the maximum including the baseline.",
+      "code": "LOOP INP\nBRZ DONE\nSTA ITEM\nSUB BEST\nBRP CHANGE\nBRA LOOP\nCHANGE LDA ITEM\nSTA BEST\nBRA LOOP\nDONE LDA BEST\nOUT\nHLT\nITEM DAT 0\nBEST DAT 5",
+      "input": [
+        3,
+        8,
+        6,
+        0
       ],
-      "explanation": "Keep the current term and remaining count separate. Update both after each output."
+      "output": [
+        8
+      ],
+      "explanation": "1. 3 gives a negative difference; BEST stays 5.\n2. 8 is larger; reload ITEM and update BEST.\n3. 6 is smaller, so retain 8; zero selects output."
+    },
+    "example-038": {
+      "title": "Lowest reading below a baseline",
+      "prompt": "Start at minimum 50; read positive values until zero and display the minimum including the baseline.",
+      "code": "LOOP INP\nBRZ DONE\nSTA ITEM\nLDA BEST\nSUB ITEM\nBRP CHANGE\nBRA LOOP\nCHANGE LDA ITEM\nSTA BEST\nBRA LOOP\nDONE LDA BEST\nOUT\nHLT\nITEM DAT 0\nBEST DAT 50",
+      "input": [
+        30,
+        40,
+        20,
+        0
+      ],
+      "output": [
+        20
+      ],
+      "explanation": "1. 50−30 is positive, so update BEST to 30.\n2. 30−40 is negative, so retain 30.\n3. 30−20 is positive; update to 20 and output it when zero arrives."
+    },
+    "example-039": {
+      "title": "Separate score totals",
+      "prompt": "Sum positive scores below 5 and scores at least 5 separately. Display high total then low total; zero terminates.",
+      "code": "LOOP INP\nBRZ DONE\nSTA ITEM\nSUB CUT\nBRP HIGH\nLDA ITEM\nADD LOWSUM\nSTA LOWSUM\nBRA LOOP\nHIGH LDA ITEM\nADD HIGHSUM\nSTA HIGHSUM\nBRA LOOP\nDONE LDA HIGHSUM\nOUT\nLDA LOWSUM\nOUT\nHLT\nITEM DAT 0\nCUT DAT 5\nLOWSUM DAT 0\nHIGHSUM DAT 0",
+      "input": [
+        2,
+        6,
+        3,
+        0
+      ],
+      "output": [
+        6,
+        5
+      ],
+      "explanation": "1. Preserve ITEM before comparing with 5.\n2. 2 and 3 update LOWSUM; 6 updates HIGHSUM.\n3. Zero outputs HIGHSUM first, LOWSUM second."
+    },
+    "example-040": {
+      "title": "Two reporting periods",
+      "prompt": "Positive inputs count as one item. Zero displays and resets the count. Stop after two reports.",
+      "code": "LOOP INP\nBRZ REPORT\nLDA TALLY\nADD ONE\nSTA TALLY\nBRA LOOP\nREPORT LDA TALLY\nOUT\nLDA ZERO\nSTA TALLY\nLDA LEFT\nSUB ONE\nSTA LEFT\nBRZ DONE\nBRA LOOP\nDONE HLT\nTALLY DAT 0\nLEFT DAT 2\nONE DAT 1\nZERO DAT 0",
+      "input": [
+        9,
+        2,
+        0,
+        5,
+        0
+      ],
+      "output": [
+        2,
+        1
+      ],
+      "explanation": "1. TALLY counts items; LEFT counts remaining reports.\n2. First zero displays 2, clears TALLY and reduces LEFT to 1.\n3. Second zero displays 1 and reduces LEFT to zero; halt."
     }
   },
   "tasks": [
@@ -166,7 +654,7 @@
       "examTheme": "2020-instructions",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-001",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -286,7 +774,7 @@
       "examTheme": "2020-instructions",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-002",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -400,7 +888,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-003",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -505,7 +993,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-004",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -622,7 +1110,7 @@
       "examTheme": "2020-instructions",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-005",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -721,7 +1209,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-006",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -843,7 +1331,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-007",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -963,7 +1451,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "1",
+      "workedExampleId": "example-008",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1062,7 +1550,7 @@
       "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-009",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1151,7 +1639,7 @@
       "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-010",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1243,7 +1731,7 @@
       "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-011",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1335,7 +1823,7 @@
       "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-012",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1427,7 +1915,7 @@
       "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-013",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1516,7 +2004,7 @@
       "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-014",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1613,7 +2101,7 @@
       "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-015",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1710,7 +2198,7 @@
       "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-016",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1833,7 +2321,7 @@
       "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-017",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -1925,7 +2413,7 @@
       "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-018",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2014,7 +2502,7 @@
       "examTheme": "2017-branch",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-019",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2131,7 +2619,7 @@
       "examTheme": "2025-selection",
       "starter": "INP\nSUB LIMIT\nBRZ PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 8\nZERO DAT 0\nONE DAT 1",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "2",
+      "workedExampleId": "example-020",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2267,7 +2755,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-021",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2384,7 +2872,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-022",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2506,7 +2994,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-023",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2627,7 +3115,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-024",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2736,7 +3224,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-025",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2853,7 +3341,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-026",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -2983,7 +3471,7 @@
       "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-027",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3092,7 +3580,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-028",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3221,7 +3709,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-029",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3326,7 +3814,7 @@
       "examTheme": "2024-sequence-repair",
       "starter": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-030",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3429,7 +3917,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-031",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3531,7 +4019,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "3",
+      "workedExampleId": "example-032",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3651,7 +4139,7 @@
       "examTheme": "2025-selection",
       "starter": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP HIGH\nLDA B\nOUT\nHLT\nHIGH LDA A\nOUT\nHLT\nA DAT 0\nB DAT 0",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-033",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3793,7 +4281,7 @@
       "examTheme": "2024-sequence-repair",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-034",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -3951,7 +4439,7 @@
       "examTheme": "2024-sequence-repair",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-035",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -4077,7 +4565,7 @@
       "examTheme": "2024-sequence-repair",
       "starter": "LDA FOUR\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\nOUT\nLDA B\nSTA A\nADD B\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 2\nB DAT 5\nCOUNT DAT 0\nFOUR DAT 4\nONE DAT 1",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-036",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -4234,7 +4722,7 @@
       "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-037",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -4383,7 +4871,7 @@
       "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-038",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -4525,7 +5013,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-039",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -4671,7 +5159,7 @@
       "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "example-040",
       "scaffold": [
         {
           "step": "Step 1 — Inspect",
@@ -4791,6 +5279,7 @@
     "examParts": 70,
     "examMarks": 192,
     "objectiveParts": 38,
-    "selfAssessmentParts": 32
+    "selfAssessmentParts": 32,
+    "workedExampleCount": 40
   }
 }
