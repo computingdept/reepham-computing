@@ -41,7 +41,10 @@ async function installOnce({ready=[]}={}){
    const sourceQ=JSON.parse(row.question_code),sourceA=JSON.parse(row.answer_code),readCode=n=>[...n.querySelectorAll("pre")].map(p=>p.querySelector(":scope > code")?.textContent??p.textContent);
    const marks=points.map(li=>[li.querySelector(".rhs-credited-text")?.textContent,li.querySelector(".rhs-credited-mark")?.textContent]);
    need(!card.dataset.rhsBankId&&row.question_visuals==="[]"&&row.answer_visuals==="[]"&&sourceQ.length===1&&sourceA.length===1&&JSON.stringify(sourceQ)===JSON.stringify(entry.source_question_code)&&JSON.stringify(sourceA)===JSON.stringify(entry.source_answer_code)&&JSON.stringify(readCode(q))===JSON.stringify(sourceQ)&&JSON.stringify(readCode(solution))===JSON.stringify(sourceA),"Code source changed: "+id);
-   const renderedPrompt=norm([...q.children].map(n=>n.textContent).join(" ")),renderedRule=norm([heading?.textContent,sourceA[0],...marks.map(x=>x.join(" "))].join(" "));
+   // The existing controller moves scenario paragraphs before the task heading, after the code. Compare the exact content in source order without modifying the displayed prompt.
+   const phase=q.querySelector(":scope > .phase-tag"),contexts=[...q.querySelectorAll(":scope > .rhs-y13-context")],codeBlocks=[...q.querySelectorAll(":scope > pre")];
+   need(phase&&contexts.length===1&&codeBlocks.length===1&&[...q.children].every(n=>n===phase||n===prompt||contexts.includes(n)||codeBlocks.includes(n)),"Unexpected code prompt elements: "+id);
+   const renderedPrompt=norm([phase.textContent,...contexts.map(n=>n.textContent),...sourceQ,prompt.textContent].join(" ")),renderedRule=norm([heading?.textContent,sourceA[0],...marks.map(x=>x.join(" "))].join(" "));
    need(renderedPrompt===row.question_text,"Code question text changed: "+id+" "+JSON.stringify({rendered:renderedPrompt,expected:row.question_text}));
    need(heading&&list&&marks.length===Number(record.marks)&&marks.every(([t,m])=>t&&m==="[1]")&&renderedRule===row.answer_text,"Code marking source changed: "+id+" "+JSON.stringify({rendered:renderedRule,expected:row.answer_text}));
    need([...solution.children].every(n=>n===heading||n===list||n.matches("pre")||n.matches("button[data-classroom-zoom]")),"Unexpected code answer elements: "+id+" "+[...solution.children].map(n=>n.tagName+"."+n.className).join(", "));
