@@ -3,7 +3,8 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
 try{for(const [lesson,marks] of [["105",[6,8,6]],["108",[6,6,8]]])for(const [width,height] of [[1600,900],[1300,750],[390,844]]){
  const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
  const base="http://127.0.0.1:8765/lessons/h446/lesson-"+lesson+"/index.html";
- const snap=()=>page.evaluate(()=>({other:[...document.querySelectorAll("main>section:not(#you-do)")].map(n=>n.innerHTML),prompts:[...document.querySelectorAll("#you-do .youdo-question-prompt")].map(n=>n.innerHTML),rules:[...document.querySelectorAll("#you-do .youdo-solution")].map(n=>n.textContent)}));
+ // Runtime command scopes are ephemeral identifiers, not authored markup.
+ const snap=()=>page.evaluate(()=>{const stable=n=>{const clone=n.cloneNode(true);clone.querySelectorAll("mark.h446-youdo-command[data-rhsc-command-scope]").forEach(m=>m.removeAttribute("data-rhsc-command-scope"));return clone.innerHTML};return ({other:[...document.querySelectorAll("main>section:not(#you-do)")].map(n=>stable(n)),prompts:[...document.querySelectorAll("#you-do .youdo-question-prompt")].map(n=>stable(n)),rules:[...document.querySelectorAll("#you-do .youdo-solution")].map(n=>n.textContent)})});
  await page.goto(base+"#you-do",{waitUntil:"networkidle"});await page.evaluate(()=>Promise.all([window.H446OriginalYouDoReady,window.H446PlainBankReady]));const before=await snap();
  assert.equal(await page.locator(".assessment-variant-card").count(),0);
  await page.goto(base+"?assessment-variants=1#you-do",{waitUntil:"networkidle"});
