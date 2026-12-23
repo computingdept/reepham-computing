@@ -65,6 +65,36 @@ const scenario = "A photography company needs a program to calculate how much st
   assert.ok(!copied.includes(py.code));
   await Promise.all([page.waitForURL(base),page.locator("#language").selectOption("ocr-erl")]);
   await ready("ocr-erl");
+  const {revisionEntries,revisionGroups}=await import("../data/database/coding_lab/j277-revision.mjs");
+  const originals=manifest.tables.implementations.flatMap(read);
+  assert.equal(revisionEntries.length,23);
+  for(const e of revisionEntries){
+   const original=originals.find(r=>r.challenge_id===e.challengeId).source_fields;
+   for(const lang of ["ocr-erl","python"]){
+    await page.goto(base+"?id="+e.challengeId+(lang==="python"?"&lang=python":""));
+    await page.waitForFunction(l=>document.documentElement.dataset.codingLabSource==="database"&&document.querySelector("#language").value===l,lang);
+    assert.equal(await page.locator("#revisionSpec").inputValue(),e.group);
+    assert.equal(await page.locator("#revisionChoice").inputValue(),e.challengeId);
+    assert.equal(await page.locator("#revisionSpec option").count(),revisionGroups.length);
+    assert.equal(await page.locator("#revisionChallenge").isVisible(),true);
+    assert.equal(await page.locator("#workspaceTests,#labTrace,#planSolution").count(),0);
+    if(e.challengeId!=="j277-171")assert.deepEqual(await page.locator("#requirements li").allTextContents(),original.req);
+    const solution=lang==="python"?read(manifest.optional_implementations.python.by_challenge[e.challengeId]).find(r=>r.challenge_id===e.challengeId).code:original.code;
+    assert.equal(await page.locator("#solution").textContent(),solution);
+    assert.ok((await page.locator("#reference").textContent()).trim().length);
+    await page.getByText("Text alternative to screen capture",{exact:true}).click();
+    await page.locator("#studentCode").fill("My independent student program");
+    await page.locator("#copyText").click();
+    const copied=await page.evaluate(()=>window.copiedText);
+    assert.ok(copied.includes("J277 · Revision · "+e.specPoint));
+    assert.ok(copied.includes("My independent student program"));
+    assert.ok(!copied.includes(solution));
+   }
+  }
+  await page.goto(base+"?id=unknown");
+  await page.waitForFunction(()=>document.documentElement.dataset.codingLabSource==="error");
+  assert.equal(await page.locator("#revisionChallenge").isVisible(),false);
+  await open();
   await page.route("**/data/database/coding_lab/manifest.json",r=>r.fulfill({status:503,body:"Database unavailable"}));
   await page.reload();
   await page.waitForFunction(()=>document.documentElement.dataset.codingLabSource==="error");

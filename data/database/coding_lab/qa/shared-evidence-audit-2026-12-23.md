@@ -88,3 +88,7 @@ The existing evidence document now feeds the shared A4 renderer with the given p
 ## H446 Web Technologies printable portfolio
 
 The shared A4 renderer receives every independent checked draft and its existing practical-check results in question order. The print button follows the native OneNote completion gate; changing an answer invalidates it. Source code is rendered as inert text, and no model answers, guided drafts, examination marks, new storage or capture are introduced. One unmarked general review prompt is provided because the Web bank does not contain portfolio-review questions. Existing clipboard format and teaching interface remain intact. Browser tests cover all 16 portfolios and representative PDF output.
+
+## GCSE CodeLab revision selection
+
+23 existing canonical challenges across 6 specification sections, mapped to the existing J277 coverage register. OCR ERL and Python use their existing implementation, hints and model solution. The approved image-size prototype retains its wording and theory. New revision-only annotations and short syntax references are not changes to the question bank. SQL stays in its existing workspace; theory-only topics and 2.5 translator/IDE theory remain in guides rather than forced coding tasks. Selection is a focused starter set, not full specification coverage. No new storage or marking; existing capture and text export remain, with dynamic challenge/specification labels. Full browser validation covers 46 selected language routes, original prototype, editor switching and failure states.

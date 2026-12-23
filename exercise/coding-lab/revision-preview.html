@@ -308,12 +308,12 @@ body.workspace.j277-evidence-capture{display:grid!important;grid-template-column
 .workspace .revision-main [hidden]{display:none!important}
 </style></head>
 <body class="workspace"><main class="revision-main"><header><a href="./">‹ Coding Lab</a><span class="course">RHS Computing · J277</span></header>
-<div class="mast"><h1>Revision Mode</h1><p class="revision-note">Preview · one challenge only</p></div>
-<div class="revision-nav"><strong>1.2 Memory and storage</strong><span class="muted">1.2.4 · 1 of 1</span></div>
+<div class="mast"><h1>Revision Mode</h1><p class="revision-note">Specification-based programming practice</p></div>
+<div class="revision-nav"><label>Specification <select id="revisionSpec" disabled></select></label><label>Challenge <select id="revisionChoice" disabled></select></label><span class="muted" id="revisionPosition"></span></div><p class="revision-note">Use <a href="./sql-select.html">SQL CodeLab</a> for SQL (2.2.3). Theory-only sections 1.1, 1.3, 1.5, 1.6 and translator/IDE theory (2.5) remain in revision guides; IDE practice is used throughout this workspace. This is a selected practice bank, not full specification coverage.</p>
 <p id="loadStatus" role="status">Loading challenge from the central database…</p>
-<article class="challenge" hidden id="revisionChallenge"><p class="eyebrow">Challenge 171 · Image file size</p><h2 id="title"></h2>
+<article class="challenge" hidden id="revisionChallenge"><p class="eyebrow" id="revisionEyebrow">Challenge 171 · Image file size</p><h2 id="title"></h2>
 <details class="lab-section" open><summary>Challenge scenario</summary><div class="revision-content"><p class="story" id="story"></p></div></details>
-<details class="lab-section" open><summary>Theory notes</summary><div class="revision-content"><p><strong>Image size in bits = width × height × colour depth.</strong></p><p>Width and height are measured in pixels. Colour depth is the number of bits used to represent each pixel. 8 bits = 1 byte.</p><p>The photography company’s storage system allocates space in 64-byte blocks. Working with storage blocks is a programming extension, not an additional J277 theory requirement.</p><p class="revision-note">Theory annotation for this prototype, linked to J277 1.2.4 and question RHS-J277-172.</p></div></details>
+<details class="lab-section" open><summary>Theory notes</summary><div class="revision-content" id="revisionTheory"><p><strong>Image size in bits = width × height × colour depth.</strong></p><p>Width and height are measured in pixels. Colour depth is the number of bits used to represent each pixel. 8 bits = 1 byte.</p><p>The photography company’s storage system allocates space in 64-byte blocks. Working with storage blocks is a programming extension, not an additional J277 theory requirement.</p><p class="revision-note">Theory annotation for this prototype, linked to J277 1.2.4 and question RHS-J277-172.</p></div></details>
 <details class="lab-section" open><summary>Your program must</summary><div class="revision-content"><ol id="requirements" class="revision-requirements"></ol></div></details>
 <details class="lab-section"><summary id="referenceHeading">OCR ERL reference</summary><div id="reference" class="revision-content"></div></details>
 <details class="lab-section"><summary>Scaffolded guidance</summary><div id="scaffold" class="revision-content"></div></details>
@@ -326,10 +326,11 @@ body.workspace.j277-evidence-capture{display:grid!important;grid-template-column
 <script type="module">
 import {loadCodingLab,toJ277LegacyBank,createCodingLabReader} from "../../data/database/coding_lab/loader.mjs";
 import {loadVariant,configurePythonEditor} from "./python-pilot-integration.mjs";
+import {revisionGroups,revisionEntries,revisionReferences} from "../../data/database/coding_lab/j277-revision.mjs";
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 const levelNames=["","Level 1 – Starter","Level 2 – Developer","Level 3 – Advanced","Level 4 – Expert"];
 // Revision-only editorial annotation. The shared challenge, requirements and language implementations remain unchanged.
-const revision={
+const prototypeRevision={
   "challengeId": "j277-171",
   "specPoint": "1.2.4",
   "scenario": "A photography company needs a program to calculate how much storage space its digital images require.",
@@ -346,7 +347,7 @@ const revision={
     "Calculate blocks and display the results"
   ]
 };
-let current=null,readyImage=null,busy=false;
+let revision=prototypeRevision,current=null,readyImage=null,busy=false;
 const j277CapturePilot=true;
 const j277CaptureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
 if(j277CapturePilot){try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:j277CaptureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}}
@@ -451,7 +452,7 @@ async function j277CompositeEvidence(c,editorBlob){
   text("J277 · "+(c.language_id==="python"?"PYTHON":"ERL")+" CODING LAB",{font:"bold 16px Arial",color:green,step:22});
   text(c.title,{font:"bold 28px Arial",step:35,gap:5});
   text("Challenge "+c.id+" · "+levelNames[c.level]+" · "+new Date().toLocaleDateString("en-GB"),{font:"16px Arial",color:muted,step:22,gap:12});
-  text("1.2.4 · Image file size");
+  text(revision.specPoint+" · "+revision.label);
   text(revision.scenario);
   revision.requirements.forEach((v,i)=>text((i+1)+". "+v,{font:"16px Arial",step:22,gap:3}));
   section("1. Student code and output");
@@ -475,16 +476,25 @@ split.addEventListener("pointermove",e=>{if(split.hasPointerCapture(e.pointerId)
 for(const name of ["pointerup","pointercancel","lostpointercapture"])split.addEventListener(name,()=>document.body.classList.remove("resizing"));
 split.addEventListener("keydown",e=>{let n=Number(split.getAttribute("aria-valuenow"));if(e.key==="ArrowLeft")n-=3;else if(e.key==="ArrowRight")n+=3;else if(e.key==="Home")n=30;else if(e.key==="End")n=70;else return;e.preventDefault();resize(n)});
 function showReference(rows){for(const {syntax,meaning} of rows){const item=el("div",undefined,"erl-ref-item"),content=el("div",undefined,"erl-ref-content"),copy=el("button","Copy","erl-ref-copy");content.append(el("pre",syntax,"erl-ref-code"),el("p",meaning,"erl-ref-meaning"));copy.type="button";copy.onclick=async()=>{try{await navigator.clipboard.writeText(syntax);copy.textContent="Copied"}catch{const range=document.createRange();range.selectNodeContents(content.firstChild);window.getSelection().removeAllRanges();window.getSelection().addRange(range);copy.textContent="Select / copy"}};item.append(content,copy);$("reference").append(item);}}
-async function init(){try{const base=new URL("../../data/database/coding_lab/",document.baseURI);const db=await loadCodingLab(createCodingLabReader(base.href));const original=toJ277LegacyBank(db).find(c=>c.id==="171");if(!original)throw Error("Challenge 171 is missing");current=language==="python"?await loadVariant(original):original;
+function selectRevision(id){if(busy)return;if(!confirm("Switch challenge? Save unfinished editor code first.")){syncRevisionSelectors(revision.challengeId);return;}const u=new URL(location.href);if(id==="j277-171")u.searchParams.delete("id");else u.searchParams.set("id",id);location.assign(u.href);}
+function syncRevisionSelectors(id){const e=revisionEntries.find(x=>x.challengeId===id),group=revisionGroups.find(g=>g.id===e.group),items=revisionEntries.filter(x=>x.group===e.group);$("revisionSpec").value=group.id;$("revisionChoice").replaceChildren(...items.map(item=>{const o=el("option",item.label);o.value=item.challengeId;return o;}));$("revisionChoice").value=id;$("revisionPosition").textContent=e.specPoint+" · "+(items.findIndex(x=>x.challengeId===id)+1)+" of "+items.length;}
+async function init(){try{const base=new URL("../../data/database/coding_lab/",document.baseURI);const db=await loadCodingLab(createCodingLabReader(base.href));const id=params.get("id")||"j277-171",entry=revisionEntries.find(x=>x.challengeId===id);if(!entry)throw Error("Unknown revision challenge");const originals=toJ277LegacyBank(db);const original=originals.find(c=>"j277-"+c.id===id);if(!original)throw Error("Revision challenge is missing");current=language==="python"?await loadVariant(original):original;
+revision=id==="j277-171"?{...prototypeRevision,label:entry.label}:{...entry,scenario:original.story.replaceAll("in the ERL editor","in the editor"),requirements:original.req,hintLabels:original.req.map((_,i)=>"Step "+(i+1))};
+$("revisionSpec").replaceChildren(...revisionGroups.map(g=>{const o=el("option",g.id+" "+g.label);o.value=g.id;return o;}));syncRevisionSelectors(id);
+$("revisionSpec").disabled=false;$("revisionChoice").disabled=false;
+$("revisionSpec").onchange=()=>selectRevision(revisionEntries.find(e=>e.group===$("revisionSpec").value).challengeId);
+$("revisionChoice").onchange=()=>selectRevision($("revisionChoice").value);
+$("revisionEyebrow").textContent="Challenge "+current.id+" · "+entry.label;
+if(id!=="j277-171")$("revisionTheory").replaceChildren(el("p",entry.theory),el("p","Specification link: "+entry.specPoint+" · "+entry.label,"revision-note"));
 $("title").textContent=current.title;$("story").textContent=revision.scenario;$("requirements").replaceChildren(...revision.requirements.map(r=>el("li",r)));
 $("referenceHeading").textContent=language==="python"?"Python reference":"OCR ERL reference";
-showReference(language==="python"?current.pythonReferences:[{syntax:'value = int(input("Value"))',meaning:"Input and integer casting"},{syntax:"a * b",meaning:"Multiplication"},{syntax:"a DIV b",meaning:"Integer division"},{syntax:"a MOD b",meaning:"Remainder"},{syntax:"print(value)",meaning:"Output"}]);
-for(const [i,h] of (current.inlineHints||current.hints).entries()){const d=el("details",undefined,"lab-section");d.append(el("summary","Hint "+(i+1)+" · "+revision.hintLabels[i]),el("p",h,"notebook-note"));$("scaffold").append(d);}
+showReference(language==="python"?current.pythonReferences:id==="j277-171"?[{syntax:'value = int(input("Value"))',meaning:"Input and integer casting"},{syntax:"a * b",meaning:"Multiplication"},{syntax:"a DIV b",meaning:"Integer division"},{syntax:"a MOD b",meaning:"Remainder"},{syntax:"print(value)",meaning:"Output"}]:entry.refs.map(k=>revisionReferences[k]));
+for(const [i,h] of (current.inlineHints||current.hints).entries()){const d=el("details",undefined,"lab-section");d.append(el("summary","Hint "+(i+1)+" · "+(revision.hintLabels[i]||"Step "+(i+1))),el("p",h,"notebook-note"));$("scaffold").append(d);}
 $("solution").textContent=current.code;if(language==="python")configurePythonEditor(current,$("erlFrame"),$("externalEditor"),document.querySelector(".editor-bar"),$("scaffold"));
 $("erlFrame").src=$("externalEditor").href;document.documentElement.dataset.codingLabSource="database";$("revisionChallenge").hidden=false;$("loadStatus").hidden=true;
 }catch(e){document.documentElement.dataset.codingLabSource="error";$("loadStatus").textContent="Revision preview unavailable: "+e.message+". No fallback challenge was loaded.";}}
 $("copyNotebookEntry").addEventListener("click",async()=>{if(!current||busy)return;busy=true;$("copyNotebookEntry").disabled=true;$("saveImage").hidden=true;readyImage=null;$("notebookStatus").textContent="Choose this exact Coding Lab tab when Chrome asks what to share.";try{const blob=await j277CaptureEditor();readyImage=await j277CompositeEvidence(current,blob);$("saveImage").hidden=false;if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");await navigator.clipboard.write([new ClipboardItem({"image/png":readyImage})]);$("notebookStatus").textContent="Evidence image copied. Paste into OneNote.";}catch(e){$("notebookStatus").textContent=(e.message||"Capture unavailable")+". "+(readyImage?"Save the evidence image or use the text alternative.":"No image copied. Use the text alternative or try again.");}finally{busy=false;$("copyNotebookEntry").disabled=false;}});
-$("saveImage").addEventListener("click",()=>{if(!readyImage)return;const a=el("a");const u=URL.createObjectURL(readyImage);a.href=u;a.download="j277-revision-171-"+language+".png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
-$("copyText").addEventListener("click",async()=>{if(!current)return;const code=$("studentCode").value.trim();if(!code){$("notebookStatus").textContent="Paste your own code and output first.";return;}const t=["J277 · Revision · 1.2.4",current.title,revision.scenario,...revision.requirements.map((r,i)=>(i+1)+". "+r),"Language: "+language,"Student code and output:",code].join("\n");try{await navigator.clipboard.writeText(t);$("notebookStatus").textContent="Copied. Paste into OneNote.";}catch{$("studentCode").value=t;$("studentCode").focus();$("studentCode").select();$("notebookStatus").textContent="Automatic copy unavailable. Press Ctrl+C or Cmd+C, then paste into OneNote.";}});
+$("saveImage").addEventListener("click",()=>{if(!readyImage)return;const a=el("a");const u=URL.createObjectURL(readyImage);a.href=u;a.download="j277-revision-"+current.id+"-"+language+".png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("copyText").addEventListener("click",async()=>{if(!current)return;const code=$("studentCode").value.trim();if(!code){$("notebookStatus").textContent="Paste your own code and output first.";return;}const t=["J277 · Revision · "+revision.specPoint,current.title,revision.scenario,...revision.requirements.map((r,i)=>(i+1)+". "+r),"Language: "+language,"Student code and output:",code].join("\n");try{await navigator.clipboard.writeText(t);$("notebookStatus").textContent="Copied. Paste into OneNote.";}catch{$("studentCode").value=t;$("studentCode").focus();$("studentCode").select();$("notebookStatus").textContent="Automatic copy unavailable. Press Ctrl+C or Cmd+C, then paste into OneNote.";}});
 init();
 </script></body></html>
