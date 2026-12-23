@@ -31,7 +31,15 @@ function compatible(item,q,card){
  if(!tariff||Number(tariff[1])!==Number(item.record.marks))return false;
  const expected=compact(item.record.rhs_question_text.replace(/^\d+ MARKS?/i,""));
  if(compact(cleanQuestion(raw))!==expected)return false;
- if(compact(q.answer)!==compact(item.record.rhs_verified_marking_rule))return false;
+ // The inventory captures the rendered marking list, whose separators
+ // are removed by the existing creditedPoints formatter. Compare every
+ // credit and its wording, not the unrendered source punctuation.
+ const credits=window.RHSYouDoLayout?.creditedPoints(q.answer,Number(item.record.marks));
+ if(credits){
+  if(credits.length!==item.points.length||credits.some((p,i)=>p.marks!==1||compact(p.text)!==compact(item.points[i])))return false;
+  const displayed=[...card.querySelectorAll(".rhs-credited-points > li")];
+  if(displayed.length!==credits.length||displayed.some((li,i)=>compact(li.querySelector(".rhs-credited-text")?.textContent)!==compact(item.points[i])||li.querySelector(".rhs-credited-mark")?.textContent.trim()!=="[1]"))return false;
+ }else if(compact(q.answer)!==compact(item.record.rhs_verified_marking_rule))return false;
  const prompt=card.querySelector(".rhs-y-question"),solution=card.querySelector(".rhs-y-model");
  return !!prompt&&!!solution&&compact(cleanQuestion(prompt.querySelector("p")?.textContent))===expected;
 }
