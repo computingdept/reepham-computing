@@ -451,6 +451,14 @@
       .catch(error=>({error:String(error)}));
   }
 
+  // Table responses use the same teacher-only stepper; preserve the older specialist preview flag.
+  if(["182","185"].includes(pointPreviewLesson)&&pointFlags.get("assessment-variants")==="1"&&pointFlags.get("student-answer")!=="1"){
+    window.H446TableAssessmentReady=Promise.all([window.H446OriginalYouDoReady,window.H446PlainBankReady])
+      .then(()=>import("/assets/rhs-youdo/assessment-table-annotations.mjs"))
+      .then(module=>module.installTablePreview(root,pointPreviewLesson))
+      .catch(error=>({error:String(error)}));
+  }
+
   // Original Year 12 lesson record; no invented exam-bank mapping.
   if(year12&&["053","070"].includes(pointPreviewLesson)&&mappedAnswersEnabled){
     import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")
