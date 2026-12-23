@@ -1,0 +1,5 @@
+# H446 LMC preparation
+
+40 original coding and repair tasks; levels 8/12/10/10. OCR 1.2.4(c), Appendix 5d. Standard mnemonics only. The three paper themes in the bank are related-practice references, not claims that individual questions are copied or direct equivalents. Official assessment index: https://www.ocr.org.uk/qualifications/as-a-level-gce/computer-science-h046-h446-from-2015/assessment/ . Further past-paper moderation remains open.
+
+The independent reference interpreter validates model code with bounded signed intermediate arithmetic for comparisons, non-negative input/output, no overflow and no self-modifying code. It is not a claim about 101 Computing's actual implementation. 130 test cases and four worked examples passed locally in the authoring check; three faulty starters checked. No student-facing automatic marking. The iframe preview remains unchanged. Next: review actual simulator semantics and database-driven selector/workspace integration. No changes to SQL, C#, J277 or web-language files.

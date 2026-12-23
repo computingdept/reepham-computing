@@ -1,0 +1,2826 @@
+{
+  "version": 1,
+  "language": "lmc",
+  "curriculum": "h446",
+  "topic": "1.2.4(c)",
+  "instructionSet": [
+    "INP",
+    "OUT",
+    "LDA",
+    "STA",
+    "ADD",
+    "SUB",
+    "BRA",
+    "BRZ",
+    "BRP",
+    "HLT",
+    "DAT"
+  ],
+  "executionPolicy": {
+    "inputs": "Non-negative whole numbers within task bounds",
+    "negativeIntermediate": "Used for conditional branching only; no negative outputs or stores",
+    "overflow": "Excluded from task domain",
+    "evidence": "External 101 Computing iframe; manual screenshot; no automatic marking claim"
+  },
+  "examSources": {
+    "2025-selection": {
+      "paper": "H446/01",
+      "series": "June 2025",
+      "question": "4(a–b)",
+      "theme": "Instruction recognition and comparing inputs",
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2025/h446-paper-1"
+    },
+    "2022-total-reset": {
+      "paper": "H446/01",
+      "series": "June 2022",
+      "question": "1(c)",
+      "theme": "Tracing and resetting a stored total",
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2022/h446-paper-1"
+    },
+    "2024-sequence-repair": {
+      "paper": "H446/01",
+      "series": "June 2024",
+      "question": "1(d)",
+      "theme": "Trace and correct an additive sequence",
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2024/h446-paper-1"
+    }
+  },
+  "workedExamples": {
+    "1": {
+      "title": "Add a constant to an input",
+      "prompt": "Input a number from 0 to 996 and add three.",
+      "code": "INP\nADD THREE\nOUT\nHLT\nTHREE DAT 3",
+      "input": [
+        6
+      ],
+      "output": [
+        9
+      ],
+      "explanation": "INP loads 6. ADD THREE adds the stored constant. OUT displays 9. HLT stops."
+    },
+    "2": {
+      "title": "Check a zero reading",
+      "prompt": "Output 2 if the input is zero; otherwise output 3.",
+      "code": "INP\nBRZ ZEROCASE\nLDA THREE\nOUT\nHLT\nZEROCASE LDA TWO\nOUT\nHLT\nTWO DAT 2\nTHREE DAT 3",
+      "input": [
+        0
+      ],
+      "output": [
+        2
+      ],
+      "explanation": "BRZ selects the labelled zero case. Load the required output constant and halt."
+    },
+    "3": {
+      "title": "Output a constant twice",
+      "prompt": "Use a counter to output 6 twice.",
+      "code": "LOOP LDA COUNT\nBRZ DONE\nLDA SIX\nOUT\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 2\nONE DAT 1\nSIX DAT 6",
+      "input": [],
+      "output": [
+        6,
+        6
+      ],
+      "explanation": "Test the remaining count, output the value, decrement and store the count, then repeat."
+    },
+    "4": {
+      "title": "Generate a fixed sequence",
+      "prompt": "Output three terms starting at 5 and increasing by 2.",
+      "code": "LOOP LDA COUNT\nBRZ DONE\nLDA TERM\nOUT\nADD TWO\nSTA TERM\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 3\nTERM DAT 5\nTWO DAT 2\nONE DAT 1",
+      "input": [],
+      "output": [
+        5,
+        7,
+        9
+      ],
+      "explanation": "Keep the current term and remaining count separate. Update both after each output."
+    }
+  },
+  "tasks": [
+    {
+      "id": "h446-lmc-001",
+      "level": 1,
+      "title": "Temperature adjustment",
+      "skill": "Input and output",
+      "prompt": "Input a non-negative temperature reading and output it increased by 5. Inputs are at most 994.",
+      "answer": "INP\nADD FIVE\nOUT\nHLT\nFIVE DAT 5",
+      "tests": [
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            5
+          ]
+        },
+        {
+          "input": [
+            32
+          ],
+          "output": [
+            37
+          ]
+        },
+        {
+          "input": [
+            994
+          ],
+          "output": [
+            999
+          ]
+        }
+      ],
+      "guide": "Load a reading, add a constant from memory, then output.",
+      "portfolioReview": [
+        "State the purpose of DAT 5.",
+        "Explain how ADD FIVE changes the accumulator."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Load a reading, add a constant from memory, then output."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-002",
+      "level": 1,
+      "title": "Two delivery totals",
+      "skill": "Addition and storage",
+      "prompt": "Input two parcel counts and output their sum. Their sum is at most 999.",
+      "answer": "INP\nSTA FIRST\nINP\nADD FIRST\nOUT\nHLT\nFIRST DAT 0",
+      "tests": [
+        {
+          "input": [
+            7,
+            4
+          ],
+          "output": [
+            11
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            100,
+            89
+          ],
+          "output": [
+            189
+          ]
+        }
+      ],
+      "guide": "Store the first input before the second INP overwrites ACC.",
+      "portfolioReview": [
+        "Explain why the first input must be stored.",
+        "State the accumulator contents after the second INP for inputs 7 and 4."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Store the first input before the second INP overwrites ACC."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-003",
+      "level": 1,
+      "title": "Remaining stock",
+      "skill": "Subtraction",
+      "prompt": "Input stock followed by units sold. Output the remaining stock. Units sold never exceed stock.",
+      "answer": "INP\nSTA STOCK\nINP\nSTA SOLD\nLDA STOCK\nSUB SOLD\nOUT\nHLT\nSTOCK DAT 0\nSOLD DAT 0",
+      "tests": [
+        {
+          "input": [
+            12,
+            5
+          ],
+          "output": [
+            7
+          ]
+        },
+        {
+          "input": [
+            8,
+            8
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            999,
+            0
+          ],
+          "output": [
+            999
+          ]
+        }
+      ],
+      "guide": "Reload stock before subtracting units sold.",
+      "portfolioReview": [
+        "Explain why LDA STOCK is required before SUB SOLD.",
+        "Identify the output for stock 30 and sales 18."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Reload stock before subtracting units sold."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-004",
+      "level": 1,
+      "title": "Repeat a reading",
+      "skill": "Load and store",
+      "prompt": "Input a reading and output it twice, then output zero.",
+      "answer": "INP\nSTA READING\nOUT\nLDA READING\nOUT\nLDA ZERO\nOUT\nHLT\nREADING DAT 0\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            5
+          ],
+          "output": [
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            999
+          ],
+          "output": [
+            999,
+            999,
+            0
+          ]
+        }
+      ],
+      "guide": "Save the reading; load the zero constant for the last output.",
+      "portfolioReview": [
+        "State the effect of OUT on ACC.",
+        "Explain why LDA ZERO is used rather than DAT 0 as an instruction."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Save the reading; load the zero constant for the last output."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-005",
+      "level": 1,
+      "title": "Double a score",
+      "skill": "Arithmetic",
+      "prompt": "Input an integer from 0 to 499 and output twice its value.",
+      "answer": "INP\nSTA VALUE\nADD VALUE\nOUT\nHLT\nVALUE DAT 0",
+      "tests": [
+        {
+          "input": [
+            9
+          ],
+          "output": [
+            18
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            499
+          ],
+          "output": [
+            998
+          ]
+        }
+      ],
+      "guide": "Store the input and add the stored value to itself.",
+      "portfolioReview": [
+        "Explain the purpose of STA VALUE.",
+        "Identify the largest permitted output and justify it."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Store the input and add the stored value to itself."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-006",
+      "level": 1,
+      "title": "Reverse readings",
+      "skill": "Memory",
+      "prompt": "Input two sensor readings and output the second followed by the first.",
+      "answer": "INP\nSTA FIRST\nINP\nOUT\nLDA FIRST\nOUT\nHLT\nFIRST DAT 0",
+      "tests": [
+        {
+          "input": [
+            2,
+            8
+          ],
+          "output": [
+            8,
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            999
+          ],
+          "output": [
+            999,
+            0
+          ]
+        },
+        {
+          "input": [
+            6,
+            6
+          ],
+          "output": [
+            6,
+            6
+          ]
+        }
+      ],
+      "guide": "Preserve the first reading in a mailbox while reading the second.",
+      "portfolioReview": [
+        "Describe the effect of LDA FIRST on ACC.",
+        "Explain why two consecutive INP instructions without STA lose the first value."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Preserve the first reading in a mailbox while reading the second."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-007",
+      "level": 1,
+      "title": "Three-part total",
+      "skill": "Addition",
+      "prompt": "Input three non-negative values and output their total, which never exceeds 999.",
+      "answer": "INP\nSTA TOTAL\nINP\nADD TOTAL\nSTA TOTAL\nINP\nADD TOTAL\nOUT\nHLT\nTOTAL DAT 0",
+      "tests": [
+        {
+          "input": [
+            3,
+            4,
+            5
+          ],
+          "output": [
+            12
+          ]
+        },
+        {
+          "input": [
+            0,
+            2,
+            0
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            300,
+            300,
+            399
+          ],
+          "output": [
+            999
+          ]
+        }
+      ],
+      "guide": "Accumulate and store each partial sum.",
+      "portfolioReview": [
+        "State the contents of TOTAL immediately before the third INP for 3, 4, 5.",
+        "Explain why the updated total is stored before reading the final value."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Accumulate and store each partial sum."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-008",
+      "level": 1,
+      "title": "Reset a counter",
+      "skill": "Reset memory",
+      "prompt": "Input an initial counter value. Store it in COUNT, output it, reset COUNT to zero, then load COUNT and output its new value.",
+      "answer": "INP\nSTA COUNT\nOUT\nLDA ZERO\nSTA COUNT\nLDA COUNT\nOUT\nHLT\nCOUNT DAT 0\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            17
+          ],
+          "output": [
+            17,
+            0
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            999
+          ],
+          "output": [
+            999,
+            0
+          ]
+        }
+      ],
+      "guide": "Load zero and explicitly store it into COUNT.",
+      "portfolioReview": [
+        "Explain why loading zero alone does not reset COUNT.",
+        "State which instruction writes the new counter value to memory."
+      ],
+      "examTheme": "2022-total-reset",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "1",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Load zero and explicitly store it into COUNT."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2022-total-reset",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-009",
+      "level": 2,
+      "title": "Empty container",
+      "skill": "Zero branch",
+      "prompt": "Input a count. Output 1 if it is zero, otherwise output 0.",
+      "answer": "INP\nBRZ EMPTY\nLDA ZERO\nOUT\nHLT\nEMPTY LDA ONE\nOUT\nHLT\nONE DAT 1\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            999
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "BRZ selects the empty case.",
+      "portfolioReview": [
+        "State the condition tested by BRZ.",
+        "Explain why HLT is required after the non-empty output."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "BRZ selects the empty case."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-010",
+      "level": 2,
+      "title": "Minimum ticket age",
+      "skill": "Threshold",
+      "prompt": "Input an age. Output 1 for ages at least 16 and 0 otherwise.",
+      "answer": "INP\nSUB LIMIT\nBRP PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 16\nZERO DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            15
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            16
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            17
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "Subtract the threshold; BRP includes equality.",
+      "portfolioReview": [
+        "Explain why age 16 follows the BRP branch.",
+        "Identify the effect of replacing BRP with BRZ for age 17."
+      ],
+      "examTheme": "2025-selection",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Subtract the threshold; BRP includes equality."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2025-selection",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-011",
+      "level": 2,
+      "title": "Lower reading",
+      "skill": "Comparison",
+      "prompt": "Input two non-negative readings and output the smaller. If equal, output their common value.",
+      "answer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP FIRST\nLDA B\nOUT\nHLT\nFIRST LDA A\nOUT\nHLT\nA DAT 0\nB DAT 0",
+      "tests": [
+        {
+          "input": [
+            8,
+            3
+          ],
+          "output": [
+            3
+          ]
+        },
+        {
+          "input": [
+            3,
+            8
+          ],
+          "output": [
+            3
+          ]
+        },
+        {
+          "input": [
+            4,
+            4
+          ],
+          "output": [
+            4
+          ]
+        }
+      ],
+      "guide": "Compare second minus first, then reload the selected original reading.",
+      "portfolioReview": [
+        "Explain why SUB A is followed by BRP.",
+        "Explain why the selected original value must be loaded before OUT."
+      ],
+      "examTheme": "2025-selection",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Compare second minus first, then reload the selected original reading."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2025-selection",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-012",
+      "level": 2,
+      "title": "Equal scores",
+      "skill": "Equality",
+      "prompt": "Input two scores. Output 1 if equal, or 0 otherwise.",
+      "answer": "INP\nSTA FIRST\nINP\nSUB FIRST\nBRZ SAME\nLDA ZERO\nOUT\nHLT\nSAME LDA ONE\nOUT\nHLT\nFIRST DAT 0\nZERO DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            7,
+            7
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            7,
+            8
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            8,
+            7
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "A difference of zero indicates equal inputs.",
+      "portfolioReview": [
+        "Explain how subtraction can test equality.",
+        "State why BRP is unsuitable for this equality test."
+      ],
+      "examTheme": "2025-selection",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "A difference of zero indicates equal inputs."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2025-selection",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-013",
+      "level": 2,
+      "title": "Absolute difference",
+      "skill": "Comparison and subtraction",
+      "prompt": "Input two readings and output their non-negative difference.",
+      "answer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP RESULT\nLDA A\nSUB B\nRESULT OUT\nHLT\nA DAT 0\nB DAT 0",
+      "tests": [
+        {
+          "input": [
+            3,
+            9
+          ],
+          "output": [
+            6
+          ]
+        },
+        {
+          "input": [
+            9,
+            3
+          ],
+          "output": [
+            6
+          ]
+        },
+        {
+          "input": [
+            4,
+            4
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "Test the sign of the difference and reverse subtraction if necessary.",
+      "portfolioReview": [
+        "Explain why the order of subtraction may need reversing.",
+        "Identify the result when both inputs are 42."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Test the sign of the difference and reverse subtraction if necessary."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-014",
+      "level": 2,
+      "title": "Cap a reading",
+      "skill": "Upper limit",
+      "prompt": "Input a reading. Output 50 if the reading is greater than 50, otherwise output the original reading.",
+      "answer": "INP\nSTA VALUE\nSUB LIMIT\nBRP CAP\nLDA VALUE\nOUT\nHLT\nCAP LDA LIMIT\nOUT\nHLT\nVALUE DAT 0\nLIMIT DAT 50",
+      "tests": [
+        {
+          "input": [
+            49
+          ],
+          "output": [
+            49
+          ]
+        },
+        {
+          "input": [
+            50
+          ],
+          "output": [
+            50
+          ]
+        },
+        {
+          "input": [
+            51
+          ],
+          "output": [
+            50
+          ]
+        }
+      ],
+      "guide": "Compare with the limit and reload the appropriate value.",
+      "portfolioReview": [
+        "Explain why taking the branch at equality gives the correct output.",
+        "State the purpose of storing VALUE before the subtraction."
+      ],
+      "examTheme": "2025-selection",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Compare with the limit and reload the appropriate value."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2025-selection",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-015",
+      "level": 2,
+      "title": "Stock warning",
+      "skill": "Threshold",
+      "prompt": "Input stock. Output 1 if stock is below 10, otherwise output 0.",
+      "answer": "INP\nSUB LIMIT\nBRP OK\nLDA ONE\nOUT\nHLT\nOK LDA ZERO\nOUT\nHLT\nLIMIT DAT 10\nONE DAT 1\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            9
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            10
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            11
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "Use a negative comparison to detect low stock.",
+      "portfolioReview": [
+        "Identify the output for an input of exactly 10.",
+        "Explain why the BRP target represents sufficient stock."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Use a negative comparison to detect low stock."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-016",
+      "level": 2,
+      "title": "Accepted range",
+      "skill": "Two comparisons",
+      "prompt": "Input a value. Output 1 if it is between 10 and 20 inclusive; otherwise output 0.",
+      "answer": "INP\nSTA VALUE\nSUB LOW\nBRP UPPER\nBRA FAIL\nUPPER LDA HIGH\nSUB VALUE\nBRP PASS\nFAIL LDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nVALUE DAT 0\nLOW DAT 10\nHIGH DAT 20\nZERO DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            9
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            10
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            20
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            21
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "Check the lower bound, then calculate upper bound minus value.",
+      "portfolioReview": [
+        "Explain why two comparisons are needed.",
+        "Describe the effect of changing the second BRP to BRZ."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Check the lower bound, then calculate upper bound minus value."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-017",
+      "level": 2,
+      "title": "Order two measurements",
+      "skill": "Selection",
+      "prompt": "Input two measurements and output both in ascending order.",
+      "answer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP ORDERED\nLDA B\nOUT\nLDA A\nOUT\nHLT\nORDERED LDA A\nOUT\nLDA B\nOUT\nHLT\nA DAT 0\nB DAT 0",
+      "tests": [
+        {
+          "input": [
+            9,
+            2
+          ],
+          "output": [
+            2,
+            9
+          ]
+        },
+        {
+          "input": [
+            2,
+            9
+          ],
+          "output": [
+            2,
+            9
+          ]
+        },
+        {
+          "input": [
+            5,
+            5
+          ],
+          "output": [
+            5,
+            5
+          ]
+        }
+      ],
+      "guide": "Use one comparison to select the order of loads and outputs.",
+      "portfolioReview": [
+        "Explain why both original measurements are stored.",
+        "Identify the output sequence for 11 and 4."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Use one comparison to select the order of loads and outputs."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-018",
+      "level": 2,
+      "title": "Largest of three",
+      "skill": "Multiple comparisons",
+      "prompt": "Input three non-negative values and output the largest.",
+      "answer": "INP\nSTA MAX\nINP\nSTA NEXT\nSUB MAX\nBRP UPDATE\nBRA THIRD\nUPDATE LDA NEXT\nSTA MAX\nTHIRD INP\nSTA NEXT\nSUB MAX\nBRP REPLACE\nBRA DONE\nREPLACE LDA NEXT\nSTA MAX\nDONE LDA MAX\nOUT\nHLT\nMAX DAT 0\nNEXT DAT 0",
+      "tests": [
+        {
+          "input": [
+            9,
+            2,
+            4
+          ],
+          "output": [
+            9
+          ]
+        },
+        {
+          "input": [
+            2,
+            9,
+            4
+          ],
+          "output": [
+            9
+          ]
+        },
+        {
+          "input": [
+            2,
+            4,
+            9
+          ],
+          "output": [
+            9
+          ]
+        },
+        {
+          "input": [
+            7,
+            7,
+            7
+          ],
+          "output": [
+            7
+          ]
+        }
+      ],
+      "guide": "Maintain a stored maximum and update it after each comparison.",
+      "portfolioReview": [
+        "Explain why MAX is updated only on a successful comparison.",
+        "State the contents of MAX after the second input for 3, 8, 5."
+      ],
+      "examTheme": "2025-selection",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Maintain a stored maximum and update it after each comparison."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2025-selection",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-019",
+      "level": 2,
+      "title": "Discount flag",
+      "skill": "Boundary comparison",
+      "prompt": "Input a purchase value. Output 0 if below 100, 1 if exactly 100, and 2 if above 100.",
+      "answer": "INP\nSUB LIMIT\nBRZ EXACT\nBRP ABOVE\nLDA ZERO\nOUT\nHLT\nEXACT LDA ONE\nOUT\nHLT\nABOVE LDA TWO\nOUT\nHLT\nLIMIT DAT 100\nZERO DAT 0\nONE DAT 1\nTWO DAT 2",
+      "tests": [
+        {
+          "input": [
+            99
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            100
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            101
+          ],
+          "output": [
+            2
+          ]
+        }
+      ],
+      "guide": "Test zero before testing zero-or-positive.",
+      "portfolioReview": [
+        "Explain why BRZ must be tested before BRP in this solution.",
+        "Identify the output if the two tests and their targets are swapped for input 100."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Test zero before testing zero-or-positive."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-020",
+      "level": 2,
+      "title": "Repair a threshold test",
+      "skill": "Debugging",
+      "prompt": "The starter is intended to output 1 for inputs at least 8, otherwise 0. Correct the conditional branch.",
+      "answer": "INP\nSUB LIMIT\nBRP PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 8\nZERO DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            7
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            8
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            9
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "The starter only accepts equality; select the branch that includes positive results.",
+      "portfolioReview": [
+        "Identify a test input that exposes the original fault.",
+        "Explain why BRP corrects the fault."
+      ],
+      "examTheme": "2025-selection",
+      "starter": "INP\nSUB LIMIT\nBRZ PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 8\nZERO DAT 0\nONE DAT 1",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "2",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "The starter only accepts equality; select the branch that includes positive results."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2025-selection",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-021",
+      "level": 3,
+      "title": "Countdown",
+      "skill": "Count-controlled loop",
+      "prompt": "Input a count from 0 to 20. Output the count down to 1, excluding zero.",
+      "answer": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            4
+          ],
+          "output": [
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "Check for zero before outputting; decrement and store.",
+      "portfolioReview": [
+        "Explain why the zero test is placed before OUT.",
+        "Describe the effect of omitting STA COUNT."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Check for zero before outputting; decrement and store."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-022",
+      "level": 3,
+      "title": "Count upwards",
+      "skill": "Iteration",
+      "prompt": "Input a limit from 0 to 20. Output 1 through the limit inclusive; zero produces no output.",
+      "answer": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA CURRENT\nOUT\nADD ONE\nSTA CURRENT\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nCURRENT DAT 1\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            3
+          ],
+          "output": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "Use a remaining-count mailbox and an increasing current value.",
+      "portfolioReview": [
+        "Explain the different roles of COUNT and CURRENT.",
+        "State how many times OUT executes for input 6."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Use a remaining-count mailbox and an increasing current value."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-023",
+      "level": 3,
+      "title": "Total until zero",
+      "skill": "Sentinel loop",
+      "prompt": "Input positive values terminated by zero. Output their sum, excluding the terminator. The total is at most 999.",
+      "answer": "LOOP INP\nBRZ DONE\nADD TOTAL\nSTA TOTAL\nBRA LOOP\nDONE LDA TOTAL\nOUT\nHLT\nTOTAL DAT 0",
+      "tests": [
+        {
+          "input": [
+            3,
+            7,
+            0
+          ],
+          "output": [
+            10
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            5,
+            5,
+            5,
+            0
+          ],
+          "output": [
+            15
+          ]
+        }
+      ],
+      "guide": "Test the sentinel before adding and returning to INP.",
+      "portfolioReview": [
+        "Explain how BRZ terminates the input loop.",
+        "State the contents of TOTAL after inputs 4 and 6, before the terminator."
+      ],
+      "examTheme": "2022-total-reset",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Test the sentinel before adding and returning to INP."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2022-total-reset",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-024",
+      "level": 3,
+      "title": "Count readings",
+      "skill": "Sentinel counter",
+      "prompt": "Input positive readings terminated by zero. Output the number of readings excluding the terminator; at most 20 readings.",
+      "answer": "LOOP INP\nBRZ DONE\nLDA COUNT\nADD ONE\nSTA COUNT\nBRA LOOP\nDONE LDA COUNT\nOUT\nHLT\nCOUNT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            2,
+            7,
+            3,
+            0
+          ],
+          "output": [
+            3
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            9,
+            0
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "Increment a count rather than add the input value.",
+      "portfolioReview": [
+        "Explain why LDA COUNT follows the sentinel test.",
+        "Identify the output for inputs 9, 9, 0."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Increment a count rather than add the input value."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-025",
+      "level": 3,
+      "title": "Fixed batch sum",
+      "skill": "Count-controlled total",
+      "prompt": "Input a number of readings N (0–10), followed by N non-negative readings. Output their sum, at most 999.",
+      "answer": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nINP\nADD TOTAL\nSTA TOTAL\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE LDA TOTAL\nOUT\nHLT\nCOUNT DAT 0\nTOTAL DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            3,
+            2,
+            4,
+            6
+          ],
+          "output": [
+            12
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1,
+            999
+          ],
+          "output": [
+            999
+          ]
+        }
+      ],
+      "guide": "Keep the remaining input count separate from the sum.",
+      "portfolioReview": [
+        "Explain why COUNT and TOTAL must occupy different mailboxes.",
+        "State the effect of an initial count of zero."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Keep the remaining input count separate from the sum."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-026",
+      "level": 3,
+      "title": "Repeated addition",
+      "skill": "Multiplication",
+      "prompt": "Input a value and a multiplier from 0 to 20. Output their product, at most 999.",
+      "answer": "INP\nSTA VALUE\nINP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA TOTAL\nADD VALUE\nSTA TOTAL\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE LDA TOTAL\nOUT\nHLT\nVALUE DAT 0\nCOUNT DAT 0\nTOTAL DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            7,
+            4
+          ],
+          "output": [
+            28
+          ]
+        },
+        {
+          "input": [
+            9,
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            5
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1,
+            20
+          ],
+          "output": [
+            20
+          ]
+        }
+      ],
+      "guide": "Add VALUE once for each remaining repetition.",
+      "portfolioReview": [
+        "Explain how iteration replaces a multiplication instruction.",
+        "State the initial value required in TOTAL and justify it."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Add VALUE once for each remaining repetition."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-027",
+      "level": 3,
+      "title": "Count high readings",
+      "skill": "Selection inside iteration",
+      "prompt": "Input positive readings terminated by zero. Output the count of readings at least 10; at most 20 readings.",
+      "answer": "LOOP INP\nBRZ DONE\nSUB LIMIT\nBRP HIGH\nBRA LOOP\nHIGH LDA COUNT\nADD ONE\nSTA COUNT\nBRA LOOP\nDONE LDA COUNT\nOUT\nHLT\nLIMIT DAT 10\nCOUNT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            5,
+            10,
+            11,
+            0
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1,
+            9,
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            10,
+            0
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "Check the sentinel first, then apply the threshold.",
+      "portfolioReview": [
+        "Explain why the sentinel is tested before subtracting LIMIT.",
+        "Identify the count for inputs 9, 10, 12, 0."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Check the sentinel first, then apply the threshold."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-028",
+      "level": 3,
+      "title": "Running total outputs",
+      "skill": "Accumulation",
+      "prompt": "Input positive values terminated by zero. Output the running total after each positive input, and halt without another output. Totals never exceed 999.",
+      "answer": "LOOP INP\nBRZ DONE\nADD TOTAL\nSTA TOTAL\nOUT\nBRA LOOP\nDONE HLT\nTOTAL DAT 0",
+      "tests": [
+        {
+          "input": [
+            2,
+            3,
+            4,
+            0
+          ],
+          "output": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            7,
+            0
+          ],
+          "output": [
+            7
+          ]
+        }
+      ],
+      "guide": "Output after updating the stored total on each iteration.",
+      "portfolioReview": [
+        "Explain why OUT is inside the loop.",
+        "State the output sequence for inputs 1, 4, 2, 0."
+      ],
+      "examTheme": "2022-total-reset",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Output after updating the stored total on each iteration."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2022-total-reset",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-029",
+      "level": 3,
+      "title": "Reset between batches",
+      "skill": "State reset",
+      "prompt": "Input positive values until zero; output their sum. Reset the total and repeat for a second batch ending in zero. Each batch total is at most 999.",
+      "answer": "FIRST INP\nBRZ NEXT\nADD TOTAL\nSTA TOTAL\nBRA FIRST\nNEXT LDA TOTAL\nOUT\nLDA ZERO\nSTA TOTAL\nSECOND INP\nBRZ DONE\nADD TOTAL\nSTA TOTAL\nBRA SECOND\nDONE LDA TOTAL\nOUT\nHLT\nTOTAL DAT 0\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            2,
+            3,
+            0,
+            4,
+            0
+          ],
+          "output": [
+            5,
+            4
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            9,
+            0,
+            1,
+            2,
+            0
+          ],
+          "output": [
+            9,
+            3
+          ]
+        }
+      ],
+      "guide": "After outputting the first sum, store zero before starting the second batch.",
+      "portfolioReview": [
+        "Explain the effect of omitting the reset of TOTAL.",
+        "Identify the second output for inputs 3, 0, 8, 0."
+      ],
+      "examTheme": "2022-total-reset",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "After outputting the first sum, store zero before starting the second batch."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2022-total-reset",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-030",
+      "level": 3,
+      "title": "Repair a countdown",
+      "skill": "Loop debugging",
+      "prompt": "Correct the starter so that inputs 0–20 produce a countdown to 1 and halt. Do not output zero.",
+      "answer": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            3
+          ],
+          "output": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "The decremented value must be written back to the counter mailbox.",
+      "portfolioReview": [
+        "Explain why the starter repeatedly outputs the original count.",
+        "Identify a boundary test that terminates even with the original fault."
+      ],
+      "examTheme": null,
+      "starter": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "3",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "The decremented value must be written back to the counter mailbox."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-031",
+      "level": 4,
+      "title": "Remainder",
+      "skill": "Repeated subtraction",
+      "prompt": "Input a dividend 0–100 and a divisor 1–20. Output the remainder after integer division.",
+      "answer": "INP\nSTA REM\nINP\nSTA DIVISOR\nLOOP LDA REM\nSUB DIVISOR\nBRP KEEP\nLDA REM\nOUT\nHLT\nKEEP STA REM\nBRA LOOP\nREM DAT 0\nDIVISOR DAT 0",
+      "tests": [
+        {
+          "input": [
+            17,
+            5
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            15,
+            5
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            2,
+            5
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0,
+            7
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "Keep only non-negative subtraction results; output the last valid remainder.",
+      "portfolioReview": [
+        "Explain why a negative trial subtraction must not be stored.",
+        "Identify the output when the dividend is smaller than the divisor."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Keep only non-negative subtraction results; output the last valid remainder."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-032",
+      "level": 4,
+      "title": "Integer quotient",
+      "skill": "Repeated subtraction",
+      "prompt": "Input a dividend 0–100 and a divisor 1–20. Output the whole-number quotient.",
+      "answer": "INP\nSTA REM\nINP\nSTA DIVISOR\nLOOP LDA REM\nSUB DIVISOR\nBRP KEEP\nLDA QUOT\nOUT\nHLT\nKEEP STA REM\nLDA QUOT\nADD ONE\nSTA QUOT\nBRA LOOP\nREM DAT 0\nDIVISOR DAT 0\nQUOT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            17,
+            5
+          ],
+          "output": [
+            3
+          ]
+        },
+        {
+          "input": [
+            15,
+            5
+          ],
+          "output": [
+            3
+          ]
+        },
+        {
+          "input": [
+            2,
+            5
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            0,
+            7
+          ],
+          "output": [
+            0
+          ]
+        }
+      ],
+      "guide": "Count each successful subtraction.",
+      "portfolioReview": [
+        "Explain why BRP must accept a subtraction result of zero.",
+        "State the quotient for inputs 23 and 4."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Count each successful subtraction."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-033",
+      "level": 4,
+      "title": "Parity flag",
+      "skill": "Repeated subtraction",
+      "prompt": "Input an integer 0–50. Output 0 for even or 1 for odd.",
+      "answer": "INP\nSTA REM\nLOOP LDA REM\nSUB TWO\nBRP KEEP\nLDA REM\nOUT\nHLT\nKEEP STA REM\nBRA LOOP\nREM DAT 0\nTWO DAT 2",
+      "tests": [
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            18
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            19
+          ],
+          "output": [
+            1
+          ]
+        }
+      ],
+      "guide": "Repeatedly subtract two until the remaining value is less than two.",
+      "portfolioReview": [
+        "Explain why the final remainder can only be zero or one.",
+        "State the effect of changing TWO from 2 to 3."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Repeatedly subtract two until the remaining value is less than two."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-034",
+      "level": 4,
+      "title": "Arithmetic sequence",
+      "skill": "Sequence generation",
+      "prompt": "Input a starting value and a positive step, then a term count 0–10. Output that many terms starting with the input value. All generated values including the next term are at most 999.",
+      "answer": "INP\nSTA TERM\nINP\nSTA STEP\nINP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA TERM\nOUT\nADD STEP\nSTA TERM\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nTERM DAT 0\nSTEP DAT 0\nCOUNT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            2,
+            3,
+            4
+          ],
+          "output": [
+            2,
+            5,
+            8,
+            11
+          ]
+        },
+        {
+          "input": [
+            5,
+            2,
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            8,
+            1,
+            1
+          ],
+          "output": [
+            8
+          ]
+        }
+      ],
+      "guide": "Store the current term, increment and decrement the remaining count.",
+      "portfolioReview": [
+        "Explain why TERM is stored after adding STEP.",
+        "Identify the output sequence for inputs 4, 2, 3."
+      ],
+      "examTheme": "2024-sequence-repair",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Store the current term, increment and decrement the remaining count."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2024-sequence-repair",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-035",
+      "level": 4,
+      "title": "Additive sequence",
+      "skill": "Sequence generation",
+      "prompt": "Input two starting terms (0–10) and a term count 0–8. Output that many terms, each subsequent term being the sum of the preceding two.",
+      "answer": "INP\nSTA A\nINP\nSTA B\nINP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\nOUT\nADD B\nSTA NEXT\nLDA B\nSTA A\nLDA NEXT\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 0\nB DAT 0\nNEXT DAT 0\nCOUNT DAT 0\nONE DAT 1",
+      "tests": [
+        {
+          "input": [
+            2,
+            3,
+            5
+          ],
+          "output": [
+            2,
+            3,
+            5,
+            8,
+            13
+          ]
+        },
+        {
+          "input": [
+            1,
+            4,
+            1
+          ],
+          "output": [
+            1
+          ]
+        },
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            0,
+            1,
+            6
+          ],
+          "output": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "guide": "Calculate the next term before overwriting either previous term.",
+      "portfolioReview": [
+        "Explain why NEXT is needed before A and B are updated.",
+        "Identify the first four terms for starting values 3 and 4."
+      ],
+      "examTheme": "2024-sequence-repair",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Calculate the next term before overwriting either previous term."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2024-sequence-repair",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-036",
+      "level": 4,
+      "title": "Repair sequence update",
+      "skill": "Sequence debugging",
+      "prompt": "The starter should output four additive-sequence terms beginning 2, 5. Instead, it overwrites A before calculating the sum. Correct the update; no inputs.",
+      "answer": "LDA FOUR\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\nOUT\nADD B\nSTA NEXT\nLDA B\nSTA A\nLDA NEXT\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 2\nB DAT 5\nNEXT DAT 0\nCOUNT DAT 0\nFOUR DAT 4\nONE DAT 1",
+      "tests": [
+        {
+          "input": [],
+          "output": [
+            2,
+            5,
+            7,
+            12
+          ]
+        }
+      ],
+      "guide": "Calculate A+B and preserve the result before shifting the terms.",
+      "portfolioReview": [
+        "Identify the first incorrect term in the starter's output.",
+        "Explain why the sum must be calculated before A is overwritten."
+      ],
+      "examTheme": "2024-sequence-repair",
+      "starter": "LDA FOUR\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\nOUT\nLDA B\nSTA A\nADD B\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 2\nB DAT 5\nCOUNT DAT 0\nFOUR DAT 4\nONE DAT 1",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Calculate A+B and preserve the result before shifting the terms."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2024-sequence-repair",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-037",
+      "level": 4,
+      "title": "Maximum until zero",
+      "skill": "Selection in loop",
+      "prompt": "Input positive readings terminated by zero. Output the maximum, or zero if no positive readings are entered.",
+      "answer": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB MAX\nBRP UPDATE\nBRA LOOP\nUPDATE LDA VALUE\nSTA MAX\nBRA LOOP\nDONE LDA MAX\nOUT\nHLT\nVALUE DAT 0\nMAX DAT 0",
+      "tests": [
+        {
+          "input": [
+            4,
+            9,
+            2,
+            0
+          ],
+          "output": [
+            9
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            7,
+            7,
+            0
+          ],
+          "output": [
+            7
+          ]
+        },
+        {
+          "input": [
+            1,
+            999,
+            0
+          ],
+          "output": [
+            999
+          ]
+        }
+      ],
+      "guide": "Store each reading before comparison and update the maximum when appropriate.",
+      "portfolioReview": [
+        "Explain why MAX can be initialised to zero for these inputs.",
+        "Identify the maximum after inputs 12, 5 and 18."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Store each reading before comparison and update the maximum when appropriate."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-038",
+      "level": 4,
+      "title": "Smallest positive reading",
+      "skill": "Selection in loop",
+      "prompt": "Input positive readings terminated by zero. Output the smallest positive reading, or zero if none are entered.",
+      "answer": "INP\nBRZ EMPTY\nSTA MIN\nLOOP INP\nBRZ DONE\nSTA VALUE\nLDA MIN\nSUB VALUE\nBRP UPDATE\nBRA LOOP\nUPDATE LDA VALUE\nSTA MIN\nBRA LOOP\nDONE LDA MIN\nOUT\nHLT\nEMPTY LDA ZERO\nOUT\nHLT\nMIN DAT 0\nVALUE DAT 0\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            9,
+            2,
+            7,
+            0
+          ],
+          "output": [
+            2
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0
+          ]
+        },
+        {
+          "input": [
+            5,
+            0
+          ],
+          "output": [
+            5
+          ]
+        },
+        {
+          "input": [
+            8,
+            8,
+            0
+          ],
+          "output": [
+            8
+          ]
+        }
+      ],
+      "guide": "Initialise the minimum from the first valid reading, not zero.",
+      "portfolioReview": [
+        "Explain why MIN cannot simply be initialised to zero.",
+        "Describe how the algorithm handles an immediate terminator."
+      ],
+      "examTheme": null,
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Initialise the minimum from the first valid reading, not zero."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-039",
+      "level": 4,
+      "title": "Two category totals",
+      "skill": "Conditional accumulation",
+      "prompt": "Input positive readings terminated by zero. Output the sum of readings below 10, followed by the sum of readings at least 10. Each total is at most 999.",
+      "answer": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB LIMIT\nBRP HIGH\nLDA VALUE\nADD LOWTOTAL\nSTA LOWTOTAL\nBRA LOOP\nHIGH LDA VALUE\nADD HIGHTOTAL\nSTA HIGHTOTAL\nBRA LOOP\nDONE LDA LOWTOTAL\nOUT\nLDA HIGHTOTAL\nOUT\nHLT\nVALUE DAT 0\nLIMIT DAT 10\nLOWTOTAL DAT 0\nHIGHTOTAL DAT 0",
+      "tests": [
+        {
+          "input": [
+            3,
+            10,
+            7,
+            12,
+            0
+          ],
+          "output": [
+            10,
+            22
+          ]
+        },
+        {
+          "input": [
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            10,
+            0
+          ],
+          "output": [
+            0,
+            10
+          ]
+        },
+        {
+          "input": [
+            2,
+            3,
+            0
+          ],
+          "output": [
+            5,
+            0
+          ]
+        }
+      ],
+      "guide": "Preserve the original input and update only the appropriate total.",
+      "portfolioReview": [
+        "Explain why VALUE is stored before subtracting LIMIT.",
+        "Identify both outputs for inputs 5, 15, 10, 0."
+      ],
+      "examTheme": "2022-total-reset",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Preserve the original input and update only the appropriate total."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2022-total-reset",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    },
+    {
+      "id": "h446-lmc-040",
+      "level": 4,
+      "title": "Batch total reset command",
+      "skill": "Program modification",
+      "prompt": "Input values from 0–100. Positive values add to a total; zero outputs the total and resets it. Stop after the second zero. Each total is at most 999.",
+      "answer": "LOOP INP\nBRZ REPORT\nADD TOTAL\nSTA TOTAL\nBRA LOOP\nREPORT LDA TOTAL\nOUT\nLDA ZERO\nSTA TOTAL\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRZ DONE\nBRA LOOP\nDONE HLT\nTOTAL DAT 0\nCOUNT DAT 2\nONE DAT 1\nZERO DAT 0",
+      "tests": [
+        {
+          "input": [
+            4,
+            0,
+            6,
+            2,
+            0
+          ],
+          "output": [
+            4,
+            8
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            0,
+            0
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "output": [
+            3,
+            0
+          ]
+        }
+      ],
+      "guide": "Distinguish the total from the number of report commands remaining.",
+      "portfolioReview": [
+        "Explain why resetting TOTAL does not reset COUNT.",
+        "Describe the change needed to report three batches instead of two."
+      ],
+      "examTheme": "2022-total-reset",
+      "starter": "",
+      "topic": "1.2.4(c) Assembly language · Appendix 5d",
+      "workedExampleId": "4",
+      "scaffold": [
+        {
+          "step": "Plan",
+          "prompt": "Distinguish the total from the number of report commands remaining."
+        },
+        {
+          "step": "Build",
+          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+        },
+        {
+          "step": "Check",
+          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+        }
+      ],
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": "2022-total-reset",
+        "notes": "Original practice; not a reproduced OCR question."
+      }
+    }
+  ],
+  "coverage": {
+    "levels": [
+      8,
+      12,
+      10,
+      10
+    ],
+    "taskCount": 40,
+    "reviewCount": 80,
+    "sourceScope": "Three published paper themes, not exhaustive; provenance denotes related skills rather than identical exam questions."
+  }
+}
