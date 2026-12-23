@@ -1,10 +1,11 @@
 const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");
 const data=JSON.parse(fs.readFileSync("data/database/assessment-response-variants.json","utf8"));
 const models=JSON.parse(fs.readFileSync("data/database/original-model-answer-candidates.json","utf8")).records;
-(async()=>{const browser=await chromium.launch({headless:true});let count=0;
+(async()=>{const browser=await chromium.launch({headless:true});let count=0;const failures=[];
 try{for(const lesson of [...new Set(data.bindings.filter(b=>b.layout==="registered_prose").map(b=>b.lesson_path.split("-").at(-1).replace("/","")))])for(const [width,height] of [[1600,900]]){
  const bindings=data.bindings.filter(b=>b.lesson_path==="/lessons/h446/lesson-"+lesson+"/").sort((a,b)=>a.question_index-b.question_index);
  const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
+ try {
  const base="http://127.0.0.1:8765/lessons/h446/lesson-"+lesson+"/index.html";
  // Runtime command scopes are ephemeral identifiers, not authored markup.
  const snap=()=>page.evaluate(()=>{const stable=n=>{const clone=n.cloneNode(true);clone.querySelectorAll("mark.h446-youdo-command[data-rhsc-command-scope]").forEach(m=>m.removeAttribute("data-rhsc-command-scope"));return clone.innerHTML};return ({other:[...document.querySelectorAll("main>section:not(#you-do)")].map(n=>stable(n)),prompts:[...document.querySelectorAll("#you-do .youdo-question-prompt")].map(n=>stable(n)),rules:[...document.querySelectorAll("#you-do .youdo-solution")].map(n=>n.textContent),solutions:[...document.querySelectorAll("#you-do .youdo-solution")].map(n=>n.innerHTML)})});
@@ -32,6 +33,7 @@ try{for(const lesson of [...new Set(data.bindings.filter(b=>b.layout==="register
    count++;
   }
  }
- assert.deepEqual(errors,[]);await page.close();
-}}finally{await browser.close()}assert.equal(count,2*data.bindings.filter(b=>new Set(data.bindings.filter(x=>x.layout==="registered_prose").map(x=>x.lesson_path)).has(b.lesson_path)).length);console.log("Registered model connections: "+count+" real lesson reveal checks passed");
+ assert.deepEqual(errors,[]);console.log("PASS "+lesson);
+ }catch(e){failures.push({lesson,error:String(e)});console.error("FAIL "+lesson+" "+String(e));}finally{await page.close();}
+}}finally{await browser.close()}console.log(JSON.stringify({failures,count}));assert.deepEqual(failures,[]);assert.equal(count,2*data.bindings.filter(b=>new Set(data.bindings.filter(x=>x.layout==="registered_prose").map(x=>x.lesson_path)).has(b.lesson_path)).length);console.log("Registered model connections: "+count+" real lesson reveal checks passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
