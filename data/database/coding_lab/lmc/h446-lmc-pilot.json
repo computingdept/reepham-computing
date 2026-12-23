@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "language": "lmc",
   "curriculum": "h446",
   "topic": "1.2.4(c)",
@@ -35,14 +35,44 @@
       "series": "June 2022",
       "question": "1(c)",
       "theme": "Tracing and resetting a stored total",
-      "url": "https://school.ninja/a-level/computer-science/ocr/june-2022/h446-paper-1"
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2022/h446-paper-1",
+      "markScheme": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf"
     },
     "2024-sequence-repair": {
       "paper": "H446/01",
       "series": "June 2024",
       "question": "1(d)",
       "theme": "Trace and correct an additive sequence",
-      "url": "https://school.ninja/a-level/computer-science/ocr/june-2024/h446-paper-1"
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2024/h446-paper-1",
+      "markScheme": "https://www.ocr.org.uk/Images/726741-mark-scheme-computer-systems.pdf"
+    },
+    "2017-branch": {
+      "paper": "H446/01",
+      "series": "June 2017",
+      "question": "5(a–b)",
+      "theme": "Data declarations, branch paths, accumulator and output",
+      "url": "https://school.ninja/a-level/computer-science/ocr/topics/little-man-computer"
+    },
+    "2019-trace": {
+      "paper": "H446/01",
+      "series": "June 2019",
+      "question": "3(a–c)",
+      "theme": "Trace output and identify purpose; register effects",
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2019/h446-paper-1"
+    },
+    "2020-instructions": {
+      "paper": "H446/01",
+      "series": "November 2020",
+      "question": "7(a–b)",
+      "theme": "Mnemonic identification and comparison program",
+      "url": "https://school.ninja/a-level/computer-science/ocr/topics/little-man-computer"
+    },
+    "2018-selection": {
+      "paper": "H446/01",
+      "series": "June 2018",
+      "question": "1(b)",
+      "theme": "Selection outputs and equivalent high-level logic",
+      "url": "https://school.ninja/a-level/computer-science/ocr/june-2018/h446-paper-1"
     }
   },
   "workedExamples": {
@@ -133,28 +163,53 @@
         "State the purpose of DAT 5.",
         "Explain how ADD FIVE changes the accumulator."
       ],
-      "examTheme": null,
+      "examTheme": "2020-instructions",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Load a reading, add a constant from memory, then output."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2020-instructions",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nADD FIVE\nOUT\nHLT\nFIVE DAT 5",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 0\n2. 32\n3. 994",
+            "marks": 3,
+            "markScheme": [
+              "1. 5",
+              "2. 37",
+              "3. 999"
+            ]
+          },
+          {
+            "kind": "identify",
+            "prompt": "State the mnemonic used to stop execution.",
+            "marks": 1,
+            "markScheme": [
+              "HLT"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -198,28 +253,53 @@
         "Explain why the first input must be stored.",
         "State the accumulator contents after the second INP for inputs 7 and 4."
       ],
-      "examTheme": null,
+      "examTheme": "2020-instructions",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Store the first input before the second INP overwrites ACC."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2020-instructions",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\n________ (1)\nINP\n________ (2)\nOUT\nHLT\nFIRST DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 2,
+            "markScheme": [
+              "1. STA FIRST",
+              "2. ADD FIRST"
+            ]
+          },
+          {
+            "kind": "identify",
+            "prompt": "State the purpose of FIRST DAT 0.",
+            "marks": 2,
+            "markScheme": [
+              "Reserves a mailbox labelled FIRST.",
+              "Initialises its stored value to zero."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -263,28 +343,45 @@
         "Explain why LDA STOCK is required before SUB SOLD.",
         "Identify the output for stock 30 and sales 18."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Reload stock before subtracting units sold."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\nSTA STOCK\nINP\n________ (1)\n________ (2)\n________ (3)\nOUT\nHLT\nSTOCK DAT 0\nSOLD DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 3,
+            "markScheme": [
+              "1. STA SOLD",
+              "2. LDA STOCK",
+              "3. SUB SOLD"
+            ]
+          }
+        ],
+        "totalMarks": 3
       }
     },
     {
@@ -331,28 +428,54 @@
         "State the effect of OUT on ACC.",
         "Explain why LDA ZERO is used rather than DAT 0 as an instruction."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Save the reading; load the zero constant for the last output."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSTA READING\nOUT\nLDA READING\nOUT\nLDA ZERO\nOUT\nHLT\nREADING DAT 0\nZERO DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 5\n2. 0\n3. 999",
+            "marks": 3,
+            "markScheme": [
+              "1. 5, 5, 0",
+              "2. 0, 0, 0",
+              "3. 999, 999, 0"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Describe the effect of LDA ZERO on the accumulator.",
+            "marks": 2,
+            "markScheme": [
+              "Loads the contents of the mailbox ZERO into the accumulator.",
+              "The accumulator becomes zero."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
@@ -393,28 +516,44 @@
         "Explain the purpose of STA VALUE.",
         "Identify the largest permitted output and justify it."
       ],
-      "examTheme": null,
+      "examTheme": "2020-instructions",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Store the input and add the stored value to itself."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2020-instructions",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\n________ (1)\n________ (2)\nOUT\nHLT\nVALUE DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 2,
+            "markScheme": [
+              "1. STA VALUE",
+              "2. ADD VALUE"
+            ]
+          }
+        ],
+        "totalMarks": 2
       }
     },
     {
@@ -422,7 +561,7 @@
       "level": 1,
       "title": "Reverse readings",
       "skill": "Memory",
-      "prompt": "Input two sensor readings and output the second followed by the first.",
+      "prompt": "The following program is written using the LMC instruction set. All inputs satisfy the bounds shown in the question parts.",
       "answer": "INP\nSTA FIRST\nINP\nOUT\nLDA FIRST\nOUT\nHLT\nFIRST DAT 0",
       "tests": [
         {
@@ -461,28 +600,53 @@
         "Describe the effect of LDA FIRST on ACC.",
         "Explain why two consecutive INP instructions without STA lose the first value."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Preserve the first reading in a mailbox while reading the second."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSTA FIRST\nINP\nOUT\nLDA FIRST\nOUT\nHLT\nFIRST DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 2, 8\n2. 0, 999\n3. 6, 6",
+            "marks": 3,
+            "markScheme": [
+              "1. 8, 2",
+              "2. 999, 0",
+              "3. 6, 6"
+            ]
+          },
+          {
+            "kind": "purpose",
+            "prompt": "Describe the purpose of this program.",
+            "marks": 1,
+            "markScheme": [
+              "Outputs both input values in reverse order."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -529,28 +693,53 @@
         "State the contents of TOTAL immediately before the third INP for 3, 4, 5.",
         "Explain why the updated total is stored before reading the final value."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Accumulate and store each partial sum."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSTA TOTAL\nINP\nADD TOTAL\nSTA TOTAL\nINP\nADD TOTAL\nOUT\nHLT\nTOTAL DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 3, 4, 5\n2. 0, 2, 0\n3. 300, 300, 399",
+            "marks": 3,
+            "markScheme": [
+              "1. 12",
+              "2. 2",
+              "3. 999"
+            ]
+          },
+          {
+            "kind": "identify",
+            "prompt": "State the mnemonic that saves a partial sum to memory.",
+            "marks": 1,
+            "markScheme": [
+              "STA"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -600,22 +789,39 @@
       "workedExampleId": "1",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Load zero and explicitly store it into COUNT."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2022-total-reset",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\nSTA COUNT\nOUT\nLDA ZERO\n________ (1)\n________ (2)\n________ (3)\nHLT\nCOUNT DAT 0\nZERO DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 3,
+            "markScheme": [
+              "1. STA COUNT",
+              "2. LDA COUNT",
+              "3. OUT"
+            ]
+          }
+        ],
+        "totalMarks": 3
       }
     },
     {
@@ -656,7 +862,7 @@
         "State the condition tested by BRZ.",
         "Explain why HLT is required after the non-empty output."
       ],
-      "examTheme": null,
+      "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
@@ -675,9 +881,27 @@
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2018-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads a count into the accumulator.",
+              "Tests for zero using suitable conditional branching.",
+              "Outputs 1 for zero and 0 for a non-zero input.",
+              "Terminates correctly on both paths with necessary data declarations."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -737,9 +961,27 @@
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2025-selection",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads the age and compares it with 16 by subtraction.",
+              "Uses conditional branching including the equality boundary.",
+              "Outputs 1 when the age is at least 16, otherwise 0.",
+              "Halts on all paths and declares constants as needed."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -802,9 +1044,27 @@
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2025-selection",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads and preserves both input values as needed.",
+              "Compares the inputs by subtraction.",
+              "Uses a correct conditional branch and loads the smaller original value, including equality.",
+              "Outputs the selected value and halts; valid data declarations."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -867,9 +1127,27 @@
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2025-selection",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads two values, preserving the first.",
+              "Subtracts to establish their difference.",
+              "Branches on zero and selects 1 for equality, otherwise 0.",
+              "Outputs and halts for both cases."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -913,7 +1191,7 @@
         "Explain why the order of subtraction may need reversing.",
         "Identify the result when both inputs are 42."
       ],
-      "examTheme": null,
+      "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
@@ -932,9 +1210,27 @@
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2025-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads and retains both input values.",
+              "Computes a difference and tests its sign.",
+              "Reverses the subtraction when needed.",
+              "Outputs the non-negative difference and halts."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -975,7 +1271,7 @@
         "Explain why taking the branch at equality gives the correct output.",
         "State the purpose of storing VALUE before the subtraction."
       ],
-      "examTheme": "2025-selection",
+      "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
@@ -994,9 +1290,27 @@
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
-        "source": "2025-selection",
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2018-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads and preserves the original reading.",
+              "Compares the reading to 50 with appropriate branching.",
+              "Loads the cap or original reading as required.",
+              "Outputs the correct value and halts."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1045,7 +1359,7 @@
         "Identify the output for an input of exactly 10.",
         "Explain why the BRP target represents sufficient stock."
       ],
-      "examTheme": null,
+      "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
@@ -1064,9 +1378,27 @@
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2018-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Inputs stock and compares with 10.",
+              "Uses a suitable branch for the below-threshold case.",
+              "Outputs the appropriate flag including the boundary.",
+              "Stops without another output."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1115,28 +1447,54 @@
         "Explain why two comparisons are needed.",
         "Describe the effect of changing the second BRP to BRZ."
       ],
-      "examTheme": null,
+      "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Check the lower bound, then calculate upper bound minus value."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2018-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSTA VALUE\nSUB LOW\nBRP UPPER\nBRA FAIL\nUPPER LDA HIGH\nSUB VALUE\nBRP PASS\nFAIL LDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nVALUE DAT 0\nLOW DAT 10\nHIGH DAT 20\nZERO DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 9\n2. 10\n3. 20",
+            "marks": 3,
+            "markScheme": [
+              "1. 0",
+              "2. 1",
+              "3. 1"
+            ]
+          },
+          {
+            "kind": "purpose",
+            "prompt": "Describe which inputs cause the program to output 1.",
+            "marks": 2,
+            "markScheme": [
+              "Values at least 10.",
+              "Values at most 20 (both conditions must hold)."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
@@ -1183,7 +1541,7 @@
         "Explain why both original measurements are stored.",
         "Identify the output sequence for 11 and 4."
       ],
-      "examTheme": null,
+      "examTheme": "2025-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
@@ -1202,52 +1560,57 @@
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2025-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Reads both measurements and preserves their values.",
+              "Uses a subtraction and conditional branch to compare them.",
+              "Outputs the two original values in ascending order, including equal values.",
+              "Stops after exactly two outputs."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
       "id": "h446-lmc-018",
       "level": 2,
-      "title": "Largest of three",
-      "skill": "Multiple comparisons",
-      "prompt": "Input three non-negative values and output the largest.",
-      "answer": "INP\nSTA MAX\nINP\nSTA NEXT\nSUB MAX\nBRP UPDATE\nBRA THIRD\nUPDATE LDA NEXT\nSTA MAX\nTHIRD INP\nSTA NEXT\nSUB MAX\nBRP REPLACE\nBRA DONE\nREPLACE LDA NEXT\nSTA MAX\nDONE LDA MAX\nOUT\nHLT\nMAX DAT 0\nNEXT DAT 0",
+      "title": "Larger of two inputs",
+      "skill": "Comparison",
+      "prompt": "A program reads two non-negative integers and displays the greater value. Equal inputs may occur.",
+      "answer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP SECOND\nLDA A\nOUT\nHLT\nSECOND LDA B\nOUT\nHLT\nA DAT 0\nB DAT 0",
       "tests": [
         {
           "input": [
-            9,
-            2,
-            4
+            8,
+            2
           ],
           "output": [
-            9
+            8
           ]
         },
         {
           "input": [
             2,
-            9,
-            4
+            8
           ],
           "output": [
-            9
+            8
           ]
         },
         {
           "input": [
-            2,
-            4,
-            9
-          ],
-          "output": [
-            9
-          ]
-        },
-        {
-          "input": [
-            7,
             7,
             7
           ],
@@ -1256,10 +1619,10 @@
           ]
         }
       ],
-      "guide": "Maintain a stored maximum and update it after each comparison.",
+      "guide": "Compare second minus first, then load the greater value.",
       "portfolioReview": [
-        "Explain why MAX is updated only on a successful comparison.",
-        "State the contents of MAX after the second input for 3, 8, 5."
+        "Explain why the original inputs must be retained during the comparison.",
+        "Identify the output for equal inputs of 12."
       ],
       "examTheme": "2025-selection",
       "starter": "",
@@ -1268,21 +1631,39 @@
       "scaffold": [
         {
           "step": "Plan",
-          "prompt": "Maintain a stored maximum and update it after each comparison."
+          "prompt": "Compare second minus first, then load the greater value."
         },
         {
           "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "prompt": "Choose standard mnemonics and preserve the values needed later."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Use the input sets to check the output and halt condition."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2025-selection",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Inputs both numbers and preserves the required values.",
+              "Uses subtraction to compare them.",
+              "Uses a correct branch to select the larger original value.",
+              "Outputs the larger value and halts."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1323,28 +1704,54 @@
         "Explain why BRZ must be tested before BRP in this solution.",
         "Identify the output if the two tests and their targets are swapped for input 100."
       ],
-      "examTheme": null,
+      "examTheme": "2017-branch",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "2",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Test zero before testing zero-or-positive."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2017-branch",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSUB LIMIT\nBRZ EXACT\nBRP ABOVE\nLDA ZERO\nOUT\nHLT\nEXACT LDA ONE\nOUT\nHLT\nABOVE LDA TWO\nOUT\nHLT\nLIMIT DAT 100\nZERO DAT 0\nONE DAT 1\nTWO DAT 2",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 99\n2. 100\n3. 101",
+            "marks": 3,
+            "markScheme": [
+              "1. 0",
+              "2. 1",
+              "3. 2"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why BRZ is tested before BRP.",
+            "marks": 2,
+            "markScheme": [
+              "BRP also branches when the accumulator is zero.",
+              "Testing BRZ first selects the distinct equality case."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
@@ -1352,7 +1759,7 @@
       "level": 2,
       "title": "Repair a threshold test",
       "skill": "Debugging",
-      "prompt": "The starter is intended to output 1 for inputs at least 8, otherwise 0. Correct the conditional branch.",
+      "prompt": "A programmer intends to output 1 for inputs of at least 8 and 0 otherwise. The given program does not always work as intended.",
       "answer": "INP\nSUB LIMIT\nBRP PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 8\nZERO DAT 0\nONE DAT 1",
       "tests": [
         {
@@ -1404,9 +1811,43 @@
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2025-selection",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Trace and amend",
+        "givenCode": "INP\nSUB LIMIT\nBRZ PASS\nLDA ZERO\nOUT\nHLT\nPASS LDA ONE\nOUT\nHLT\nLIMIT DAT 8\nZERO DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 7\n2. 8\n3. 9",
+            "marks": 3,
+            "markScheme": [
+              "1. 0",
+              "2. 1",
+              "3. 0"
+            ]
+          },
+          {
+            "kind": "amend",
+            "prompt": "Replace the incorrect branch instruction.",
+            "marks": 1,
+            "markScheme": [
+              "BRP PASS"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why the change is needed.",
+            "marks": 2,
+            "markScheme": [
+              "BRZ accepts only zero.",
+              "BRP also accepts positive differences, so ages above the threshold pass."
+            ]
+          }
+        ],
+        "totalMarks": 6
       }
     },
     {
@@ -1414,7 +1855,7 @@
       "level": 3,
       "title": "Countdown",
       "skill": "Count-controlled loop",
-      "prompt": "Input a count from 0 to 20. Output the count down to 1, excluding zero.",
+      "prompt": "The following program is written using the LMC instruction set. All inputs satisfy the bounds shown in the question parts.",
       "answer": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
       "tests": [
         {
@@ -1448,28 +1889,54 @@
         "Explain why the zero test is placed before OUT.",
         "Describe the effect of omitting STA COUNT."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Check for zero before outputting; decrement and store."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 4\n2. 0\n3. 1",
+            "marks": 3,
+            "markScheme": [
+              "1. 4, 3, 2, 1",
+              "2. No output",
+              "3. 1"
+            ]
+          },
+          {
+            "kind": "purpose",
+            "prompt": "Describe the purpose of the program.",
+            "marks": 2,
+            "markScheme": [
+              "Outputs descending integers from the input to 1.",
+              "Terminates without outputting zero."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
@@ -1510,28 +1977,53 @@
         "Explain the different roles of COUNT and CURRENT.",
         "State how many times OUT executes for input 6."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Use a remaining-count mailbox and an increasing current value."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\nSTA COUNT\nLOOP LDA COUNT\n________ (1)\nLDA CURRENT\nOUT\nADD ONE\n________ (2)\nLDA COUNT\nSUB ONE\n________ (3)\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nCURRENT DAT 1\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 3,
+            "markScheme": [
+              "1. BRZ DONE",
+              "2. STA CURRENT",
+              "3. STA COUNT"
+            ]
+          },
+          {
+            "kind": "trace",
+            "prompt": "State the outputs when the completed program is run with input 4.",
+            "marks": 1,
+            "markScheme": [
+              "1, 2, 3, 4"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1583,22 +2075,48 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Test the sentinel before adding and returning to INP."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2022-total-reset",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "LOOP INP\nBRZ DONE\nADD TOTAL\nSTA TOTAL\nBRA LOOP\nDONE LDA TOTAL\nOUT\nHLT\nTOTAL DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 3, 7, 0\n2. 0\n3. 5, 5, 5, 0",
+            "marks": 3,
+            "markScheme": [
+              "1. 10",
+              "2. 0",
+              "3. 15"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why BRZ is before ADD TOTAL.",
+            "marks": 2,
+            "markScheme": [
+              "Detects the zero terminator.",
+              "Ends the loop and displays the accumulated total."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
@@ -1643,28 +2161,46 @@
         "Explain why LDA COUNT follows the sentinel test.",
         "Identify the output for inputs 9, 9, 0."
       ],
-      "examTheme": null,
+      "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Increment a count rather than add the input value."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2022-total-reset",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "LOOP INP\n________ (1)\n________ (2)\nADD ONE\n________ (3)\n________ (4)\nDONE LDA COUNT\nOUT\nHLT\nCOUNT DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. BRZ DONE",
+              "2. LDA COUNT",
+              "3. STA COUNT",
+              "4. BRA LOOP"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1709,28 +2245,46 @@
         "Explain why COUNT and TOTAL must occupy different mailboxes.",
         "State the effect of an initial count of zero."
       ],
-      "examTheme": null,
+      "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Keep the remaining input count separate from the sum."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2022-total-reset",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\nSTA COUNT\nLOOP LDA COUNT\n________ (1)\nINP\n________ (2)\nSTA TOTAL\nLDA COUNT\nSUB ONE\n________ (3)\n________ (4)\nDONE LDA TOTAL\nOUT\nHLT\nCOUNT DAT 0\nTOTAL DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. BRZ DONE",
+              "2. ADD TOTAL",
+              "3. STA COUNT",
+              "4. BRA LOOP"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1738,7 +2292,7 @@
       "level": 3,
       "title": "Repeated addition",
       "skill": "Multiplication",
-      "prompt": "Input a value and a multiplier from 0 to 20. Output their product, at most 999.",
+      "prompt": "The following program is written using the LMC instruction set. All inputs satisfy the bounds shown in the question parts.",
       "answer": "INP\nSTA VALUE\nINP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA TOTAL\nADD VALUE\nSTA TOTAL\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE LDA TOTAL\nOUT\nHLT\nVALUE DAT 0\nCOUNT DAT 0\nTOTAL DAT 0\nONE DAT 1",
       "tests": [
         {
@@ -1783,28 +2337,53 @@
         "Explain how iteration replaces a multiplication instruction.",
         "State the initial value required in TOTAL and justify it."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Add VALUE once for each remaining repetition."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "INP\nSTA VALUE\nINP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA TOTAL\nADD VALUE\nSTA TOTAL\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE LDA TOTAL\nOUT\nHLT\nVALUE DAT 0\nCOUNT DAT 0\nTOTAL DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 7, 4\n2. 9, 0\n3. 0, 5",
+            "marks": 3,
+            "markScheme": [
+              "1. 28",
+              "2. 0",
+              "3. 0"
+            ]
+          },
+          {
+            "kind": "purpose",
+            "prompt": "State the arithmetic operation performed on the two inputs.",
+            "marks": 1,
+            "markScheme": [
+              "Multiplication (repeated addition)."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1859,28 +2438,46 @@
         "Explain why the sentinel is tested before subtracting LIMIT.",
         "Identify the count for inputs 9, 10, 12, 0."
       ],
-      "examTheme": null,
+      "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Check the sentinel first, then apply the threshold."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2018-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "LOOP INP\n________ (1)\nSUB LIMIT\n________ (2)\nBRA LOOP\nHIGH LDA COUNT\nADD ONE\n________ (3)\n________ (4)\nDONE LDA COUNT\nOUT\nHLT\nLIMIT DAT 10\nCOUNT DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. BRZ DONE",
+              "2. BRP HIGH",
+              "3. STA COUNT",
+              "4. BRA LOOP"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -1931,22 +2528,48 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Output after updating the stored total on each iteration."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2022-total-reset",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "LOOP INP\nBRZ DONE\nADD TOTAL\nSTA TOTAL\nOUT\nBRA LOOP\nDONE HLT\nTOTAL DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 2, 3, 4, 0\n2. 0\n3. 7, 0",
+            "marks": 3,
+            "markScheme": [
+              "1. 2, 5, 9",
+              "2. No output",
+              "3. 7"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why OUT occurs before the unconditional branch.",
+            "marks": 2,
+            "markScheme": [
+              "Displays the updated total after each positive reading.",
+              "BRA then returns execution to the next input."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
@@ -2005,22 +2628,40 @@
       "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "After outputting the first sum, store zero before starting the second batch."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2022-total-reset",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "FIRST INP\nBRZ NEXT\nADD TOTAL\nSTA TOTAL\nBRA FIRST\nNEXT LDA TOTAL\n________ (1)\n________ (2)\nSTA TOTAL\n________ (3)\nBRZ DONE\nADD TOTAL\n________ (4)\nBRA SECOND\nDONE LDA TOTAL\nOUT\nHLT\nTOTAL DAT 0\nZERO DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. OUT",
+              "2. LDA ZERO",
+              "3. SECOND INP",
+              "4. STA TOTAL"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
@@ -2028,7 +2669,7 @@
       "level": 3,
       "title": "Repair a countdown",
       "skill": "Loop debugging",
-      "prompt": "Correct the starter so that inputs 0–20 produce a countdown to 1 and halt. Do not output zero.",
+      "prompt": "A program is intended to display a countdown from an input between 0 and 20 to 1, excluding zero, then stop. The given program contains an error.",
       "answer": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
       "tests": [
         {
@@ -2061,7 +2702,7 @@
         "Explain why the starter repeatedly outputs the original count.",
         "Identify a boundary test that terminates even with the original fault."
       ],
-      "examTheme": null,
+      "examTheme": "2024-sequence-repair",
       "starter": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "3",
@@ -2080,227 +2721,302 @@
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2024-sequence-repair",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Trace and amend",
+        "givenCode": "INP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nOUT\nSUB ONE\nBRA LOOP\nDONE HLT\nCOUNT DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the first three outputs of the faulty program for input 3.",
+            "marks": 1,
+            "markScheme": [
+              "3, 3, 3"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why the program does not terminate for a positive input.",
+            "marks": 2,
+            "markScheme": [
+              "The decrement changes ACC but is not saved in COUNT.",
+              "The next LDA COUNT reloads the original positive value."
+            ]
+          },
+          {
+            "kind": "amend",
+            "prompt": "State the instruction to insert immediately after SUB ONE.",
+            "marks": 1,
+            "markScheme": [
+              "STA COUNT"
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
       "id": "h446-lmc-031",
-      "level": 4,
-      "title": "Remainder",
-      "skill": "Repeated subtraction",
-      "prompt": "Input a dividend 0–100 and a divisor 1–20. Output the remainder after integer division.",
-      "answer": "INP\nSTA REM\nINP\nSTA DIVISOR\nLOOP LDA REM\nSUB DIVISOR\nBRP KEEP\nLDA REM\nOUT\nHLT\nKEEP STA REM\nBRA LOOP\nREM DAT 0\nDIVISOR DAT 0",
+      "level": 3,
+      "title": "Clear a saved value",
+      "skill": "Memory reset",
+      "prompt": "A mailbox labelled SCORE initially contains 27. Write a program to clear SCORE and stop. No input or output is needed.",
+      "answer": "LDA SCORE\nSUB SCORE\nSTA SCORE\nHLT\nSCORE DAT 27",
       "tests": [
         {
-          "input": [
-            17,
-            5
-          ],
-          "output": [
-            2
-          ]
-        },
-        {
-          "input": [
-            15,
-            5
-          ],
-          "output": [
-            0
-          ]
-        },
-        {
-          "input": [
-            2,
-            5
-          ],
-          "output": [
-            2
-          ]
-        },
-        {
-          "input": [
-            0,
-            7
-          ],
-          "output": [
-            0
-          ]
+          "input": [],
+          "output": []
         }
       ],
-      "guide": "Keep only non-negative subtraction results; output the last valid remainder.",
+      "guide": "Subtract a value from itself, store the zero and halt.",
       "portfolioReview": [
-        "Explain why a negative trial subtraction must not be stored.",
-        "Identify the output when the dividend is smaller than the divisor."
+        "Explain how subtracting a value from itself produces zero.",
+        "Identify the instruction that updates SCORE."
       ],
-      "examTheme": null,
+      "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "3",
       "scaffold": [
         {
           "step": "Plan",
-          "prompt": "Keep only non-negative subtraction results; output the last valid remainder."
+          "prompt": "Subtract a value from itself, store the zero and halt."
         },
         {
           "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "prompt": "Choose standard mnemonics and preserve the values needed later."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Use the input sets to check the output and halt condition."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2022-total-reset",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Write LMC code",
+        "givenCode": "",
+        "parts": [
+          {
+            "kind": "write",
+            "prompt": "Write the LMC code for the program described above. Include any required data declarations.",
+            "marks": 4,
+            "markScheme": [
+              "Loads the stored value (or a zero constant).",
+              "Establishes zero in the accumulator.",
+              "Stores zero into SCORE.",
+              "Halts."
+            ]
+          }
+        ],
+        "totalMarks": 4
       }
     },
     {
       "id": "h446-lmc-032",
-      "level": 4,
-      "title": "Integer quotient",
-      "skill": "Repeated subtraction",
-      "prompt": "Input a dividend 0–100 and a divisor 1–20. Output the whole-number quotient.",
-      "answer": "INP\nSTA REM\nINP\nSTA DIVISOR\nLOOP LDA REM\nSUB DIVISOR\nBRP KEEP\nLDA QUOT\nOUT\nHLT\nKEEP STA REM\nLDA QUOT\nADD ONE\nSTA QUOT\nBRA LOOP\nREM DAT 0\nDIVISOR DAT 0\nQUOT DAT 0\nONE DAT 1",
+      "level": 3,
+      "title": "Conditional running total",
+      "skill": "Trace a conditional total",
+      "prompt": "A monitoring program reads positive values until zero. Values at least 8 receive a bonus of 2 before being added to the running total. The updated total is output after each reading. Totals do not exceed 999.",
+      "answer": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB LIMIT\nBRP BONUS\nLDA VALUE\nBRA ADDUP\nBONUS LDA VALUE\nADD TWO\nADDUP ADD TOTAL\nSTA TOTAL\nOUT\nBRA LOOP\nDONE HLT\nVALUE DAT 0\nLIMIT DAT 8\nTWO DAT 2\nTOTAL DAT 0",
       "tests": [
         {
           "input": [
-            17,
-            5
-          ],
-          "output": [
-            3
-          ]
-        },
-        {
-          "input": [
-            15,
-            5
-          ],
-          "output": [
-            3
-          ]
-        },
-        {
-          "input": [
-            2,
-            5
-          ],
-          "output": [
+            3,
+            8,
+            10,
             0
+          ],
+          "output": [
+            3,
+            13,
+            25
           ]
         },
         {
           "input": [
-            0,
+            0
+          ],
+          "output": []
+        },
+        {
+          "input": [
+            7,
+            0
+          ],
+          "output": [
             7
+          ]
+        },
+        {
+          "input": [
+            8,
+            0
           ],
           "output": [
-            0
+            10
           ]
         }
       ],
-      "guide": "Count each successful subtraction.",
+      "guide": "Save the reading before the comparison, add a bonus only when appropriate, and update the stored total.",
       "portfolioReview": [
-        "Explain why BRP must accept a subtraction result of zero.",
-        "State the quotient for inputs 23 and 4."
+        "Explain why VALUE must be stored before SUB LIMIT.",
+        "Identify the output sequence for inputs 2, 8, 0."
       ],
-      "examTheme": null,
+      "examTheme": "2022-total-reset",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
-      "workedExampleId": "4",
+      "workedExampleId": "3",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Count each successful subtraction."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2022-total-reset",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB LIMIT\nBRP BONUS\nLDA VALUE\nBRA ADDUP\nBONUS LDA VALUE\nADD TWO\nADDUP ADD TOTAL\nSTA TOTAL\nOUT\nBRA LOOP\nDONE HLT\nVALUE DAT 0\nLIMIT DAT 8\nTWO DAT 2\nTOTAL DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 3, 8, 10, 0\n2. 0\n3. 7, 0",
+            "marks": 3,
+            "markScheme": [
+              "1. 3, 13, 25",
+              "2. No output",
+              "3. 7"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain how the program decides whether to add the bonus.",
+            "marks": 2,
+            "markScheme": [
+              "Subtracts the threshold 8 from the stored reading.",
+              "BRP takes the bonus path for zero or a positive difference."
+            ]
+          }
+        ],
+        "totalMarks": 5
       }
     },
     {
       "id": "h446-lmc-033",
       "level": 4,
-      "title": "Parity flag",
-      "skill": "Repeated subtraction",
-      "prompt": "Input an integer 0–50. Output 0 for even or 1 for odd.",
-      "answer": "INP\nSTA REM\nLOOP LDA REM\nSUB TWO\nBRP KEEP\nLDA REM\nOUT\nHLT\nKEEP STA REM\nBRA LOOP\nREM DAT 0\nTWO DAT 2",
+      "title": "Incorrect comparison",
+      "skill": "Diagnose a logical error",
+      "prompt": "A programmer intends to output the larger of two non-negative values. The given program contains a logical error.",
+      "answer": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP HIGH\nLDA A\nOUT\nHLT\nHIGH LDA B\nOUT\nHLT\nA DAT 0\nB DAT 0",
       "tests": [
         {
           "input": [
-            0
+            12,
+            7
           ],
           "output": [
-            0
+            12
           ]
         },
         {
           "input": [
-            1
+            5,
+            9
           ],
           "output": [
-            1
+            9
           ]
         },
         {
           "input": [
-            18
+            8,
+            8
           ],
           "output": [
-            0
-          ]
-        },
-        {
-          "input": [
-            19
-          ],
-          "output": [
-            1
+            8
           ]
         }
       ],
-      "guide": "Repeatedly subtract two until the remaining value is less than two.",
+      "guide": "Trace the subtraction and identify which original value belongs on each branch.",
       "portfolioReview": [
-        "Explain why the final remainder can only be zero or one.",
-        "State the effect of changing TWO from 2 to 3."
+        "Explain why the sign of B minus A determines which value is larger.",
+        "Explain why equality does not require a separate branch."
       ],
-      "examTheme": null,
-      "starter": "",
+      "examTheme": "2025-selection",
+      "starter": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP HIGH\nLDA B\nOUT\nHLT\nHIGH LDA A\nOUT\nHLT\nA DAT 0\nB DAT 0",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "4",
       "scaffold": [
         {
           "step": "Plan",
-          "prompt": "Repeatedly subtract two until the remaining value is less than two."
+          "prompt": "Trace the subtraction and identify which original value belongs on each branch."
         },
         {
           "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "prompt": "Choose standard mnemonics and preserve the values needed later."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Use the input sets to check the output and halt condition."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2025-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Trace and amend",
+        "givenCode": "INP\nSTA A\nINP\nSTA B\nSUB A\nBRP HIGH\nLDA B\nOUT\nHLT\nHIGH LDA A\nOUT\nHLT\nA DAT 0\nB DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 12, 7\n2. 5, 9\n3. 8, 8",
+            "marks": 3,
+            "markScheme": [
+              "1. 7",
+              "2. 5",
+              "3. 8"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why the program produces an incorrect result for unequal inputs.",
+            "marks": 2,
+            "markScheme": [
+              "When B minus A is non-negative the program loads A instead of B.",
+              "When B minus A is negative it loads B instead of A, selecting the smaller value."
+            ]
+          },
+          {
+            "kind": "amend",
+            "prompt": "Amend the two LDA instructions that select the output values.",
+            "marks": 2,
+            "markScheme": [
+              "Change the LDA B on the fall-through path to LDA A.",
+              "Change HIGH LDA A to HIGH LDA B."
+            ]
+          }
+        ],
+        "totalMarks": 7
       }
     },
     {
@@ -2354,22 +3070,50 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Store the current term, increment and decrement the remaining count."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2024-sequence-repair",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\nSTA TERM\nINP\nSTA STEP\nINP\nSTA COUNT\nLOOP LDA COUNT\n________ (1)\n________ (2)\nOUT\n________ (3)\nSTA TERM\n________ (4)\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nTERM DAT 0\nSTEP DAT 0\nCOUNT DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. BRZ DONE",
+              "2. LDA TERM",
+              "3. ADD STEP",
+              "4. LDA COUNT"
+            ]
+          },
+          {
+            "kind": "trace",
+            "prompt": "State the outputs for inputs 4, 2, 3 in the completed program.",
+            "marks": 3,
+            "markScheme": [
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        ],
+        "totalMarks": 7
       }
     },
     {
@@ -2439,22 +3183,51 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Calculate the next term before overwriting either previous term."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2024-sequence-repair",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\nSTA A\nINP\nSTA B\nINP\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\n________ (1)\n________ (2)\nSTA NEXT\n________ (3)\n________ (4)\nLDA NEXT\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 0\nB DAT 0\nNEXT DAT 0\nCOUNT DAT 0\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. OUT",
+              "2. ADD B",
+              "3. LDA B",
+              "4. STA A"
+            ]
+          },
+          {
+            "kind": "trace",
+            "prompt": "State the first four terms produced for starting values 3 and 4, with term count 4.",
+            "marks": 4,
+            "markScheme": [
+              "3",
+              "4",
+              "7",
+              "11"
+            ]
+          }
+        ],
+        "totalMarks": 8
       }
     },
     {
@@ -2462,7 +3235,7 @@
       "level": 4,
       "title": "Repair sequence update",
       "skill": "Sequence debugging",
-      "prompt": "The starter should output four additive-sequence terms beginning 2, 5. Instead, it overwrites A before calculating the sum. Correct the update; no inputs.",
+      "prompt": "The given program is intended to output four terms of an additive sequence starting with 2 and 5. Each later term should equal the sum of the preceding two terms. The program contains a logical error.",
       "answer": "LDA FOUR\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\nOUT\nADD B\nSTA NEXT\nLDA B\nSTA A\nLDA NEXT\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 2\nB DAT 5\nNEXT DAT 0\nCOUNT DAT 0\nFOUR DAT 4\nONE DAT 1",
       "tests": [
         {
@@ -2499,9 +3272,46 @@
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2024-sequence-repair",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Trace and amend",
+        "givenCode": "LDA FOUR\nSTA COUNT\nLOOP LDA COUNT\nBRZ DONE\nLDA A\nOUT\nLDA B\nSTA A\nADD B\nSTA B\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nDONE HLT\nA DAT 2\nB DAT 5\nCOUNT DAT 0\nFOUR DAT 4\nONE DAT 1",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the four outputs of the given faulty program.",
+            "marks": 4,
+            "markScheme": [
+              "Output 1: 2",
+              "Output 2: 5",
+              "Output 3: 10",
+              "Output 4: 20"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why the calculation of the next term is wrong.",
+            "marks": 2,
+            "markScheme": [
+              "The old value of A is overwritten before addition.",
+              "The calculation adds B to itself instead of adding the two preceding terms."
+            ]
+          },
+          {
+            "kind": "amend",
+            "prompt": "Amend the update using an additional mailbox NEXT DAT 0. Preserve the old terms until their sum has been calculated.",
+            "marks": 3,
+            "markScheme": [
+              "Calculates the sum of the original A and B.",
+              "Preserves that sum while shifting the previous B into A.",
+              "Stores the preserved sum in B and declares NEXT."
+            ]
+          }
+        ],
+        "totalMarks": 9
       }
     },
     {
@@ -2509,7 +3319,7 @@
       "level": 4,
       "title": "Maximum until zero",
       "skill": "Selection in loop",
-      "prompt": "Input positive readings terminated by zero. Output the maximum, or zero if no positive readings are entered.",
+      "prompt": "The following program is written using the LMC instruction set. All inputs satisfy the bounds shown in the question parts.",
       "answer": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB MAX\nBRP UPDATE\nBRA LOOP\nUPDATE LDA VALUE\nSTA MAX\nBRA LOOP\nDONE LDA MAX\nOUT\nHLT\nVALUE DAT 0\nMAX DAT 0",
       "tests": [
         {
@@ -2557,28 +3367,63 @@
         "Explain why MAX can be initialised to zero for these inputs.",
         "Identify the maximum after inputs 12, 5 and 18."
       ],
-      "examTheme": null,
+      "examTheme": "2019-trace",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Store each reading before comparison and update the maximum when appropriate."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2019-trace",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB MAX\nBRP UPDATE\nBRA LOOP\nUPDATE LDA VALUE\nSTA MAX\nBRA LOOP\nDONE LDA MAX\nOUT\nHLT\nVALUE DAT 0\nMAX DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 4, 9, 2, 0\n2. 0\n3. 7, 7, 0",
+            "marks": 3,
+            "markScheme": [
+              "1. 9",
+              "2. 0",
+              "3. 7"
+            ]
+          },
+          {
+            "kind": "purpose",
+            "prompt": "Describe the purpose of the program including the case where zero is the first input.",
+            "marks": 2,
+            "markScheme": [
+              "Finds the greatest positive input before the zero terminator.",
+              "Outputs zero if no positive reading has been entered."
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why VALUE is stored before SUB MAX.",
+            "marks": 2,
+            "markScheme": [
+              "The subtraction overwrites the original accumulator value.",
+              "VALUE preserves the reading so it can replace MAX."
+            ]
+          }
+        ],
+        "totalMarks": 7
       }
     },
     {
@@ -2633,28 +3478,55 @@
         "Explain why MIN cannot simply be initialised to zero.",
         "Describe how the algorithm handles an immediate terminator."
       ],
-      "examTheme": null,
+      "examTheme": "2018-selection",
       "starter": "",
       "topic": "1.2.4(c) Assembly language · Appendix 5d",
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Initialise the minimum from the first valid reading, not zero."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "specification-led",
-        "source": null,
-        "notes": "Original practice; not a reproduced OCR question."
+        "classification": "original-adapted-exam-format",
+        "source": "2018-selection",
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "INP\n________ (1)\n________ (2)\nLOOP INP\nBRZ DONE\nSTA VALUE\n________ (3)\n________ (4)\nBRP UPDATE\nBRA LOOP\nUPDATE LDA VALUE\nSTA MIN\nBRA LOOP\nDONE LDA MIN\nOUT\nHLT\nEMPTY LDA ZERO\nOUT\nHLT\nMIN DAT 0\nVALUE DAT 0\nZERO DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. BRZ EMPTY",
+              "2. STA MIN",
+              "3. LDA MIN",
+              "4. SUB VALUE"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why the first non-zero input is used to initialise MIN.",
+            "marks": 2,
+            "markScheme": [
+              "All valid readings are positive.",
+              "Initialising MIN to zero would prevent any positive input becoming the minimum."
+            ]
+          }
+        ],
+        "totalMarks": 6
       }
     },
     {
@@ -2662,7 +3534,7 @@
       "level": 4,
       "title": "Two category totals",
       "skill": "Conditional accumulation",
-      "prompt": "Input positive readings terminated by zero. Output the sum of readings below 10, followed by the sum of readings at least 10. Each total is at most 999.",
+      "prompt": "The following program is written using the LMC instruction set. All inputs satisfy the bounds shown in the question parts.",
       "answer": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB LIMIT\nBRP HIGH\nLDA VALUE\nADD LOWTOTAL\nSTA LOWTOTAL\nBRA LOOP\nHIGH LDA VALUE\nADD HIGHTOTAL\nSTA HIGHTOTAL\nBRA LOOP\nDONE LDA LOWTOTAL\nOUT\nLDA HIGHTOTAL\nOUT\nHLT\nVALUE DAT 0\nLIMIT DAT 10\nLOWTOTAL DAT 0\nHIGHTOTAL DAT 0",
       "tests": [
         {
@@ -2720,22 +3592,57 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
-          "prompt": "Preserve the original input and update only the appropriate total."
+          "step": "Trace",
+          "prompt": "Use the given code and record the accumulator and relevant mailbox values after each instruction."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
+          "step": "Branch",
+          "prompt": "Follow the next instruction or the labelled branch destination, as applicable."
         },
         {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Record the output in order. Verify the trace using the simulator after attempting it."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2022-total-reset",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Interpret and trace",
+        "givenCode": "LOOP INP\nBRZ DONE\nSTA VALUE\nSUB LIMIT\nBRP HIGH\nLDA VALUE\nADD LOWTOTAL\nSTA LOWTOTAL\nBRA LOOP\nHIGH LDA VALUE\nADD HIGHTOTAL\nSTA HIGHTOTAL\nBRA LOOP\nDONE LDA LOWTOTAL\nOUT\nLDA HIGHTOTAL\nOUT\nHLT\nVALUE DAT 0\nLIMIT DAT 10\nLOWTOTAL DAT 0\nHIGHTOTAL DAT 0",
+        "parts": [
+          {
+            "kind": "trace",
+            "prompt": "State the complete output for each input set. Run the program separately for each set.\n1. 3, 10, 7, 12, 0\n2. 0\n3. 10, 0",
+            "marks": 3,
+            "markScheme": [
+              "1. 10, 22",
+              "2. 0, 0",
+              "3. 0, 10"
+            ]
+          },
+          {
+            "kind": "purpose",
+            "prompt": "Describe what each of the two outputs represents.",
+            "marks": 2,
+            "markScheme": [
+              "Sum of readings below 10.",
+              "Sum of readings at least 10."
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why VALUE is stored before SUB LIMIT.",
+            "marks": 2,
+            "markScheme": [
+              "SUB LIMIT changes the accumulator.",
+              "The original value is required to update the selected total."
+            ]
+          }
+        ],
+        "totalMarks": 7
       }
     },
     {
@@ -2793,22 +3700,58 @@
       "workedExampleId": "4",
       "scaffold": [
         {
-          "step": "Plan",
+          "step": "Read",
+          "prompt": "Read the intended behaviour and identify the purpose of each missing line."
+        },
+        {
+          "step": "Complete",
           "prompt": "Distinguish the total from the number of report commands remaining."
         },
         {
-          "step": "Build",
-          "prompt": "Use the standard instructions and named DAT mailboxes required by the task."
-        },
-        {
           "step": "Check",
-          "prompt": "Run the supplied inputs. Compare the complete output sequence and confirm HLT."
+          "prompt": "Enter the completed program in the simulator and compare its behaviour with the requirements."
         }
       ],
       "examReview": {
-        "classification": "related-practice-or-extension",
+        "classification": "original-adapted-exam-format",
         "source": "2022-total-reset",
-        "notes": "Original practice; not a reproduced OCR question."
+        "notes": "Original practice in the cited question format; teacher-authored marks and criteria, not OCR's official mark scheme."
+      },
+      "exam": {
+        "format": "Complete the program",
+        "givenCode": "LOOP INP\nBRZ REPORT\n________ (1)\n________ (2)\nBRA LOOP\nREPORT LDA TOTAL\nOUT\n________ (3)\n________ (4)\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRZ DONE\nBRA LOOP\nDONE HLT\nTOTAL DAT 0\nCOUNT DAT 2\nONE DAT 1\nZERO DAT 0",
+        "parts": [
+          {
+            "kind": "complete",
+            "prompt": "Complete each numbered gap with the entire missing LMC line, including a label where required.",
+            "marks": 4,
+            "markScheme": [
+              "1. ADD TOTAL",
+              "2. STA TOTAL",
+              "3. LDA ZERO",
+              "4. STA TOTAL"
+            ]
+          },
+          {
+            "kind": "trace",
+            "prompt": "State the two outputs for inputs 3, 5, 0, 7, 0 after completing the program.",
+            "marks": 2,
+            "markScheme": [
+              "8",
+              "7"
+            ]
+          },
+          {
+            "kind": "explain",
+            "prompt": "Explain why COUNT is decremented separately from TOTAL.",
+            "marks": 2,
+            "markScheme": [
+              "COUNT tracks how many report commands remain.",
+              "TOTAL is reset after every report without resetting the report count."
+            ]
+          }
+        ],
+        "totalMarks": 8
       }
     }
   ],
@@ -2816,11 +3759,13 @@
     "levels": [
       8,
       12,
-      10,
-      10
+      12,
+      8
     ],
     "taskCount": 40,
     "reviewCount": 80,
-    "sourceScope": "Three published paper themes, not exhaustive; provenance denotes related skills rather than identical exam questions."
+    "sourceScope": "Seven published H446 question themes; original adaptations, not reproduced questions; authored mark schemes.",
+    "examParts": 70,
+    "examMarks": 192
   }
 }
