@@ -20,7 +20,7 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/coding-lab/";
    await page.locator("#run").click();
    await page.waitForFunction(()=>/^1\/1/.test(document.querySelector("#status").textContent),null,{timeout:10000});
    assert.ok(await page.locator("#copy").isEnabled());
-   await page.locator("#copyAlternatives > summary").click();
+   assert.ok(await page.locator("#copyAlternatives").isVisible());
    await page.locator("#copyFormatted").click();
    await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("copied"));
    const text=await page.evaluate(()=>navigator.clipboard.readText());
