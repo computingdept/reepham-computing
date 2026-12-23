@@ -56,13 +56,18 @@ export async function loadCodingLabCatalogue(readJSON=createCodingLabReader(new 
     check(!byBank.has(bankId),"duplicate bank ID "+bankId);
     const bank=await loadRegisteredCodingLab(bankId,read),bankRows=[];
     for(const t of bank.tasks){
-      const language_ids=record.format==="web"?[...new Set(t.parts.map(p=>p.language))]:[...record.language_ids];
-      const row={challenge_id:t.id,bank_id:bankId,curriculum_id:record.curriculum_id,title:t.title,level:t.level,variants:[{language_ids,runtime:record.runtime,level:t.level}],...(record.format==="web"?{part_ids:t.parts.map(p=>p.id)}:{})};
+      const row=projectSpecialistChallenge(bankId,record,t);
       register(row);bankRows.push(row);
     }
     byBank.set(bankId,bankRows);
   }
   return {rows,byChallenge,byImplementation,byBank};
+}
+
+/** Project a task from a validated specialist bank without copying answer data. */
+export function projectSpecialistChallenge(bankId,record,t){
+  const language_ids=record.format==="web"?[...new Set(t.parts.map(p=>p.language))]:[...record.language_ids];
+  return {challenge_id:t.id,bank_id:bankId,curriculum_id:record.curriculum_id,title:t.title,level:t.level,variants:[{language_ids,runtime:record.runtime,level:t.level}],...(record.format==="web"?{part_ids:t.parts.map(p=>p.id)}:{})};
 }
 
 /** Locate a reference without inventing implementation IDs. */

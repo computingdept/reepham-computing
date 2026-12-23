@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
+import {createWebEvidenceExport} from '../data/database/coding_lab/web/evidence-adapter.mjs';
 
 const bank=JSON.parse(await readFile(new URL('../data/database/coding_lab/web/h446-web-pilot.json',import.meta.url),'utf8'));
 const base=process.env.WEB_LAB_URL || 'http://127.0.0.1:8768/exercise/h446/coding-lab/web-pilot.html';
@@ -12,6 +13,20 @@ try {
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  assert.equal(bank.tasks.length,16);
+ // Exercise the adapter itself for every bank entry, including stale results.
+ for(const t of bank.tasks){
+  const snapshots=t.parts.map(q=>({part_id:q.id,code:q.model,checked_code:q.model,completed:true,items:q.checks.map(c=>({label:c[0],ok:true}))}));
+  const x=createWebEvidenceExport(t,snapshots);
+  assert.equal(x.records.length,t.parts.length);
+  assert.equal(x.text,[`H446 Web Technologies · ${t.title}`,t.scenario,...t.parts.flatMap(q=>[q.prompt,q.model,q.checks.map(c=>'PASS '+c[0]).join('\n')])].join('\n\n'));
+  for(const [i,record] of x.records.entries()){
+   assert.equal(record.reference.language_id,t.parts[i].language);
+   assert.equal(record.assessments[0].part_id,t.parts[i].id);
+   assert.equal(record.assessments[0].earned,t.parts[i].checks.length);
+  }
+  assert.throws(()=>createWebEvidenceExport(t,[{...snapshots[0],checked_code:'stale'},...snapshots.slice(1)]),/stale checked answer/);
+  assert.throws(()=>createWebEvidenceExport(t,[{...snapshots[0],items:[]},...snapshots.slice(1)]),/incomplete practical checks/);
+ }
  for(const task of bank.tasks){
   await page.goto(base+'?id='+task.id);
   await page.waitForFunction(id=>document.querySelector('#title').textContent.startsWith(id+' –'),task.id);
@@ -58,7 +73,8 @@ try {
    await page.locator('#run').click();
    await page.waitForFunction(()=>document.querySelector('#support').textContent.includes('Model solution'),null,{timeout:10000});
    assert.ok(await page.locator('#copy').isDisabled(),q.id+' incorrect answer');
-   await editor.fill(q.model);
+   const studentCode=q.id==='WEB09-a'?q.model+'\n// My independent answer':q.model;
+   await editor.fill(studentCode);
    await page.locator('#run').click();
    const expected=q.checks.length+'/'+q.checks.length+' tests passed';
    await page.waitForFunction(expected=>document.querySelector('#feedback').textContent.trim()===expected,expected,{timeout:12000});
@@ -80,10 +96,11 @@ try {
   await page.locator('#copy').click();
   await page.waitForFunction(()=>document.querySelector('#counter').textContent.includes('Evidence copied'));
   const evidence=await page.evaluate(()=>navigator.clipboard.readText());
-  assert.ok(evidence.includes(task.title));
+  const expectedText=[`H446 Web Technologies · ${task.title}`,task.scenario,...task.parts.flatMap(q=>[q.prompt,q.id==='WEB09-a'?q.model+'\n// My independent answer':q.model,q.checks.map(c=>'PASS '+c[0]).join('\n')])].join('\n\n');
+  assert.equal(evidence,expectedText,task.id+' unchanged evidence format');
   for(const q of task.parts){
    assert.ok(evidence.includes(q.prompt),q.id+' clipboard question');
-   assert.ok(evidence.includes(q.model),q.id+' clipboard code');
+   assert.ok(evidence.includes(q.id==='WEB09-a'?q.model+'\n// My independent answer':q.model),q.id+' clipboard code');
    for(const c of q.checks)assert.ok(evidence.includes('PASS '+c[0]),q.id+' clipboard test');
   }
   clipboardCount++;

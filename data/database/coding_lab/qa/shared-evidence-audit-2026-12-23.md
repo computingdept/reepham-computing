@@ -36,3 +36,15 @@ assessment results must be established by the native caller, not this contract.
 
 No live export integration or new capture/storage permissions are authorised by
 this foundation commit. Fixtures are synthetic, never real student records.
+
+## Web adapter — first connection
+
+The Web workspace now builds one shared evidence record per question part from
+its existing independent draft and completed practical checks. It resolves
+references using the same specialist catalogue projection, without loading
+unrelated banks. The checked code must match the exported draft; the check count
+and ordered labels must match the canonical part. The existing OneNote text,
+clipboard fallback, completion gate and teaching stages remain unchanged.
+Records are transient and are not uploaded or persisted. Browser regression
+checks compare the complete clipboard content for all 16 challenges and include
+a student-specific code comment, as well as stale-check rejection.
