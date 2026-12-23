@@ -6,6 +6,7 @@ on:
       - 'exercise/h446/coding-lab/**'
       - 'data/database/coding_lab/h446-pilot.json'
       - 'data/database/coding_lab/csharp-evidence-adapter.mjs'
+      - 'data/database/coding_lab/portfolio.mjs'
       - 'data/database/coding_lab/evidence.mjs'
       - 'tests/h446-coding-lab-pilot.test.mjs'
       - 'tests/h446-trace-audit.py'
@@ -202,6 +203,25 @@ jobs:
               assert.ok(exported.includes('Trace score: '+values.length+' / '+values.length));
               assert.ok(!exported.includes(f.code));
               assert.ok(!exported.includes('Testing (self-assessed)'));
+              assert.ok(await page.locator('#printPortfolio').isEnabled());
+              if(['h446-pilot-001',bank.implementations.find(v=>v.paradigm==='oop').challenge_id].includes(c.challenge_id)){
+                await page.evaluate(()=>{window.print=()=>{};});
+                await page.locator('#printPortfolio').click();
+                await page.locator('#portfolioStudentCode').fill('// My independent C# program');
+                await page.locator('#portfolioConfirm').click();
+                const portfolio=page.locator('#portfolioPrint');
+                assert.ok((await portfolio.textContent()).includes('// My independent C# program'));
+                assert.ok(!(await portfolio.textContent()).includes(f.code));
+                assert.ok((await portfolio.textContent()).includes('Student program execution has not been verified.'));
+                assert.equal(await portfolio.locator('tbody tr').count(),f.trace.rows.length);
+                assert.equal(await portfolio.locator('.portfolio-answer span').count(),3);
+                const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,displayHeaderFooter:false});
+                assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+                assert.ok(pdf.length>1000);
+                await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+                assert.equal(await portfolio.textContent(),'');
+                assert.equal(await page.locator('#portfolioStudentCode').inputValue(),'');
+              }
               await page.reload();
               await page.locator('#reviewIndependent > summary').click();
               await page.locator('#trace > summary').click();
@@ -212,6 +232,7 @@ jobs:
               assert.ok(await page.locator('#copyModel').isHidden());
               await inputs.first().fill('wrong again');
               assert.ok(await page.locator('#notebook').isDisabled());
+              assert.ok(await page.locator('#printPortfolio').isDisabled());
               await page.locator('#trace > summary').click();
               await page.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='40');
               console.log(c.id,'trace-only review passed');
@@ -234,6 +255,8 @@ jobs:
           evidence=(root/'evidence.mjs').read_text().replace('export function ','function ')
           adapter=(root/'csharp-evidence-adapter.mjs').read_text().replace('import {createEvidenceRecord} from "./evidence.mjs";','').replace('export function ','function ')
           s=s.replace('import {createCsharpTraceEvidence} from "/data/database/coding_lab/csharp-evidence-adapter.mjs";','const createCsharpTraceEvidence=(()=>{\n'+evidence+'\n'+adapter+'\nreturn createCsharpTraceEvidence;})();')
+          portfolio=(root/'portfolio.mjs').read_text().replace('export function ','function ')
+          s=s.replace('import {renderProgrammingPortfolio,createH446CsharpPortfolio} from "/data/database/coding_lab/portfolio.mjs";',portfolio)
           data={name:json.loads((root/name).read_text()) for name in ['manifest.json','h446-pilot.json','languages.json','curricula.json']}
           old='const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};'
           assert s.count(old)==1

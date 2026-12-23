@@ -27,6 +27,39 @@
 .review-journey #modelCode,.review-journey #simulationCode{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;white-space:pre-wrap;overflow-wrap:anywhere}
 .review-journey #traceExportHint{text-align:center;margin:3px 0 8px;font-size:12px}
 .debug-starter-notice{border-left:3px solid #a07830;background:#fff8e7;padding:8px 10px;margin:4px 0 10px;border-radius:4px}.debug-starter-notice strong{font-size:13px}.debug-starter-notice .note{margin:3px 0;color:inherit}
+#portfolioPrint{display:none}
+.workspace #printPortfolio{margin-bottom:6px}
+@page csharpPortfolio{size:A4 portrait;margin:12mm 13mm}
+@media print{
+ body.workspace.portfolio-print{display:block!important;height:auto!important;overflow:visible!important;background:white!important;color:black!important}
+ body.workspace.portfolio-print>main,body.workspace.portfolio-print>#splitter,body.workspace.portfolio-print>#editorPane,body.workspace.portfolio-print>dialog{display:none!important}
+ body.portfolio-print #portfolioPrint{page:csharpPortfolio;display:block!important;font:10pt/1.35 Arial,Helvetica,sans-serif;color:#000;overflow:visible}
+ #portfolioPrint h1{font-size:17pt;line-height:1.15;letter-spacing:normal;margin:3mm 0 1mm}
+ #portfolioPrint .portfolio-kicker{font-size:10pt;font-weight:bold;border-bottom:1pt solid #000;padding-bottom:2mm}
+ #portfolioPrint .portfolio-meta{font-size:9pt;margin-bottom:3mm}
+ #portfolioPrint h2{font-size:11pt;letter-spacing:normal;margin:3mm 0 1.5mm;break-after:avoid}
+ #portfolioPrint h3{font-size:10pt;margin:1mm 0;break-after:avoid}
+ #portfolioPrint p{margin:1mm 0;white-space:pre-wrap;overflow-wrap:anywhere}
+ #portfolioPrint .portfolio-tables{display:grid;grid-template-columns:repeat(var(--portfolio-cols,1),minmax(0,1fr));gap:3mm;align-items:start}
+ #portfolioPrint table{width:100%;border-collapse:collapse;table-layout:auto;margin:1mm 0 2mm;font-size:9pt}
+ #portfolioPrint th,#portfolioPrint td{border:.6pt solid #555;padding:1.1mm 1.4mm;text-align:left;color:#000;background:white;white-space:normal;overflow-wrap:anywhere}
+ #portfolioPrint th:first-child{width:auto}
+ #portfolioPrint th{font-weight:bold}
+ #portfolioPrint thead{display:table-header-group}
+ #portfolioPrint tr{break-inside:avoid}
+ #portfolioPrint .portfolio-source{break-inside:avoid;min-width:0}
+ #portfolioPrint pre{margin:1mm 0 2mm;padding:2mm;border:.6pt solid #555;border-radius:0;background:white;color:black;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;overflow:visible;font:9.5pt/1.35 monospace}
+ #portfolioPrint .portfolio-verdict{border-top:1pt solid black;margin-top:3mm;padding-top:1mm;break-inside:avoid}
+ #portfolioPrint .portfolio-verdict h2{margin-top:0}
+ #portfolioPrint .portfolio-section{break-inside:auto}
+ #portfolioPrint .portfolio-review{margin-top:4mm;border-top:1pt solid #000;padding-top:1mm}
+ #portfolioPrint .portfolio-review-item{break-inside:avoid;margin:2mm 0 3mm}
+ #portfolioPrint .portfolio-review-question{font-weight:600;margin-bottom:1.5mm}
+ #portfolioPrint .portfolio-answer{border:.65pt solid #555;height:20mm;display:grid;grid-template-rows:repeat(3,1fr);padding:0 2mm}
+ #portfolioPrint .portfolio-answer span:not(:last-child){border-bottom:.4pt solid #aaa}
+}
+
+#portfolioDialog{width:min(660px,92vw);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:20px}#portfolioDialog::backdrop{background:rgba(0,0,0,.4)}#portfolioDialog textarea{width:100%;min-height:180px;resize:vertical;font:13px/1.4 monospace;white-space:pre-wrap}#portfolioDialog label{display:block;margin:12px 0 5px;font-weight:600}#portfolioDialog .actions{justify-content:flex-end}#printPortfolio:disabled{opacity:.5;cursor:not-allowed}
 </style></head>
 <body>
 <main>
@@ -57,9 +90,19 @@
 </section></main>
 <div id="splitter" role="separator" aria-label="Resize challenge and editor" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="70" aria-valuenow="40" tabindex="0" hidden></div>
 <section id="editorPane" aria-label="C# editor" hidden><div class="editor-bar"><strong>C# · .NET Fiddle</strong><button id="editorStarter">Copy starter code</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="fiddle" title=".NET Fiddle C# console editor" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+<article id="portfolioPrint" aria-label="A4 programming portfolio"></article>
+<dialog id="portfolioDialog" aria-labelledby="portfolioDialogTitle">
+<h2 id="portfolioDialogTitle">Print / save PDF</h2>
+<p class="note">Paste your own completed C# program if you want to include it. Only the trace table has been automatically checked.</p>
+<label for="portfolioStudentCode">Your C# code (optional)</label>
+<textarea id="portfolioStudentCode" spellcheck="false" autocomplete="off"></textarea>
+<p class="note">Code is used for this print only and is not stored. You can leave it blank and attach your code separately.</p>
+<div class="actions"><button type="button" id="portfolioCancel">Cancel</button><button type="button" class="primary" id="portfolioConfirm">Print / save PDF</button></div>
+</dialog>
 <script type="module">
 import {loadRegisteredCodingLab} from "/data/database/coding_lab/loader.mjs";
 import {createCsharpTraceEvidence} from "/data/database/coding_lab/csharp-evidence-adapter.mjs";
+import {renderProgrammingPortfolio,createH446CsharpPortfolio} from "/data/database/coding_lab/portfolio.mjs";
 const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
 const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace;
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
@@ -255,6 +298,7 @@ function refreshReview(){
  reviewCells.forEach(({input,i,j,expected})=>{if(reviewState.checked)input.dataset.mark=traceMatch(reviewState.trace[i][j],expected)?"correct":"incorrect";else delete input.dataset.mark;});
  reviewStatus.textContent=reviewState.checked?(score.correct===score.total?score.correct+" / "+score.total+" correct — Copy to OneNote unlocked.":score.correct+" / "+score.total+" correct. Review the red cells."):"Complete and check the trace to unlock Copy to OneNote.";
  $("notebook").disabled=!ready;
+ if($("printPortfolio"))$("printPortfolio").disabled=!ready;
 }
 function reviewPhase(id,title,icon,key){
  const d=el("details",undefined,"review-phase"),summary=el("summary"),name=el("span",undefined,"phase-name"),symbol=el("span",icon,"phase-icon"),mark=el("span","","phase-check");
@@ -290,7 +334,7 @@ function setupReview(c){
  if(f.online_simulation){reference.append(el("p","The online editor does not support disk access. Use an in-memory version for practice; it is not evidence of file access.","note"));}
  independentBody.append(tracePanel,modelPanel);independent.append(independentBody);
  $("requirements").hidden=true;$("heading").parentElement.hidden=true;$("pilotNote").hidden=true;
- const exportButton=$("notebook"),status=$("copyStatus"),exportHint=el("p","Complete the trace table correctly to unlock copying.","note");exportHint.id="traceExportHint";support.replaceChildren(plan,scaffold,independent,exportButton,exportHint,status);
+ const exportButton=$("notebook"),status=$("copyStatus"),exportHint=el("p","Complete the trace table correctly to unlock copying.","note");exportHint.id="traceExportHint";const printButton=el("button","Print / save PDF","notebook");printButton.type="button";printButton.id="printPortfolio";printButton.disabled=true;printButton.addEventListener("click",openPortfolioDialog);support.replaceChildren(plan,scaffold,independent,exportButton,printButton,exportHint,status);
  for(const [panel,key] of [[plan,"plan"],[scaffold,"scaffold"]])panel.addEventListener("toggle",()=>{if(panel.open){reviewState[key]=true;refreshReview();}});
  for(const panel of [plan,scaffold,independent])panel.setAttribute("name","h446-review-phase");
  for(const panel of [plan,scaffold,independent,$("starter"),reference,tracePanel,modelPanel])panel.open=false;
@@ -303,6 +347,35 @@ function reviewNotebook(){
  const shared=createCsharpTraceEvidence(current,reviewState,reviewScore()),score=shared.score;
  return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student C# code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...shared.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
 }
+
+const portfolioPageTitle=document.title;
+function openPortfolioDialog(){
+ if(!reviewReady())return;
+ $("portfolioStudentCode").value="";
+ $("portfolioDialog").showModal();
+}
+function clearPortfolioPrint(){
+ document.body.classList.remove("portfolio-print");
+ document.title=portfolioPageTitle;
+ $("portfolioPrint").replaceChildren();
+ $("portfolioStudentCode").value="";
+}
+$("portfolioCancel").addEventListener("click",()=>$("portfolioDialog").close());
+$("portfolioDialog").addEventListener("close",()=>{$("portfolioStudentCode").value="";});
+$("portfolioConfirm").addEventListener("click",()=>{
+ if(!reviewReady()){$("portfolioDialog").close();return;}
+ const code=$("portfolioStudentCode").value;
+ $("portfolioDialog").close();
+ try{
+  const shared=createCsharpTraceEvidence(current,reviewState,reviewScore());
+  const model=createH446CsharpPortfolio(current,shared,code,new Date().toLocaleDateString("en-GB"));
+  renderProgrammingPortfolio($("portfolioPrint"),model);
+  document.body.classList.add("portfolio-print");
+  document.title="H446-CSharp-L"+fields.level+"-"+current.challenge_id.split("-").pop();
+  window.print();
+ }catch(error){clearPortfolioPrint();$("copyStatus").textContent="Printing unavailable. Use Copy to OneNote instead.";}
+});
+window.addEventListener("afterprint",()=>{if(document.body.classList.contains("portfolio-print"))clearPortfolioPrint();});
 
 function setSplit(x){const pct=Math.max(28,Math.min(70,x/window.innerWidth*100));document.body.style.setProperty("--left",pct+"%");$("splitter").setAttribute("aria-valuenow",Math.round(pct));}
 async function init(){

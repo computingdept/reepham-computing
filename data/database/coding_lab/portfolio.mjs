@@ -42,3 +42,28 @@ export function createH446SqlPortfolio(task,exported){
   review:Array.isArray(task.portfolioReview)&&task.portfolioReview.length===2?task.portfolioReview:[]
  };
 }
+
+// The student may paste their own code for printing. Never substitute the
+// model program or claim that the external editor has been automatically checked.
+export function createH446CsharpPortfolio(challenge,shared,studentCode="",date=""){
+ if(!shared)return null;
+ const {record,trace,score}=shared,f=challenge.source_fields;
+ if(record?.reference?.bank_id!=="h446-csharp"||record.reference.implementation_id!==challenge.id||record.reference.challenge_id!==challenge.challenge_id||!record.assessments.some(a=>a.scope==="trace"&&a.method==="automatic-trace"&&a.status==="passed"&&a.earned===a.maximum)||typeof studentCode!=="string")throw Error("C# portfolio requires current checked trace evidence");
+ const paradigm=challenge.paradigm==="oop"?"Object-oriented":"Procedural";
+ return {
+  kicker:"OCR H446 | Programming Portfolio",
+  heading:"C# "+challenge.challenge_id.split("-").pop()+" — "+challenge.title,
+  meta:"Level "+f.level+" | "+paradigm+" | "+date,
+  sources:[],
+  sections:[
+   {heading:"Challenge scenario",text:challenge.story},
+   {heading:"Programming requirements",text:f.req.map((r,i)=>(i+1)+". "+r).join("\n")},
+   {heading:"Student C# program",text:studentCode.trim()?studentCode:"No code supplied. Attach your completed program separately.",code:!!studentCode.trim()},
+   {heading:"Trace task",text:f.trace.scenario},
+   {heading:"Student trace table",headers:f.trace.headers,rows:f.trace.rows.map((r,i)=>[r[0],...trace[i]])},
+   {heading:"Automatic trace verification — "+score.correct+" / "+score.total,verdict:true,text:"Only trace cells have been automatically checked. Student program execution has not been verified."}
+  ],
+  reviewHeading:"Review",
+  review:["Explain how your program meets one requirement and how you checked it."]
+ };
+}

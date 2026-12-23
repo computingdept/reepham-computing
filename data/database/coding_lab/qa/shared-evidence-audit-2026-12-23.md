@@ -76,3 +76,7 @@ The existing ERL and Python workspaces resolve references from the loaded databa
 ## Shared printable portfolio — first connection
 
 Extracted the existing H446 SQL A4 renderer into reusable presentation primitives, preserving the native SQL evidence gate, source-table arrangement, headings, code and result tables, review questions, handwritten space and print CSS. The SQL model requires the current shared verified execution record. Structural parity checked against the previous renderer for all 40 task definitions and the locked state using synthetic outputs; live browser/PDF validation remains required. No new print buttons or other CodeLab changes.
+
+## H446 C# printable portfolios
+
+Both paradigms use the shared A4 renderer with the existing checked trace and requirements. A print-only dialog allows optional student-pasted C# code; no code is stored or automatically verified and no model solution is substituted. Trace export remains locked until the existing native gate passes. A single unmarked review prompt provides handwriting space. OneNote, teaching stages, selectors and question banks are unchanged. Full validation includes the 120 existing browser workspaces and representative procedural/OOP PDF exports.
