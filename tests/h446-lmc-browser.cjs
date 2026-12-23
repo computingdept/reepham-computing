@@ -23,8 +23,29 @@ await page.locator("#copyEvidenceText").click();
 await page.locator("#manualEvidence").waitFor({state:"visible"});
 assert.ok((await page.locator("#manualEvidence").inputValue()).includes(t.title));
 assert.ok(await page.locator("#notebook").isEnabled());
-// Test the composite PNG renderer without requesting a real screen share.
-const png=await page.evaluate(async()=>{const source=document.createElement("canvas");source.width=800;source.height=600;source.getContext("2d").fillRect(0,0,800,600);Object.defineProperties(source,{videoWidth:{value:800},videoHeight:{value:600}});const task=await loadBank().then(b=>b.tasks.find(x=>x.id==="h446-lmc-033"));const blob=await makeEvidencePng(source,{},true,task);return {type:blob.type,bytes:Array.from(new Uint8Array(await blob.slice(0,8).arrayBuffer())),size:blob.size};});assert.equal(png.type,"image/png");assert.deepEqual(png.bytes,[137,80,78,71,13,10,26,10]);assert.ok(png.size>1000);
+// Synthetic simulator frames: no actual browser sharing or private student screenshot.
+const png=await page.evaluate(async()=>{
+ function frame(scale=1){
+  const source=document.createElement("canvas");source.width=1050*scale;source.height=700*scale;const ctx=source.getContext("2d");ctx.scale(scale,scale);
+  ctx.fillStyle="#a22b95";ctx.fillRect(0,0,1050,700);
+  ctx.fillStyle="#fafafa";ctx.fillRect(6,125,298,500);
+  ctx.fillStyle="#252525";ctx.fillRect(328,85,300,200); // CPU: must not be copied
+  ctx.fillStyle="#e22a20";ctx.fillRect(650,80,350,540); // RAM: must not be copied
+  for(const x of [328,483]){const g=ctx.createLinearGradient(x,0,x+143,0);g.addColorStop(0,"#17283a");g.addColorStop(1,"#227b50");ctx.fillStyle=g;ctx.fillRect(x,332,143,217);}
+  ctx.fillStyle="#101010";ctx.font="18px monospace";ctx.fillText("INP",20,150);ctx.fillStyle="#11ef22";ctx.fillText("12",340,355);ctx.fillText("6",495,355);
+  Object.defineProperties(source,{videoWidth:{value:source.width},videoHeight:{value:source.height}});
+  const panels=findLmcPanels(ctx.getImageData(0,0,source.width,source.height));
+  return {source,panels};
+ }
+ const positions=[];for(const scale of [0.8,1,1.5,2]){const {panels}=frame(scale);positions.push({scale,panels});}
+ const {source}=frame(),task=await loadBank().then(b=>b.tasks.find(x=>x.id==="h446-lmc-033"));const blob=await makeEvidencePng(source,{},true,task);
+ const bitmap=await createImageBitmap(blob),out=document.createElement("canvas");out.width=bitmap.width;out.height=bitmap.height;const ctx=out.getContext("2d");ctx.drawImage(bitmap,0,0);const pixels=ctx.getImageData(0,0,out.width,out.height).data;
+ let ramPixels=0,magentaPixels=0;for(let i=0;i<pixels.length;i+=4){if(pixels[i]===226&&pixels[i+1]===42&&pixels[i+2]===32)ramPixels++;if(pixels[i]===162&&pixels[i+1]===43&&pixels[i+2]===149)magentaPixels++;}
+ let rejected=false;try{const blank=document.createElement("canvas");blank.width=800;blank.height=600;findLmcPanels(blank.getContext("2d").getImageData(0,0,800,600));}catch{rejected=true;}
+ return {type:blob.type,bytes:Array.from(new Uint8Array(await blob.slice(0,8).arrayBuffer())),size:blob.size,positions,ramPixels,magentaPixels,rejected};
+});
+assert.equal(png.type,"image/png");assert.deepEqual(png.bytes,[137,80,78,71,13,10,26,10]);assert.ok(png.size>1000);assert.equal(png.ramPixels,0);assert.ok(png.magentaPixels<2000);assert.ok(png.rejected);
+for(const {scale,panels} of png.positions){for(const [key,x,y] of [["program",6,125],["input",328,332],["output",483,332]]){assert.ok(Math.abs(panels[key].x-x*scale)<5,key+" x");assert.ok(Math.abs(panels[key].y-y*scale)<5,key+" y");}}
 // Refuse a different tab and stop its tracks before any screenshot is drawn.
 await page.evaluate(()=>{window.__stopped=false;Object.defineProperty(navigator.mediaDevices,"getDisplayMedia",{configurable:true,value:async()=>{const track={getSettings:()=>({displaySurface:"browser"}),getCaptureHandle:()=>({handle:"wrong",origin:location.origin}),stop:()=>{window.__stopped=true}};return {getVideoTracks:()=>[track],getTracks:()=>[track]};}});});
 await page.locator("#notebook").click();

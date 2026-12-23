@@ -50,13 +50,49 @@ function waitForVideo(video){
   video.addEventListener("loadeddata",ready);ready();
  });
 }
+// Detect the visible editor and two I/O panes from the 101 Computing screenshot.
+// No cross-origin DOM access. Fail closed if the expected layout is not recognised.
+function findLmcPanels(frame){
+ const {width:w,height:h,data}=frame,step=Math.max(1,Math.floor(Math.min(w,h)/320)),cols=Math.ceil(w/step),rows=Math.ceil(h/step),size=cols*rows;
+ function components(kind){
+  const mask=new Uint8Array(size),queue=new Int32Array(size),boxes=[];
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+   const i=(Math.min(y*step,h-1)*w+Math.min(x*step,w-1))*4,r=data[i],g=data[i+1],b=data[i+2];
+   mask[y*cols+x]=kind==="paper"?Number(Math.min(r,g,b)>175&&Math.max(r,g,b)-Math.min(r,g,b)<35):Number(r<95&&g<175&&b<165&&(g>r+8||b>r+12)&&g>18);
+  }
+  for(let i=0;i<size;i++)if(mask[i]){
+   let head=0,tail=1,minX=cols,minY=rows,maxX=0,maxY=0;queue[0]=i;mask[i]=0;
+   while(head<tail){const n=queue[head++],x=n%cols,y=Math.floor(n/cols);minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+    for(const k of [x>0?n-1:-1,x<cols-1?n+1:-1,y>0?n-cols:-1,y<rows-1?n+cols:-1])if(k>=0&&mask[k]){mask[k]=0;queue[tail++]=k;}
+   }
+   const box={x:minX*step,y:minY*step,w:Math.min(w,(maxX+1)*step)-minX*step,h:Math.min(h,(maxY+1)*step)-minY*step};
+   if(box.w>=65&&box.h>=100&&tail/((maxX-minX+1)*(maxY-minY+1))>.55)boxes.push(box);
+  }return boxes;
+ }
+ const papers=components("paper").filter(b=>b.x<w*.45&&b.h>b.w*.8).sort((a,b)=>b.w*b.h-a.w*a.h);
+ const terminals=components("terminal").filter(b=>b.h>b.w*.8);
+ for(const program of papers){
+  const candidates=terminals.filter(b=>b.x>=program.x+program.w-step*2&&b.y>program.y+program.h*.15&&b.y+b.h<=program.y+program.h+step*4&&b.h>program.h*.20&&b.w>program.w*.20&&b.w<program.w*.8).sort((a,b)=>a.x-b.x);
+  for(let i=0;i<candidates.length-1;i++){const input=candidates[i],output=candidates[i+1];
+   if(output.x<input.x+input.w-step||output.x-input.x-input.w>input.w*.5||Math.abs(input.y-output.y)>Math.max(6,input.h*.08)||Math.abs(input.h-output.h)>input.h*.15||output.w/input.w<.65||output.w/input.w>1.35)continue;
+   // Exclude controls and scrollbar; retain the actual visible text areas.
+   return {program,input,output};
+  }
+ }
+ throw Error("Could not identify all three LMC panels. Make Program, Input and Output visible and try again.");
+}
 function makeEvidencePng(video,rect,cropped,t){
  const vw=video.videoWidth,vh=video.videoHeight,sx=vw/window.innerWidth,sy=vh/window.innerHeight;
  if(!cropped&&(Math.abs(sx/sy-1)>.04||rect.left<0||rect.top<0||rect.right>window.innerWidth+.5||rect.bottom>window.innerHeight+.5))throw Error("Cannot safely crop this capture");
  const x=cropped?0:Math.round(rect.left*sx),y=cropped?0:Math.round(rect.top*sy);
  const w=cropped?vw:Math.min(vw-x,Math.round(rect.width*sx)),h=cropped?vh:Math.min(vh-y,Math.round(rect.height*sy));
  if(w<100||h<100)throw Error("Simulator area is too small");
- const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),scale=Math.min(1,1800/w),imageW=Math.round(w*scale),imageH=Math.round(h*scale),pad=24,width=Math.max(900,imageW)+pad*2;
+ const source=document.createElement("canvas");source.width=w;source.height=h;const sourceCtx=source.getContext("2d",{willReadFrequently:true});sourceCtx.drawImage(video,x,y,w,h,0,0,w,h);
+ const panels=findLmcPanels(sourceCtx.getImageData(0,0,w,h)),gap=16,headingHeight=28;
+ const scale=Math.min(1,1800/(panels.program.w+panels.input.w+panels.output.w+gap*2));
+ const panelItems=[["Program",panels.program],["Input",panels.input],["Output",panels.output]].map(([label,b])=>({label,b,w:Math.round(b.w*scale),h:Math.round(b.h*scale)}));
+ const imageW=panelItems.reduce((n,p)=>n+p.w,0)+gap*2,imageH=headingHeight+Math.max(...panelItems.map(p=>p.h));
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),pad=24,width=Math.max(900,imageW)+pad*2;
  const doc=evidenceDocument(t),items=[];let top=pad;
  function block(text,font,color,lineHeight,gap){
   ctx.font=font;for(const paragraph of String(text).split("\n")){
@@ -71,7 +107,8 @@ function makeEvidencePng(video,rect,cropped,t){
  block("Type your answers below this evidence in OneNote. Self-assessed mark: _____ / "+t.exam.totalMarks+" (not automatically marked).","18px Arial","#1d2925",25,8);
  canvas.width=width;canvas.height=top+pad;ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.textBaseline="top";for(const item of items){ctx.fillStyle=item.color;ctx.font=item.font;ctx.fillText(item.line,pad,item.top);}
- ctx.drawImage(video,x,y,w,h,pad,screenshotTop,imageW,imageH);
+ let panelX=pad;
+ for(const panel of panelItems){ctx.fillStyle="#215846";ctx.font="bold 18px Arial";ctx.fillText(panel.label,panelX,screenshotTop);const b=panel.b;ctx.drawImage(source,b.x,b.y,b.w,b.h,panelX,screenshotTop+headingHeight,panel.w,panel.h);panelX+=panel.w+gap;}
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Could not create evidence image")),"image/png"));
 }
 async function captureEvidence(t){
@@ -107,7 +144,7 @@ async function captureEvidence(t){
  if(!blob){$("copyStatus").textContent=reason;evidenceFallback("No image was copied. Try again, or manually capture your editor and copy the text template.");return;}
  try{await writeEvidenceImage(blob);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";}
  catch{$("copyStatus").textContent="Image captured. Use Copy image to copy it.";}
- evidenceFallback("Only the visible simulator is captured, with the question sheet above it. Check that code and output are visible before pasting.",blob);
+ evidenceFallback("Only Program, Input and Output are captured. Check all three panels before pasting. Scroll and repeat if more output is needed.",blob);
 }
 function bindEvidence(t){
  try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:captureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}
