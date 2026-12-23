@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "language": "lmc",
   "curriculum": "h446",
   "topic": "1.2.4(c)",
@@ -198,7 +198,27 @@
               "1. 5",
               "2. 37",
               "3. 999"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 0",
+                  "expected": "5",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 32",
+                  "expected": "37",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 994",
+                  "expected": "999",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "identify",
@@ -206,7 +226,17 @@
             "marks": 1,
             "markScheme": [
               "HLT"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Instruction",
+                  "expected": "HLT",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -287,7 +317,22 @@
             "markScheme": [
               "1. STA FIRST",
               "2. ADD FIRST"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "STA FIRST",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "ADD FIRST",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "identify",
@@ -296,7 +341,15 @@
             "markScheme": [
               "Reserves a mailbox labelled FIRST.",
               "Initialises its stored value to zero."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -378,7 +431,27 @@
               "1. STA SOLD",
               "2. LDA STOCK",
               "3. SUB SOLD"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "STA SOLD",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "LDA STOCK",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "SUB SOLD",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 3
@@ -463,7 +536,27 @@
               "1. 5, 5, 0",
               "2. 0, 0, 0",
               "3. 999, 999, 0"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 5",
+                  "expected": "5, 5, 0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "0, 0, 0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 999",
+                  "expected": "999, 999, 0",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -472,7 +565,15 @@
             "markScheme": [
               "Loads the contents of the mailbox ZERO into the accumulator.",
               "The accumulator becomes zero."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -550,7 +651,22 @@
             "markScheme": [
               "1. STA VALUE",
               "2. ADD VALUE"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "STA VALUE",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "ADD VALUE",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 2
@@ -635,7 +751,27 @@
               "1. 8, 2",
               "2. 999, 0",
               "3. 6, 6"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 2, 8",
+                  "expected": "8, 2",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0, 999",
+                  "expected": "999, 0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 6, 6",
+                  "expected": "6, 6",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "purpose",
@@ -643,7 +779,15 @@
             "marks": 1,
             "markScheme": [
               "Outputs both input values in reverse order."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -728,7 +872,27 @@
               "1. 12",
               "2. 2",
               "3. 999"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 3, 4, 5",
+                  "expected": "12",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0, 2, 0",
+                  "expected": "2",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 300, 300, 399",
+                  "expected": "999",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "identify",
@@ -736,7 +900,17 @@
             "marks": 1,
             "markScheme": [
               "STA"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Instruction",
+                  "expected": "STA",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -818,7 +992,27 @@
               "1. STA COUNT",
               "2. LDA COUNT",
               "3. OUT"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "STA COUNT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "LDA COUNT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "OUT",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 3
@@ -898,7 +1092,15 @@
               "Tests for zero using suitable conditional branching.",
               "Outputs 1 for zero and 0 for a non-zero input.",
               "Terminates correctly on both paths with necessary data declarations."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -978,7 +1180,15 @@
               "Uses conditional branching including the equality boundary.",
               "Outputs 1 when the age is at least 16, otherwise 0.",
               "Halts on all paths and declares constants as needed."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1061,7 +1271,15 @@
               "Compares the inputs by subtraction.",
               "Uses a correct conditional branch and loads the smaller original value, including equality.",
               "Outputs the selected value and halts; valid data declarations."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1144,7 +1362,15 @@
               "Subtracts to establish their difference.",
               "Branches on zero and selects 1 for equality, otherwise 0.",
               "Outputs and halts for both cases."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1227,7 +1453,15 @@
               "Computes a difference and tests its sign.",
               "Reverses the subtraction when needed.",
               "Outputs the non-negative difference and halts."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1307,7 +1541,15 @@
               "Compares the reading to 50 with appropriate branching.",
               "Loads the cap or original reading as required.",
               "Outputs the correct value and halts."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1395,7 +1637,15 @@
               "Uses a suitable branch for the below-threshold case.",
               "Outputs the appropriate flag including the boundary.",
               "Stops without another output."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1482,7 +1732,27 @@
               "1. 0",
               "2. 1",
               "3. 1"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 9",
+                  "expected": "0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 10",
+                  "expected": "1",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 20",
+                  "expected": "1",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "purpose",
@@ -1491,7 +1761,15 @@
             "markScheme": [
               "Values at least 10.",
               "Values at most 20 (both conditions must hold)."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -1577,7 +1855,15 @@
               "Uses a subtraction and conditional branch to compare them.",
               "Outputs the two original values in ascending order, including equal values.",
               "Stops after exactly two outputs."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1660,7 +1946,15 @@
               "Uses subtraction to compare them.",
               "Uses a correct branch to select the larger original value.",
               "Outputs the larger value and halts."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -1739,7 +2033,27 @@
               "1. 0",
               "2. 1",
               "3. 2"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 99",
+                  "expected": "0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 100",
+                  "expected": "1",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 101",
+                  "expected": "2",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -1748,7 +2062,15 @@
             "markScheme": [
               "BRP also branches when the accumulator is zero.",
               "Testing BRZ first selects the distinct equality case."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -1827,7 +2149,27 @@
               "1. 0",
               "2. 1",
               "3. 0"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 7",
+                  "expected": "0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 8",
+                  "expected": "1",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 9",
+                  "expected": "0",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "amend",
@@ -1835,7 +2177,17 @@
             "marks": 1,
             "markScheme": [
               "BRP PASS"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Instruction",
+                  "expected": "BRP PASS",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -1844,7 +2196,15 @@
             "markScheme": [
               "BRZ accepts only zero.",
               "BRP also accepts positive differences, so ages above the threshold pass."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 6
@@ -1924,7 +2284,27 @@
               "1. 4, 3, 2, 1",
               "2. No output",
               "3. 1"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 4",
+                  "expected": "4, 3, 2, 1",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "No output",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 1",
+                  "expected": "1",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "purpose",
@@ -1933,7 +2313,15 @@
             "markScheme": [
               "Outputs descending integers from the input to 1.",
               "Terminates without outputting zero."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -2012,7 +2400,27 @@
               "1. BRZ DONE",
               "2. STA CURRENT",
               "3. STA COUNT"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "BRZ DONE",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "STA CURRENT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "STA COUNT",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "trace",
@@ -2020,7 +2428,17 @@
             "marks": 1,
             "markScheme": [
               "1, 2, 3, 4"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Output",
+                  "expected": "1, 2, 3, 4",
+                  "format": "sequence"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2104,7 +2522,27 @@
               "1. 10",
               "2. 0",
               "3. 15"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 3, 7, 0",
+                  "expected": "10",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 5, 5, 5, 0",
+                  "expected": "15",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -2113,7 +2551,15 @@
             "markScheme": [
               "Detects the zero terminator.",
               "Ends the loop and displays the accumulated total."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -2197,7 +2643,32 @@
               "2. LDA COUNT",
               "3. STA COUNT",
               "4. BRA LOOP"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "BRZ DONE",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "LDA COUNT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "STA COUNT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "BRA LOOP",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2281,7 +2752,32 @@
               "2. ADD TOTAL",
               "3. STA COUNT",
               "4. BRA LOOP"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "BRZ DONE",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "ADD TOTAL",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "STA COUNT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "BRA LOOP",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2372,7 +2868,27 @@
               "1. 28",
               "2. 0",
               "3. 0"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 7, 4",
+                  "expected": "28",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 9, 0",
+                  "expected": "0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0, 5",
+                  "expected": "0",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "purpose",
@@ -2380,7 +2896,15 @@
             "marks": 1,
             "markScheme": [
               "Multiplication (repeated addition)."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2474,7 +2998,32 @@
               "2. BRP HIGH",
               "3. STA COUNT",
               "4. BRA LOOP"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "BRZ DONE",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "BRP HIGH",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "STA COUNT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "BRA LOOP",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2557,7 +3106,27 @@
               "1. 2, 5, 9",
               "2. No output",
               "3. 7"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 2, 3, 4, 0",
+                  "expected": "2, 5, 9",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "No output",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 7, 0",
+                  "expected": "7",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -2566,7 +3135,15 @@
             "markScheme": [
               "Displays the updated total after each positive reading.",
               "BRA then returns execution to the next input."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -2658,7 +3235,32 @@
               "2. LDA ZERO",
               "3. SECOND INP",
               "4. STA TOTAL"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "OUT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "LDA ZERO",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "SECOND INP",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "STA TOTAL",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2735,7 +3337,17 @@
             "marks": 1,
             "markScheme": [
               "3, 3, 3"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Output",
+                  "expected": "3, 3, 3",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -2744,7 +3356,15 @@
             "markScheme": [
               "The decrement changes ACC but is not saved in COUNT.",
               "The next LDA COUNT reloads the original positive value."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           },
           {
             "kind": "amend",
@@ -2752,7 +3372,17 @@
             "marks": 1,
             "markScheme": [
               "STA COUNT"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Instruction",
+                  "expected": "STA COUNT",
+                  "format": "instruction"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2812,7 +3442,15 @@
               "Establishes zero in the accumulator.",
               "Stores zero into SCORE.",
               "Halts."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 4
@@ -2904,7 +3542,27 @@
               "1. 3, 13, 25",
               "2. No output",
               "3. 7"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 3, 8, 10, 0",
+                  "expected": "3, 13, 25",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "No output",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 7, 0",
+                  "expected": "7",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -2913,7 +3571,15 @@
             "markScheme": [
               "Subtracts the threshold 8 from the stored reading.",
               "BRP takes the bonus path for zero or a positive difference."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 5
@@ -2995,7 +3661,27 @@
               "1. 7",
               "2. 5",
               "3. 8"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 12, 7",
+                  "expected": "7",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 5, 9",
+                  "expected": "5",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 8, 8",
+                  "expected": "8",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -3004,7 +3690,15 @@
             "markScheme": [
               "When B minus A is non-negative the program loads A instead of B.",
               "When B minus A is negative it loads B instead of A, selecting the smaller value."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           },
           {
             "kind": "amend",
@@ -3013,7 +3707,15 @@
             "markScheme": [
               "Change the LDA B on the fall-through path to LDA A.",
               "Change HIGH LDA A to HIGH LDA B."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 7
@@ -3100,7 +3802,32 @@
               "2. LDA TERM",
               "3. ADD STEP",
               "4. LDA COUNT"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "BRZ DONE",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "LDA TERM",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "ADD STEP",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "LDA COUNT",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "trace",
@@ -3110,7 +3837,27 @@
               "4",
               "6",
               "8"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Output 1",
+                  "expected": "4",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 2",
+                  "expected": "6",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 3",
+                  "expected": "8",
+                  "format": "sequence"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 7
@@ -3213,7 +3960,32 @@
               "2. ADD B",
               "3. LDA B",
               "4. STA A"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "OUT",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "ADD B",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "LDA B",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "STA A",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "trace",
@@ -3224,7 +3996,32 @@
               "4",
               "7",
               "11"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Output 1",
+                  "expected": "3",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 2",
+                  "expected": "4",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 3",
+                  "expected": "7",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 4",
+                  "expected": "11",
+                  "format": "sequence"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 8
@@ -3289,7 +4086,32 @@
               "Output 2: 5",
               "Output 3: 10",
               "Output 4: 20"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Output 1",
+                  "expected": "2",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 2",
+                  "expected": "5",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 3",
+                  "expected": "10",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 4",
+                  "expected": "20",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -3298,7 +4120,15 @@
             "markScheme": [
               "The old value of A is overwritten before addition.",
               "The calculation adds B to itself instead of adding the two preceding terms."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           },
           {
             "kind": "amend",
@@ -3308,7 +4138,15 @@
               "Calculates the sum of the original A and B.",
               "Preserves that sum while shifting the previous B into A.",
               "Stores the preserved sum in B and declares NEXT."
-            ]
+            ],
+            "response": {
+              "type": "code",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 9
@@ -3402,7 +4240,27 @@
               "1. 9",
               "2. 0",
               "3. 7"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 4, 9, 2, 0",
+                  "expected": "9",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 7, 7, 0",
+                  "expected": "7",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "purpose",
@@ -3411,7 +4269,15 @@
             "markScheme": [
               "Finds the greatest positive input before the zero terminator.",
               "Outputs zero if no positive reading has been entered."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -3420,7 +4286,15 @@
             "markScheme": [
               "The subtraction overwrites the original accumulator value.",
               "VALUE preserves the reading so it can replace MAX."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 7
@@ -3514,7 +4388,32 @@
               "2. STA MIN",
               "3. LDA MIN",
               "4. SUB VALUE"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "BRZ EMPTY",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "STA MIN",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "LDA MIN",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "SUB VALUE",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -3523,7 +4422,15 @@
             "markScheme": [
               "All valid readings are positive.",
               "Initialising MIN to zero would prevent any positive input becoming the minimum."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 6
@@ -3621,7 +4528,27 @@
               "1. 10, 22",
               "2. 0, 0",
               "3. 0, 10"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Input: 3, 10, 7, 12, 0",
+                  "expected": "10, 22",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 0",
+                  "expected": "0, 0",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Input: 10, 0",
+                  "expected": "0, 10",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "purpose",
@@ -3630,7 +4557,15 @@
             "markScheme": [
               "Sum of readings below 10.",
               "Sum of readings at least 10."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -3639,7 +4574,15 @@
             "markScheme": [
               "SUB LIMIT changes the accumulator.",
               "The original value is required to update the selected total."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 7
@@ -3730,7 +4673,32 @@
               "2. STA TOTAL",
               "3. LDA ZERO",
               "4. STA TOTAL"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Gap 1",
+                  "expected": "ADD TOTAL",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 2",
+                  "expected": "STA TOTAL",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 3",
+                  "expected": "LDA ZERO",
+                  "format": "instruction"
+                },
+                {
+                  "label": "Gap 4",
+                  "expected": "STA TOTAL",
+                  "format": "instruction"
+                }
+              ]
+            }
           },
           {
             "kind": "trace",
@@ -3739,7 +4707,22 @@
             "markScheme": [
               "8",
               "7"
-            ]
+            ],
+            "response": {
+              "type": "objective",
+              "fields": [
+                {
+                  "label": "Output 1",
+                  "expected": "8",
+                  "format": "sequence"
+                },
+                {
+                  "label": "Output 2",
+                  "expected": "7",
+                  "format": "sequence"
+                }
+              ]
+            }
           },
           {
             "kind": "explain",
@@ -3748,7 +4731,15 @@
             "markScheme": [
               "COUNT tracks how many report commands remain.",
               "TOTAL is reset after every report without resetting the report count."
-            ]
+            ],
+            "response": {
+              "type": "written",
+              "fields": [
+                {
+                  "label": "Your answer"
+                }
+              ]
+            }
           }
         ],
         "totalMarks": 8
@@ -3766,6 +4757,8 @@
     "reviewCount": 80,
     "sourceScope": "Seven published H446 question themes; original adaptations, not reproduced questions; authored mark schemes.",
     "examParts": 70,
-    "examMarks": 192
+    "examMarks": 192,
+    "objectiveParts": 38,
+    "selfAssessmentParts": 32
   }
 }

@@ -6,3 +6,5 @@ for(const t of bank.tasks)test(t.id+" "+t.title,()=>{for(const x of t.tests)asse
 for(const [id,x] of Object.entries(bank.workedExamples))test("Worked example "+id,()=>assert.deepEqual(execute(x.code,x.input),x.output));
 
 test("Reset SCORE actually writes zero",()=>{const t=bank.tasks.find(t=>t.id==="h446-lmc-031");assert.deepEqual(execute(t.answer.replace("HLT","LDA SCORE\nOUT\nHLT"),[]),[0]);});
+
+test("Every question part has a database response schema",()=>{let objective=0,self=0;for(const t of bank.tasks)for(const p of t.exam.parts){assert.ok(["objective","code","written"].includes(p.response.type));assert.ok(p.response.fields.length);if(p.response.type==="objective"){objective++;assert.equal(p.response.fields.length,p.marks);for(const f of p.response.fields){assert.ok(f.expected);assert.ok(["sequence","instruction"].includes(f.format));}}else{self++;assert.equal(p.response.fields.length,1);}}assert.equal(objective,38);assert.equal(self,32);});
