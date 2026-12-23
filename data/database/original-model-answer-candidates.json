@@ -5050,6 +5050,2366 @@
           ]
         ]
       }
+    },
+    {
+      "record_id": "H446-141-YD-01",
+      "lesson_id": "141",
+      "source_prompt": "Expand ACID and explain atomicity and durability. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Expand ACID and explain atomicity and durability. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER A Atomicity [1], C Consistency [1], I Isolation [1], D Durability [1], clear atomic/durable explanations [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-141-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Expand ACID and explain atomicity and durability. [6]",
+        "model_student_answer": "A stands for Atomicity, C for Consistency, I for Isolation and D for Durability. Atomicity means a transaction is completed in full or rolled back entirely. Durability means committed changes survive a subsequent system failure.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER A Atomicity [1], C Consistency [1], I Isolation [1], D Durability [1], clear atomic/durable explanations [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "777f4d24",
+        "groups": [
+          [
+            "A stands for Atomicity",
+            "A stands for Atomicity",
+            "A stands for Atomicity",
+            0
+          ],
+          [
+            "C for Consistency",
+            "C for Consistency",
+            "C for Consistency",
+            0
+          ],
+          [
+            "I for Isolation",
+            "I for Isolation",
+            "I for Isolation",
+            0
+          ],
+          [
+            "and D for Durability",
+            "and D for Durability",
+            "and D for Durability",
+            0
+          ],
+          [
+            "Atomicity means a transaction is completed in full or rolled back entirely",
+            "Atomicity means a transaction is completed in full or rolled back entirely",
+            "Atomicity means a transaction is completed in full or rolled back entirely",
+            0
+          ],
+          [
+            "Durability means committed changes survive a subsequent system failure",
+            "Durability means committed changes survive a subsequent system failure",
+            "Durability means committed changes survive a subsequent system failure",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-141-YD-02",
+      "lesson_id": "141",
+      "source_prompt": "Explain why two concurrent users editing one record can cause a lost update. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain why two concurrent users editing one record can cause a lost update. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Both read old value [2], overwriting changes [2], locking/transaction isolation prevents conflict [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-141-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain why two concurrent users editing one record can cause a lost update. [6]",
+        "model_student_answer": "Both users may read the same original value before either has committed a change. Each calculates an update from that old value, so the later write can overwrite the earlier user's change. Suitable transaction isolation can prevent the conflicting operations, for example by locking the record during the read-modify-write transaction.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Both read old value [2], overwriting changes [2], locking/transaction isolation prevents conflict [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "6dbc93a6",
+        "groups": [
+          [
+            "Both users may read the same original value",
+            "Both users may read the same original value",
+            "Both users may read the same original value",
+            0
+          ],
+          [
+            "before either has committed a change",
+            "before either has committed a change",
+            "before either has committed a change",
+            0
+          ],
+          [
+            "Each calculates an update from that old value",
+            "Each calculates an update from that old value",
+            "Each calculates an update from that old value",
+            0
+          ],
+          [
+            "so the later write can overwrite the earlier user's change",
+            "so the later write can overwrite the earlier user's change",
+            "so the later write can overwrite the earlier user's change",
+            0
+          ],
+          [
+            "Suitable transaction isolation can prevent the conflicting operations",
+            "Suitable transaction isolation can prevent the conflicting operations",
+            "Suitable transaction isolation can prevent the conflicting operations",
+            0
+          ],
+          [
+            "for example by locking the record during the read-modify-write transaction",
+            "for example by locking the record during the read-modify-write transaction",
+            "for example by locking the record during the read-modify-write transaction",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-141-YD-03",
+      "lesson_id": "141",
+      "source_prompt": "Evaluate replication, RAID and backups for database resilience. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Evaluate replication, RAID and backups for database resilience. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Redundancy can reduce downtime [2], RAID is not a backup [2], replication can copy mistakes [2], independent tested backups restore deleted/corrupt data [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-141-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Evaluate replication, RAID and backups for database resilience. [8]",
+        "model_student_answer": "Replication maintains additional copies of database data, allowing another server to provide service if one fails. RAID can tolerate certain disk failures, but does not preserve an independent historical copy of the data. Replication may propagate an accidental deletion, so every replica could contain the same mistake. Independent versioned backups allow restoration of earlier uncorrupted data, provided recovery procedures have been tested.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Redundancy can reduce downtime [2], RAID is not a backup [2], replication can copy mistakes [2], independent tested backups restore deleted/corrupt data [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "a5622ae6",
+        "groups": [
+          [
+            "Replication maintains additional copies of database data",
+            "Replication maintains additional copies of database data",
+            "Replication maintains additional copies of database data",
+            0
+          ],
+          [
+            "allowing another server to provide service if one fails",
+            "allowing another server to provide service if one fails",
+            "allowing another server to provide service if one fails",
+            0
+          ],
+          [
+            "RAID can tolerate certain disk failures",
+            "RAID can tolerate certain disk failures",
+            "RAID can tolerate certain disk failures",
+            0
+          ],
+          [
+            "but does not preserve an independent historical copy of the data",
+            "but does not preserve an independent historical copy of the data",
+            "but does not preserve an independent historical copy of the data",
+            0
+          ],
+          [
+            "Replication may propagate an accidental deletion",
+            "Replication may propagate an accidental deletion",
+            "Replication may propagate an accidental deletion",
+            0
+          ],
+          [
+            "so every replica could contain the same mistake",
+            "so every replica could contain the same mistake",
+            "so every replica could contain the same mistake",
+            0
+          ],
+          [
+            "Independent versioned backups allow restoration of earlier uncorrupted data",
+            "Independent versioned backups allow restoration of earlier uncorrupted data",
+            "Independent versioned backups allow restoration of earlier uncorrupted data",
+            0
+          ],
+          [
+            "provided recovery procedures have been tested",
+            "provided recovery procedures have been tested",
+            "provided recovery procedures have been tested",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-142-YD-01",
+      "lesson_id": "142",
+      "source_prompt": "Differentiate LAN and WAN with examples. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Differentiate LAN and WAN with examples. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER LAN limited local scope [2] and example [1], WAN wider link of networks [2] and example [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-142-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Differentiate LAN and WAN with examples. [6]",
+        "model_student_answer": "A LAN connects devices within a limited geographical area, typically using local network infrastructure, such as a school's computer network. A WAN connects networks across wider geographical areas, often using telecommunications-provider links, such as a network connecting company offices in different cities.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER LAN limited local scope [2] and example [1], WAN wider link of networks [2] and example [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "6a5626ce",
+        "groups": [
+          [
+            "A LAN connects devices within a limited geographical area",
+            "A LAN connects devices within a limited geographical area",
+            "A LAN connects devices within a limited geographical area",
+            0
+          ],
+          [
+            "typically using local network infrastructure",
+            "typically using local network infrastructure",
+            "typically using local network infrastructure",
+            0
+          ],
+          [
+            "such as a school's computer network",
+            "such as a school's computer network",
+            "such as a school's computer network",
+            0
+          ],
+          [
+            "A WAN connects networks across wider geographical areas",
+            "A WAN connects networks across wider geographical areas",
+            "A WAN connects networks across wider geographical areas",
+            0
+          ],
+          [
+            "often using telecommunications-provider links",
+            "often using telecommunications-provider links",
+            "often using telecommunications-provider links",
+            0
+          ],
+          [
+            "such as a network connecting company offices in different cities",
+            "such as a network connecting company offices in different cities",
+            "such as a network connecting company offices in different cities",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-142-YD-02",
+      "lesson_id": "142",
+      "source_prompt": "Explain why protocols and standards matter when devices use different manufacturers. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain why protocols and standards matter when devices use different manufacturers. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Common data formats/behaviours [2], compatibility/interoperability [2], reliable predictable exchange [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-142-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain why protocols and standards matter when devices use different manufacturers. [6]",
+        "model_student_answer": "Protocols specify common communication rules, including agreed message formats and responses. Devices implementing the same standards can interpret each other's messages, even when produced by different manufacturers. This makes data exchange predictable, because devices follow the same procedures for communication and error handling.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Common data formats/behaviours [2], compatibility/interoperability [2], reliable predictable exchange [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "0cc8d219",
+        "groups": [
+          [
+            "Protocols specify common communication rules",
+            "Protocols specify common communication rules",
+            "Protocols specify common communication rules",
+            0
+          ],
+          [
+            "including agreed message formats and responses",
+            "including agreed message formats and responses",
+            "including agreed message formats and responses",
+            0
+          ],
+          [
+            "Devices implementing the same standards can interpret each other's messages",
+            "Devices implementing the same standards can interpret each other's messages",
+            "Devices implementing the same standards can interpret each other's messages",
+            0
+          ],
+          [
+            "even when produced by different manufacturers",
+            "even when produced by different manufacturers",
+            "even when produced by different manufacturers",
+            0
+          ],
+          [
+            "This makes data exchange predictable",
+            "This makes data exchange predictable",
+            "This makes data exchange predictable",
+            0
+          ],
+          [
+            "because devices follow the same procedures for communication and error handling",
+            "because devices follow the same procedures for communication and error handling",
+            "because devices follow the same procedures for communication and error handling",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-142-YD-03",
+      "lesson_id": "142",
+      "source_prompt": "A school requires a shared printer, wireless access and broadband internet. Explain suitable network devices and their functions. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 A school requires a shared printer, wireless access and broadband internet. Explain suitable network devices and their functions. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Switch [2], wireless access point [2], router [2], justification of links/traffic [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-142-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 A school requires a shared printer, wireless access and broadband internet. Explain suitable network devices and their functions. [8]",
+        "model_student_answer": "A switch connects wired devices on the school LAN, forwarding frames to the appropriate local port. A wireless access point connects wireless devices, bridging their traffic onto the wired LAN. A router connects the school's network to other networks, forwarding IP packets towards the internet. The printer can connect to the switch so both wired and wireless users can access it, while traffic destined for the internet passes through the router.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Switch [2], wireless access point [2], router [2], justification of links/traffic [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "1fe62c44",
+        "groups": [
+          [
+            "A switch connects wired devices on the school LAN",
+            "A switch connects wired devices on the school LAN",
+            "A switch connects wired devices on the school LAN",
+            0
+          ],
+          [
+            "forwarding frames to the appropriate local port",
+            "forwarding frames to the appropriate local port",
+            "forwarding frames to the appropriate local port",
+            0
+          ],
+          [
+            "A wireless access point connects wireless devices",
+            "A wireless access point connects wireless devices",
+            "A wireless access point connects wireless devices",
+            0
+          ],
+          [
+            "bridging their traffic onto the wired LAN",
+            "bridging their traffic onto the wired LAN",
+            "bridging their traffic onto the wired LAN",
+            0
+          ],
+          [
+            "A router connects the school's network to other networks",
+            "A router connects the school's network to other networks",
+            "A router connects the school's network to other networks",
+            0
+          ],
+          [
+            "forwarding IP packets towards the internet",
+            "forwarding IP packets towards the internet",
+            "forwarding IP packets towards the internet",
+            0
+          ],
+          [
+            "The printer can connect to the switch so both wired and wireless users can access it",
+            "The printer can connect to the switch so both wired and wireless users can access it",
+            "The printer can connect to the switch so both wired and wireless users can access it",
+            0
+          ],
+          [
+            "while traffic destined for the internet passes through the router",
+            "while traffic destined for the internet passes through the router",
+            "while traffic destined for the internet passes through the router",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-143-YD-01",
+      "lesson_id": "143",
+      "source_prompt": "Name four layers of the TCP/IP stack and give one role for each. [8]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Name four layers of the TCP/IP stack and give one role for each. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Application user-facing network protocols [2], transport end-to-end delivery/ports [2], internet addressing/routing [2], link local frame transport [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-143-YD-01",
+        "marks": "8",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Name four layers of the TCP/IP stack and give one role for each. [8]",
+        "model_student_answer": "The application layer provides protocols for services such as web access. The transport layer supports end-to-end communication between applications using port numbers. The internet layer handles logical IP addressing and packet routing. The link layer transfers frames across a local network link.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Application user-facing network protocols [2], transport end-to-end delivery/ports [2], internet addressing/routing [2], link local frame transport [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "5160a13e",
+        "groups": [
+          [
+            "The application layer",
+            "The application layer",
+            "The application layer",
+            0
+          ],
+          [
+            "provides protocols for services such as web access",
+            "provides protocols for services such as web access",
+            "provides protocols for services such as web access",
+            0
+          ],
+          [
+            "The transport layer",
+            "The transport layer",
+            "The transport layer",
+            0
+          ],
+          [
+            "supports end-to-end communication between applications using port numbers",
+            "supports end-to-end communication between applications using port numbers",
+            "supports end-to-end communication between applications using port numbers",
+            0
+          ],
+          [
+            "The internet layer",
+            "The internet layer",
+            "The internet layer",
+            0
+          ],
+          [
+            "handles logical IP addressing and packet routing",
+            "handles logical IP addressing and packet routing",
+            "handles logical IP addressing and packet routing",
+            0
+          ],
+          [
+            "The link layer",
+            "The link layer",
+            "The link layer",
+            0
+          ],
+          [
+            "transfers frames across a local network link",
+            "transfers frames across a local network link",
+            "transfers frames across a local network link",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-143-YD-02",
+      "lesson_id": "143",
+      "source_prompt": "Describe encapsulation of application data over TCP/IP and Ethernet. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Describe encapsulation of application data over TCP/IP and Ethernet. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Application message [1], TCP header/segment [2], IP header/packet [2], frame encapsulation [1].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-143-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Describe encapsulation of application data over TCP/IP and Ethernet. [6]",
+        "model_student_answer": "The application produces a message to send. TCP divides the data into segments and adds a transport header containing information such as port numbers. IP adds its own header with source and destination IP addresses to form a packet. Ethernet encapsulates that packet inside a frame for transmission on the local link.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Application message [1], TCP header/segment [2], IP header/packet [2], frame encapsulation [1]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "a4afcf5b",
+        "groups": [
+          [
+            "The application produces a message to send",
+            "The application produces a message to send",
+            "The application produces a message to send",
+            0
+          ],
+          [
+            "TCP divides the data into segments",
+            "TCP divides the data into segments",
+            "TCP divides the data into segments",
+            0
+          ],
+          [
+            "and adds a transport header containing information such as port numbers",
+            "and adds a transport header containing information such as port numbers",
+            "and adds a transport header containing information such as port numbers",
+            0
+          ],
+          [
+            "IP adds its own header",
+            "IP adds its own header",
+            "IP adds its own header",
+            0
+          ],
+          [
+            "with source and destination IP addresses to form a packet",
+            "with source and destination IP addresses to form a packet",
+            "with source and destination IP addresses to form a packet",
+            0
+          ],
+          [
+            "Ethernet encapsulates that packet inside a frame for transmission on the local link",
+            "Ethernet encapsulates that packet inside a frame for transmission on the local link",
+            "Ethernet encapsulates that packet inside a frame for transmission on the local link",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-143-YD-03",
+      "lesson_id": "143",
+      "source_prompt": "Explain what a router changes when forwarding a packet to a different link technology. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Explain what a router changes when forwarding a packet to a different link technology. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Remove old link frame [2], inspect IP destination/routing [2], reduce TTL/hop limit and update necessary header fields [2], encapsulate with new link frame [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-143-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Explain what a router changes when forwarding a packet to a different link technology. [8]",
+        "model_student_answer": "The router receives the frame from the incoming link and removes its link-layer encapsulation. It examines the packet's destination IP address, consulting its routing information to select the next hop. It decreases the IPv4 TTL or IPv6 hop limit and updates any required header fields, such as the IPv4 header checksum. The packet is encapsulated in a new frame appropriate to the outgoing link and next-hop destination.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Remove old link frame [2], inspect IP destination/routing [2], reduce TTL/hop limit and update necessary header fields [2], encapsulate with new link frame [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "287d2726",
+        "groups": [
+          [
+            "The router receives the frame from the incoming link",
+            "The router receives the frame from the incoming link",
+            "The router receives the frame from the incoming link",
+            0
+          ],
+          [
+            "and removes its link-layer encapsulation",
+            "and removes its link-layer encapsulation",
+            "and removes its link-layer encapsulation",
+            0
+          ],
+          [
+            "It examines the packet's destination IP address",
+            "It examines the packet's destination IP address",
+            "It examines the packet's destination IP address",
+            0
+          ],
+          [
+            "consulting its routing information to select the next hop",
+            "consulting its routing information to select the next hop",
+            "consulting its routing information to select the next hop",
+            0
+          ],
+          [
+            "It decreases the IPv4 TTL or IPv6 hop limit",
+            "It decreases the IPv4 TTL or IPv6 hop limit",
+            "It decreases the IPv4 TTL or IPv6 hop limit",
+            0
+          ],
+          [
+            "and updates any required header fields, such as the IPv4 header checksum",
+            "and updates any required header fields, such as the IPv4 header checksum",
+            "and updates any required header fields, such as the IPv4 header checksum",
+            0
+          ],
+          [
+            "The packet is encapsulated in a new frame",
+            "The packet is encapsulated in a new frame",
+            "The packet is encapsulated in a new frame",
+            0
+          ],
+          [
+            "appropriate to the outgoing link and next-hop destination",
+            "appropriate to the outgoing link and next-hop destination",
+            "appropriate to the outgoing link and next-hop destination",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-144-YD-01",
+      "lesson_id": "144",
+      "source_prompt": "Explain how DNS helps a user retrieve a website by name. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain how DNS helps a user retrieve a website by name. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Hostname lookup [2], address records returned/cached [2], browser uses IP to connect to server [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-144-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain how DNS helps a user retrieve a website by name. [6]",
+        "model_student_answer": "The browser needs the IP address associated with the website's hostname, so a DNS lookup is requested. A resolver obtains the appropriate address record, possibly using a valid cached response. The resulting IP address identifies the server endpoint, allowing the browser to establish a connection to retrieve the website.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Hostname lookup [2], address records returned/cached [2], browser uses IP to connect to server [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2dd1a482",
+        "groups": [
+          [
+            "The browser needs the IP address associated with the website's hostname",
+            "The browser needs the IP address associated with the website's hostname",
+            "The browser needs the IP address associated with the website's hostname",
+            0
+          ],
+          [
+            "so a DNS lookup is requested",
+            "so a DNS lookup is requested",
+            "so a DNS lookup is requested",
+            0
+          ],
+          [
+            "A resolver obtains the appropriate address record",
+            "A resolver obtains the appropriate address record",
+            "A resolver obtains the appropriate address record",
+            0
+          ],
+          [
+            "possibly using a valid cached response",
+            "possibly using a valid cached response",
+            "possibly using a valid cached response",
+            0
+          ],
+          [
+            "The resulting IP address identifies the server endpoint",
+            "The resulting IP address identifies the server endpoint",
+            "The resulting IP address identifies the server endpoint",
+            0
+          ],
+          [
+            "allowing the browser to establish a connection to retrieve the website",
+            "allowing the browser to establish a connection to retrieve the website",
+            "allowing the browser to establish a connection to retrieve the website",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-144-YD-02",
+      "lesson_id": "144",
+      "source_prompt": "Differentiate DNS name resolution from IP packet routing. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Differentiate DNS name resolution from IP packet routing. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER DNS maps names/records [3], routers forward packets using IP destination/network information [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-144-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Differentiate DNS name resolution from IP packet routing. [6]",
+        "model_student_answer": "DNS resolves a domain name by querying records associated with that name and returning information such as an IP address. Routing forwards packets between networks by examining their destination IP addresses and selecting next hops using routing information.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER DNS maps names/records [3], routers forward packets using IP destination/network information [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "3218ff81",
+        "groups": [
+          [
+            "DNS resolves a domain name",
+            "DNS resolves a domain name",
+            "DNS resolves a domain name",
+            0
+          ],
+          [
+            "by querying records associated with that name",
+            "by querying records associated with that name",
+            "by querying records associated with that name",
+            0
+          ],
+          [
+            "and returning information such as an IP address",
+            "and returning information such as an IP address",
+            "and returning information such as an IP address",
+            0
+          ],
+          [
+            "Routing forwards packets between networks",
+            "Routing forwards packets between networks",
+            "Routing forwards packets between networks",
+            0
+          ],
+          [
+            "by examining their destination IP addresses",
+            "by examining their destination IP addresses",
+            "by examining their destination IP addresses",
+            0
+          ],
+          [
+            "and selecting next hops using routing information",
+            "and selecting next hops using routing information",
+            "and selecting next hops using routing information",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-144-YD-03",
+      "lesson_id": "144",
+      "source_prompt": "A school website moves servers but some users reach the old address. Explain cached DNS and propose sensible checks. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 A school website moves servers but some users reach the old address. Explain cached DNS and propose sensible checks. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER DNS caching [2], cached answer expires [2], updated original DNS record [2], client/network diagnostic tests [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-144-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 A school website moves servers but some users reach the old address. Explain cached DNS and propose sensible checks. [8]",
+        "model_student_answer": "A DNS resolver may have cached the website's previous address, so it can return that answer without querying the authoritative server again. The cached record normally remains valid until its time to live expires, after which a fresh lookup can obtain the new address. Check that the authoritative address record was correctly updated, and that the new server is reachable. Compare DNS lookup results from affected and unaffected clients, and clear a local stale cache where appropriate to retest.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER DNS caching [2], cached answer expires [2], updated original DNS record [2], client/network diagnostic tests [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "c2721bdd",
+        "groups": [
+          [
+            "A DNS resolver may have cached the website's previous address",
+            "A DNS resolver may have cached the website's previous address",
+            "A DNS resolver may have cached the website's previous address",
+            0
+          ],
+          [
+            "so it can return that answer without querying the authoritative server again",
+            "so it can return that answer without querying the authoritative server again",
+            "so it can return that answer without querying the authoritative server again",
+            0
+          ],
+          [
+            "The cached record normally remains valid until its time to live expires",
+            "The cached record normally remains valid until its time to live expires",
+            "The cached record normally remains valid until its time to live expires",
+            0
+          ],
+          [
+            "after which a fresh lookup can obtain the new address",
+            "after which a fresh lookup can obtain the new address",
+            "after which a fresh lookup can obtain the new address",
+            0
+          ],
+          [
+            "Check that the authoritative address record was correctly updated",
+            "Check that the authoritative address record was correctly updated",
+            "Check that the authoritative address record was correctly updated",
+            0
+          ],
+          [
+            "and that the new server is reachable",
+            "and that the new server is reachable",
+            "and that the new server is reachable",
+            0
+          ],
+          [
+            "Compare DNS lookup results from affected and unaffected clients",
+            "Compare DNS lookup results from affected and unaffected clients",
+            "Compare DNS lookup results from affected and unaffected clients",
+            0
+          ],
+          [
+            "and clear a local stale cache where appropriate to retest",
+            "and clear a local stale cache where appropriate to retest",
+            "and clear a local stale cache where appropriate to retest",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-145-YD-01",
+      "lesson_id": "145",
+      "source_prompt": "Define packet switching and circuit switching, highlighting two differences. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Define packet switching and circuit switching, highlighting two differences. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Packets individually forwarded/shared links [3], circuit pre-establishes reserved route/capacity [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-145-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Define packet switching and circuit switching, highlighting two differences. [6]",
+        "model_student_answer": "Packet switching divides a message into packets, which may be forwarded independently through the network, sharing link capacity with other traffic. Circuit switching establishes a dedicated logical or physical path before communication, reserves capacity for the connection, and releases the reserved resources when the session finishes.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Packets individually forwarded/shared links [3], circuit pre-establishes reserved route/capacity [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "c47d5d0e",
+        "groups": [
+          [
+            "Packet switching divides a message into packets",
+            "Packet switching divides a message into packets",
+            "Packet switching divides a message into packets",
+            0
+          ],
+          [
+            "which may be forwarded independently through the network",
+            "which may be forwarded independently through the network",
+            "which may be forwarded independently through the network",
+            0
+          ],
+          [
+            "sharing link capacity with other traffic",
+            "sharing link capacity with other traffic",
+            "sharing link capacity with other traffic",
+            0
+          ],
+          [
+            "Circuit switching establishes a dedicated logical or physical path before communication",
+            "Circuit switching establishes a dedicated logical or physical path before communication",
+            "Circuit switching establishes a dedicated logical or physical path before communication",
+            0
+          ],
+          [
+            "reserves capacity for the connection",
+            "reserves capacity for the connection",
+            "reserves capacity for the connection",
+            0
+          ],
+          [
+            "and releases the reserved resources when the session finishes",
+            "and releases the reserved resources when the session finishes",
+            "and releases the reserved resources when the session finishes",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-145-YD-02",
+      "lesson_id": "145",
+      "source_prompt": "Explain why packets in a message may reach the destination out of order. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain why packets in a message may reach the destination out of order. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Different routes [2], variable congestion/queuing [2], sequence numbers and reliable transport reorder [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-145-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain why packets in a message may reach the destination out of order. [6]",
+        "model_student_answer": "Packets from the same message may follow different routes, with different path lengths and transmission delays. Congestion can cause some packets to wait longer in queues, so a later packet can arrive before an earlier one. A reliable transport protocol can use sequence numbers to identify the data order, and reconstruct the original stream despite out-of-order arrival.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Different routes [2], variable congestion/queuing [2], sequence numbers and reliable transport reorder [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "2459ecc1",
+        "groups": [
+          [
+            "Packets from the same message may follow different routes",
+            "Packets from the same message may follow different routes",
+            "Packets from the same message may follow different routes",
+            0
+          ],
+          [
+            "with different path lengths and transmission delays",
+            "with different path lengths and transmission delays",
+            "with different path lengths and transmission delays",
+            0
+          ],
+          [
+            "Congestion can cause some packets to wait longer in queues",
+            "Congestion can cause some packets to wait longer in queues",
+            "Congestion can cause some packets to wait longer in queues",
+            0
+          ],
+          [
+            "so a later packet can arrive before an earlier one",
+            "so a later packet can arrive before an earlier one",
+            "so a later packet can arrive before an earlier one",
+            0
+          ],
+          [
+            "A reliable transport protocol can use sequence numbers to identify the data order",
+            "A reliable transport protocol can use sequence numbers to identify the data order",
+            "A reliable transport protocol can use sequence numbers to identify the data order",
+            0
+          ],
+          [
+            "and reconstruct the original stream despite out-of-order arrival",
+            "and reconstruct the original stream despite out-of-order arrival",
+            "and reconstruct the original stream despite out-of-order arrival",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-145-YD-03",
+      "lesson_id": "145",
+      "source_prompt": "Evaluate packet switching versus circuit switching for video calls, including reliability and resource efficiency. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Evaluate packet switching versus circuit switching for video calls, including reliability and resource efficiency. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Shared capacity efficiency [2], delay/jitter concerns [2], circuit reservation benefits/costs [2], qualified judgement incl transport/QoS [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-145-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Evaluate packet switching versus circuit switching for video calls, including reliability and resource efficiency. [8]",
+        "model_student_answer": "Packet switching shares network capacity among many calls, so unused bandwidth can serve other traffic. However, congestion can introduce variable delay, causing jitter or packet loss that affects a live video call. A reserved circuit can provide more predictable capacity, but unused reserved bandwidth may be wasted. I would normally choose packet switching with appropriate quality-of-service and buffering, because it supports efficient sharing while managing delay and loss for real-time traffic.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Shared capacity efficiency [2], delay/jitter concerns [2], circuit reservation benefits/costs [2], qualified judgement incl transport/QoS [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f66244b7",
+        "groups": [
+          [
+            "Packet switching shares network capacity among many calls",
+            "Packet switching shares network capacity among many calls",
+            "Packet switching shares network capacity among many calls",
+            0
+          ],
+          [
+            "so unused bandwidth can serve other traffic",
+            "so unused bandwidth can serve other traffic",
+            "so unused bandwidth can serve other traffic",
+            0
+          ],
+          [
+            "However, congestion can introduce variable delay",
+            "However, congestion can introduce variable delay",
+            "However, congestion can introduce variable delay",
+            0
+          ],
+          [
+            "causing jitter or packet loss that affects a live video call",
+            "causing jitter or packet loss that affects a live video call",
+            "causing jitter or packet loss that affects a live video call",
+            0
+          ],
+          [
+            "A reserved circuit can provide more predictable capacity",
+            "A reserved circuit can provide more predictable capacity",
+            "A reserved circuit can provide more predictable capacity",
+            0
+          ],
+          [
+            "but unused reserved bandwidth may be wasted",
+            "but unused reserved bandwidth may be wasted",
+            "but unused reserved bandwidth may be wasted",
+            0
+          ],
+          [
+            "I would normally choose packet switching with appropriate quality-of-service and buffering",
+            "I would normally choose packet switching with appropriate quality-of-service and buffering",
+            "I would normally choose packet switching with appropriate quality-of-service and buffering",
+            0
+          ],
+          [
+            "because it supports efficient sharing while managing delay and loss for real-time traffic",
+            "because it supports efficient sharing while managing delay and loss for real-time traffic",
+            "because it supports efficient sharing while managing delay and loss for real-time traffic",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-146-YD-01",
+      "lesson_id": "146",
+      "source_prompt": "Explain how phishing differs from malware and give one example of each. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain how phishing differs from malware and give one example of each. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Phishing deceives a user into divulging information or performing an action [3]; malware is malicious software with a damaging/unauthorised function, e.g. ransomware [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-146-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain how phishing differs from malware and give one example of each. [6]",
+        "model_student_answer": "Phishing is a social engineering attack, which deceives someone into revealing information or taking an unsafe action, such as following a fraudulent login link in an email. Malware is software designed to perform a malicious or unauthorised function, such as ransomware, which can encrypt files and demand payment.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Phishing deceives a user into divulging information or performing an action [3]; malware is malicious software with a damaging/unauthorised function, e.g. ransomware [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "d019311d",
+        "groups": [
+          [
+            "Phishing is a social engineering attack",
+            "Phishing is a social engineering attack",
+            "Phishing is a social engineering attack",
+            0
+          ],
+          [
+            "which deceives someone into revealing information or taking an unsafe action",
+            "which deceives someone into revealing information or taking an unsafe action",
+            "which deceives someone into revealing information or taking an unsafe action",
+            0
+          ],
+          [
+            "such as following a fraudulent login link in an email",
+            "such as following a fraudulent login link in an email",
+            "such as following a fraudulent login link in an email",
+            0
+          ],
+          [
+            "Malware is software designed to perform a malicious or unauthorised function",
+            "Malware is software designed to perform a malicious or unauthorised function",
+            "Malware is software designed to perform a malicious or unauthorised function",
+            0
+          ],
+          [
+            "such as ransomware",
+            "such as ransomware",
+            "such as ransomware",
+            0
+          ],
+          [
+            "which can encrypt files and demand payment",
+            "which can encrypt files and demand payment",
+            "which can encrypt files and demand payment",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-146-YD-02",
+      "lesson_id": "146",
+      "source_prompt": "A school site is reachable but pupils' account details are exposed. Identify the affected security property and two controls. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 A school site is reachable but pupils' account details are exposed. Identify the affected security property and two controls. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Confidentiality breached [2]; e.g. MFA/least privilege/encrypted connections, secure authentication, anti-phishing education or monitoring linked to attack [2+2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-146-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 A school site is reachable but pupils' account details are exposed. Identify the affected security property and two controls. [6]",
+        "model_student_answer": "Confidentiality has been breached because account information has been disclosed to unauthorised people. Restrict access to account records using least privilege, so users cannot retrieve information they do not need. Require multi-factor authentication for accounts with sensitive access, reducing the risk that a stolen password alone permits access.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Confidentiality breached [2]; e.g. MFA/least privilege/encrypted connections, secure authentication, anti-phishing education or monitoring linked to attack [2+2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "ff4ce3c4",
+        "groups": [
+          [
+            "Confidentiality has been breached",
+            "Confidentiality has been breached",
+            "Confidentiality has been breached",
+            0
+          ],
+          [
+            "because account information has been disclosed to unauthorised people",
+            "because account information has been disclosed to unauthorised people",
+            "because account information has been disclosed to unauthorised people",
+            0
+          ],
+          [
+            "Restrict access to account records using least privilege",
+            "Restrict access to account records using least privilege",
+            "Restrict access to account records using least privilege",
+            0
+          ],
+          [
+            "so users cannot retrieve information they do not need",
+            "so users cannot retrieve information they do not need",
+            "so users cannot retrieve information they do not need",
+            0
+          ],
+          [
+            "Require multi-factor authentication for accounts with sensitive access",
+            "Require multi-factor authentication for accounts with sensitive access",
+            "Require multi-factor authentication for accounts with sensitive access",
+            0
+          ],
+          [
+            "reducing the risk that a stolen password alone permits access",
+            "reducing the risk that a stolen password alone permits access",
+            "reducing the risk that a stolen password alone permits access",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-146-YD-03",
+      "lesson_id": "146",
+      "source_prompt": "A network suffers DDoS and suspected password theft simultaneously. Prioritise two distinct mitigations and justify why a single firewall rule is inadequate. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 A network suffers DDoS and suspected password theft simultaneously. Prioritise two distinct mitigations and justify why a single firewall rule is inadequate. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER DDoS upstream mitigation [2], account containment/MFA/reset [2], differing threat mechanism [2], defence-in-depth explanation [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-146-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 A network suffers DDoS and suspected password theft simultaneously. Prioritise two distinct mitigations and justify why a single firewall rule is inadequate. [8]",
+        "model_student_answer": "Arrange upstream DDoS filtering or mitigation, so malicious traffic can be reduced before it overwhelms the school's connection. Contain suspected compromised accounts by revoking sessions and resetting credentials, then require multi-factor authentication to reduce further unauthorised access. DDoS targets availability through excessive traffic, whereas password theft threatens account access and confidentiality. A single firewall rule cannot address both mechanisms, so separate network and identity protections are needed as part of defence in depth.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER DDoS upstream mitigation [2], account containment/MFA/reset [2], differing threat mechanism [2], defence-in-depth explanation [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "286cb6b5",
+        "groups": [
+          [
+            "Arrange upstream DDoS filtering or mitigation",
+            "Arrange upstream DDoS filtering or mitigation",
+            "Arrange upstream DDoS filtering or mitigation",
+            0
+          ],
+          [
+            "so malicious traffic can be reduced before it overwhelms the school's connection",
+            "so malicious traffic can be reduced before it overwhelms the school's connection",
+            "so malicious traffic can be reduced before it overwhelms the school's connection",
+            0
+          ],
+          [
+            "Contain suspected compromised accounts by revoking sessions and resetting credentials",
+            "Contain suspected compromised accounts by revoking sessions and resetting credentials",
+            "Contain suspected compromised accounts by revoking sessions and resetting credentials",
+            0
+          ],
+          [
+            "then require multi-factor authentication to reduce further unauthorised access",
+            "then require multi-factor authentication to reduce further unauthorised access",
+            "then require multi-factor authentication to reduce further unauthorised access",
+            0
+          ],
+          [
+            "DDoS targets availability through excessive traffic",
+            "DDoS targets availability through excessive traffic",
+            "DDoS targets availability through excessive traffic",
+            0
+          ],
+          [
+            "whereas password theft threatens account access and confidentiality",
+            "whereas password theft threatens account access and confidentiality",
+            "whereas password theft threatens account access and confidentiality",
+            0
+          ],
+          [
+            "A single firewall rule cannot address both mechanisms",
+            "A single firewall rule cannot address both mechanisms",
+            "A single firewall rule cannot address both mechanisms",
+            0
+          ],
+          [
+            "so separate network and identity protections are needed as part of defence in depth",
+            "so separate network and identity protections are needed as part of defence in depth",
+            "so separate network and identity protections are needed as part of defence in depth",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-147-YD-01",
+      "lesson_id": "147",
+      "source_prompt": "State functions of firewall, forward proxy and encryption, one network example each. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 State functions of firewall, forward proxy and encryption, one network example each. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Firewall controls traffic according to rule/state [2]; proxy intermediates requests/cache/filter [2]; encryption protects communication in transit [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-147-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 State functions of firewall, forward proxy and encryption, one network example each. [6]",
+        "model_student_answer": "A firewall permits or blocks traffic according to configured rules, for example blocking unsolicited connections to internal school systems. A forward proxy intermediates client requests to external services, for example filtering websites requested by pupils. Encryption transforms communicated data to protect confidentiality, for example protecting web traffic in transit using HTTPS.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Firewall controls traffic according to rule/state [2]; proxy intermediates requests/cache/filter [2]; encryption protects communication in transit [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "fb604518",
+        "groups": [
+          [
+            "A firewall permits or blocks traffic according to configured rules",
+            "A firewall permits or blocks traffic according to configured rules",
+            "A firewall permits or blocks traffic according to configured rules",
+            0
+          ],
+          [
+            "for example blocking unsolicited connections to internal school systems",
+            "for example blocking unsolicited connections to internal school systems",
+            "for example blocking unsolicited connections to internal school systems",
+            0
+          ],
+          [
+            "A forward proxy intermediates client requests to external services",
+            "A forward proxy intermediates client requests to external services",
+            "A forward proxy intermediates client requests to external services",
+            0
+          ],
+          [
+            "for example filtering websites requested by pupils",
+            "for example filtering websites requested by pupils",
+            "for example filtering websites requested by pupils",
+            0
+          ],
+          [
+            "Encryption transforms communicated data to protect confidentiality",
+            "Encryption transforms communicated data to protect confidentiality",
+            "Encryption transforms communicated data to protect confidentiality",
+            0
+          ],
+          [
+            "for example protecting web traffic in transit using HTTPS",
+            "for example protecting web traffic in transit using HTTPS",
+            "for example protecting web traffic in transit using HTTPS",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-147-YD-02",
+      "lesson_id": "147",
+      "source_prompt": "Explain why encrypted traffic is not the same as authenticated trustworthy content. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain why encrypted traffic is not the same as authenticated trustworthy content. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Encryption protects data in transit [2]; a malicious website may still use encryption [2]; verify destination, credentials or content separately [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-147-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain why encrypted traffic is not the same as authenticated trustworthy content. [6]",
+        "model_student_answer": "Encryption protects the confidentiality of data during transmission, making intercepted ciphertext difficult to interpret without the key. A malicious website can still establish an encrypted connection, so encryption alone does not guarantee that its content is safe or truthful. Check that the destination identity and credentials are trustworthy, and assess the content separately before providing sensitive information.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Encryption protects data in transit [2]; a malicious website may still use encryption [2]; verify destination, credentials or content separately [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "8749349b",
+        "groups": [
+          [
+            "Encryption protects the confidentiality of data during transmission",
+            "Encryption protects the confidentiality of data during transmission",
+            "Encryption protects the confidentiality of data during transmission",
+            0
+          ],
+          [
+            "making intercepted ciphertext difficult to interpret without the key",
+            "making intercepted ciphertext difficult to interpret without the key",
+            "making intercepted ciphertext difficult to interpret without the key",
+            0
+          ],
+          [
+            "A malicious website can still establish an encrypted connection",
+            "A malicious website can still establish an encrypted connection",
+            "A malicious website can still establish an encrypted connection",
+            0
+          ],
+          [
+            "so encryption alone does not guarantee that its content is safe or truthful",
+            "so encryption alone does not guarantee that its content is safe or truthful",
+            "so encryption alone does not guarantee that its content is safe or truthful",
+            0
+          ],
+          [
+            "Check that the destination identity and credentials are trustworthy",
+            "Check that the destination identity and credentials are trustworthy",
+            "Check that the destination identity and credentials are trustworthy",
+            0
+          ],
+          [
+            "and assess the content separately before providing sensitive information",
+            "and assess the content separately before providing sensitive information",
+            "and assess the content separately before providing sensitive information",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-147-YD-03",
+      "lesson_id": "147",
+      "source_prompt": "Recommend a layered defence for a sixth-form network with remote learners, justifying four different controls. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Recommend a layered defence for a sixth-form network with remote learners, justifying four different controls. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Credit four linked controls: firewall, proxy/web filtering, VPN or encryption, MFA, patching/endpoint protection, least privilege or monitoring [2 each].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-147-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Recommend a layered defence for a sixth-form network with remote learners, justifying four different controls. [8]",
+        "model_student_answer": "A firewall restricts unnecessary inbound connections, reducing exposure of internal services. A properly configured VPN encrypts authorised remote access traffic, protecting information travelling over external networks. Multi-factor authentication requires more than a password, reducing the risk of stolen credentials being used. Regular endpoint patching removes known software vulnerabilities, reducing the chance that connected devices become compromised.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Credit four linked controls: firewall, proxy/web filtering, VPN or encryption, MFA, patching/endpoint protection, least privilege or monitoring [2 each]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "3d5b1a49",
+        "groups": [
+          [
+            "A firewall restricts unnecessary inbound connections",
+            "A firewall restricts unnecessary inbound connections",
+            "A firewall restricts unnecessary inbound connections",
+            0
+          ],
+          [
+            "reducing exposure of internal services",
+            "reducing exposure of internal services",
+            "reducing exposure of internal services",
+            0
+          ],
+          [
+            "A properly configured VPN encrypts authorised remote access traffic",
+            "A properly configured VPN encrypts authorised remote access traffic",
+            "A properly configured VPN encrypts authorised remote access traffic",
+            0
+          ],
+          [
+            "protecting information travelling over external networks",
+            "protecting information travelling over external networks",
+            "protecting information travelling over external networks",
+            0
+          ],
+          [
+            "Multi-factor authentication requires more than a password",
+            "Multi-factor authentication requires more than a password",
+            "Multi-factor authentication requires more than a password",
+            0
+          ],
+          [
+            "reducing the risk of stolen credentials being used",
+            "reducing the risk of stolen credentials being used",
+            "reducing the risk of stolen credentials being used",
+            0
+          ],
+          [
+            "Regular endpoint patching removes known software vulnerabilities",
+            "Regular endpoint patching removes known software vulnerabilities",
+            "Regular endpoint patching removes known software vulnerabilities",
+            0
+          ],
+          [
+            "reducing the chance that connected devices become compromised",
+            "reducing the chance that connected devices become compromised",
+            "reducing the chance that connected devices become compromised",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-148-YD-01",
+      "lesson_id": "148",
+      "source_prompt": "Differentiate switch, router and access point with their forwarding roles. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Differentiate switch, router and access point with their forwarding roles. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Switch forwards LAN frames via MAC [2], router forwards IP packets among networks [2], AP connects wireless clients onto LAN [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-148-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Differentiate switch, router and access point with their forwarding roles. [6]",
+        "model_student_answer": "A switch connects devices within a LAN, forwarding frames using destination MAC addresses. A router connects different IP networks, forwarding packets according to destination IP addresses and routes. An access point connects wireless clients, bridging their traffic onto the local network.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Switch forwards LAN frames via MAC [2], router forwards IP packets among networks [2], AP connects wireless clients onto LAN [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "82ed00d8",
+        "groups": [
+          [
+            "A switch connects devices within a LAN",
+            "A switch connects devices within a LAN",
+            "A switch connects devices within a LAN",
+            0
+          ],
+          [
+            "forwarding frames using destination MAC addresses",
+            "forwarding frames using destination MAC addresses",
+            "forwarding frames using destination MAC addresses",
+            0
+          ],
+          [
+            "A router connects different IP networks",
+            "A router connects different IP networks",
+            "A router connects different IP networks",
+            0
+          ],
+          [
+            "forwarding packets according to destination IP addresses and routes",
+            "forwarding packets according to destination IP addresses and routes",
+            "forwarding packets according to destination IP addresses and routes",
+            0
+          ],
+          [
+            "An access point connects wireless clients",
+            "An access point connects wireless clients",
+            "An access point connects wireless clients",
+            0
+          ],
+          [
+            "bridging their traffic onto the local network",
+            "bridging their traffic onto the local network",
+            "bridging their traffic onto the local network",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-148-YD-02",
+      "lesson_id": "148",
+      "source_prompt": "For a PC accessing a website, explain why both MAC and IP addresses are useful. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 For a PC accessing a website, explain why both MAC and IP addresses are useful. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER IP identifies destination and enables routing [3]; MAC delivers frames on local link/next hop [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-148-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 For a PC accessing a website, explain why both MAC and IP addresses are useful. [6]",
+        "model_student_answer": "The destination IP address identifies the web server's network endpoint, allowing routers to select a path across interconnected networks. A destination MAC address identifies the receiver on the current local link, such as the PC's default gateway, so the frame reaches the next hop.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER IP identifies destination and enables routing [3]; MAC delivers frames on local link/next hop [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "83dcebc9",
+        "groups": [
+          [
+            "The destination IP address identifies the web server's network endpoint",
+            "The destination IP address identifies the web server's network endpoint",
+            "The destination IP address identifies the web server's network endpoint",
+            0
+          ],
+          [
+            "allowing routers to select a path",
+            "allowing routers to select a path",
+            "allowing routers to select a path",
+            0
+          ],
+          [
+            "across interconnected networks",
+            "across interconnected networks",
+            "across interconnected networks",
+            0
+          ],
+          [
+            "A destination MAC address identifies the receiver on the current local link",
+            "A destination MAC address identifies the receiver on the current local link",
+            "A destination MAC address identifies the receiver on the current local link",
+            0
+          ],
+          [
+            "such as the PC's default gateway",
+            "such as the PC's default gateway",
+            "such as the PC's default gateway",
+            0
+          ],
+          [
+            "so the frame reaches the next hop",
+            "so the frame reaches the next hop",
+            "so the frame reaches the next hop",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-149-YD-01",
+      "lesson_id": "149",
+      "source_prompt": "Define client, server and peer in the context of a network service. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Define client, server and peer in the context of a network service. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Client requests services [2]; server provides managed services [2]; peer can act as client/provider [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-149-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Define client, server and peer in the context of a network service. [6]",
+        "model_student_answer": "A client requests a service from another network device, such as a browser requesting a web page. A server provides and manages a network service, such as storing and returning web content. A peer can both request resources from other peers and supply resources to them directly.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Client requests services [2]; server provides managed services [2]; peer can act as client/provider [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "76d1b34b",
+        "groups": [
+          [
+            "A client requests a service from another network device",
+            "A client requests a service from another network device",
+            "A client requests a service from another network device",
+            0
+          ],
+          [
+            "such as a browser requesting a web page",
+            "such as a browser requesting a web page",
+            "such as a browser requesting a web page",
+            0
+          ],
+          [
+            "A server provides and manages a network service",
+            "A server provides and manages a network service",
+            "A server provides and manages a network service",
+            0
+          ],
+          [
+            "such as storing and returning web content",
+            "such as storing and returning web content",
+            "such as storing and returning web content",
+            0
+          ],
+          [
+            "A peer can both request resources from other peers",
+            "A peer can both request resources from other peers",
+            "A peer can both request resources from other peers",
+            0
+          ],
+          [
+            "and supply resources to them directly",
+            "and supply resources to them directly",
+            "and supply resources to them directly",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-149-YD-02",
+      "lesson_id": "149",
+      "source_prompt": "Explain two benefits and one limitation of client–server for a school's student database. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain two benefits and one limitation of client–server for a school's student database. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Centralised data/controls [2], easier backups/updates [2], single service outage/cost [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-149-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain two benefits and one limitation of client–server for a school's student database. [6]",
+        "model_student_answer": "A client-server database stores student records centrally, allowing access permissions to be managed consistently. Backups and software updates can be performed centrally, rather than separately on each classroom device. However, failure of the central database service can interrupt access for many users, and maintaining reliable server infrastructure involves cost.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Centralised data/controls [2], easier backups/updates [2], single service outage/cost [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "067e68fd",
+        "groups": [
+          [
+            "A client-server database stores student records centrally",
+            "A client-server database stores student records centrally",
+            "A client-server database stores student records centrally",
+            0
+          ],
+          [
+            "allowing access permissions to be managed consistently",
+            "allowing access permissions to be managed consistently",
+            "allowing access permissions to be managed consistently",
+            0
+          ],
+          [
+            "Backups and software updates can be performed centrally",
+            "Backups and software updates can be performed centrally",
+            "Backups and software updates can be performed centrally",
+            0
+          ],
+          [
+            "rather than separately on each classroom device",
+            "rather than separately on each classroom device",
+            "rather than separately on each classroom device",
+            0
+          ],
+          [
+            "However, failure of the central database service can interrupt access for many users",
+            "However, failure of the central database service can interrupt access for many users",
+            "However, failure of the central database service can interrupt access for many users",
+            0
+          ],
+          [
+            "and maintaining reliable server infrastructure involves cost",
+            "and maintaining reliable server infrastructure involves cost",
+            "and maintaining reliable server infrastructure involves cost",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-149-YD-03",
+      "lesson_id": "149",
+      "source_prompt": "Compare P2P and client–server for distribution of a large video archive, including integrity checks. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Compare P2P and client–server for distribution of a large video archive, including integrity checks. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER P2P resource sharing [2], client-server central control [2], availability/handling more users [2], trustworthy verification/justified recommendation [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-149-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Compare P2P and client–server for distribution of a large video archive, including integrity checks. [8]",
+        "model_student_answer": "In peer-to-peer distribution, participants can share pieces of the archive, using their combined upload capacity. A client-server system distributes the archive from a managed source, making version control and access restrictions easier. P2P distribution can scale as more peers contribute resources, but availability depends on peers possessing and sharing the required data. Verify downloads using a trusted hash or digital signature, and choose centrally controlled distribution if access and consistent availability are the school's priorities.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER P2P resource sharing [2], client-server central control [2], availability/handling more users [2], trustworthy verification/justified recommendation [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "47863ce4",
+        "groups": [
+          [
+            "In peer-to-peer distribution, participants can share pieces of the archive",
+            "In peer-to-peer distribution, participants can share pieces of the archive",
+            "In peer-to-peer distribution, participants can share pieces of the archive",
+            0
+          ],
+          [
+            "using their combined upload capacity",
+            "using their combined upload capacity",
+            "using their combined upload capacity",
+            0
+          ],
+          [
+            "A client-server system distributes the archive from a managed source",
+            "A client-server system distributes the archive from a managed source",
+            "A client-server system distributes the archive from a managed source",
+            0
+          ],
+          [
+            "making version control and access restrictions easier",
+            "making version control and access restrictions easier",
+            "making version control and access restrictions easier",
+            0
+          ],
+          [
+            "P2P distribution can scale as more peers contribute resources",
+            "P2P distribution can scale as more peers contribute resources",
+            "P2P distribution can scale as more peers contribute resources",
+            0
+          ],
+          [
+            "but availability depends on peers possessing and sharing the required data",
+            "but availability depends on peers possessing and sharing the required data",
+            "but availability depends on peers possessing and sharing the required data",
+            0
+          ],
+          [
+            "Verify downloads using a trusted hash or digital signature",
+            "Verify downloads using a trusted hash or digital signature",
+            "Verify downloads using a trusted hash or digital signature",
+            0
+          ],
+          [
+            "and choose centrally controlled distribution if access and consistent availability are the school's priorities",
+            "and choose centrally controlled distribution if access and consistent availability are the school's priorities",
+            "and choose centrally controlled distribution if access and consistent availability are the school's priorities",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-151-YD-02",
+      "lesson_id": "151",
+      "source_prompt": "Explain relative priority of p, .intro and #intro when all match an element. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain relative priority of p, .intro and #intro when all match an element. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Type selector lowest [2], class higher [2], ID higher still [2], assuming rules with the same importance and source.",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-151-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain relative priority of p, .intro and #intro when all match an element. [6]",
+        "model_student_answer": "The p selector is a type selector, so it has the lowest specificity of the three. The .intro selector is a class selector, which has greater specificity than a type selector. The #intro selector is an ID selector, so it wins among these matching rules when origin, importance and other cascade factors are equal.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Type selector lowest [2], class higher [2], ID higher still [2], assuming rules with the same importance and source."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "5659d0da",
+        "groups": [
+          [
+            "The p selector is a type selector",
+            "The p selector is a type selector",
+            "The p selector is a type selector",
+            0
+          ],
+          [
+            "so it has the lowest specificity of the three",
+            "so it has the lowest specificity of the three",
+            "so it has the lowest specificity of the three",
+            0
+          ],
+          [
+            "The .intro selector is a class selector",
+            "The .intro selector is a class selector",
+            "The .intro selector is a class selector",
+            0
+          ],
+          [
+            "which has greater specificity than a type selector",
+            "which has greater specificity than a type selector",
+            "which has greater specificity than a type selector",
+            0
+          ],
+          [
+            "The #intro selector is an ID selector",
+            "The #intro selector is an ID selector",
+            "The #intro selector is an ID selector",
+            0
+          ],
+          [
+            "so it wins among these matching rules when origin, importance and other cascade factors are equal",
+            "so it wins among these matching rules when origin, importance and other cascade factors are equal",
+            "so it wins among these matching rules when origin, importance and other cascade factors are equal",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-152-YD-01",
+      "lesson_id": "152",
+      "source_prompt": "Explain how JavaScript finds a page element and runs code when an event occurs. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain how JavaScript finds a page element and runs code when an event occurs. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER JavaScript accesses the page elements [2], event signal [2], function executed in response [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-152-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain how JavaScript finds a page element and runs code when an event occurs. [6]",
+        "model_student_answer": "JavaScript can access elements through the document object model, for example by selecting an element using its ID. A user action such as clicking a button produces an event, which the browser dispatches to the relevant target. An event listener associates a function with that event, so the function executes when the registered event occurs.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER JavaScript accesses the page elements [2], event signal [2], function executed in response [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "067bb359",
+        "groups": [
+          [
+            "JavaScript can access elements through the document object model",
+            "JavaScript can access elements through the document object model",
+            "JavaScript can access elements through the document object model",
+            0
+          ],
+          [
+            "for example by selecting an element using its ID",
+            "for example by selecting an element using its ID",
+            "for example by selecting an element using its ID",
+            0
+          ],
+          [
+            "A user action such as clicking a button produces an event",
+            "A user action such as clicking a button produces an event",
+            "A user action such as clicking a button produces an event",
+            0
+          ],
+          [
+            "which the browser dispatches to the relevant target",
+            "which the browser dispatches to the relevant target",
+            "which the browser dispatches to the relevant target",
+            0
+          ],
+          [
+            "An event listener associates a function with that event",
+            "An event listener associates a function with that event",
+            "An event listener associates a function with that event",
+            0
+          ],
+          [
+            "so the function executes when the registered event occurs",
+            "so the function executes when the registered event occurs",
+            "so the function executes when the registered event occurs",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-152-YD-03",
+      "lesson_id": "152",
+      "source_prompt": "Explain two benefits of client-side page updates and why a server must not trust a client-side form check. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Explain two benefits of client-side page updates and why a server must not trust a client-side form check. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Responsive feedback [2], less round-trip traffic [2], bypassable browser code [2], repeat on server [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-152-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Explain two benefits of client-side page updates and why a server must not trust a client-side form check. [8]",
+        "model_student_answer": "Client-side updates can show feedback immediately, without waiting for a server response. They can reduce unnecessary round trips to the server, reducing network traffic for routine interface operations. However, browser code can be modified or bypassed, and a user can submit a request without running the client check. The server must independently validate submitted values, before accepting them or updating stored data.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Responsive feedback [2], less round-trip traffic [2], bypassable browser code [2], repeat on server [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "79f93bb4",
+        "groups": [
+          [
+            "Client-side updates can show feedback immediately",
+            "Client-side updates can show feedback immediately",
+            "Client-side updates can show feedback immediately",
+            0
+          ],
+          [
+            "without waiting for a server response",
+            "without waiting for a server response",
+            "without waiting for a server response",
+            0
+          ],
+          [
+            "They can reduce unnecessary round trips to the server",
+            "They can reduce unnecessary round trips to the server",
+            "They can reduce unnecessary round trips to the server",
+            0
+          ],
+          [
+            "reducing network traffic for routine interface operations",
+            "reducing network traffic for routine interface operations",
+            "reducing network traffic for routine interface operations",
+            0
+          ],
+          [
+            "However, browser code can be modified or bypassed",
+            "However, browser code can be modified or bypassed",
+            "However, browser code can be modified or bypassed",
+            0
+          ],
+          [
+            "and a user can submit a request without running the client check",
+            "and a user can submit a request without running the client check",
+            "and a user can submit a request without running the client check",
+            0
+          ],
+          [
+            "The server must independently validate submitted values",
+            "The server must independently validate submitted values",
+            "The server must independently validate submitted values",
+            0
+          ],
+          [
+            "before accepting them or updating stored data",
+            "before accepting them or updating stored data",
+            "before accepting them or updating stored data",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-153-YD-01",
+      "lesson_id": "153",
+      "source_prompt": "Distinguish roles of HTML, CSS and JavaScript in a form. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Distinguish roles of HTML, CSS and JavaScript in a form. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Content and structure [2], presentation [2], client interaction [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-153-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Distinguish roles of HTML, CSS and JavaScript in a form. [6]",
+        "model_student_answer": "HTML defines the form's content and structure, including labels and input controls. CSS controls presentation, such as spacing, fonts and the appearance of fields. JavaScript adds client-side behaviour, such as responding to events and displaying immediate validation feedback.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Content and structure [2], presentation [2], client interaction [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f458b95c",
+        "groups": [
+          [
+            "HTML defines the form's content and structure",
+            "HTML defines the form's content and structure",
+            "HTML defines the form's content and structure",
+            0
+          ],
+          [
+            "including labels and input controls",
+            "including labels and input controls",
+            "including labels and input controls",
+            0
+          ],
+          [
+            "CSS controls presentation",
+            "CSS controls presentation",
+            "CSS controls presentation",
+            0
+          ],
+          [
+            "such as spacing, fonts and the appearance of fields",
+            "such as spacing, fonts and the appearance of fields",
+            "such as spacing, fonts and the appearance of fields",
+            0
+          ],
+          [
+            "JavaScript adds client-side behaviour",
+            "JavaScript adds client-side behaviour",
+            "JavaScript adds client-side behaviour",
+            0
+          ],
+          [
+            "such as responding to events and displaying immediate validation feedback",
+            "such as responding to events and displaying immediate validation feedback",
+            "such as responding to events and displaying immediate validation feedback",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-153-YD-02",
+      "lesson_id": "153",
+      "source_prompt": "Explain why HTML required alone does not protect database data quality. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain why HTML required alone does not protect database data quality. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Client bypassable [2], crafted requests possible [2], server validation essential [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-153-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain why HTML required alone does not protect database data quality. [6]",
+        "model_student_answer": "The required attribute is enforced by normal browser form validation, but this client-side check can be bypassed. A request can be constructed outside the form, including missing or invalid values. The server must independently check that required values exist and meet validation rules, before writing them to the database.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Client bypassable [2], crafted requests possible [2], server validation essential [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f9d651e8",
+        "groups": [
+          [
+            "The required attribute is enforced by normal browser form validation",
+            "The required attribute is enforced by normal browser form validation",
+            "The required attribute is enforced by normal browser form validation",
+            0
+          ],
+          [
+            "but this client-side check can be bypassed",
+            "but this client-side check can be bypassed",
+            "but this client-side check can be bypassed",
+            0
+          ],
+          [
+            "A request can be constructed outside the form",
+            "A request can be constructed outside the form",
+            "A request can be constructed outside the form",
+            0
+          ],
+          [
+            "including missing or invalid values",
+            "including missing or invalid values",
+            "including missing or invalid values",
+            0
+          ],
+          [
+            "The server must independently check that required values exist and meet validation rules",
+            "The server must independently check that required values exist and meet validation rules",
+            "The server must independently check that required values exist and meet validation rules",
+            0
+          ],
+          [
+            "before writing them to the database",
+            "before writing them to the database",
+            "before writing them to the database",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-153-YD-03",
+      "lesson_id": "153",
+      "source_prompt": "Design an accessible 16–19 age registration flow with client and server validation. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Design an accessible 16–19 age registration flow with client and server validation. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Associated label and numeric control [2], client feedback [2], server rechecks type/range [2], accessible error and safe storage [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-153-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Design an accessible 16–19 age registration flow with client and server validation. [8]",
+        "model_student_answer": "Provide a visible label associated with a numeric age input, so users and assistive technologies can identify its purpose. Client-side validation can display immediate feedback when the value is not a whole number from 16 to 19. The server must repeat the integer type check and verify the permitted range before accepting the registration. Errors should be clearly associated with the field and accessible to screen readers, and only validated data should be stored safely.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Associated label and numeric control [2], client feedback [2], server rechecks type/range [2], accessible error and safe storage [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "c8d6d8f4",
+        "groups": [
+          [
+            "Provide a visible label associated with a numeric age input",
+            "Provide a visible label associated with a numeric age input",
+            "Provide a visible label associated with a numeric age input",
+            0
+          ],
+          [
+            "so users and assistive technologies can identify its purpose",
+            "so users and assistive technologies can identify its purpose",
+            "so users and assistive technologies can identify its purpose",
+            0
+          ],
+          [
+            "Client-side validation can display immediate feedback",
+            "Client-side validation can display immediate feedback",
+            "Client-side validation can display immediate feedback",
+            0
+          ],
+          [
+            "when the value is not a whole number from 16 to 19",
+            "when the value is not a whole number from 16 to 19",
+            "when the value is not a whole number from 16 to 19",
+            0
+          ],
+          [
+            "The server must repeat the integer type check",
+            "The server must repeat the integer type check",
+            "The server must repeat the integer type check",
+            0
+          ],
+          [
+            "and verify the permitted range before accepting the registration",
+            "and verify the permitted range before accepting the registration",
+            "and verify the permitted range before accepting the registration",
+            0
+          ],
+          [
+            "Errors should be clearly associated with the field and accessible to screen readers",
+            "Errors should be clearly associated with the field and accessible to screen readers",
+            "Errors should be clearly associated with the field and accessible to screen readers",
+            0
+          ],
+          [
+            "and only validated data should be stored safely",
+            "and only validated data should be stored safely",
+            "and only validated data should be stored safely",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-154-YD-01",
+      "lesson_id": "154",
+      "source_prompt": "Explain crawling and indexing. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain crawling and indexing. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Crawler discovers/downloads pages [3], index stores searchable mapping [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-154-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain crawling and indexing. [6]",
+        "model_student_answer": "A web crawler discovers pages by following links, retrieves their content, and revisits pages to detect changes. Indexing processes the retrieved content, building searchable mappings from terms or other features to pages, so relevant pages can be retrieved efficiently for a search query.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Crawler discovers/downloads pages [3], index stores searchable mapping [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "d25cd4de",
+        "groups": [
+          [
+            "A web crawler discovers pages by following links",
+            "A web crawler discovers pages by following links",
+            "A web crawler discovers pages by following links",
+            0
+          ],
+          [
+            "retrieves their content",
+            "retrieves their content",
+            "retrieves their content",
+            0
+          ],
+          [
+            "and revisits pages to detect changes",
+            "and revisits pages to detect changes",
+            "and revisits pages to detect changes",
+            0
+          ],
+          [
+            "Indexing processes the retrieved content",
+            "Indexing processes the retrieved content",
+            "Indexing processes the retrieved content",
+            0
+          ],
+          [
+            "building searchable mappings from terms or other features to pages",
+            "building searchable mappings from terms or other features to pages",
+            "building searchable mappings from terms or other features to pages",
+            0
+          ],
+          [
+            "so relevant pages can be retrieved efficiently for a search query",
+            "so relevant pages can be retrieved efficiently for a search query",
+            "so relevant pages can be retrieved efficiently for a search query",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-154-YD-03",
+      "lesson_id": "154",
+      "source_prompt": "Discuss why a new page might not appear in search and why robots.txt is not a security control. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 Discuss why a new page might not appear in search and why robots.txt is not a security control. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Discovery delays [2], indexing rules [2], update/crawl frequency [2], robots suggestions do not enforce access control [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-154-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 Discuss why a new page might not appear in search and why robots.txt is not a security control. [8]",
+        "model_student_answer": "A newly published page may not yet have been discovered, especially if few other pages link to it. Indexing directives or content processing decisions may exclude the page, even after a crawler has retrieved it. Crawlers revisit sites at varying intervals, so updates may not appear immediately in search results. A robots.txt file communicates crawling preferences to cooperating crawlers, but does not prevent direct access and cannot replace authentication or access controls.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Discovery delays [2], indexing rules [2], update/crawl frequency [2], robots suggestions do not enforce access control [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "84bf18a5",
+        "groups": [
+          [
+            "A newly published page may not yet have been discovered",
+            "A newly published page may not yet have been discovered",
+            "A newly published page may not yet have been discovered",
+            0
+          ],
+          [
+            "especially if few other pages link to it",
+            "especially if few other pages link to it",
+            "especially if few other pages link to it",
+            0
+          ],
+          [
+            "Indexing directives or content processing decisions may exclude the page",
+            "Indexing directives or content processing decisions may exclude the page",
+            "Indexing directives or content processing decisions may exclude the page",
+            0
+          ],
+          [
+            "even after a crawler has retrieved it",
+            "even after a crawler has retrieved it",
+            "even after a crawler has retrieved it",
+            0
+          ],
+          [
+            "Crawlers revisit sites at varying intervals",
+            "Crawlers revisit sites at varying intervals",
+            "Crawlers revisit sites at varying intervals",
+            0
+          ],
+          [
+            "so updates may not appear immediately in search results",
+            "so updates may not appear immediately in search results",
+            "so updates may not appear immediately in search results",
+            0
+          ],
+          [
+            "A robots.txt file communicates crawling preferences to cooperating crawlers",
+            "A robots.txt file communicates crawling preferences to cooperating crawlers",
+            "A robots.txt file communicates crawling preferences to cooperating crawlers",
+            0
+          ],
+          [
+            "but does not prevent direct access and cannot replace authentication or access controls",
+            "but does not prevent direct access and cannot replace authentication or access controls",
+            "but does not prevent direct access and cannot replace authentication or access controls",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-155-YD-01",
+      "lesson_id": "155",
+      "source_prompt": "Explain how PageRank uses inbound links and outbound link counts. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain how PageRank uses inbound links and outbound link counts. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Incoming links carry rank [2], each source shares across outgoing links [2], iterative importance measures [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-155-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain how PageRank uses inbound links and outbound link counts. [6]",
+        "model_student_answer": "An incoming link contributes some of the linking page's rank, so links from important pages can contribute more. A linking page distributes its contribution across its outgoing links, so more outgoing links reduce the contribution per link in the simplified model. PageRank repeatedly updates each page's score using incoming contributions, estimating relative importance from the link structure.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Incoming links carry rank [2], each source shares across outgoing links [2], iterative importance measures [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f026fe4c",
+        "groups": [
+          [
+            "An incoming link contributes some of the linking page's rank",
+            "An incoming link contributes some of the linking page's rank",
+            "An incoming link contributes some of the linking page's rank",
+            0
+          ],
+          [
+            "so links from important pages can contribute more",
+            "so links from important pages can contribute more",
+            "so links from important pages can contribute more",
+            0
+          ],
+          [
+            "A linking page distributes its contribution across its outgoing links",
+            "A linking page distributes its contribution across its outgoing links",
+            "A linking page distributes its contribution across its outgoing links",
+            0
+          ],
+          [
+            "so more outgoing links reduce the contribution per link in the simplified model",
+            "so more outgoing links reduce the contribution per link in the simplified model",
+            "so more outgoing links reduce the contribution per link in the simplified model",
+            0
+          ],
+          [
+            "PageRank repeatedly updates each page's score using incoming contributions",
+            "PageRank repeatedly updates each page's score using incoming contributions",
+            "PageRank repeatedly updates each page's score using incoming contributions",
+            0
+          ],
+          [
+            "estimating relative importance from the link structure",
+            "estimating relative importance from the link structure",
+            "estimating relative importance from the link structure",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-156-YD-01",
+      "lesson_id": "156",
+      "source_prompt": "Give two benefits and one limitation of client-side processing. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Give two benefits and one limitation of client-side processing. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Fast feedback [2], reduced server requests [2], tampering/limited client resources [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-156-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Give two benefits and one limitation of client-side processing. [6]",
+        "model_student_answer": "Client-side processing can respond immediately to user actions, reducing delays caused by waiting for a server. It can handle routine tasks locally, reducing the number of server requests. However, client-side code and data can be manipulated, so security-critical checks cannot rely on it alone.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Fast feedback [2], reduced server requests [2], tampering/limited client resources [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "f3aa72d1",
+        "groups": [
+          [
+            "Client-side processing can respond immediately to user actions",
+            "Client-side processing can respond immediately to user actions",
+            "Client-side processing can respond immediately to user actions",
+            0
+          ],
+          [
+            "reducing delays caused by waiting for a server",
+            "reducing delays caused by waiting for a server",
+            "reducing delays caused by waiting for a server",
+            0
+          ],
+          [
+            "It can handle routine tasks locally",
+            "It can handle routine tasks locally",
+            "It can handle routine tasks locally",
+            0
+          ],
+          [
+            "reducing the number of server requests",
+            "reducing the number of server requests",
+            "reducing the number of server requests",
+            0
+          ],
+          [
+            "However, client-side code and data can be manipulated",
+            "However, client-side code and data can be manipulated",
+            "However, client-side code and data can be manipulated",
+            0
+          ],
+          [
+            "so security-critical checks cannot rely on it alone",
+            "so security-critical checks cannot rely on it alone",
+            "so security-critical checks cannot rely on it alone",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-156-YD-02",
+      "lesson_id": "156",
+      "source_prompt": "Explain why permission to change assessment results must be checked server-side. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Explain why permission to change assessment results must be checked server-side. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Client untrusted [2], authorisation check [2], database change controlled centrally [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-156-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Explain why permission to change assessment results must be checked server-side. [6]",
+        "model_student_answer": "The client is controlled by the user and cannot be trusted, because requests may be altered outside the normal interface. The server must authenticate the requester and check their authorisation, including whether they may modify the specific assessment record. Only an authorised validated request should trigger the database update, keeping control of assessment changes on the trusted server.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Client untrusted [2], authorisation check [2], database change controlled centrally [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "dbc1f063",
+        "groups": [
+          [
+            "The client is controlled by the user and cannot be trusted",
+            "The client is controlled by the user and cannot be trusted",
+            "The client is controlled by the user and cannot be trusted",
+            0
+          ],
+          [
+            "because requests may be altered outside the normal interface",
+            "because requests may be altered outside the normal interface",
+            "because requests may be altered outside the normal interface",
+            0
+          ],
+          [
+            "The server must authenticate the requester and check their authorisation",
+            "The server must authenticate the requester and check their authorisation",
+            "The server must authenticate the requester and check their authorisation",
+            0
+          ],
+          [
+            "including whether they may modify the specific assessment record",
+            "including whether they may modify the specific assessment record",
+            "including whether they may modify the specific assessment record",
+            0
+          ],
+          [
+            "Only an authorised validated request should trigger the database update",
+            "Only an authorised validated request should trigger the database update",
+            "Only an authorised validated request should trigger the database update",
+            0
+          ],
+          [
+            "keeping control of assessment changes on the trusted server",
+            "keeping control of assessment changes on the trusted server",
+            "keeping control of assessment changes on the trusted server",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-156-YD-03",
+      "lesson_id": "156",
+      "source_prompt": "A hub offers instant quiz hints, private reports and offline revision. Assign client/server roles and justify. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 A hub offers instant quiz hints, private reports and offline revision. Assign client/server roles and justify. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Public local feedback [2], authenticated server reports [2], cached offline resources [2], balanced security/latency [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence subdivisions of original local grouped classroom marking guidance; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-156-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 A hub offers instant quiz hints, private reports and offline revision. Assign client/server roles and justify. [8]",
+        "model_student_answer": "Public quiz hints can be processed locally, giving rapid feedback without a server round trip. Private reports should be retrieved from an authenticated server, which checks whether the user is entitled to access each report. Public revision materials can be cached on the device, allowing study while the network is unavailable. This keeps sensitive data and access decisions server-side, while reducing latency for non-sensitive interactive tasks.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Public local feedback [2], authenticated server reports [2], cached offline resources [2], balanced security/latency [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "3bf97144",
+        "groups": [
+          [
+            "Public quiz hints can be processed locally",
+            "Public quiz hints can be processed locally",
+            "Public quiz hints can be processed locally",
+            0
+          ],
+          [
+            "giving rapid feedback without a server round trip",
+            "giving rapid feedback without a server round trip",
+            "giving rapid feedback without a server round trip",
+            0
+          ],
+          [
+            "Private reports should be retrieved from an authenticated server",
+            "Private reports should be retrieved from an authenticated server",
+            "Private reports should be retrieved from an authenticated server",
+            0
+          ],
+          [
+            "which checks whether the user is entitled to access each report",
+            "which checks whether the user is entitled to access each report",
+            "which checks whether the user is entitled to access each report",
+            0
+          ],
+          [
+            "Public revision materials can be cached on the device",
+            "Public revision materials can be cached on the device",
+            "Public revision materials can be cached on the device",
+            0
+          ],
+          [
+            "allowing study while the network is unavailable",
+            "allowing study while the network is unavailable",
+            "allowing study while the network is unavailable",
+            0
+          ],
+          [
+            "This keeps sensitive data and access decisions server-side",
+            "This keeps sensitive data and access decisions server-side",
+            "This keeps sensitive data and access decisions server-side",
+            0
+          ],
+          [
+            "while reducing latency for non-sensitive interactive tasks",
+            "while reducing latency for non-sensitive interactive tasks",
+            "while reducing latency for non-sensitive interactive tasks",
+            0
+          ]
+        ]
+      }
     }
   ]
 }
