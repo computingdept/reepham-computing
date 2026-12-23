@@ -1,0 +1,19 @@
+name: Year 13 coverage pass 1
+on:
+  push:
+    branches: [h446-year13-coverage-pass-01-2026-12-23]
+permissions:
+  contents: read
+jobs:
+  content-validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node qa/master-audit-2026/shared-assessment-engine.mjs
+          node qa/master-audit-2026/assessment-bank-connections.mjs
+          node qa/master-audit-2026/assessment-coverage-register.mjs
+          node qa/master-audit-2026/h446-original-model-batch-07.mjs
