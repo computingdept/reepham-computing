@@ -473,6 +473,12 @@ function notebookDocument(c,focus,date,flowchartPng="",evidence=null,editorPng="
   return {html,plain:[...lines,...journeyLines].join("\n")};
 }
 
+let j277EvidenceAdapter=null,j277EvidenceReferences=null;
+function j277SharedEvidence(c,captured=false){
+ const native=evidencePilot?labEvidence(c):null;
+ if(!native||!j277EvidenceAdapter||!j277EvidenceReferences?.has(c.id))return {record:null,verified:native};
+ return j277EvidenceAdapter(c,j277EvidenceReferences.get(c.id),native,journeyPilot&&c===current?journeyScore():null,{captured});
+}
 const j277CapturePilot=workspace&&!legacyMode&&(params.get("capture")==="1"||(journeyPilot&&params.get("capture")!=="0"));
 let j277CaptureBusy=false,j277CapturedPng="",j277CapturedId="",j277CapturedBlob=null,j277CompositeBlob=null;
 const j277CaptureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
@@ -587,7 +593,7 @@ async function j277CompositeEvidence(c,editorBlob){
   const iw=Math.min(usable,image.width),ih=Math.round(image.height*iw/image.width),imageTop=y;
   ops.push(()=>{ctx.drawImage(image,pad,imageTop,iw,ih);ctx.strokeStyle=line;ctx.strokeRect(pad,imageTop,iw,ih);});y+=ih+12;
   text("Visible code and output only.",{font:"14px Arial",color:muted,step:19});
-  const evidence=evidencePilot?labEvidence(c):null;
+  const evidence=j277SharedEvidence(c,true).verified;
   section("2. Final / terminal testing");
   text("Green = match; red = numeric mismatch; neutral = review.",{font:"14px Arial",color:muted,step:19});
   const tests=sortedTests(c).map(({t,i})=>[t[2]||"Other",t[0],t[1],evidence?.tests[i]?.actual||"",evidence?.tests[i]?.result||""]);
@@ -640,7 +646,9 @@ async function j277CaptureNotebook(){
 }
 
 function currentNotebookDocument(){
- return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"",evidencePilot?labEvidence(current):null,j277CapturedId===current.id?j277CapturedPng:"");
+ const editorPng=j277CapturedId===current.id?j277CapturedPng:"",shared=j277SharedEvidence(current,!!editorPng);
+ const doc=notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"",shared.verified,editorPng);
+ return shared.record?{...doc,record:shared.record}:doc;
 }
 function selectNotebookPreview(){
  $("notebookPlain").hidden=true;$("notebookPreview").hidden=false;$("selectNotebookTable").hidden=false;
@@ -1638,6 +1646,7 @@ async function initialiseCodingLab(){
     const database=await loadCodingLab(createCodingLabReader(base.href,url=>fetch(url,{signal:controller.signal,cache:"no-cache"})));
     const records=toJ277LegacyBank(database);
     if(!records.length)throw new Error("Empty J277 bank");
+    if(evidencePilot){const shared=await import(new URL("j277-programming-evidence.mjs",base).href);j277EvidenceReferences=shared.createJ277EvidenceReferences(database);j277EvidenceAdapter=shared.createJ277ProgrammingEvidence;}
     return records;
    };
    const records=await Promise.race([request(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error("Database loading timed out"));},5000);})]);
@@ -1645,6 +1654,7 @@ async function initialiseCodingLab(){
    document.documentElement.dataset.codingLabSource="database";
   }
  }catch(error){
+  j277EvidenceReferences=null;j277EvidenceAdapter=null;
   console.warn("Coding Lab: using embedded fallback",error);
   document.documentElement.dataset.codingLabSource="fallback";
  }finally{

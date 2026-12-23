@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'exercise/coding-lab/index.html'
+      - 'data/database/coding_lab/j277-programming-evidence.mjs'
+      - 'data/database/coding_lab/evidence.mjs'
+      - 'tests/j277-programming-evidence.test.mjs'
       - 'data/database/coding_lab/qa/worked-traces-pilot.json'
       - '.github/workflows/coding-lab-evidence-pilot.yml'
   workflow_dispatch:
@@ -18,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/coding-lab-database.test.mjs tests/coding-lab-homework.test.mjs
+      - run: node --test tests/coding-lab-database.test.mjs tests/coding-lab-homework.test.mjs tests/j277-programming-evidence.test.mjs
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
@@ -149,6 +152,13 @@ jobs:
             await p.waitForFunction(()=>!document.querySelector('#copyNotebookEntry').matches(':disabled'));
             const journeyDoc=await p.evaluate(()=>currentNotebookDocument());
             assert.ok(journeyDoc.plain.includes('Trace score: 68 / 68'));
+            assert.equal(journeyDoc.record.reference.language_id,'ocr-erl');
+            assert.equal(journeyDoc.record.reference.implementation_id,'j277-34-ocr-erl');
+            assert.equal(journeyDoc.record.assessments.find(a=>a.scope==='trace').earned,68);
+            assert.equal(journeyDoc.record.assessments.find(a=>a.scope==='test-results').earned,undefined);
+            assert.equal(journeyDoc.record.assessments.find(a=>a.scope==='program').status,'not-checked');
+            const original=await p.evaluate(()=>notebookDocument(current,selectedFocus(),new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),notebookFlowchartImages.get(current.id)||'',labEvidence(current),''));
+            assert.equal(journeyDoc.plain,original.plain);assert.equal(journeyDoc.html,original.html);
             assert.ok(!journeyDoc.plain.includes('total = total + value'));
             assert.ok(journeyDoc.plain.includes('Plan opened'));
             for(const id of ['30','32','51','470']){

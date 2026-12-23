@@ -97,6 +97,13 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
    assert.ok(doc.plain.includes("Trace score: "+count+" / "+count));
    assert.ok(doc.plain.includes("Python"));
    assert.ok(doc.plain.includes("Recorded actual output"));
+   assert.equal(doc.record.reference.challenge_id,"j277-"+id);
+   assert.equal(doc.record.reference.language_id,"python");
+   assert.equal(doc.record.reference.implementation_id,undefined);
+   assert.equal(doc.record.assessments.find(a=>a.scope==="trace").earned,count);
+   assert.equal(doc.record.assessments.find(a=>a.scope==="test-results").earned,undefined);
+   const original=await page.evaluate(()=>notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"",labEvidence(current),""));
+   assert.equal(doc.plain,original.plain);assert.equal(doc.html,original.html);
    // Exercise the real composition function with a synthetic editor image.
    const png=await page.evaluate(async()=>{const cv=document.createElement("canvas");cv.width=640;cv.height=240;cv.getContext("2d").fillText("Simulated Python editor",20,40);const blob=await new Promise(r=>cv.toBlob(r));const output=await j277CompositeEvidence(current,blob),image=await createImageBitmap(output);const size=[image.width,image.height];image.close();return size;});
    assert.equal(png[0],800);assert.ok(png[1]>240);
