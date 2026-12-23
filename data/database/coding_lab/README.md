@@ -53,3 +53,17 @@ the existing validated native loaders. GCSE SQL and A Level C# now use that
 entry point. Existing GCSE OCR ERL/Python and H446 specialist compatibility
 APIs, J277 baseline counts and embedded recovery copy remain unchanged.
 No question bank, execution engine or student-facing design is rewritten.
+
+## Cross-course challenge catalogue
+
+`catalogue.mjs` derives a cross-course reference index without storing
+copies of question content or model answers. Original challenge and explicit
+implementation IDs, curriculum, level, language variants and Web part IDs
+are preserved. Specialist references use bank + challenge identity. Optional
+Python variants share their existing GCSE challenge IDs; their source rows
+are checked against the manifest. Native content remains in the canonical
+banks. This catalogue is a foundation for future homework, revision and
+portfolio consumers, not a store of student progress.
+
+Current scope: 761 distinct challenges (515 GCSE programming, 30 GCSE SQL,
+120 C#, 40 A Level SQL, 40 LMC, 16 Web), plus 515 Python alternatives.
