@@ -91,6 +91,25 @@ try {
   await page.locator('#editor').fill('changed answer');
   assert.ok(await page.locator('#copy').isDisabled());
  }
+ // The embedded tab must show the student-authored title, not the model or host page title.
+ await page.goto(base+'?id=WEB01');
+ await page.waitForFunction(()=>document.querySelector('#title').textContent.startsWith('WEB01 –'));
+ assert.ok(await page.locator('#browserChrome').isVisible());
+ assert.equal(await page.locator('#browserTitle').textContent(),'Untitled page');
+ await page.locator('#phase2').click();
+ await page.locator('#editor').fill('<html><head><title>Rail museum</title></head><body></body></html>');
+ await page.locator('#run').click();
+ await page.waitForFunction(()=>document.querySelector('#browserTitle').textContent==='Rail museum');
+ assert.equal(await page.frameLocator('#preview').locator('body').textContent(),'');
+ await page.locator('#editor').fill('<html><head><title>Another &amp; museum</title></head><body></body></html>');
+ await page.locator('#run').click();
+ await page.waitForFunction(()=>document.querySelector('#browserTitle').textContent==='Another & museum');
+ await page.locator('#next').click();
+ assert.equal(await page.locator('#browserTitle').textContent(),'Untitled page');
+ await page.goto(base+'?id=WEB09');
+ await page.waitForFunction(()=>document.querySelector('#title').textContent.startsWith('WEB09 –'));
+ assert.ok(await page.locator('#browserChrome').isHidden());
+ console.log('Browser title preview checks passed');
  assert.equal(partCount,28);assert.equal(checkCount,107);assert.equal(stageCount,84);assert.equal(clipboardCount,16);
  assert.deepEqual(errors,[]);
  console.log({partCount,checkCount,stageCount,clipboardCount});
