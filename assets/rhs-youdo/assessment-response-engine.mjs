@@ -84,6 +84,18 @@ export function variantMarkup(group,variant,policy){
  return '<div class="rhs-feedback-model"><div class="'+(policy.kind==="point"?"rhs-feedback-answer":"rhs-unannotated-ink rhs-band-teaching-ink")+'">'+body+'</div>'+notes+'</div>';
 }
 const TITLES={alternative_correct:"Alternative correct answer",misconception:"Misconception example",missing_evidence:"Missing evidence example"};
+// Presentation only: remove an exact duplicate model answer from an explicitly
+// labelled composite source. Preserve the entire original source rule in stages.scheme.
+// If the format or answer differs, do not infer where marking guidance begins.
+export function displayMarkScheme(record){
+ const rule=record.rhs_verified_marking_rule;
+ const match=String(rule).match(/^MODEL ANSWER · (\d+) MARKS? (.*?) Marking: (.+)$/s);
+ const norm=s=>String(s).replace(/\s+/g," ").trim();
+ if(!match||match[1]!==String(record.marks)||!match[3].trim()||
+    (String(rule).match(/ Marking: /g)||[]).length!==1||
+    norm(match[2])!==norm(record.model_student_answer))return rule;
+ return match[3].trim();
+}
 export function buildResponseStages(record,config,index,{canonicalMarkup}={}){
  const {group,policy}=resolveResponse(index,record);
  // Existing point/band adapters preserve canonical display. Other curricula can supply
@@ -97,15 +109,15 @@ export function buildResponseStages(record,config,index,{canonicalMarkup}={}){
  else canonical=bandedResponseMarkup(record,config);
  requireValid(nonempty(record.rhs_verified_marking_rule),"Existing mark scheme missing");
  const responses=[{title:"Model answer",html:canonical},...group.variants.map(v=>({title:TITLES[v.kind],html:variantMarkup(group,v,policy)}))];
- return {responses,scheme:record.rhs_verified_marking_rule};
+ return {responses,scheme:record.rhs_verified_marking_rule,displayScheme:displayMarkScheme(record)};
 }
 export function mountResponseStepper({card,solution,record,config,index,canonicalMarkup,preparedStages}){
- const {responses,scheme:rule}=preparedStages||buildResponseStages(record,config,index,{canonicalMarkup});
+ const {responses,scheme:rule,displayScheme}=preparedStages||buildResponseStages(record,config,index,{canonicalMarkup});
  const stepper=document.createElement("div");stepper.className="lesson-stepper assessment-layout";
  const title=document.createElement("h2");title.className="assessment-variant-title";
  const answer=document.createElement("div"),scheme=document.createElement("div");scheme.className="assessment-variant-scheme";
  const schemeTitle=document.createElement("h2");schemeTitle.className="assessment-variant-title";schemeTitle.textContent="Existing mark scheme";
- const p=document.createElement("p");p.textContent=rule;scheme.append(schemeTitle,p);stepper.append(title,answer,scheme);
+ const p=document.createElement("p");p.textContent=displayScheme??rule;scheme.append(schemeTitle,p);stepper.append(title,answer,scheme);
  const last=responses.length+1;let stage=0,rendered=null;
  function show(n){
   stage=n;stepper.dataset.variantStage=String(n);title.hidden=n===0;title.textContent=n===0?"":responses[Math.min(n,responses.length)-1].title;answer.hidden=n===0;scheme.hidden=n!==last;
