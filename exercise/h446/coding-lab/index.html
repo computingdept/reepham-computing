@@ -58,7 +58,7 @@
 <div id="splitter" role="separator" aria-label="Resize challenge and editor" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="70" aria-valuenow="40" tabindex="0" hidden></div>
 <section id="editorPane" aria-label="C# editor" hidden><div class="editor-bar"><strong>C# · .NET Fiddle</strong><button id="editorStarter">Copy starter code</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="fiddle" title=".NET Fiddle C# console editor" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
 <script type="module">
-import {validateCodingLab} from "/data/database/coding_lab/loader.mjs";
+import {loadRegisteredCodingLab} from "/data/database/coding_lab/loader.mjs";
 const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
 const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace;
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
@@ -306,10 +306,9 @@ function reviewNotebook(){
 function setSplit(x){const pct=Math.max(28,Math.min(70,x/window.innerWidth*100));document.body.style.setProperty("--left",pct+"%");$("splitter").setAttribute("aria-valuenow",Math.round(pct));}
 async function init(){
  try{
- const [bundle,languages,curricula]=await Promise.all([json("h446-pilot.json"),json("languages.json"),json("curricula.json")]);
- const db=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
+ const db=await loadRegisteredCodingLab("h446-csharp",json);
  bank=db.tables.implementations.filter(v=>v.language_id==="csharp"&&v.curriculum_ids.includes("h446")).map(v=>({...v,...db.challenges.get(v.challenge_id),id:v.id}));
- if(bank.length!==bundle.manifest.counts.implementations)throw Error("Incomplete pilot bank");
+ if(bank.length!==db.manifest.counts.implementations)throw Error("Incomplete pilot bank");
  const initial=bank.find(c=>c.challenge_id===params.get("id"))||bank[0];$("level").value=String(initial.source_fields.level);$("paradigm").value=initial.paradigm;topics();$("topic").value=initial.source_fields.topic;render(initial);
  $("lab").hidden=false;$("loadStatus").hidden=true;
  if(workspace){document.body.classList.add("workspace");$("back").href=review?"?journey=review":"./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";}

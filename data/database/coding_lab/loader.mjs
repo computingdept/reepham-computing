@@ -73,7 +73,9 @@ export async function loadSpecialistCodingLab(bankId,readJSON=createCodingLabRea
     levels[task.level-1]++;
     if(record.format==="sql"){
       check(bank.datasets&&Object.prototype.hasOwnProperty.call(bank.datasets,task.dataset),"unknown dataset "+task.id);
-      check(typeof task.prompt==="string"&&typeof task.answer==="string"&&Array.isArray(task.scaffold)&&typeof task.operation==="string","invalid SQL record "+task.id);
+      check(typeof task.prompt==="string"&&typeof task.answer==="string","invalid SQL record "+task.id);
+      if(record.curriculum_id==="j277")check(task.scaffold&&typeof task.scaffold==="object"&&!Array.isArray(task.scaffold)&&Array.isArray(task.matchingVisitIds),"invalid GCSE SQL record "+task.id);
+      else check(Array.isArray(task.scaffold)&&typeof task.operation==="string","invalid SQL record "+task.id);
     }else if(record.format==="lmc"){
       check(bank.workedExamples&&Object.prototype.hasOwnProperty.call(bank.workedExamples,task.workedExampleId),"unknown worked example "+task.id);
       check(Array.isArray(task.exam?.parts)&&task.exam.parts.length&&Array.isArray(task.tests)&&task.tests.length,"invalid LMC record "+task.id);
@@ -94,4 +96,25 @@ export async function loadSpecialistCodingLab(bankId,readJSON=createCodingLabRea
   if(record.format==="lmc"){same("exam_parts",parts);same("execution_fixtures",fixtures);same("worked_examples",Object.keys(bank.workedExamples).length);}
   if(record.format==="web"){same("exam_parts",parts);same("practical_checks",checks);}
   return bank;
+}
+
+// Central entry point: preserve the existing native core and specialist APIs.
+export async function loadRegisteredCodingLab(bankId,readJSON=createCodingLabReader(new URL("./",import.meta.url),url=>fetch(url,{cache:"no-cache"}))){
+  const check=(ok,message)=>{if(!ok)throw Error("Coding Lab registry: "+message);};
+  const manifest=await readJSON("manifest.json");
+  check(manifest?.schema_version===1,"unsupported schema version");
+  if(manifest.specialist_banks&&Object.hasOwn(manifest.specialist_banks,bankId))return loadSpecialistCodingLab(bankId,readJSON);
+  check(manifest.core_banks&&Object.hasOwn(manifest.core_banks,bankId),"unknown bank "+bankId);
+  const record=manifest.core_banks[bankId];let database;
+  if(record.format==="table-manifest")database=await loadCodingLab(readJSON);
+  else if(record.format==="bundle"){
+    check(typeof record.path==="string"&&/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/.test(record.path)&&record.path!=="manifest.json","invalid bank path");
+    const [bundle,languages,curricula]=await Promise.all([readJSON(record.path),readJSON("languages.json"),readJSON("curricula.json")]);
+    database=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
+  }else check(false,"unsupported bank format");
+  check(database.curricula.has(record.curriculum_id),"unknown curriculum");
+  check(Array.isArray(record.language_ids)&&record.language_ids.length&&record.language_ids.every(id=>database.languages.has(id)),"unknown language");
+  for(const v of database.implementations.values())check(v.curriculum_ids.includes(record.curriculum_id)&&record.language_ids.includes(v.language_id),"bank membership mismatch "+v.id);
+  for(const key of ["challenges","implementations","tests"])check(database.manifest.counts[key]===record.counts?.[key],"count mismatch for "+key);
+  return database;
 }

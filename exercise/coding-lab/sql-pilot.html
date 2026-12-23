@@ -47,9 +47,8 @@ WHERE field3 = 'value';</pre><p class="note">Text fields need single quotation m
 "use strict";
 let bank;
 try {
- const response=await fetch("../../data/database/coding_lab/sql/pilot.json",{cache:"no-cache"});
- if(!response.ok)throw Error("Question bank HTTP "+response.status);
- bank=await response.json();
+ const {loadRegisteredCodingLab}=await import("../../data/database/coding_lab/loader.mjs");
+ bank=await loadRegisteredCodingLab("j277-sql");
  if(bank.version!==1||bank.language!=="sql"||!Array.isArray(bank.tasks)||!bank.tasks.length||!Array.isArray(bank.rows)||!Array.isArray(bank.alternate))throw Error("Invalid SQL pilot data");
 }catch(error){document.getElementById("status").textContent="Cannot load SQL questions: "+error.message;throw error}
 let rows,alternate,columns,activeDataset;

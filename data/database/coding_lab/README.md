@@ -43,3 +43,13 @@ The original J277 manifest totals and C# validation/runtime are unchanged.
 To add a compatible bank for another curriculum, register its curriculum and
 languages, add its native bank and manifest entry, and use the shared loader.
 A new native format needs its own explicit validation adapter.
+
+## Cross-course bank registration (23 December 2026)
+
+The central manifest registers GCSE programming and A Level C# under
+`core_banks` and GCSE SQL under `specialist_banks`.
+`loadRegisteredCodingLab(bankId, readJSON)` resolves all six banks through
+the existing validated native loaders. GCSE SQL and A Level C# now use that
+entry point. Existing GCSE OCR ERL/Python and H446 specialist compatibility
+APIs, J277 baseline counts and embedded recovery copy remain unchanged.
+No question bank, execution engine or student-facing design is rewritten.
