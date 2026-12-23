@@ -34,5 +34,5 @@ try{for(const lesson of ["038","040","041","042","043","044","045","046","048","
   }
  }
  assert.deepEqual(errors,[]);await page.close();
-}}finally{await browser.close()}assert.equal(count,154);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
+}}finally{await browser.close()}assert.equal(count,178);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
