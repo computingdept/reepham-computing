@@ -1,8 +1,8 @@
 const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");
 const data=JSON.parse(fs.readFileSync("data/database/assessment-response-variants.json","utf8"));
 const models=JSON.parse(fs.readFileSync("data/database/original-model-answer-candidates.json","utf8")).records;
-(async()=>{const browser=await chromium.launch({headless:true});let count=0;
-try{for(const lesson of ["038","040","041","042","043","044","045","046","048","049","050","051","052","054","055","056","057","059","060","061","062","064","065","066","068","069","071"])for(const [width,height] of (["038","055","069"].includes(lesson)?[[1600,900],[1300,750],[390,844]]:[[1600,900]])){
+(async()=>{const browser=await chromium.launch({headless:true});let count=0;const checkedCode=new Set();
+try{for(const lesson of [...new Set([...data.bindings.filter(b=>b.layout==="credited_code").map(b=>b.lesson_path.split("-").at(-1).replace("/","")), "038","040","041","042","043","044","045","046","048","049","050","051","052","054","055","056","057","059","060","061","062","064","065","066","068","069","071"])])for(const [width,height] of (["038","055","069"].includes(lesson)?[[1600,900],[1300,750],[390,844]]:[[1600,900]])){
  const bindings=data.bindings.filter(b=>b.lesson_path==="/lessons/h446/lesson-"+lesson+"/").sort((a,b)=>a.question_index-b.question_index);
  const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
  const base="http://127.0.0.1:8765/lessons/h446/lesson-"+lesson+"/index.html";
@@ -29,10 +29,10 @@ try{for(const lesson of ["038","040","041","042","043","044","045","046","048","
    assert.equal(await step.locator(".assessment-annotation-label").count(),Number(m.record.marks));
    assert.equal(await step.locator(".assessment-variant-scheme").isVisible(),n===2);
    if(n===2){const norm=s=>String(s).replace(/[\s;,.]/g,"");assert.equal(norm(await step.locator(".assessment-variant-scheme p").textContent()),norm(m.source_rule));}
-   if(b.layout==="credited_code"){const lines=step.locator(".rhs-feedback-code-line");assert.ok(await lines.count()>0);assert.ok(await lines.first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=20));assert.deepEqual(await lines.evaluateAll(ns=>ns.map(n=>n.textContent)),m.source_answer_code[0].split("\n"));assert.equal(await step.locator(".rhs-feedback-answer").getAttribute("data-annotation-unresolved"),"0");}
+   if(b.layout==="credited_code"){checkedCode.add(b.question_id);const lines=step.locator(".rhs-feedback-code-line");assert.ok(await lines.count()>0);assert.ok(await lines.first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)>=20));assert.deepEqual(await lines.evaluateAll(ns=>ns.map(n=>n.textContent)),m.source_answer_code[0].split("\n"));assert.equal(await step.locator(".rhs-feedback-answer").getAttribute("data-annotation-unresolved"),"0");}
    count++;
   }
  }
  assert.deepEqual(errors,[]);await page.close();
-}}finally{await browser.close()}assert.equal(count,178);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
+}}finally{await browser.close()}assert.deepEqual([...checkedCode].sort(),data.bindings.filter(b=>b.layout==="credited_code").map(b=>b.question_id).sort());assert.equal(count,178);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
