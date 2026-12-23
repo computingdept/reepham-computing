@@ -5,7 +5,7 @@ import {fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 const read=p=>fs.readFileSync(p,"utf8"),json=p=>JSON.parse(read(p));
 const data=json("data/database/assessment-response-variants.json"),index=responseIndex(data);
-assert.equal(index.size,3);assert.equal(data.groups.flatMap(g=>g.variants).length,9);
+assert.equal(index.size,4);assert.equal(data.groups.flatMap(g=>g.variants).length,12);
 assert.ok(!fs.existsSync("qa/assessment-response-variants/variants.json"),"Duplicate pilot source");
 for(const g of data.groups){
  const src=g.canonical_source;
@@ -36,4 +36,4 @@ const invalid=structuredClone(fixture);invalid.groups[0].variants[0].evidence[0]
 const duplicate=structuredClone(fixture);duplicate.groups.push(duplicate.groups[0]);assert.throws(()=>responseIndex(duplicate),/Duplicate/);
 const bad=structuredClone(fixture);bad.groups[0].variants[0].evidence[0].criterion="other";assert.throws(()=>responseIndex(bad),/criterion/);
 const more=structuredClone(fixture);more.groups[0].variants.push({...more.groups[0].variants[0],id:"alt-2"});assert.equal(buildResponseStages(record,cfg,responseIndex(more)).responses.length,3);
-console.log("Central question links and 9 existing variants validated; point, PEE, AO and custom history policy; stale source, invalid anchor, duplicate ID and unknown criterion rejected.");
+console.log("Central question links and 12 variants validated; point, PEE, AO and custom history policy; stale source, invalid anchor, duplicate ID and unknown criterion rejected.");
