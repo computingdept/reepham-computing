@@ -2,7 +2,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
 (async()=>{
  const {originalYear10Candidates}=await import("../../assets/rhs-youdo/j277-year10-original-assessment.mjs");
  const {records,holds}=originalYear10Candidates(fs.readFileSync("data/database/you_do.csv","utf8"));
- assert.equal(records.length,124);assert.equal(holds.length,4);
+ assert.equal(records.length,123);assert.equal(holds.length,5);assert.ok(holds.includes('J277-020-YD-04'));
  const browser=await chromium.launch({headless:true}),failures=[],verified=new Set();
  const lessons=[...new Set(records.map(r=>r.lesson))].sort();
  const shard=Number(process.argv[2]??0),shards=Number(process.argv[3]??1);
