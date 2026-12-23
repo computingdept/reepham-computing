@@ -1,6 +1,6 @@
 /* Explicit teacher-preview marks. Feedback reads the question bank only. No automatic grading. */
 export function fingerprint(r){let h=2166136261;for(const c of JSON.stringify([r.rhs_question_id,r.marks,r.rhs_question_text,r.model_student_answer,r.rhs_verified_marking_rule])){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}return h.toString(16).padStart(8,"0")}
-export function groupModel(record,config){if(!record||!config||fingerprint(record)!==config.fingerprint)throw Error("Model or marking rule changed; review annotations");const max=Number(record.marks);if(!Number.isInteger(max)||max<1||!["prose","code"].includes(config.format)||!Array.isArray(config.groups)||config.groups.length<max||config.groups.length>max+1)throw Error("Invalid award configuration");const answer=record.model_student_answer;const found=config.groups.map(([label,anchor,target,targetOffset],i)=>{const pos=answer.indexOf(anchor);if(!anchor||pos<0||answer.indexOf(anchor,pos+anchor.length)!==-1)throw Error("Missing or ambiguous award anchor: "+anchor);if(typeof target!=="string"||!target||target.includes("\n")||!Number.isInteger(targetOffset)||targetOffset<0||anchor.slice(targetOffset,targetOffset+target.length)!==target)throw Error("Invalid tick target: "+label);return {label,anchor,pos,end:pos+anchor.length,credited:i<max,target,tickPos:pos+targetOffset,tickEnd:pos+targetOffset+target.length}}).sort((a,b)=>a.pos-b.pos);if(found.some((g,i)=>i>0&&g.pos<found[i-1].end))throw Error("Overlapping mark anchors");return {max,format:config.format,answer,groups:found}}
+export function groupModel(record,config){if(!record||!config||fingerprint(record)!==config.fingerprint)throw Error("Model or marking rule changed; review annotations");const max=Number(record.marks);if(!Number.isInteger(max)||max<1||!["prose","code","mixed"].includes(config.format)||!Array.isArray(config.groups)||config.groups.length<max||config.groups.length>max+1)throw Error("Invalid award configuration");const answer=record.model_student_answer;if(config.format==="mixed"&&(!Number.isInteger(config.code_lines)||config.code_lines<1||config.code_lines>=answer.split("\n").length))throw Error("Invalid mixed code boundary");const found=config.groups.map(([label,anchor,target,targetOffset],i)=>{const pos=answer.indexOf(anchor);if(!anchor||pos<0||answer.indexOf(anchor,pos+anchor.length)!==-1)throw Error("Missing or ambiguous award anchor: "+anchor);if(typeof target!=="string"||!target||target.includes("\n")||!Number.isInteger(targetOffset)||targetOffset<0||anchor.slice(targetOffset,targetOffset+target.length)!==target)throw Error("Invalid tick target: "+label);return {label,anchor,pos,end:pos+anchor.length,credited:i<max,target,tickPos:pos+targetOffset,tickEnd:pos+targetOffset+target.length}}).sort((a,b)=>a.pos-b.pos);if(found.some((g,i)=>i>0&&g.pos<found[i-1].end))throw Error("Overlapping mark anchors");return {max,format:config.format,answer,groups:found}}
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Separate from the marking fingerprint: edits to feedback or assessed content invalidate feedback.
 export function feedbackFingerprint(r){
@@ -34,13 +34,13 @@ export function feedbackMarkup(record,config,{includeFeedback=true}={}){
    return body+escapeHtml(m.answer.slice(cursor,end));
  };
  let body=annotate(0,m.answer.length);
- if(m.format==="code"){
+ if(m.format==="code"||m.format==="mixed"){
    let offset=0;
-   body=m.answer.split("\n").map(line=>{
+   body=m.answer.split("\n").map((line,i)=>{
      const end=offset+line.length;
      const html=annotate(offset,end);
      offset=end+1;
-     return '<div class="rhs-feedback-code-line">'+html+'</div>';
+     return '<div class="'+(m.format==="code"||i<config.code_lines?"rhs-feedback-code-line":"rhs-feedback-prose-line")+'">'+html+'</div>';
    }).join("");
  }
  const alternate=m.groups.filter(g=>!g.credited).map(g=>escapeHtml(g.label));
