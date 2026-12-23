@@ -84,3 +84,25 @@ export function createH446LmcPortfolio(task,doc){
   review:Array.isArray(task.portfolioReview)?task.portfolioReview:[]
  };
 }
+
+// Web portfolios use the same checked independent answers as OneNote.
+// Each question remains separate; practical checks are not examination marks.
+export function createH446WebPortfolio(task,exported,date=""){
+ if(!exported)return null;
+ const records=exported.records;
+ if(!Array.isArray(records)||records.length!==task.parts.length)throw Error("Web portfolio requires checked evidence for every question");
+ const names={html:"HTML",css:"CSS",javascript:"JavaScript"};
+ const sections=[{heading:"Challenge scenario",text:task.scenario}];
+ let count=0;
+ for(const [i,q] of task.parts.entries()){
+  const r=records[i],a=r?.assessments?.find(a=>a.part_id===q.id&&a.scope==="program"&&a.method==="automatic-execution");
+  const code=r?.artifacts?.find(a=>a.kind==="student-code"&&a.part_id===q.id&&a.source==="student-entered");
+  const tests=r?.artifacts?.find(a=>a.kind==="test-results"&&a.part_id===q.id&&a.source==="runtime-observed");
+  if(r?.reference?.bank_id!=="h446-web"||r.reference.challenge_id!==task.id||r.reference.language_id!==q.language||!a||a.status!=="passed"||a.earned!==q.checks.length||a.maximum!==q.checks.length||typeof code?.text!=="string"||tests?.text!==q.checks.map(c=>"PASS "+c[0]).join("\n"))throw Error("Web portfolio requires current checked evidence for "+q.id);
+  const label=task.parts.length===1?"Question":"Question ("+String.fromCharCode(97+i)+")";
+  sections.push({heading:label+" — "+names[q.language],text:q.prompt},{heading:"Student "+names[q.language]+" code",code:true,text:code.text},{heading:"Practical checks — "+a.earned+" / "+a.maximum,text:tests.text});
+  count+=a.earned;
+ }
+ sections.push({heading:"Automatic verification — "+count+" / "+count,verdict:true,text:"All required practical checks passed. These are practice checks, not OCR examination marks."});
+ return {kicker:"OCR H446 | Programming Portfolio",heading:task.id+" — "+task.title,meta:"Level "+task.level+" | H446 1.3.4 Web Technologies / Appendix 5d | "+date,sources:[],sections,reviewHeading:"Review",review:["Explain how your code meets one requirement and how you verified it."]};
+}

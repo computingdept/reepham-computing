@@ -84,3 +84,7 @@ Both paradigms use the shared A4 renderer with the existing checked trace and re
 ## H446 LMC printable portfolio
 
 The existing evidence document now feeds the shared A4 renderer with the given program, every current written response, separate objective and self-assessed scores, and existing portfolio review questions. Unchecked work remains unmarked; the simulator program and output screenshot is attached separately using the existing capture/save controls. No new screen capture, clipboard, storage or marking behaviour. A named print page isolates the portfolio layout from the existing classroom presentation. Browser/PDF tests check the actual portfolio and stale score invalidation.
+
+## H446 Web Technologies printable portfolio
+
+The shared A4 renderer receives every independent checked draft and its existing practical-check results in question order. The print button follows the native OneNote completion gate; changing an answer invalidates it. Source code is rendered as inert text, and no model answers, guided drafts, examination marks, new storage or capture are introduced. One unmarked general review prompt is provided because the Web bank does not contain portfolio-review questions. Existing clipboard format and teaching interface remain intact. Browser tests cover all 16 portfolios and representative PDF output.

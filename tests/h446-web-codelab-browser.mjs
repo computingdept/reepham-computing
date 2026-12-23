@@ -104,9 +104,28 @@ try {
    for(const c of q.checks)assert.ok(evidence.includes('PASS '+c[0]),q.id+' clipboard test');
   }
   clipboardCount++;
+  assert.ok(await page.locator('#printPortfolio').isEnabled());
+  await page.evaluate(()=>{window.print=()=>{};});
+  await page.locator('#printPortfolio').click();
+  const portfolio=page.locator('#portfolioPrint');
+  assert.equal(await portfolio.locator('pre').count(),task.parts.length);
+  for(const [i,q] of task.parts.entries()){
+   assert.equal(await portfolio.locator('pre').nth(i).textContent(),q.id==='WEB09-a'?q.model+'\n// My independent answer':q.model);
+   assert.ok((await portfolio.textContent()).includes(q.prompt));
+   for(const c of q.checks)assert.ok((await portfolio.textContent()).includes('PASS '+c[0]));
+  }
+  assert.ok((await portfolio.textContent()).includes('not OCR examination marks'));
+  assert.equal(await portfolio.locator('.portfolio-answer span').count(),3);
+  if(['WEB01','WEB09','WEB13','WEB16'].includes(task.id)){
+   const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,displayHeaderFooter:false});
+   assert.equal(pdf.subarray(0,5).toString(),'%PDF-');assert.ok(pdf.length>1000);
+  }
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  assert.equal(await portfolio.textContent(),'');
   // Changing a previously successful independent answer invalidates completion.
   await page.locator('#editor').fill('changed answer');
   assert.ok(await page.locator('#copy').isDisabled());
+  assert.ok(await page.locator('#printPortfolio').isDisabled());
  }
  // The embedded tab must show the student-authored title, not the model or host page title.
  await page.goto(base+'?id=WEB01');
