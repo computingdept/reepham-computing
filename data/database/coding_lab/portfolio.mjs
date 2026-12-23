@@ -67,3 +67,20 @@ export function createH446CsharpPortfolio(challenge,shared,studentCode="",date="
   review:["Explain how your program meets one requirement and how you checked it."]
  };
 }
+
+// LMC retains its native written-response scores. A captured simulator
+// screenshot may be attached separately; it is not substituted for a current
+// written response or treated as verified execution.
+export function createH446LmcPortfolio(task,doc){
+ if(!doc)return null;
+ const record=doc.record;
+ if(record?.reference?.bank_id!=="h446-lmc"||record.reference.challenge_id!==task.id||record.reference.language_id!=="lmc")throw Error("LMC portfolio requires current challenge evidence");
+ return {
+  kicker:"OCR H446 | Programming Portfolio",
+  heading:doc.title.replace(/^H446 /,""),
+  meta:doc.meta,
+  sources:[],
+  sections:doc.sections.map(s=>({heading:s.heading,code:s.code===true,verdict:s.heading==="Self-assessment",text:s.answer?s.text+"\n\nMy answer:\n"+s.response:s.text})),
+  review:Array.isArray(task.portfolioReview)?task.portfolioReview:[]
+ };
+}

@@ -66,6 +66,25 @@ await page.locator("#copyEvidenceText").click();
 await page.locator("#manualEvidence").waitFor({state:"visible"});
 assert.ok((await page.locator("#manualEvidence").inputValue()).includes(t.title));
 assert.ok(await page.locator("#notebook").isEnabled());
+await page.evaluate(()=>{window.print=()=>{};});
+await page.locator("#printPortfolio").click();
+const portfolio=page.locator("#portfolioPrint"),printed=await portfolio.textContent();
+assert.ok(printed.includes("My explanation for the comparison."));
+assert.ok(printed.includes("Objective: 2 / 3"));
+assert.ok(printed.includes("Self-assessed: 1 / 4"));
+assert.ok(printed.includes("Simulator output is not automatically marked."));
+assert.ok(printed.includes("Insert a screenshot"));
+assert.ok(!printed.includes(t.answer));
+assert.equal(await portfolio.locator(".portfolio-review-item").count(),t.portfolioReview.length);
+const pdf=await page.pdf({format:"A4",preferCSSPageSize:true,displayHeaderFooter:false});
+assert.equal(pdf.subarray(0,5).toString(),"%PDF-");assert.ok(pdf.length>1000);
+await page.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
+assert.equal(await portfolio.textContent(),"");
+await page.locator("#response-0-0").fill("Edited after check");
+await page.locator("#printPortfolio").click();
+assert.ok((await portfolio.textContent()).includes("Not yet checked"));
+assert.ok(!(await portfolio.textContent()).includes("Objective: 2 / 3"));
+await page.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
 // Synthetic simulator frames: no actual browser sharing or private student screenshot.
 const png=await page.evaluate(async()=>{
  function frame(scale=1){

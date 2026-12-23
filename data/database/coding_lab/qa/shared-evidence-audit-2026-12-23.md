@@ -80,3 +80,7 @@ Extracted the existing H446 SQL A4 renderer into reusable presentation primitive
 ## H446 C# printable portfolios
 
 Both paradigms use the shared A4 renderer with the existing checked trace and requirements. A print-only dialog allows optional student-pasted C# code; no code is stored or automatically verified and no model solution is substituted. Trace export remains locked until the existing native gate passes. A single unmarked review prompt provides handwriting space. OneNote, teaching stages, selectors and question banks are unchanged. Full validation includes the 120 existing browser workspaces and representative procedural/OOP PDF exports.
+
+## H446 LMC printable portfolio
+
+The existing evidence document now feeds the shared A4 renderer with the given program, every current written response, separate objective and self-assessed scores, and existing portfolio review questions. Unchecked work remains unmarked; the simulator program and output screenshot is attached separately using the existing capture/save controls. No new screen capture, clipboard, storage or marking behaviour. A named print page isolates the portfolio layout from the existing classroom presentation. Browser/PDF tests check the actual portfolio and stale score invalidation.
