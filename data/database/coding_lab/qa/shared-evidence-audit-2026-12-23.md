@@ -1,0 +1,38 @@
+# Shared CodeLab evidence — foundation (23 December 2026)
+
+## Existing approved workflows
+
+| Bank | Current evidence | What can be checked automatically |
+| --- | --- | --- |
+| GCSE OCR ERL / Python | Existing OneNote document, optional tab-cropped editor capture, student-entered test results and trace | Trace cells where existing checker is available; external editor execution is student-reported |
+| GCSE SQL | Executed query, actual results, rich/text/image export | Binary practice result on two datasets |
+| H446 C# | Student pastes code separately; trace-only review export | Trace cells, not external .NET Fiddle execution |
+| H446 SQL | Verified query/result, OneNote export and A4 portfolio | Binary practice result on two datasets with required technique |
+| H446 LMC | Student-authorised simulator capture, written responses and self-assessment | Objective written responses only; external simulator output is not automatically marked |
+| H446 Web | Independent draft and practical test labels for all challenge parts | Native HTML/CSS/JS practical checks, not OCR examination marks |
+
+## Contract
+
+One evidence record references the canonical bank/challenge/language and existing
+implementation ID where applicable. Optional mode is practice/homework/revision.
+Native evidence artifacts carry explicit provenance. Each assessment carries its
+own scope, method and optional score; no combined grade or inferred equivalence.
+The common record validates references against the catalogue. Capture metadata
+does not contain image bytes. No learner identity, network transmission or
+persistent evidence store is introduced. Existing browser session storage and
+export/capture paths are untouched. Actual authorship and the accuracy of supplied
+assessment results must be established by the native caller, not this contract.
+
+## Staged rollout
+
+1. Validate this contract against every existing bank and language variant.
+2. Connect a single representative Web export using the existing independent
+   drafts and checks, preserving the signed-off clipboard output.
+3. Connect GCSE/H446 SQL together using actual execution snapshots.
+4. Connect the externally hosted editor workflows without claiming automated
+   execution marking. Maintain original screenshot permission and fallback paths.
+5. Verify print and OneNote parity before changing presentation or adding any
+   student progress persistence.
+
+No live export integration or new capture/storage permissions are authorised by
+this foundation commit. Fixtures are synthetic, never real student records.

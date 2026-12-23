@@ -67,3 +67,7 @@ portfolio consumers, not a store of student progress.
 
 Current scope: 761 distinct challenges (515 GCSE programming, 30 GCSE SQL,
 120 C#, 40 A Level SQL, 40 LMC, 16 Web), plus 515 Python alternatives.
+
+## Shared evidence foundation
+
+See `qa/shared-evidence-audit-2026-12-23.md` and `evidence.mjs` for the local-only evidence contract and staged rollout. No current export, capture, marking or storage behavior changes in this foundation.

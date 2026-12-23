@@ -8,6 +8,7 @@ on:
       - 'tests/coding-lab-database.test.mjs'
       - 'tests/coding-lab-homework.test.mjs'
       - 'tests/coding-lab-consolidation.test.mjs'
+      - 'tests/coding-lab-evidence-contract.test.mjs'
       - '.github/workflows/coding-lab-database.yml'
   workflow_dispatch:
 permissions:
@@ -21,4 +22,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/coding-lab-database.test.mjs tests/coding-lab-homework.test.mjs tests/coding-lab-consolidation.test.mjs
+      - run: node --test tests/coding-lab-database.test.mjs tests/coding-lab-homework.test.mjs tests/coding-lab-consolidation.test.mjs tests/coding-lab-evidence-contract.test.mjs
