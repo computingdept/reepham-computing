@@ -64,3 +64,7 @@ suite checking all 30 queries, clipboard contents and edit invalidation.
 ## LMC connection
 
 The existing LMC written-response and screen-capture export now builds shared local evidence records from the native response scores and student-entered answers. Objective responses, self-assessed responses and externally captured simulator evidence are separate. Unchecked responses have no score, screenshots have no automatic program mark, and no screenshot bytes or learner identities enter the record. Existing crop permission, canvas layout, clipboard and manual fallback remain intact. The export note now accurately distinguishes automatic objective responses from self-assessed written marks. Existing question and simulator resources are unchanged.
+
+## C# trace-only workspace connection
+
+Both Procedural and OOP independent workspaces now create a shared record from the student's existing checked trace, using the existing native review score. The automatic assessment is trace-only; the external .NET Fiddle program is explicitly not checked and must still be pasted separately. No code capture, marking, lesson layout, selector, model solutions, or question-bank changes. The existing selector's generic template remains untouched. The standalone preview packaging includes the shared contract and adapter locally. Full browser checks compare the exact OneNote text for every existing challenge.

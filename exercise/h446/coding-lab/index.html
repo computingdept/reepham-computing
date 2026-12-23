@@ -59,6 +59,7 @@
 <section id="editorPane" aria-label="C# editor" hidden><div class="editor-bar"><strong>C# · .NET Fiddle</strong><button id="editorStarter">Copy starter code</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="fiddle" title=".NET Fiddle C# console editor" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
 <script type="module">
 import {loadRegisteredCodingLab} from "/data/database/coding_lab/loader.mjs";
+import {createCsharpTraceEvidence} from "/data/database/coding_lab/csharp-evidence-adapter.mjs";
 const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
 const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace;
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
@@ -299,8 +300,8 @@ function setupReview(c){
 }
 function reviewNotebook(){
  if(!reviewReady())return "";
- const score=reviewScore();
- return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student C# code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
+ const shared=createCsharpTraceEvidence(current,reviewState,reviewScore()),score=shared.score;
+ return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student C# code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...shared.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
 }
 
 function setSplit(x){const pct=Math.max(28,Math.min(70,x/window.innerWidth*100));document.body.style.setProperty("--left",pct+"%");$("splitter").setAttribute("aria-valuenow",Math.round(pct));}

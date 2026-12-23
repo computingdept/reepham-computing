@@ -5,6 +5,8 @@ on:
     paths:
       - 'exercise/h446/coding-lab/**'
       - 'data/database/coding_lab/h446-pilot.json'
+      - 'data/database/coding_lab/csharp-evidence-adapter.mjs'
+      - 'data/database/coding_lab/evidence.mjs'
       - 'tests/h446-coding-lab-pilot.test.mjs'
       - 'tests/h446-trace-audit.py'
       - '.github/workflows/h446-coding-lab-pilot.yml'
@@ -128,6 +130,7 @@ jobs:
           import {chromium} from 'playwright';
           import assert from 'node:assert/strict';
           import {readFile} from 'node:fs/promises';
+          import {createCsharpTraceEvidence} from './data/database/coding_lab/csharp-evidence-adapter.mjs';
           const bank=JSON.parse(await readFile('data/database/coding_lab/h446-pilot.json','utf8'));
           const browser=await chromium.launch();
           try{
@@ -187,6 +190,15 @@ jobs:
               await page.locator('#notebook').click();
               await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('copied'));
               const exported=await page.evaluate(()=>navigator.clipboard.readText());
+              const challenge={...c,...bank.challenges.find(q=>q.id===c.challenge_id),id:c.id};
+              const trace=f.trace.rows.map(r=>r.slice(1).map(v=>v===f.trace.blank?'':String(v)));
+              const shared=createCsharpTraceEvidence(challenge,{checked:true,trace},{correct:values.length,total:values.length});
+              assert.equal(shared.record.reference.implementation_id,c.id);
+              assert.equal(shared.record.assessments[0].scope,'trace');
+              assert.equal(shared.record.assessments[1].status,'not-checked');
+              assert.equal(shared.record.assessments[1].earned,undefined);
+              assert.throws(()=>createCsharpTraceEvidence(challenge,{checked:false,trace},{correct:values.length,total:values.length}),/trace not checked/);
+              assert.equal(exported,[challenge.title,'H446 · C# · '+(c.paradigm==='oop'?'Object-oriented':'Procedural'),challenge.story,'Requirements',...f.req,'Student C# code: paste your completed program into OneNote.','Trace: '+f.trace.scenario,f.trace.headers.join(' | '),...f.trace.rows.map((r,i)=>[r[0],...trace[i]].join(' | ')),'Trace score: '+values.length+' / '+values.length].join('\n'));
               assert.ok(exported.includes('Trace score: '+values.length+' / '+values.length));
               assert.ok(!exported.includes(f.code));
               assert.ok(!exported.includes('Testing (self-assessed)'));
@@ -219,6 +231,9 @@ jobs:
           s=Path('exercise/h446/coding-lab/index.html').read_text()
           loader=(root/'loader.mjs').read_text().replace('export function ','function ').replace('export async function ','async function ')
           s=s.replace('import {loadRegisteredCodingLab} from "/data/database/coding_lab/loader.mjs";',loader)
+          evidence=(root/'evidence.mjs').read_text().replace('export function ','function ')
+          adapter=(root/'csharp-evidence-adapter.mjs').read_text().replace('import {createEvidenceRecord} from "./evidence.mjs";','').replace('export function ','function ')
+          s=s.replace('import {createCsharpTraceEvidence} from "/data/database/coding_lab/csharp-evidence-adapter.mjs";','const createCsharpTraceEvidence=(()=>{\n'+evidence+'\n'+adapter+'\nreturn createCsharpTraceEvidence;})();')
           data={name:json.loads((root/name).read_text()) for name in ['manifest.json','h446-pilot.json','languages.json','curricula.json']}
           old='const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};'
           assert s.count(old)==1
