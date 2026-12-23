@@ -2,7 +2,8 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
 const data=JSON.parse(fs.readFileSync("data/database/assessment-response-variants.json","utf8"));
 const models=JSON.parse(fs.readFileSync("data/database/original-model-answer-candidates.json","utf8")).records;
 (async()=>{const browser=await chromium.launch({headless:true});let count=0;const checkedCode=new Set();
-try{for(const lesson of [...new Set([...data.bindings.filter(b=>b.layout==="credited_code").map(b=>b.lesson_path.split("-").at(-1).replace("/","")), "038","040","041","042","043","044","045","046","048","049","050","051","052","054","055","056","057","059","060","061","062","064","065","066","068","069","071"])])for(const [width,height] of (["038","055","069"].includes(lesson)?[[1600,900],[1300,750],[390,844]]:[[1600,900]])){
+const lessons=[...new Set([...data.bindings.filter(b=>b.layout==="credited_code").map(b=>b.lesson_path.split("-").at(-1).replace("/","")), "038","040","041","042","043","044","045","046","048","049","050","051","052","054","055","056","057","059","060","061","062","064","065","066","068","069","071"])];const expected=lessons.reduce((sum,lesson)=>sum+2*(["038","055","069"].includes(lesson)?3:1)*data.bindings.filter(b=>b.lesson_path==="/lessons/h446/lesson-"+lesson+"/").length,0);
+try{for(const lesson of lessons)for(const [width,height] of (["038","055","069"].includes(lesson)?[[1600,900],[1300,750],[390,844]]:[[1600,900]])){
  const bindings=data.bindings.filter(b=>b.lesson_path==="/lessons/h446/lesson-"+lesson+"/").sort((a,b)=>a.question_index-b.question_index);
  const page=await browser.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
  const base="http://127.0.0.1:8765/lessons/h446/lesson-"+lesson+"/index.html";
@@ -34,5 +35,5 @@ try{for(const lesson of [...new Set([...data.bindings.filter(b=>b.layout==="cred
   }
  }
  assert.deepEqual(errors,[]);await page.close();
-}}finally{await browser.close()}assert.deepEqual([...checkedCode].sort(),data.bindings.filter(b=>b.layout==="credited_code").map(b=>b.question_id).sort());assert.equal(count,178);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
+}}finally{await browser.close()}assert.deepEqual([...checkedCode].sort(),data.bindings.filter(b=>b.layout==="credited_code").map(b=>b.question_id).sort());assert.equal(count,expected);console.log("Year 12 legacy connections: "+count+" real lesson reveal checks passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
