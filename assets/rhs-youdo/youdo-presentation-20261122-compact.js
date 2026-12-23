@@ -334,6 +334,13 @@
     var installed=prepareHost(host,container,stages,3);
     if(!installed)return false;
     host.dataset.rhsJ277Adaptive="true";
+    // Year 10 teacher preview only: preserve normal classroom delivery.
+    if(Number(data.lesson)>=1&&Number(data.lesson)<=95&&
+       new URLSearchParams(location.search).get("assessment-variants")==="1"){
+      import("/assets/rhs-youdo/j277-year10-original-assessment.mjs")
+        .then(module=>module.installYear10OriginalResponses(host,String(data.lesson).padStart(3,"0"),questions,stages))
+        .catch(error=>{host.dataset.rhsYear10ProgressiveError=String(error);console.warn("Year 10 assessment preview retained original answers",error);});
+    }
     // Mapped Year 11 lessons must retain the original seven stages until the
     // bank adapter has validated its mapping and taken ownership.
     var mapped=["096","097","098","099","100","101","102","103","104","105","106","107","108","109","110","111","112","114","115","116","117","118","119","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","145","146","147","148","149","150","151","152","153","154","155","158","159","160","161","162","163","164"];
