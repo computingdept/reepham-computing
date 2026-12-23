@@ -31,7 +31,7 @@
 <body>
 <main>
 <header><a id="back" href="/exercise/h446/tools.html">‹ H446 Skills</a><span class="course">RHS Computing · H446</span></header>
-<div class="mast"><div class="language-heading"><h1>H446 Coding Lab</h1><label id="languagePicker" class="language-picker">Language <select id="language" aria-label="Language"><option value="csharp" selected>C#</option><option value="sql">SQL</option></select></label></div><p class="note">C# · Procedural and object-oriented programming · Teacher pilot</p></div>
+<div class="mast"><div class="language-heading"><h1>H446 Coding Lab</h1><label id="languagePicker" class="language-picker">Language <select id="language" aria-label="Language"><option value="csharp" selected>C#</option><option value="sql">SQL</option><option value="lmc">LMC</option></select></label></div><p class="note">C# · Procedural and object-oriented programming · Teacher pilot</p></div>
 <p id="loadStatus" role="status">Loading pilot challenges…</p>
 <section id="lab" hidden>
 <div class="controls" aria-label="Generate a challenge">
@@ -320,7 +320,7 @@ $("topic").addEventListener("change",choose);$("generate").addEventListener("cli
 $("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("copySimulation").addEventListener("click",()=>{if(fields.online_simulation)copy(fields.online_simulation.code,"Online simulation",$("simulationCode"));});$("notebook").addEventListener("click",()=>{if(review){if(reviewReady())copy(notebook(),"OneNote evidence");}else if(workspace)captureEvidence();else copy(notebook(),"OneNote evidence");});
 $("revealTrace").addEventListener("click",()=>{traceVisible=!traceVisible;$("traceTable").replaceChildren(table(fields.trace.headers,fields.trace.rows.map(row=>row.map((v,i)=>traceVisible||i===0?v:""))));$("revealTrace").textContent=traceVisible?"Hide worked trace":"Reveal worked trace";});
 $("splitter").addEventListener("pointerdown",e=>{$("splitter").setPointerCapture(e.pointerId);$("fiddle").style.pointerEvents="none";setSplit(e.clientX)});$("splitter").addEventListener("pointermove",e=>{if($("splitter").hasPointerCapture(e.pointerId))setSplit(e.clientX)});$("splitter").addEventListener("lostpointercapture",()=>{$("fiddle").style.pointerEvents=""});$("splitter").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setSplit(window.innerWidth*(Number($("splitter").getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2))/100)}});
-$("language").addEventListener("change",()=>{if($("language").value==="sql"){const u=new URL("./sql-select.html",location.href);const back=new URL(location.href);back.searchParams.delete("lang");u.searchParams.set("return",back.href);location.assign(u.href);}});
-if(params.get("lang")==="sql"){const u=new URL("./sql-select.html",location.href);location.replace(u.href);}else init();
+$("language").addEventListener("change",()=>{if(["sql","lmc"].includes($("language").value)){const u=new URL($("language").value==="lmc"?"./lmc-select.html":"./sql-select.html",location.href);const back=new URL(location.href);back.searchParams.delete("lang");u.searchParams.set("return",back.href);location.assign(u.href);}});
+if(["sql","lmc"].includes(params.get("lang"))){const u=new URL(params.get("lang")==="lmc"?"./lmc-select.html":"./sql-select.html",location.href);if(params.get("lang")==="lmc"){const back=new URL(location.href);back.searchParams.delete("lang");u.searchParams.set("return",back.href);}location.replace(u.href);}else init();
 </script>
 </body></html>
