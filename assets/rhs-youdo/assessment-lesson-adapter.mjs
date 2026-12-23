@@ -19,9 +19,9 @@ async function installOnce({ready=[]}={}){
   need(Number.isInteger(binding.question_index)&&binding.question_index>=0&&!seen.has(binding.question_index),"Invalid or duplicate source binding");seen.add(binding.question_index);
   const rows=all.filter(r=>r.record_id===id),row=rows[0];
   const {entry,record,config}=await loadCanonicalResponse(index,id,get);
-  const card=cards[binding.question_index],prompt=card?.querySelector(".youdo-question-prompt h2"),solution=card?.querySelector(".youdo-solution");
+  const card=cards[binding.question_index],prompt=card?.querySelector(binding.layout==="registered_prose"?".youdo-question-prompt h2,.youdo-question-prompt h3.question-text":".youdo-question-prompt h2"),solution=card?.querySelector(".youdo-solution");
   need(rows.length===1&&"/"+row.source_path.replace(/index\.html$/,"")===path&&row.question_stage===String(binding.question_index+1)&&(binding.layout==="registered_prose"?new RegExp("^(?:\\["+record.marks+"\\]|"+record.marks+" marks?)$","i").test(row.marks_label):row.marks_label===(binding.layout==="credited_points"?entry?.record?.marks+" MARKS":"["+entry?.record?.marks+"]"))&&row.question_text===entry?.source_question&&row.answer_text===entry.source_rule&&entry.record.rhs_verified_marking_rule===row.answer_text&&entry.record.rhs_question_text===row.question_text&&resolveResponse(index,entry.record),"Source changed");
-  need(cards.length===binding.expected_question_count&&card&&prompt&&solution&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed");
+  need(cards.length===binding.expected_question_count&&card&&prompt&&solution&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed: "+id);
   if(["credited_points","registered_prose"].includes(binding.layout)){
    const registered=legacy.filter(p=>p.recordId===id),p=registered[0];
    need(registered.length===1&&p.lesson===entry.lesson_id&&p.stage===binding.question_index+1&&p.cardCount===cards.length&&p.question===row.question_text&&p.answer===row.answer_text,"Legacy source registration changed");
@@ -33,7 +33,7 @@ async function installOnce({ready=[]}={}){
    need(parts.length===Number(record.marks)+1&&parts.pop()===""&&heading&&list&&solution.children.length===2&&norm(heading.textContent)===prefix.trim()&&points.length===parts.length&&points.every((li,i)=>norm(li.querySelector(".rhs-credited-text")?.textContent)===norm(parts[i])&&norm(li.querySelector(".rhs-credited-mark")?.textContent)==="[1]"),"Legacy marking points changed");
    }
    need(!card.dataset.rhsBankId,"Bank card cannot be replaced by an original model");
-   need(norm(card.querySelector(".youdo-question-prompt")?.textContent)===norm(p.prompt.text)&&norm(solution.textContent)===norm(p.solution.text),"Legacy classroom source changed");
+   need(norm(card.querySelector(".youdo-question-prompt")?.textContent)===norm(p.prompt.text)&&norm(solution.textContent)===norm(p.solution.text),"Legacy classroom source changed: "+id);
   }else{
    need(!binding.layout&&norm(prompt.textContent)===entry.source_prompt&&compact(solution.textContent)===compact(row.answer_text),"Original lesson changed");
   }
