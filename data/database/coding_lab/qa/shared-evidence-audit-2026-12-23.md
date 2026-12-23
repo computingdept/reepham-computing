@@ -48,3 +48,15 @@ clipboard fallback, completion gate and teaching stages remain unchanged.
 Records are transient and are not uploaded or persisted. Browser regression
 checks compare the complete clipboard content for all 16 challenges and include
 a student-specific code comment, as well as stale-check rejection.
+
+## GCSE and A Level SQL adapters
+
+Both SQL workspaces now create a shared evidence record from the executed query,
+native visible result, two-dataset pass and (H446 only) required technique pass.
+The request is captured at run time; a stale query or challenge cannot produce
+an export. SELECT, mutation and dropped-table outputs retain their native data.
+Existing OneNote rich/text/image and H446 A4 portfolio renderers use the
+validated snapshot with their original formatting. The SQL engine, tasks,
+source datasets, model queries, grading and classroom layouts are unchanged.
+Records remain transient. The existing H446 browser suite is joined by a GCSE
+suite checking all 30 queries, clipboard contents and edit invalidation.

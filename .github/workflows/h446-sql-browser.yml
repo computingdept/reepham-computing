@@ -7,6 +7,11 @@ on:
       - 'exercise/h446/coding-lab/sql-*.html'
       - 'exercise/h446/coding-lab/index.html'
       - 'tests/h446-sql-browser.cjs'
+      - 'tests/j277-sql-evidence-browser.cjs'
+      - 'exercise/coding-lab/sql-*.html'
+      - 'data/database/coding_lab/sql/**'
+      - 'data/database/coding_lab/evidence.mjs'
+      - 'data/database/coding_lab/catalogue.mjs'
       - '.github/workflows/h446-sql-browser.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +34,4 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/exercise/h446/coding-lab/sql-select.html >/dev/null && break; sleep 1; done
           node tests/h446-sql-browser.cjs
+          node tests/j277-sql-evidence-browser.cjs

@@ -45,6 +45,7 @@ WHERE field3 = 'value';</pre><p class="note">Text fields need single quotation m
 </div></main>
 <script type="module">
 "use strict";
+import {createSqlEvidenceExport} from "../../data/database/coding_lab/sql/evidence-adapter.mjs";
 let bank;
 try {
  const {loadRegisteredCodingLab}=await import("../../data/database/coding_lab/loader.mjs");
@@ -58,7 +59,7 @@ const selection=new URLSearchParams(location.search);
 const filtered=tasks.map((t,i)=>({t,i})).filter(({t})=>(!selection.has("level")||String(t.level)===selection.get("level"))&&(!selection.has("skill")||selection.get("skill")==="all"||t.skill===selection.get("skill"))&&(!selection.has("topic")||selection.get("topic")==="all"||t.topic===selection.get("topic"))).map(({i})=>i);
 const pool=filtered.length?filtered:tasks.map((_,i)=>i);
 const requested=tasks.findIndex(t=>t.id===selection.get("id"));
-let evidence=null;let index=pool.includes(requested)?requested:pool[0],completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
+let evidence=null,pendingRun=null;let index=pool.includes(requested)?requested:pool[0],completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
 const back=new URL("./sql-select.html",location.href);for(const key of ["level","skill","topic","return"])if(selection.has(key))back.searchParams.set(key,selection.get(key));$("backToSelection").href=back.href;
 function position(){return pool.indexOf(index)}
 function stepBy(n){const target=pool[position()+n];if(target!==undefined)show(target)}
@@ -72,7 +73,7 @@ function status(text,kind=""){const el=$("status");el.textContent=text;el.classN
 function updateProgress(){ $("progress").textContent=pool.filter(i=>completed.has(i)).length+" / "+pool.length+" matching challenges completed"; [...$("steps").children].forEach((b,i)=>{b.textContent=tasks[i].stage+(completed.has(i)?" ✓":"");b.classList.toggle("active",i===index);if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}); }
 function canExport(){return evidence?.passed===true&&!busy&&!copyInProgress;}
 function refreshCopy(){const allowed=canExport();$("copy").disabled=!allowed;$("copyAlternatives").hidden=!allowed;if(!allowed)$("manualCopy").hidden=true;}
-function invalidateEvidence(){evidence=null;$("testFeedback").textContent="Run your current query to record a fresh result.";refreshCopy();$("copyStatus").textContent="Run your SQL and achieve 1/1 to unlock copying.";}
+function invalidateEvidence(){evidence=null;pendingRun=null;$("testFeedback").textContent="Run your current query to record a fresh result.";refreshCopy();$("copyStatus").textContent="Run your SQL and achieve 1/1 to unlock copying.";}
 function renderScaffold(t,d){
  const target=$("scaffold");target.replaceChildren();
  const add=(heading,part,fields=false)=>{
@@ -105,22 +106,23 @@ function workerMain(){
   (async()=>{try{importScripts(base+"sql-wasm.js");SQL=await initSqlJs({locateFile:f=>base+f});self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"loadError",message:String(err.message||err)})}})();
 }
 function setBusy(value){busy=value;refreshCopy();$("query").readOnly=value;$("challengePicker").disabled=value;$("run").disabled=value||!ready;$("reset").disabled=value;navState();[...$("steps").children].forEach(b=>b.disabled=value)}
-function stopWorker(){clearTimeout(timer);if(worker)worker.terminate();worker=null;ready=false;setBusy(false)}
+function stopWorker(){pendingRun=null;clearTimeout(timer);if(worker)worker.terminate();worker=null;ready=false;setBusy(false)}
 function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));worker=new Worker(url);URL.revokeObjectURL(url)}catch(err){status("Unable to start SQLite: "+err.message,"bad");return}
   timer=setTimeout(()=>{stopWorker();status("SQLite could not load. Check your internet connection or school filtering, then reload this page.","bad")},20000);
   worker.onerror=()=>{stopWorker();status("SQLite worker failed to load or run. Check school filtering, then reload.","bad")};
   worker.onmessage=e=>{const msg=e.data;clearTimeout(timer);
     if(msg.type==="ready"){ready=true;setBusy(false);status("Ready — run your SQL.");return}
     if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
-    setBusy(false);
-    if(msg.type==="error"){$("testFeedback").textContent="0/1 — SQL error. Correct your query and try again.";status("0/1 — SQL error: "+msg.message,"bad");evidence={query:$("query").value,error:msg.message,passed:false,date:new Date().toLocaleDateString("en-GB")};$("results").textContent="No results — SQL error.";refreshCopy();$("copyStatus").textContent="Correct the SQL error and run your query again to unlock copying.";return}
-    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"1/1 — Correct. Both test datasets matched.":msg.visiblePass?"0/1 — The visible results match, but the second dataset failed.":"0/1 — Check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};refreshCopy();$("copyStatus").textContent=msg.hiddenPass?"1/1 — Evidence ready. Copy to OneNote and paste with Ctrl+V or Cmd+V.":"0/1 — Correct your query and run it again to unlock copying.";makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
+    const checked=pendingRun;pendingRun=null;setBusy(false);
+    if(!checked||checked.challenge_id!==tasks[index].id||checked.query!==$("query").value){invalidateEvidence();return}
+    if(msg.type==="error"){$("testFeedback").textContent="0/1 — SQL error. Correct your query and try again.";status("0/1 — SQL error: "+msg.message,"bad");evidence={...checked,error:msg.message,passed:false,date:new Date().toLocaleDateString("en-GB")};$("results").textContent="No results — SQL error.";refreshCopy();$("copyStatus").textContent="Correct the SQL error and run your query again to unlock copying.";return}
+    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"1/1 — Correct. Both test datasets matched.":msg.visiblePass?"0/1 — The visible results match, but the second dataset failed.":"0/1 — Check fields and conditions.";evidence={...checked,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};refreshCopy();$("copyStatus").textContent=msg.hiddenPass?"1/1 — Evidence ready. Copy to OneNote and paste with Ctrl+V or Cmd+V.":"0/1 — Correct your query and run it again to unlock copying.";makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
       if(msg.hiddenPass){completed.add(index);updateProgress();status("1/1 — Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
       else status(msg.visiblePass?"0/1 — The visible records match, but a second dataset failed. Check your conditions.":"0/1 — Check the selected fields and the records returned.","bad");
     }
   };
 }
-function run(){if(!ready||busy)return;invalidateEvidence();const query=$("query").value;if(!query.trim()){status("Write a SELECT query first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";makeTable($("source"),columns,rows,index===0?tasks[index].match:null);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);worker.postMessage({query,answer:tasks[index].answer,rows,alternate,schema:{table:activeDataset.table,columns,types:activeDataset.types}})}
+function run(){if(!ready||busy)return;invalidateEvidence();const query=$("query").value;if(!query.trim()){status("Write a SELECT query first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";makeTable($("source"),columns,rows,index===0?tasks[index].match:null);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);pendingRun={challenge_id:tasks[index].id,query};worker.postMessage({query,answer:tasks[index].answer,rows,alternate,schema:{table:activeDataset.table,columns,types:activeDataset.types}})}
 tasks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>show(i));$("steps").append(b);const option=document.createElement("option");option.value=String(i);option.textContent=String(i+1).padStart(2,"0")+" · "+t.title;if(pool.includes(i))$("challengePicker").append(option)});$("challengePicker").addEventListener("change",()=>show(Number($("challengePicker").value)));
 $("run").addEventListener("click",run);
 $("reset").addEventListener("click",()=>{invalidateEvidence();$("query").value=tasks[index].starter;$("results").textContent="Your results will appear here.";$("clue").hidden=true;makeTable($("source"),columns,rows,index===0?tasks[index].match:null);status(ready?"Query reset.":"SQLite is not ready.");$("query").focus()});
@@ -179,8 +181,12 @@ async function evidenceImage(doc){
 let copyInProgress=false;
 function currentExport(){
  if(!canExport())return null;
- const snapshot=evidence,doc=evidenceDocument(tasks[index],activeDataset,snapshot);
- return {snapshot,doc,plain:evidenceText(doc),rich:evidenceHtml(doc)};
+ const snapshot=evidence;
+ try{
+  const {record,verified}=createSqlEvidenceExport("j277-sql",tasks[index],snapshot,$("query").value);
+  const doc=evidenceDocument(tasks[index],activeDataset,verified);
+  return {snapshot,record,doc,plain:evidenceText(doc),rich:evidenceHtml(doc)};
+ }catch(error){$("copyStatus").textContent="Evidence unavailable. Run your current SQL again.";return null;}
 }
 function manualExport(x){
  if(evidence!==x.snapshot)return;
