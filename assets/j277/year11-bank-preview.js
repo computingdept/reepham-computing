@@ -566,6 +566,21 @@
         target.answerChoices=models;
       }catch(error){console.warn("J277 alternative pilot: primary retained",error);}
     }
+    // Shared progressive reveal for existing point-marked and PEE records.
+    // Only exact registered bank bindings qualify; specialist layouts and
+    // alternative programming choices retain their existing presentation.
+    if(feedbackEnabled&&new URLSearchParams(location.search).get("assessment-variants")==="1"){
+      try{
+        var sharedBank=await import("/assets/rhs-youdo/assessment-bank-host.mjs");
+        for(var q of mapped){
+          if(q.responseStages||!q.studentModelMarkup||q.answerChoices||q.id==="RHS-J277-214"||q.figure||q.answerFigure||q.workedAnswer||q.visualPending)continue;
+          var rec=bank.get(q.id);
+          if(!rec||rec.visual_status!=="not_required"||Number(rec.marks)!==q.marks||q.question!==rec.rhs_question_text||q.answer!==rec.rhs_verified_answer_points||q.rule!==rec.rhs_verified_marking_rule)continue;
+          try{var stages=await sharedBank.prepareBankResponse(rec);if(stages){q.responseStages=stages;q.mountResponse=sharedBank.mountBankResponse;}}
+          catch(error){console.warn("J277 progressive preview: original marking retained",q.id,error);}
+        }
+      }catch(error){console.warn("J277 progressive preview unavailable",error);}
+    }
     if(!fourQuestionReview)return mapped;
     var review=row.four_question_review;
     if(!review||review.status!=="teacher_review_pending"||review.questions.length!==2||
@@ -614,7 +629,8 @@
           var panel=stage.querySelector(".rhs-bank-answer-area");
           if(!panel||!stage.querySelector(".rhs-bank-review-question"))throw Error("Unexpected PEE card layout");
           var mounted=q.mountResponse(stage,panel,q.responseStages,{j277:true});
-          window.AssessmentPEEPreview={id:q.id,stages:mounted.stages};
+          stage.dataset.assessmentQuestionId=q.id;
+          if(q.id==="RHS-J277-084")window.AssessmentPEEPreview={id:q.id,stages:mounted.stages};
           return;
         }
         var choices=questions[i]?.answerChoices;
