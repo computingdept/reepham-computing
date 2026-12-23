@@ -1,0 +1,54 @@
+name: Year 11 controlled regression comparison
+on:
+  pull_request:
+    branches: [j277-year11-progressive-batch-2026-12-23]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [qa-year11-baseline-comparison-2026-12-23]
+permissions:
+  contents: read
+jobs:
+  classroom-comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: original-main
+            ref: bf57ce3486ca1ac96cce14125156d950f69036b1
+          - label: year11-batch
+            ref: c3974a085f793b3859c64c66a5210a0d4335ce13
+    name: Classroom tests - ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+      - run: python -m unittest discover -s tests -p test_classroom_nav_browser.py -v
+  dedicated-year11:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c3974a085f793b3859c64c66a5210a0d4335ce13
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node qa/master-audit-2026/h446-evidence-targets.mjs
+          node qa/master-audit-2026/shared-assessment-engine.mjs
+          node qa/master-audit-2026/assessment-bank-connections.mjs
+          node qa/master-audit-2026/assessment-coverage-register.mjs
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/assessment-batch.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node qa/master-audit-2026/j277-year11-progressive-batch.cjs
+          node qa/master-audit-2026/assessment-bank-lessons.cjs
