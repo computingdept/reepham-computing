@@ -1,0 +1,29 @@
+name: H446 Web CodeLab browser acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exercise/h446/coding-lab/web-pilot.html'
+      - 'exercise/h446/coding-lab/web-pilot.js'
+      - 'data/database/coding_lab/web/**'
+      - 'tests/h446-web-codelab-browser.mjs'
+      - '.github/workflows/h446-web-codelab-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test actual Web CodeLab, marking and clipboard
+        run: |
+          python3 -m http.server 8768 --bind 127.0.0.1 >/tmp/web-lab-http.log 2>&1 &
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8768/exercise/h446/coding-lab/web-pilot.html >/dev/null && break; sleep 1; done
+          node tests/h446-web-codelab-browser.mjs

@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+
+const bank=JSON.parse(await readFile(new URL('../data/database/coding_lab/web/h446-web-pilot.json',import.meta.url),'utf8'));
+const base=process.env.WEB_LAB_URL || 'http://127.0.0.1:8768/exercise/h446/coding-lab/web-pilot.html';
+const browser=await chromium.launch();
+let partCount=0,checkCount=0,clipboardCount=0,stageCount=0;
+try {
+ const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+ const page=await context.newPage();
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ assert.equal(bank.tasks.length,16);
+ for(const task of bank.tasks){
+  await page.goto(base+'?id='+task.id);
+  await page.waitForFunction(id=>document.querySelector('#title').textContent.startsWith(id+' –'),task.id);
+  assert.equal(await page.locator('#challenge').inputValue(),task.id);
+  assert.equal(await page.locator('#level').inputValue(),String(task.level));
+  for(let i=0;i<task.parts.length;i++){
+   const q=task.parts[i];
+   const editor=page.locator('#editor'),support=page.locator('#support'),feedback=page.locator('#feedback');
+   const questionText=await page.locator('#question').textContent();
+   assert.ok(questionText.includes(q.prompt.replace(/\`/g,'')),q.id+' question');
+   await page.locator('#phase0').click();
+   assert.equal(await page.locator('#phase0').getAttribute('aria-expanded'),'true');
+   assert.equal(await support.locator('ol li').count(),q.teaching.iDo.steps.length);
+   assert.equal(await support.locator('pre').first().textContent(),q.teaching.iDo.example);
+   assert.equal(await editor.inputValue(),q.starter);
+   assert.ok(await page.locator('#run').isDisabled());
+   assert.equal(await support.getByText('Model solution',{exact:true}).count(),0);
+   stageCount++;
+   await page.locator('#phase1').click();
+   assert.equal(await page.locator('#phase1').getAttribute('aria-expanded'),'true');
+   assert.equal(await support.locator('ol li').count(),q.teaching.weDo.prompts.length);
+   assert.equal(await editor.inputValue(),q.starter);
+   assert.equal(await support.getByText('Model solution',{exact:true}).count(),0);
+   const guidedDraft=q.starter+'\n ';
+   await editor.fill(guidedDraft);
+   stageCount++;
+   await page.locator('#phase2').click();
+   assert.equal(await page.locator('#phase2').getAttribute('aria-expanded'),'true');
+   assert.equal(await editor.inputValue(),q.starter);
+   assert.equal(await support.getByText('Model solution',{exact:true}).count(),0);
+   assert.ok(await page.locator('#copy').isDisabled());
+   assert.ok(await page.locator('#markingSupport').isHidden());
+   assert.equal(await page.locator('#question').textContent(),questionText);
+   stageCount++;
+   // A guided draft must not become the independent answer.
+   const independentDraft=q.starter+'\n  ';
+   await editor.fill(independentDraft);
+   await page.locator('#phase1').click();
+   assert.equal(await editor.inputValue(),guidedDraft);
+   await page.locator('#phase2').click();
+   assert.equal(await editor.inputValue(),independentDraft);
+   // Submit a known incorrect program, then the canonical model.
+   await editor.fill(q.language==='javascript'?'function broken( {':'');
+   await page.locator('#run').click();
+   await page.waitForFunction(()=>document.querySelector('#support').textContent.includes('Model solution'),null,{timeout:10000});
+   assert.ok(await page.locator('#copy').isDisabled(),q.id+' incorrect answer');
+   await editor.fill(q.model);
+   await page.locator('#run').click();
+   const expected=q.checks.length+'/'+q.checks.length+' tests passed';
+   await page.waitForFunction(expected=>document.querySelector('#feedback').textContent.trim()===expected,expected,{timeout:12000});
+   assert.equal(await page.locator('#testResults .ok').count(),q.checks.length);
+   assert.equal(await page.locator('#testResults .bad').count(),0);
+   assert.ok(await page.locator('#markingSupport').isVisible());
+   // For JavaScript wait for the sample preview to finish.
+   if(q.language==='javascript'){
+    await page.waitForFunction(()=>!['Running…','Waiting for input…'].includes(document.querySelector('#formOutput').textContent),null,{timeout:10000});
+   }
+   partCount++;checkCount+=q.checks.length;
+   console.log(q.id,expected);
+   if(i+1<task.parts.length){
+    assert.ok(await page.locator('#copy').isDisabled());
+    await page.locator('#next').click();
+   }
+  }
+  assert.ok(await page.locator('#copy').isEnabled(),task.id+' clipboard unlock');
+  await page.locator('#copy').click();
+  await page.waitForFunction(()=>document.querySelector('#counter').textContent.includes('Evidence copied'));
+  const evidence=await page.evaluate(()=>navigator.clipboard.readText());
+  assert.ok(evidence.includes(task.title));
+  for(const q of task.parts){
+   assert.ok(evidence.includes(q.prompt),q.id+' clipboard question');
+   assert.ok(evidence.includes(q.model),q.id+' clipboard code');
+   for(const c of q.checks)assert.ok(evidence.includes('PASS '+c[0]),q.id+' clipboard test');
+  }
+  clipboardCount++;
+  // Changing a previously successful independent answer invalidates completion.
+  await page.locator('#editor').fill('changed answer');
+  assert.ok(await page.locator('#copy').isDisabled());
+ }
+ assert.equal(partCount,28);assert.equal(checkCount,107);assert.equal(stageCount,84);assert.equal(clipboardCount,16);
+ assert.deepEqual(errors,[]);
+ console.log({partCount,checkCount,stageCount,clipboardCount});
+}finally{await browser.close();}
