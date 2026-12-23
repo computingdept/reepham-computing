@@ -60,3 +60,7 @@ validated snapshot with their original formatting. The SQL engine, tasks,
 source datasets, model queries, grading and classroom layouts are unchanged.
 Records remain transient. The existing H446 browser suite is joined by a GCSE
 suite checking all 30 queries, clipboard contents and edit invalidation.
+
+## LMC connection
+
+The existing LMC written-response and screen-capture export now builds shared local evidence records from the native response scores and student-entered answers. Objective responses, self-assessed responses and externally captured simulator evidence are separate. Unchecked responses have no score, screenshots have no automatic program mark, and no screenshot bytes or learner identities enter the record. Existing crop permission, canvas layout, clipboard and manual fallback remain intact. The export note now accurately distinguishes automatic objective responses from self-assessed written marks. Existing question and simulator resources are unchanged.

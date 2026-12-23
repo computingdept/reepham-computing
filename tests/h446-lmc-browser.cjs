@@ -40,6 +40,16 @@ await page.evaluate(()=>{Object.defineProperty(navigator,"clipboard",{configurab
 await page.locator("#copyEvidenceText").click();
 await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.startsWith("Evidence sheet copied"));
 const copied=await page.evaluate(()=>window.__evidence);
+const shared=await page.evaluate(async()=>{const task=await loadBank().then(b=>b.tasks.find(x=>x.id==="h446-lmc-033"));return {text:evidenceDocument(task).record,capture:evidenceDocument(task,true).record};});
+assert.equal(shared.text.reference.challenge_id,t.id);
+assert.ok(shared.text.artifacts.some(a=>a.kind==="written-response"&&a.text==="My explanation for the comparison."));
+assert.deepEqual(shared.text.assessments.map(a=>[a.method,a.status,a.earned??null,a.maximum??null]),[["automatic-response","failed",2,3],["self-assessed","recorded",1,4],["student-reported","not-checked",null,null]]);
+assert.equal(shared.text.artifacts.some(a=>a.kind==="editor-capture"),false);
+assert.ok(shared.capture.artifacts.some(a=>a.kind==="editor-capture"&&a.source==="student-captured"&&!a.text));
+assert.equal(shared.capture.assessments.find(a=>a.scope==="program").method,"student-reported");
+assert.equal(shared.capture.assessments.find(a=>a.scope==="program").status,"recorded");
+assert.equal(shared.capture.assessments.find(a=>a.scope==="program").earned,undefined);
+assert.ok(copied.plain.includes("Simulator output is not automatically marked."));
 for(const p of t.exam.parts)assert.ok(copied.plain.includes(p.prompt));
 assert.ok(copied.plain.includes(t.exam.givenCode));
 assert.ok(copied.plain.includes("My answer:"));

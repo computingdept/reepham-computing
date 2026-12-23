@@ -9,7 +9,7 @@ function labReturnUrl(){const home=new URL("./index.html",location.href);try{con
 function taskUrl(t,file="lmc-pilot.html"){const u=new URL(file,location.href);u.searchParams.set("id",t.id);u.searchParams.set("level",String(t.level));if(p.has("return"))u.searchParams.set("return",labReturnUrl().href);return u.href;}
 async function loadBank(){const {loadSpecialistCodingLab}=await import("../../../data/database/coding_lab/loader.mjs");const b=await loadSpecialistCodingLab("h446-lmc");if(b.language!=="lmc"||b.curriculum!=="h446"||!Array.isArray(b.tasks)||!b.tasks.length||new Set(b.tasks.map(t=>t.id)).size!==b.tasks.length||b.tasks.some(t=>!t.id||!levels[t.level]||!t.title||!t.prompt||!t.answer||!Array.isArray(t.tests)||!t.tests.length||!Array.isArray(t.scaffold)||!Array.isArray(t.exam?.parts)||!Array.isArray(t.iDo?.commands)||!t.iDo.commands.length||!t.iDo.commands.every(c=>b.instructionSet.includes(c)&&typeof b.instructionReference?.[c]==="string")||typeof t.iDo.concept!=="string"))throw Error("Invalid LMC database");return b;}
 // Question definitions and marking modes live in the LMC bank; student attempts stay in this tab session.
-let attempt=null;
+let attempt=null,createLmcEvidence;
 function attemptKey(t){return "rhs-h446-lmc-attempt-v1:"+t.id;}
 function attemptSignature(t){return JSON.stringify([t.prompt,t.exam.givenCode,t.exam.parts.map(({modelAnswer,...part})=>part)]);}
 function loadAttempt(t){
@@ -81,12 +81,13 @@ function show(t){current=t;seen.add(t.id);$("challenge").value=t.id;$("number").
 function generate(){let eligible=pool().filter(t=>!seen.has(t.id));if(!eligible.length){pool().forEach(t=>seen.delete(t.id));eligible=pool().filter(t=>t.id!==current?.id);if(!eligible.length)eligible=pool()}show(eligible[Math.floor(Math.random()*eligible.length)]);}
 function chooseLevel(id){const tasks=pool();$("levelDescription").textContent=descriptions[Number($("level").value)]+" · "+tasks.length+" challenges";$("challenge").replaceChildren(...tasks.map(t=>option(t.id,t.id.split("-").pop()+" — "+t.title)));const chosen=tasks.find(t=>t.id===id);if(chosen)show(chosen);else generate();}
 const requested=bank.tasks.find(t=>t.id===p.get("id"));$("level").value=String(requested?.level||([1,2,3,4].includes(Number(p.get("level")))?Number(p.get("level")):1));chooseLevel(requested?.id);$("level").onchange=()=>chooseLevel();$("challenge").onchange=()=>show(pool().find(t=>t.id===$("challenge").value));$("generate").onclick=generate;for(const id of ["level","challenge","generate"])$(id).disabled=false;}
-function evidenceDocument(t){
+function evidenceDocument(t,captured=false){
+ const shared=createLmcEvidence(t,attempt,attempt?.checked?responseScore(t,attempt):null,{captured});
  const sections=[{heading:"Question",text:t.prompt}];
  if(t.exam.givenCode)sections.push({heading:"Given program",text:t.exam.givenCode,code:true});
- t.exam.parts.forEach((part,i)=>sections.push({heading:"("+String.fromCharCode(97+i)+") ["+part.marks+"]",text:part.prompt,answer:true,response:part.response.fields.map((field,j)=>field.label+": "+(attempt?.answers[i]?.[j]?.trim()||"Not answered")).join("\n")}));
- sections.push({heading:"Student program and output",text:"Insert a screenshot of your own LMC program and its output here. Include the input values used."},{heading:"Self-assessment",text:(attempt?responseSummary(t,attempt):"Not yet checked")+"\nWritten marks are self-assessed. Simulator output is not automatically marked."});
- return {title:"H446 LMC "+t.id.split("-").pop()+" — "+t.title,meta:"Level "+t.level+" · "+t.topic+" · "+t.exam.totalMarks+" practice marks · "+new Date().toLocaleDateString("en-GB"),sections};
+ t.exam.parts.forEach((part,i)=>sections.push({heading:"("+String.fromCharCode(97+i)+") ["+part.marks+"]",text:part.prompt,answer:true,response:shared.responses[i]}));
+ sections.push({heading:"Student program and output",text:"Insert a screenshot of your own LMC program and its output here. Include the input values used."},{heading:"Self-assessment",text:shared.summary+"\nObjective responses are automatically checked; other written marks are self-assessed. Simulator output is not automatically marked."});
+ return {title:"H446 LMC "+t.id.split("-").pop()+" — "+t.title,meta:"Level "+t.level+" · "+t.topic+" · "+t.exam.totalMarks+" practice marks · "+new Date().toLocaleDateString("en-GB"),sections,record:shared.record,summary:shared.summary};
 }
 const escapeEvidence=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function evidenceText(doc){return [doc.title,doc.meta,...doc.sections.flatMap(s=>[s.heading,s.text,...(s.answer?["My answer:",s.response]:[])])].join("\n\n");}
@@ -160,7 +161,7 @@ function makeEvidencePng(video,rect,cropped,t){
  const panelItems=[["Program",panels.program],["Input",panels.input],["Output",panels.output]].map(([label,b])=>({label,b,w:Math.round(b.w*scale),h:Math.round(b.h*scale)}));
  const imageW=panelItems.reduce((n,p)=>n+p.w,0)+gap*2,imageH=headingHeight+Math.max(...panelItems.map(p=>p.h));
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),pad=24,width=Math.max(900,imageW)+pad*2;
- const doc=evidenceDocument(t),items=[];let top=pad;
+ const doc=evidenceDocument(t,true),items=[];let top=pad;
  function block(text,font,color,lineHeight,gap){
   ctx.font=font;for(const paragraph of String(text).split("\n")){
    let line="";for(const word of paragraph.split(/\s+/)){const candidate=line?line+" "+word:word;if(ctx.measureText(candidate).width>width-2*pad&&line){items.push({line,font,color,top});top+=lineHeight;line=word;}else line=candidate;}items.push({line,font,color,top});top+=lineHeight;
@@ -175,7 +176,7 @@ function makeEvidencePng(video,rect,cropped,t){
  }
  block("Student program and visible output","bold 20px Arial","#215846",28,8);
  const screenshotTop=top;top+=imageH+16;
- block(attempt?responseSummary(t,attempt):"Not yet checked","18px Arial","#1d2925",25,8);
+ block(doc.summary,"18px Arial","#1d2925",25,8);
  canvas.width=width;canvas.height=top+pad;ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.textBaseline="top";for(const item of items){ctx.fillStyle=item.color;ctx.font=item.font;ctx.fillText(item.line,pad,item.top);}
  let panelX=pad;
@@ -250,7 +251,7 @@ function bindSplitter(){
  splitter.addEventListener("pointercancel",stop);splitter.addEventListener("lostpointercapture",stop);
  splitter.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const value=Number(splitter.getAttribute("aria-valuenow"));setPercent(e.key==="Home"?28:e.key==="End"?70:value+(e.key==="ArrowLeft"?-2:2));});
 }
-async function workspace(){bindSplitter();const meanings={INP:"Input",OUT:"Output",LDA:"Load accumulator",STA:"Store accumulator",ADD:"Add",SUB:"Subtract",BRA:"Branch unconditionally",BRZ:"Branch if zero",BRP:"Branch if zero or positive",HLT:"Halt",DAT:"Reserve a data mailbox"};const bank=await loadBank();const requested=p.get("id");const t=requested?bank.tasks.find(t=>t.id===requested):bank.tasks.find(t=>t.level===Number(p.get("level")||1));if(!t)throw Error("Challenge not found. Return to the selector.");const group=bank.tasks.filter(x=>x.level===t.level),i=group.indexOf(t);
+async function workspace(){({createLmcEvidence}=await import("../../../data/database/coding_lab/lmc/evidence-adapter.mjs"));bindSplitter();const meanings={INP:"Input",OUT:"Output",LDA:"Load accumulator",STA:"Store accumulator",ADD:"Add",SUB:"Subtract",BRA:"Branch unconditionally",BRZ:"Branch if zero",BRP:"Branch if zero or positive",HLT:"Halt",DAT:"Reserve a data mailbox"};const bank=await loadBank();const requested=p.get("id");const t=requested?bank.tasks.find(t=>t.id===requested):bank.tasks.find(t=>t.level===Number(p.get("level")||1));if(!t)throw Error("Challenge not found. Return to the selector.");const group=bank.tasks.filter(x=>x.level===t.level),i=group.indexOf(t);
 $("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;$("prompt").textContent=t.prompt;$("starterWrap").hidden=!t.exam.givenCode;$("starter").textContent=t.exam.givenCode||"";renderExam(t,true);for(const command of t.iDo.commands){$("iDoCommands").append(el("dt",command),el("dd",bank.instructionReference[command]));}$("iDoConcept").textContent=t.iDo.concept;
 for(const s of t.scaffold){const step=el("div",undefined,"step");step.append(el("h3",s.step),el("p",s.prompt));$("scaffold").append(step)}
 $("tests").append(testTable(t));for(const op of bank.instructionSet){$("instructions").append(el("dt",op),el("dd",meanings[op]||""))}$("solution").textContent=t.answer;$("solution").addEventListener("copy",e=>e.preventDefault());$("solution").addEventListener("dragstart",e=>e.preventDefault());
