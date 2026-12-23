@@ -61,7 +61,7 @@ for(const l of report){
  s.lessons++;s.exam_records+=exam.length;s.answers_present+=exam.filter(r=>r.answer_present).length;s.text_only+=exam.filter(r=>r.recorded_format==="text_only").length;s.code_or_visual+=exam.filter(r=>r.recorded_format!=="text_only").length;s.dedicated_original_model_records+=exam.filter(r=>r.dedicated_model!=="not_established").length;s.original_text_connections+=exam.filter(r=>r.original_text_connection_registered).length;s.bank_placement_routes+=l.bank_placements.length;s.progressive_previews+=l.progressive_previews.length;
 }
 assert.equal(report.length,484);assert.equal(rows.length,1847);assert.equal(Object.values(summary).reduce((n,s)=>n+s.exam_records,0),1547);assert.equal(Object.values(summary).reduce((n,s)=>n+s.answers_present,0),1547);
-assert.equal(bank.ids.length,635);assert.equal(report.flatMap(l=>l.progressive_previews).length,3);
+assert.equal(bank.ids.length,635);assert.equal(report.flatMap(l=>l.progressive_previews).length,d.bindings.length);
 const result={schema_version:1,scope:"derived coverage; not a second content store",limitations:["Inventory occurrences and bank placements overlap; never add them as unique questions.","Text-only includes calculations and marking points; does not imply an authored prose model is missing.","Registered routes are not browser verification or release approval.","Unestablished model status is not proof of absence; no inferred identity matches."],summary,lessons:report};
 if(process.argv[2]){fs.writeFileSync(process.argv[2],JSON.stringify(result,null,2)+"\n",{flag:"wx"});}
 console.log(JSON.stringify(summary,null,2));
