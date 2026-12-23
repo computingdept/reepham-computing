@@ -1,0 +1,73 @@
+name: Computing assessment consolidated regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/computing-assessment-final.yml'
+permissions:
+  contents: read
+jobs:
+  database-and-assessment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4424463e92c6ac0ba9a6b5f0c924e1d8eca8a7c3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node qa/master-audit-2026/h446-evidence-targets.mjs
+          node qa/master-audit-2026/shared-assessment-engine.mjs
+          node qa/master-audit-2026/assessment-bank-connections.mjs
+          node qa/master-audit-2026/assessment-coverage-register.mjs
+          node qa/master-audit-2026/j277-year10-original-batch.mjs
+  assessment-browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [year10-0, year10-1, year10-2, year10-3, year11, cross-course]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4424463e92c6ac0ba9a6b5f0c924e1d8eca8a7c3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/assessment-final.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          case "${{ matrix.suite }}" in
+            year10-*) node qa/master-audit-2026/j277-year10-progressive-batch.cjs "${SUITE##*-}" 4 ;;
+            year11) node qa/master-audit-2026/j277-year11-progressive-batch.cjs ;;
+            cross-course) node qa/master-audit-2026/assessment-bank-lessons.cjs ;;
+          esac
+        env:
+          SUITE: ${{ matrix.suite }}
+  classroom-baseline-comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: original-main
+            commit: bf57ce3486ca1ac96cce14125156d950f69036b1
+          - label: consolidated-main
+            commit: 4424463e92c6ac0ba9a6b5f0c924e1d8eca8a7c3
+    name: Classroom baseline - ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+      - run: python -m unittest discover -s tests -p test_classroom_nav_browser.py -v
