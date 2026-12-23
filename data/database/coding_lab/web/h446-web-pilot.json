@@ -56,14 +56,19 @@
             "topic": "Document structure",
             "iDo": {
               "steps": [
-                "Start with the html element; it contains the head and body.",
-                "The title belongs inside head and appears in the browser tab, not the page.",
-                "Close head before opening body; close html last."
-              ]
+                "An HTML document is enclosed in html tags.",
+                "The head contains metadata; title sets the browser tab text.",
+                "The body contains visible page content."
+              ],
+              "example": "<html>\n<head>\n    <title>Art gallery</title>\n</head>\n<body></body>\n</html>"
             },
             "weDo": {
-              "starter": "<html>\n<head>\n    <title>___</title>\n</head>\n<body>\n</body>\n</html>",
-              "hint": "Replace the blank with the required browser title."
+              "starter": "<html>\n<head>\n    <!-- title -->\n</head>\n<body>\n</body>\n</html>",
+              "prompts": [
+                "Which text should appear in the browser tab?",
+                "Which two sections belong inside the document?",
+                "Check that each opening tag has its corresponding closing tag."
+              ]
             }
           }
         },
@@ -102,14 +107,19 @@
             "topic": "Headings",
             "iDo": {
               "steps": [
-                "Use h1 for the main heading, h2 for the section and h3 for its subsection.",
-                "Put the required text between each opening and closing tag.",
-                "The heading number controls the hierarchy."
-              ]
+                "Heading tags express a hierarchy.",
+                "h1 is the highest level, followed by h2 and h3.",
+                "Place heading text between the matching tags."
+              ],
+              "example": "<h1>Sports</h1>\n<h2>Teams</h2>\n<h3>Fixtures</h3>"
             },
             "weDo": {
-              "starter": "<h1>Visit us</h1>\n<___>Exhibits</___>\n<___>Engines</___>",
-              "hint": "Choose the correct heading level for each remaining line."
+              "starter": "",
+              "prompts": [
+                "Identify the three heading texts in the museum question.",
+                "Match each one to its requested level.",
+                "Check the opening and closing tags use the same number."
+              ]
             }
           }
         }
@@ -185,14 +195,19 @@
             "topic": "Paragraphs and lists",
             "iDo": {
               "steps": [
-                "Group related content inside a div.",
-                "Use p for the opening sentence; ul creates bullets and ol creates numbering.",
-                "Each item in either list needs its own li element."
-              ]
+                "A div groups related page content.",
+                "A p element displays a paragraph. ul produces a bulleted list; ol produces a numbered list.",
+                "Each list entry is enclosed in li tags."
+              ],
+              "example": "<div>\n    <p>Club news</p>\n    <ul><li>Chess</li></ul>\n    <ol><li>Register</li></ol>\n</div>"
             },
             "weDo": {
-              "starter": "<div>\n    <p>___</p>\n    <___>\n        <li>Otters</li>\n        <li>Owls</li>\n    </___>\n    <___>\n        <li>Arrive</li>\n        <li>Collect map</li>\n    </___>\n</div>",
-              "hint": "Complete the paragraph and choose the two list types."
+              "starter": "",
+              "prompts": [
+                "Identify the paragraph and the two sets of items.",
+                "Decide which list needs bullets and which needs numbers.",
+                "Check that every item is inside the correct list and all content is grouped."
+              ]
             }
           }
         }
@@ -260,14 +275,19 @@
             "topic": "Image attributes",
             "iDo": {
               "steps": [
-                "An img element displays a file named by src.",
-                "Use alt for a text description, not the filename.",
-                "Set width and height to the requested pixel values."
-              ]
+                "img embeds an image; src identifies the image file.",
+                "alt describes the image if it cannot be seen.",
+                "width and height specify the dimensions in pixels."
+              ],
+              "example": "<img src=\"map.png\" alt=\"Site map\" width=\"160\" height=\"80\">"
             },
             "weDo": {
-              "starter": "<img src=\"hall.jpg\" alt=\"___\" width=\"___\" height=\"___\">",
-              "hint": "Complete the alternative text and both dimensions."
+              "starter": "",
+              "prompts": [
+                "Identify the image file and the alternative description separately.",
+                "Check which dimension is horizontal and which is vertical.",
+                "Match the four requirements to the relevant attributes."
+              ]
             }
           }
         }
@@ -314,14 +334,19 @@
             "topic": "Text hyperlink",
             "iDo": {
               "steps": [
-                "An anchor element creates a link.",
-                "The href attribute holds the destination filename.",
-                "The visible link text goes between a and /a."
-              ]
+                "An a element creates a hyperlink.",
+                "href identifies the destination.",
+                "The content between the tags is the visible link."
+              ],
+              "example": "<a href=\"help.html\">Help</a>"
             },
             "weDo": {
-              "starter": "<a href=\"___\">Opening times</a>",
-              "hint": "Supply the target page in href."
+              "starter": "",
+              "prompts": [
+                "Identify the text visitors should see.",
+                "Identify the destination file.",
+                "Check that the link text and destination have not been swapped."
+              ]
             }
           }
         },
@@ -362,14 +387,19 @@
             "topic": "Clickable image",
             "iDo": {
               "steps": [
-                "Keep the supplied img element intact.",
-                "Wrap the whole image inside an anchor element.",
-                "The anchor's href holds the page to open; the image src stays unchanged."
-              ]
+                "An anchor can contain an image instead of text.",
+                "The anchor's href identifies the destination; the image's src identifies the image.",
+                "An image inside the anchor becomes the clickable content."
+              ],
+              "example": "<a href=\"map.html\"><img src=\"map.png\" alt=\"Map\"></a>"
             },
             "weDo": {
-              "starter": "<a href=\"___\">\n    <img src=\"plants.jpg\" alt=\"Plants\">\n</a>",
-              "hint": "Complete the anchor destination, not the image filename."
+              "starter": "<img src=\"plants.jpg\" alt=\"Plants\">",
+              "prompts": [
+                "Keep the supplied image and its attributes.",
+                "Identify the destination page separately from the image file.",
+                "Check that the whole image is clickable."
+              ]
             }
           }
         }
@@ -428,14 +458,19 @@
             "topic": "Form fields",
             "iDo": {
               "steps": [
-                "The form encloses the controls and uses the supplied action.",
-                "Use type=\"text\" for each textbox; name identifies the submitted field.",
-                "A final input with type=\"submit\" submits the form."
-              ]
+                "form groups controls; action specifies the submission destination when supplied.",
+                "input type=\"text\" creates a textbox and name identifies its submitted value.",
+                "input type=\"submit\" creates the submit control."
+              ],
+              "example": "<form action=\"search.html\">\n    <input type=\"text\" name=\"query\">\n    <input type=\"submit\">\n</form>"
             },
             "weDo": {
-              "starter": "<form action=\"register.html\">\n    <input type=\"text\" name=\"___\">\n    <input type=\"___\" name=\"___\">\n    <input type=\"___\">\n</form>",
-              "hint": "Fill in the two field names, second input type and submit type."
+              "starter": "",
+              "prompts": [
+                "Identify both requested field names and the supplied destination.",
+                "Check that each field has its own input control.",
+                "Check that the submit control belongs to the same form."
+              ]
             }
           }
         }
@@ -510,14 +545,19 @@
             "topic": "Element selector and styling",
             "iDo": {
               "steps": [
-                "The h2 selector applies the rule to all level-two headings.",
-                "Use property: value; declarations inside braces. Text colour uses color.",
-                "Set background, font family and pixel size using their individual properties."
-              ]
+                "An element selector applies a rule to every matching tag.",
+                "A declaration pairs a property and value inside braces.",
+                "Use color, background-color, font-family and font-size; pixel sizes include px."
+              ],
+              "example": "h3 {\n    color: #008000;\n    background-color: silver;\n    font-family: Verdana;\n    font-size: 18px;\n}"
             },
             "weDo": {
-              "starter": "h2 {\n    color: ___;\n    background-color: ___;\n    font-family: ___;\n    font-size: ___;\n}",
-              "hint": "Use the specified hexadecimal colour and remember the px unit."
+              "starter": "",
+              "prompts": [
+                "Identify which heading level the rule must affect.",
+                "Match the requested text and background colours to separate properties.",
+                "Check the specified font and size, including the unit."
+              ]
             }
           }
         }
@@ -579,14 +619,19 @@
             "topic": "Class selector and borders",
             "iDo": {
               "steps": [
-                "A dot before a class name selects all elements with that class.",
-                "A border requires colour, style and width.",
-                "Use separate border properties or an equivalent shorthand."
-              ]
+                "A dot prefix selects all elements belonging to a class.",
+                "A visible border has a colour, style and width.",
+                "The individual border properties can be set separately."
+              ],
+              "example": ".notice {\n    border-color: blue;\n    border-style: dashed;\n    border-width: 3px;\n}"
             },
             "weDo": {
-              "starter": ".offer {\n    border-color: ___;\n    border-style: ___;\n    border-width: ___;\n}",
-              "hint": "Complete the three border values; include the width unit."
+              "starter": "",
+              "prompts": [
+                "Identify the class in the question and how many elements must be affected.",
+                "List the three requested border characteristics.",
+                "Check the numeric width includes a unit."
+              ]
             }
           }
         },
@@ -628,14 +673,19 @@
             "topic": "ID selector and dimensions",
             "iDo": {
               "steps": [
-                "A hash before the ID selects the element with that ID.",
-                "Use width and height to set the dimensions.",
-                "Include px after each numeric value."
-              ]
+                "A hash prefix selects the element with the specified ID.",
+                "width and height control the dimensions.",
+                "Pixel dimensions include the px unit."
+              ],
+              "example": "#panel {\n    width: 180px;\n    height: 90px;\n}"
             },
             "weDo": {
-              "starter": "#featured {\n    width: ___;\n    height: ___;\n}",
-              "hint": "Enter the requested dimensions with units."
+              "starter": "",
+              "prompts": [
+                "Identify the unique element rather than a class.",
+                "Match each requested measurement to the appropriate dimension.",
+                "Check both units and that other elements are unaffected."
+              ]
             }
           }
         }
@@ -676,14 +726,19 @@
             "topic": "External stylesheet",
             "iDo": {
               "steps": [
-                "The link element connects an external stylesheet.",
-                "rel identifies the relationship as stylesheet.",
-                "Use the correct attribute for the stylesheet filename."
-              ]
+                "link can connect an external stylesheet.",
+                "rel=\"stylesheet\" declares the relationship.",
+                "href identifies the linked stylesheet."
+              ],
+              "example": "<link rel=\"stylesheet\" href=\"theme.css\">"
             },
             "weDo": {
-              "starter": "<link rel=\"stylesheet\" ___=\"film.css\">",
-              "hint": "Replace the incorrect source attribute with the stylesheet link attribute."
+              "starter": "<link rel=\"stylesheet\" src=\"film.css\">",
+              "prompts": [
+                "Compare the supplied line with the technique example.",
+                "Identify the incorrect attribute while retaining the filename.",
+                "Keep the relationship and file reference intact."
+              ]
             }
           }
         },
@@ -725,14 +780,19 @@
             "topic": "Inline CSS",
             "iDo": {
               "steps": [
-                "The style attribute contains CSS declarations directly on the heading.",
-                "Use color for text colour; font-size requires a unit.",
-                "Add font-family for the requested typeface."
-              ]
+                "Inline CSS is written in a style attribute.",
+                "CSS uses color, font-size and font-family for these properties.",
+                "Separate declarations with semicolons; numeric pixel sizes need px."
+              ],
+              "example": "<p style=\"color:blue; font-size:16px; font-family:Verdana;\">News</p>"
             },
             "weDo": {
-              "starter": "<h1 style=\"___: red; font-size: ___; ___: Arial;\">Films</h1>",
-              "hint": "Correct the property, size unit and font property."
+              "starter": "<h1 style=\"font-color:red; font-size:20\">Films</h1>",
+              "prompts": [
+                "Identify the invalid property name in the heading.",
+                "Check the missing unit.",
+                "Add the requested typeface without changing the heading text."
+              ]
             }
           }
         },
@@ -760,14 +820,19 @@
             "topic": "External script",
             "iDo": {
               "steps": [
-                "A script element can load a JavaScript file.",
-                "The external script filename belongs in the appropriate source attribute.",
-                "Keep the opening and closing script tags."
-              ]
+                "A script element can refer to an external JavaScript file.",
+                "src identifies the script file.",
+                "The script element has an opening and a closing tag."
+              ],
+              "example": "<script src=\"menu.js\"></script>"
             },
             "weDo": {
-              "starter": "<script ___=\"times.js\"></script>",
-              "hint": "Choose the attribute that loads a script file."
+              "starter": "<script href=\"times.js\"></script>",
+              "prompts": [
+                "Compare the supplied line with the technique example.",
+                "Identify the attribute that needs changing.",
+                "Keep the filename and both script tags."
+              ]
             }
           }
         }
@@ -852,14 +917,19 @@
             "topic": "Username length validation",
             "iDo": {
               "steps": [
-                "Use name.length to find the number of characters.",
-                "Accept only when the length is at least 4 AND at most 10; both endpoints are valid.",
-                "Set message.innerHTML in both the valid and invalid branches."
-              ]
+                "A string's length property returns the number of characters.",
+                "Inclusive bounds use comparisons that allow equality; && means both conditions must be true.",
+                "innerHTML can replace the content of a supplied webpage element."
+              ],
+              "example": "if (code.length >= 2 && code.length <= 5) {\n    notice.innerHTML = \"OK\";\n} else {\n    notice.innerHTML = \"Retry\";\n}"
             },
             "weDo": {
-              "starter": "function check(name) {\n    if (name.length >= ___ && name.length <= ___) {\n        message.innerHTML = ___;\n    } else {\n        message.innerHTML = ___;\n    }\n}",
-              "hint": "Complete the boundaries and both messages. Try lengths 3, 4, 10 and 11."
+              "starter": "function check(name) {\n    // Complete the code\n}",
+              "prompts": [
+                "Identify the shortest and longest accepted username.",
+                "Decide whether both boundaries must be satisfied.",
+                "Check what the webpage should display for a valid and an invalid name. Test just below, at and just above the boundaries."
+              ]
             }
           }
         }
@@ -954,14 +1024,19 @@
             "topic": "Combined range checks",
             "iDo": {
               "steps": [
-                "The age check has a lower boundary; tickets has a lower and upper boundary.",
-                "Use AND so all three comparisons must be true.",
-                "Display Allowed for valid values and Invalid otherwise."
-              ]
+                "A lower-bound check restricts the minimum value.",
+                "An inclusive range includes its endpoints.",
+                "AND (&&) combines independent rules so each must be true."
+              ],
+              "example": "if (score >= 50 && attempts >= 1 && attempts <= 3) {\n    notice.innerHTML = \"Proceed\";\n} else {\n    notice.innerHTML = \"Retry\";\n}"
             },
             "weDo": {
-              "starter": "function check(age, tickets) {\n    if (age ___ 16 && tickets ___ 1 && tickets ___ 6) {\n        message.innerHTML = ___;\n    } else {\n        message.innerHTML = ___;\n    }\n}",
-              "hint": "Fill in the comparisons and messages. Test a valid boundary and a failed rule."
+              "starter": "function check(age, tickets) {\n    // Complete the code\n}",
+              "prompts": [
+                "Identify each rule for age and ticket quantity.",
+                "Decide how the three rules must combine.",
+                "Test a valid boundary and inputs that fail one rule at a time."
+              ]
             }
           }
         }
@@ -1037,14 +1112,19 @@
             "topic": "Form calculation and discount",
             "iDo": {
               "steps": [
-                "The supplied text is a string; convert it into a number before calculating.",
-                "Multiply by the item price. Subtract the fixed discount once when the quantity reaches the threshold.",
-                "Display the resulting total in the supplied message element."
-              ]
+                "parseInt(text, 10) converts a string of decimal digits to an integer.",
+                "Calculate a base total before applying a conditional fixed discount.",
+                "Assign the final total to the supplied element using innerHTML."
+              ],
+              "example": "var count = parseInt(value, 10);\nvar cost = count * 3;\nif (count >= 10) { cost = cost - 2; }\nnotice.innerHTML = cost;"
             },
             "weDo": {
-              "starter": "function order(text) {\n    var n = parseInt(text, 10);\n    var total = n * ___;\n    if (n >= ___) { total = total - ___; }\n    message.innerHTML = ___;\n}",
-              "hint": "Complete the price, threshold, discount and displayed value. Compare 4 and 5 items."
+              "starter": "function order(text) {\n    // Complete the code\n}",
+              "prompts": [
+                "Identify the supplied value's original type.",
+                "Separate the per-item charge from the one-off discount.",
+                "Check the result immediately below and at the discount threshold."
+              ]
             }
           }
         }
@@ -1129,14 +1209,19 @@
             "topic": "Debugging a validation condition",
             "iDo": {
               "steps": [
-                "The original OR condition is true for values that should be accepted.",
-                "An acceptable interval requires both inclusive boundaries to be satisfied.",
-                "Make the alerts correspond to the condition and test 4, 5, 20 and 21."
-              ]
+                "An inclusive valid interval includes both endpoints.",
+                "AND combines conditions for being inside a range; OR can combine conditions for being outside it.",
+                "alert displays a message; check which branch should display which result."
+              ],
+              "example": "if (score >= 10 && score <= 30) {\n    alert(\"In range\");\n} else {\n    alert(\"Out of range\");\n}"
             },
             "weDo": {
-              "starter": "function check(distance) {\n    if (distance ___ 5 ___ distance ___ 20) {\n        alert(___);\n    } else {\n        alert(___);\n    }\n}",
-              "hint": "Choose the comparison operators, Boolean operator and correct alert text."
+              "starter": "function check(distance) {\n    if (distance > 5 || distance < 20) { alert(\"Invalid\"); }\n    else { alert(\"Accepted\"); }\n}",
+              "prompts": [
+                "Trace the faulty condition for a value within the valid interval.",
+                "Decide whether it should detect a valid value or an invalid value.",
+                "Check both endpoints and the values immediately outside them."
+              ]
             }
           }
         }
@@ -1189,14 +1274,19 @@
             "topic": "Membership form",
             "iDo": {
               "steps": [
-                "Create a form with the supplied destination.",
-                "Give the textbox a text input type and the name member.",
-                "Add a submit control inside the form."
-              ]
+                "The form element encloses input controls.",
+                "A text input's name identifies the submitted data.",
+                "The submit input triggers the form submission."
+              ],
+              "example": "<form action=\"search.html\">\n    <input type=\"text\" name=\"query\">\n    <input type=\"submit\">\n</form>"
             },
             "weDo": {
-              "starter": "<form action=\"join.html\">\n    <input type=\"___\" name=\"___\">\n    <input type=\"___\">\n</form>",
-              "hint": "Complete the text field and the submit input."
+              "starter": "",
+              "prompts": [
+                "Identify the supplied destination and the requested textbox name.",
+                "Decide which input types are needed.",
+                "Check that the controls are inside the form."
+              ]
             }
           }
         },
@@ -1245,14 +1335,19 @@
             "topic": "Membership notice styling",
             "iDo": {
               "steps": [
-                "The supplied notice is a class, so the selector begins with a dot.",
-                "Set the foreground and background colours separately.",
-                "Use font-size with the requested unit."
-              ]
+                "A dot before a selector matches a class.",
+                "color sets the text colour; background-color sets the background.",
+                "font-size controls text size and can use px."
+              ],
+              "example": ".summary {\n    color: navy;\n    background-color: silver;\n    font-size: 18px;\n}"
             },
             "weDo": {
-              "starter": ".notice {\n    color: ___;\n    background-color: ___;\n    font-size: ___;\n}",
-              "hint": "Complete the three style values."
+              "starter": "",
+              "prompts": [
+                "Identify whether the notice is a class or an ID.",
+                "Match each of the three requirements to a CSS property.",
+                "Check the font size unit."
+              ]
             }
           }
         },
@@ -1315,14 +1410,19 @@
             "topic": "Three-way membership validation",
             "iDo": {
               "steps": [
-                "Check for an empty string before checking length; an empty string is also shorter than three characters.",
-                "Use else if for the short-name case, then else for all accepted names.",
-                "Each branch writes its own message to the supplied element."
-              ]
+                "An if / else if / else chain checks conditions in order.",
+                "Only the first matching branch executes.",
+                "A more specific condition should precede a broader condition that also matches it."
+              ],
+              "example": "if (score === 0) {\n    notice.innerHTML = \"No score\";\n} else if (score < 10) {\n    notice.innerHTML = \"Low\";\n} else {\n    notice.innerHTML = \"Ready\";\n}"
             },
             "weDo": {
-              "starter": "function validate(member) {\n    if (member.length === ___) {\n        message.innerHTML = ___;\n    } else if (member.length < ___) {\n        message.innerHTML = ___;\n    } else {\n        message.innerHTML = ___;\n    }\n}",
-              "hint": "Complete the two conditions and the three messages. Try an empty, short and accepted name."
+              "starter": "function validate(member) {\n    // Complete the code\n}",
+              "prompts": [
+                "Identify the three possible membership outcomes.",
+                "Consider which two conditions overlap for an empty name.",
+                "Choose an order that distinguishes all three cases."
+              ]
             }
           }
         }
@@ -1376,14 +1476,19 @@
             "topic": "Booking image hyperlink",
             "iDo": {
               "steps": [
-                "The supplied arena image is the clickable content.",
-                "Place it inside an anchor and keep its image attributes.",
-                "Use href for the booking page."
-              ]
+                "An image can be placed inside an anchor.",
+                "href is the link destination; src is the image file.",
+                "Retain the supplied image attributes when wrapping it."
+              ],
+              "example": "<a href=\"map.html\"><img src=\"map.png\" alt=\"Map\"></a>"
             },
             "weDo": {
-              "starter": "<a href=\"___\">\n    <img src=\"arena.jpg\" alt=\"Arena\">\n</a>",
-              "hint": "Supply the booking page destination."
+              "starter": "<img src=\"arena.jpg\" alt=\"Arena\">",
+              "prompts": [
+                "Identify the booking page and the supplied image separately.",
+                "Decide which element should enclose the other.",
+                "Check that the original image is preserved."
+              ]
             }
           }
         },
@@ -1455,14 +1560,19 @@
             "topic": "Ticket charge function",
             "iDo": {
               "steps": [
-                "Multiply quantity by the ticket price.",
-                "The express Boolean controls a single additional charge, not a charge per ticket.",
-                "Return the calculated total to the caller rather than displaying it."
-              ]
+                "A function can receive parameters and return a result.",
+                "A Boolean parameter can control an optional fixed charge.",
+                "return sends the final calculation back to the caller."
+              ],
+              "example": "function price(items, premium) {\n    var cost = items * 3;\n    if (premium) { cost = cost + 2; }\n    return cost;\n}"
             },
             "weDo": {
-              "starter": "function charge(quantity, express) {\n    var total = quantity * ___;\n    if (express) { total = total + ___; }\n    return ___;\n}",
-              "hint": "Complete the two prices and the returned variable. Compare express true and false."
+              "starter": "function charge(quantity, express) {\n    // Complete the code\n}",
+              "prompts": [
+                "Separate the cost per ticket from the one-off surcharge.",
+                "Decide when the surcharge should apply.",
+                "Check that the function returns a number rather than displaying it."
+              ]
             }
           }
         },
@@ -1534,14 +1644,19 @@
             "topic": "Validating before calling a function",
             "iDo": {
               "steps": [
-                "Detect values below 1 OR above 10; either makes the quantity invalid.",
-                "Alert the error without calling charge when the quantity is invalid.",
-                "For valid quantities, pass both parameters to charge and alert its return value."
-              ]
+                "An invalid interval can be detected by OR-ing two outside-boundary conditions.",
+                "A function call can supply arguments and return a value.",
+                "alert can display either a message or a returned result."
+              ],
+              "example": "if (count < 2 || count > 8) {\n    alert(\"Out of range\");\n} else {\n    alert(price(count, premium));\n}"
             },
             "weDo": {
-              "starter": "if (quantity < ___ || quantity > ___) {\n    alert(___);\n} else {\n    alert(charge(___, ___));\n}",
-              "hint": "Fill the boundaries, error text and function arguments. Test 0, 1, 10 and 11."
+              "starter": "",
+              "prompts": [
+                "Identify the invalid quantities.",
+                "Decide which branch should call the supplied function.",
+                "Check the function arguments and test the boundary values."
+              ]
             }
           }
         }
@@ -1649,14 +1764,19 @@
             "topic": "Array responses and feedback",
             "iDo": {
               "steps": [
-                "Start the high-rating count at zero. Iterate from index zero up to, but not including, ratings.length.",
-                "Use the supplied lookup to select the corresponding feedback element; check ratings[i] against the threshold.",
-                "Write High or Standard for each response, increment only on High, and return the count after the loop."
-              ]
+                "A for loop visits each array index from zero to length minus one.",
+                "The same index can associate a value with its corresponding output element.",
+                "Increment a counter only for matching entries; return it after the loop."
+              ],
+              "example": "var matches = 0;\nfor (var i = 0; i < scores.length; i++) {\n    var box = document.getElementById(boxIds[i]);\n    if (scores[i] >= 10) {\n        box.innerHTML = \"Pass\";\n        matches = matches + 1;\n    } else {\n        box.innerHTML = \"Retry\";\n    }\n}"
             },
             "weDo": {
-              "starter": "function review(ratings, feedbackIds) {\n    var count = 0;\n    for (var i = 0; i < ___; i++) {\n        var feedback = document.getElementById(feedbackIds[i]);\n        if (ratings[i] >= ___) {\n            feedback.innerHTML = ___;\n            count = ___;\n        } else {\n            feedback.innerHTML = ___;\n        }\n    }\n    return ___;\n}",
-              "hint": "Complete the loop bound, threshold, feedback, increment and return. Try [2,4,5] and an empty array."
+              "starter": "function review(ratings, feedbackIds) {\n    var count = ___;\n    for (var i = 0; i < ___; i++) {\n        var feedback = document.getElementById(feedbackIds[i]);\n        if (___) {\n            feedback.innerHTML = ___;\n            count = ___;\n        } else {\n            feedback.innerHTML = ___;\n        }\n    }\n    return ___;\n}",
+              "prompts": [
+                "Identify how many times the loop should execute, including for an empty array.",
+                "Use the supplied element lookup to connect each rating to its feedback.",
+                "Trace which ratings affect the count and decide when the function returns it."
+              ]
             }
           }
         },
@@ -1701,14 +1821,19 @@
             "topic": "Displaying a returned count",
             "iDo": {
               "steps": [
-                "The previous calculation supplies total; no new loop is needed.",
-                "Concatenate the required text and total with +.",
-                "Pass the resulting string to document.write()."
-              ]
+                "The supplied variable already contains a calculated result.",
+                "The + operator joins text and a value when one operand is a string.",
+                "document.write can output the resulting text."
+              ],
+              "example": "document.write(\"Items: \" + count);"
             },
             "weDo": {
-              "starter": "document.write(\"High ratings: \" + ___);",
-              "hint": "Insert the supplied variable so the count appears after the label."
+              "starter": "",
+              "prompts": [
+                "Identify the exact label and the supplied variable.",
+                "Decide how to combine them into a single output.",
+                "Check the spacing between the label and the number."
+              ]
             }
           }
         }
@@ -1767,14 +1892,19 @@
             "topic": "Event registration form",
             "iDo": {
               "steps": [
-                "Use the supplied event.html destination on the form.",
-                "Create two text inputs and identify them using their names.",
-                "Add a submit control before closing the form."
-              ]
+                "A form contains its input controls and a submission destination.",
+                "Text inputs are identified by their name attributes.",
+                "A submit input submits the form."
+              ],
+              "example": "<form action=\"search.html\">\n    <input type=\"text\" name=\"query\">\n    <input type=\"submit\">\n</form>"
             },
             "weDo": {
-              "starter": "<form action=\"event.html\">\n    <input type=\"text\" name=\"___\">\n    <input type=\"text\" name=\"___\">\n    <input type=\"___\">\n</form>",
-              "hint": "Complete the field names and submit type."
+              "starter": "",
+              "prompts": [
+                "Identify the two required field names and destination.",
+                "Decide which control types to use.",
+                "Check that both fields and the submit control are inside the form."
+              ]
             }
           }
         },
@@ -1837,14 +1967,19 @@
             "topic": "Result element styling",
             "iDo": {
               "steps": [
-                "Select the unique result ID using a hash.",
-                "Set text and background colours with separate properties.",
-                "Set a solid border with the requested colour and pixel width."
-              ]
+                "An ID selector starts with # and targets the matching unique element.",
+                "Text and background colours have distinct properties.",
+                "Border style, colour and width can be specified independently."
+              ],
+              "example": "#panel {\n    color: navy;\n    background-color: silver;\n    border-style: dashed;\n    border-color: green;\n    border-width: 3px;\n}"
             },
             "weDo": {
-              "starter": "#result {\n    color: ___;\n    background-color: ___;\n    border-style: ___;\n    border-color: ___;\n    border-width: ___;\n}",
-              "hint": "Complete all five property values, including the border width unit."
+              "starter": "",
+              "prompts": [
+                "Identify which single element should change.",
+                "Match the two colour requirements to their respective properties.",
+                "Identify the three border characteristics and check the unit."
+              ]
             }
           }
         },
@@ -1926,14 +2061,19 @@
             "topic": "Event registration validation and cost",
             "iDo": {
               "steps": [
-                "Check age and both session boundaries with AND before calculating.",
-                "For a valid entry, multiply the number of sessions by the price per session.",
-                "For an invalid entry, display Invalid in the supplied message element."
-              ]
+                "Combine independent validation rules using && when all must hold.",
+                "Calculate a result only for inputs that meet the rules.",
+                "Assign either the result or an error message to the supplied output element."
+              ],
+              "example": "if (age >= 12 && days >= 1 && days <= 3) {\n    notice.innerHTML = days * 5;\n} else {\n    notice.innerHTML = \"Retry\";\n}"
             },
             "weDo": {
-              "starter": "function register(age, sessions) {\n    if (age >= ___ && sessions >= ___ && sessions <= ___) {\n        message.innerHTML = sessions * ___;\n    } else {\n        message.innerHTML = ___;\n    }\n}",
-              "hint": "Complete the three limits, session price and error text. Test the minimum age and session boundaries."
+              "starter": "function register(age, sessions) {\n    // Complete the code\n}",
+              "prompts": [
+                "Identify the age rule and both session boundaries.",
+                "Decide how to combine the three checks.",
+                "Check the valid cost calculation separately from the invalid message."
+              ]
             }
           }
         }
