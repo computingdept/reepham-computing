@@ -3,6 +3,19 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),bank
 const t=bank.tasks.find(x=>x.id==="h446-lmc-033");
 await page.goto(root+"lmc-pilot.html?id="+t.id);
 await page.locator("#content").waitFor({state:"visible"});
+// Drag across the iframe and back; keyboard and session persistence.
+await page.setViewportSize({width:1280,height:800});
+const splitter=page.locator("#splitter"),original=await page.locator(".left").boundingBox(),handle=await splitter.boundingBox();
+assert.ok(handle);assert.ok(Math.abs(original.width-379.5)<2);
+await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2);
+await page.mouse.down();await page.mouse.move(768,400,{steps:8});assert.equal(await page.locator("body").evaluate(b=>b.classList.contains("resizing")),true);await page.mouse.up();
+assert.equal(await splitter.getAttribute("aria-valuenow"),"60");assert.ok((await page.locator(".left").boundingBox()).width>original.width+300);
+assert.equal(await page.locator("body").evaluate(b=>b.classList.contains("resizing")),false);
+const moved=await splitter.boundingBox();await page.mouse.move(moved.x+moved.width/2,400);await page.mouse.down();await page.mouse.move(512,400,{steps:8});await page.mouse.up();assert.equal(await splitter.getAttribute("aria-valuenow"),"40");
+await splitter.focus();await page.keyboard.press("ArrowRight");assert.equal(await splitter.getAttribute("aria-valuenow"),"42");
+await page.reload();await page.locator("#content").waitFor({state:"visible"});assert.equal(await splitter.getAttribute("aria-valuenow"),"42");
+await page.evaluate(()=>document.body.classList.add("evidence-capture"));assert.equal(await splitter.isVisible(),false);await page.evaluate(()=>document.body.classList.remove("evidence-capture"));assert.equal(await splitter.isVisible(),true);
+await page.setViewportSize({width:700,height:800});assert.equal(await splitter.isVisible(),false);await page.setViewportSize({width:1280,height:800});assert.equal(await splitter.isVisible(),true);
 assert.equal(await page.locator(".lab-section").nth(2).locator("#examParts").count(),1);
 assert.equal(await page.locator("#response-0-0").isVisible(),false);
 await page.locator(".lab-section>summary").nth(2).click();

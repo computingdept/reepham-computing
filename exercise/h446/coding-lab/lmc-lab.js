@@ -238,7 +238,19 @@ function bindEvidence(t){
   }finally{$("copyEvidenceText").disabled=false;}
  };
 }
-async function workspace(){const meanings={INP:"Input",OUT:"Output",LDA:"Load accumulator",STA:"Store accumulator",ADD:"Add",SUB:"Subtract",BRA:"Branch unconditionally",BRZ:"Branch if zero",BRP:"Branch if zero or positive",HLT:"Halt",DAT:"Reserve a data mailbox"};const bank=await loadBank();const requested=p.get("id");const t=requested?bank.tasks.find(t=>t.id===requested):bank.tasks.find(t=>t.level===Number(p.get("level")||1));if(!t)throw Error("Challenge not found. Return to the selector.");const group=bank.tasks.filter(x=>x.level===t.level),i=group.indexOf(t),ex=bank.workedExamples[t.workedExampleId];
+function bindSplitter(){
+ const splitter=$("splitter"),layout=document.querySelector(".layout"),key="rhs-h446-lmc-split-v1";
+ function setPercent(value){const pct=Math.max(28,Math.min(70,value));document.body.style.setProperty("--lmc-left",pct+"%");splitter.setAttribute("aria-valuenow",String(Math.round(pct)));try{sessionStorage.setItem(key,String(pct));}catch{}}
+ try{const saved=sessionStorage.getItem(key);if(saved!==null&&Number.isFinite(Number(saved)))setPercent(Number(saved));}catch{}
+ function move(e){const bounds=layout.getBoundingClientRect();if(bounds.width)setPercent((e.clientX-bounds.left)/bounds.width*100);}
+ function stop(){document.body.classList.remove("resizing");}
+ splitter.addEventListener("pointerdown",e=>{if(e.button!==0)return;e.preventDefault();splitter.focus({preventScroll:true});splitter.setPointerCapture(e.pointerId);document.body.classList.add("resizing");move(e);});
+ splitter.addEventListener("pointermove",e=>{if(splitter.hasPointerCapture(e.pointerId))move(e);});
+ splitter.addEventListener("pointerup",e=>{if(splitter.hasPointerCapture(e.pointerId))splitter.releasePointerCapture(e.pointerId);stop();});
+ splitter.addEventListener("pointercancel",stop);splitter.addEventListener("lostpointercapture",stop);
+ splitter.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const value=Number(splitter.getAttribute("aria-valuenow"));setPercent(e.key==="Home"?28:e.key==="End"?70:value+(e.key==="ArrowLeft"?-2:2));});
+}
+async function workspace(){bindSplitter();const meanings={INP:"Input",OUT:"Output",LDA:"Load accumulator",STA:"Store accumulator",ADD:"Add",SUB:"Subtract",BRA:"Branch unconditionally",BRZ:"Branch if zero",BRP:"Branch if zero or positive",HLT:"Halt",DAT:"Reserve a data mailbox"};const bank=await loadBank();const requested=p.get("id");const t=requested?bank.tasks.find(t=>t.id===requested):bank.tasks.find(t=>t.level===Number(p.get("level")||1));if(!t)throw Error("Challenge not found. Return to the selector.");const group=bank.tasks.filter(x=>x.level===t.level),i=group.indexOf(t),ex=bank.workedExamples[t.workedExampleId];
 $("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;$("prompt").textContent=t.prompt;$("starterWrap").hidden=!t.exam.givenCode;$("starter").textContent=t.exam.givenCode||"";renderExam(t,true);$("exampleTitle").textContent=ex.title;$("examplePrompt").textContent=ex.prompt;$("exampleCode").textContent=ex.code;$("exampleIO").textContent="Input: "+format(ex.input,"No input")+" · Output: "+format(ex.output,"No output");$("exampleExplanation").textContent=ex.explanation;
 for(const s of t.scaffold){const step=el("div",undefined,"step");step.append(el("h3",s.step),el("p",s.prompt));$("scaffold").append(step)}
 $("tests").append(testTable(t));for(const op of bank.instructionSet){$("instructions").append(el("dt",op),el("dd",meanings[op]||""))}$("solution").textContent=t.answer;$("solution").addEventListener("copy",e=>e.preventDefault());$("solution").addEventListener("dragstart",e=>e.preventDefault());
