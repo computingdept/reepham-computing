@@ -11,6 +11,8 @@ async function installOnce({ready=[]}={}){
  const [csv,v]=await Promise.all([get("/data/database/you_do.csv"),get(RESPONSE_DATA_URL)]);
  const data=JSON.parse(v),path=location.pathname.replace(/index\.html$/,""),bindings=data.bindings.filter(b=>b.lesson_path===path&&b.activation==="teacher_preview"&&b.source==="original_lesson");
  if(!bindings.length)return {connected:[]};
+ // Existing timed/grouped and specialist navigation takes priority over preview binding.
+ if(bindings.some(b=>b.layout==="registered_prose")&&typeof h446SequentialQuestions==="function")need(h446SequentialQuestions(document.querySelector("#you-do")).length>0,"Existing specialist/timed navigation requires separate review");
  const legacy=bindings.some(b=>["credited_points","registered_prose"].includes(b.layout))?JSON.parse(await get("/data/database/h446-original-youdo-register.json")).placements:[];
  const all=parseCurriculumCsv(csv,["record_id","question_text","answer_text","marks_label"]),index=responseIndex(data),root=document.querySelector("#you-do"),cards=[...root.querySelectorAll(".youdo-question")],plans=[],seen=new Set();
  // Validate every requested card before any mutation; binding order is not identity.
