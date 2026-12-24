@@ -80,6 +80,264 @@
           ]
         }
       ]
+    },
+    "h446-pilot-001": {
+      "reference": "for i = 0 to 2\n    // Repeat three times\nnext i",
+      "starter": "total = 0\n// Read and accumulate three scores",
+      "code": "total = 0\nfor i = 0 to 2\n    score = int(input(\"\"))\n    total = total + score\nnext i\nprint(total)",
+      "hints": [
+        "Use an inclusive for loop from 0 to 2 and convert each input with int.",
+        "Initialise total before the loop; add each score to the existing total.",
+        "Place print(total) after next i."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use an inclusive for loop from 0 to 2 and convert each input with int."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Initialise total before the loop; add each score to the existing total."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Place print(total) after next i."
+        }
+      ]
+    },
+    "h446-pilot-013": {
+      "reference": "class Example\n    private value\n    public procedure new(start)\n        // Initialise the field\n    endprocedure\nendclass",
+      "starter": "class Counter\n    private count\n    // Constructor and methods\nendclass\n// Create and test two counters",
+      "code": "class Counter\n    private count\n    public procedure new(start)\n        count = start\n    endprocedure\n    public procedure Increment()\n        count = count + 1\n    endprocedure\n    public function GetCount()\n        return count\n    endfunction\nendclass\nnorth = new Counter(2)\nsouth = new Counter(5)\nnorth.Increment()\nnorth.Increment()\nprint(north.GetCount())\nprint(south.GetCount())",
+      "hints": [
+        "Declare Counter with a private count field.",
+        "Use public procedure new(start) and assign start to count.",
+        "Use a procedure to increment and a function to return count.",
+        "Construct two independent objects, call Increment twice on north, then print both counts."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare Counter with a private count field."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use public procedure new(start) and assign start to count."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use a procedure to increment and a function to return count."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Construct two independent objects, call Increment twice on north, then print both counts."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Counter",
+          "fields": [
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new(start)",
+            "+ Increment() : procedure",
+            "+ GetCount() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-049": {
+      "reference": "quantity = int(input(\"\"))\nprice = quantity * 100",
+      "starter": "notebooks = int(input(\"\"))\n// Read pens and payment, then calculate the receipt",
+      "code": "notebooks = int(input(\"\"))\npens = int(input(\"\"))\npayment = int(input(\"\"))\ntotal = notebooks * 125 + pens * 75\nchange = payment - total\nprint(total)\nprint(change)",
+      "hints": [
+        "Read notebooks, pens and payment with int(input(\"\")) in that order.",
+        "Multiply each quantity by its price in pence and add the costs.",
+        "Subtract total from payment; print total then change."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read notebooks, pens and payment with int(input(\"\")) in that order."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Multiply each quantity by its price in pence and add the costs."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Subtract total from payment; print total then change."
+        }
+      ]
+    },
+    "h446-pilot-050": {
+      "reference": "hours = minutes DIV 60\nremaining = minutes MOD 60",
+      "starter": "hour = int(input(\"\"))\n// Read minute and duration, calculate and format arrival",
+      "code": "hour = int(input(\"\"))\nminute = int(input(\"\"))\nduration = int(input(\"\"))\narrival = (hour * 60 + minute + duration) MOD 1440\narrivalHour = arrival DIV 60\narrivalMinute = arrival MOD 60\nhourText = str(arrivalHour)\nminuteText = str(arrivalMinute)\nif arrivalHour < 10 then\n    hourText = \"0\" + hourText\nendif\nif arrivalMinute < 10 then\n    minuteText = \"0\" + minuteText\nendif\nprint(hourText + \":\" + minuteText)",
+      "hints": [
+        "Read hour, minute and duration using int(input(\"\")), in that order.",
+        "Convert to minutes and use MOD 1440; use DIV 60 and MOD 60 to recover the time.",
+        "Convert both values to text with str; prepend a zero for values below 10 and concatenate with a colon."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read hour, minute and duration using int(input(\"\")), in that order."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Convert to minutes and use MOD 1440; use DIV 60 and MOD 60 to recover the time."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Convert both values to text with str; prepend a zero for values below 10 and concatenate with a colon."
+        }
+      ]
+    },
+    "h446-pilot-051": {
+      "reference": "if value >= 10 then\n    // First category\nelseif value >= 5 then\n    // Second category\nelse\n    // Remaining values\nendif",
+      "starter": "score = int(input(\"\"))\n// Assign the correct band and display it",
+      "code": "score = int(input(\"\"))\nif score >= 80 then\n    band = \"Distinction\"\nelseif score >= 60 then\n    band = \"Merit\"\nelseif score >= 40 then\n    band = \"Pass\"\nelse\n    band = \"Resit\"\nendif\nprint(band)",
+      "hints": [
+        "Convert the input to an integer.",
+        "Use if, elseif and else, checking the highest boundary first.",
+        "Store the exact band text and print it once."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Convert the input to an integer."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use if, elseif and else, checking the highest boundary first."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Store the exact band text and print it once."
+        }
+      ]
+    },
+    "h446-pilot-052": {
+      "reference": "divisible = value MOD 2 == 0\nif divisible AND anotherCondition then\n    // Both are true\nendif",
+      "starter": "number = int(input(\"\"))\n// Calculate both divisibility flags and classify",
+      "code": "number = int(input(\"\"))\nby3 = number MOD 3 == 0\nby5 = number MOD 5 == 0\nif by3 AND by5 then\n    result = \"Both\"\nelseif by3 then\n    result = \"Three\"\nelseif by5 then\n    result = \"Five\"\nelse\n    result = \"Neither\"\nendif\nprint(result)",
+      "hints": [
+        "Read an integer with int(input(\"\" )).",
+        "Use MOD to test for zero remainder; check both flags together before individual flags.",
+        "Assign one exact label and print it."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read an integer with int(input(\"\" ))."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use MOD to test for zero remainder; check both flags together before individual flags."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Assign one exact label and print it."
+        }
+      ]
+    },
+    "h446-pilot-060": {
+      "reference": "length = text.length\nvalid = length >= 2 AND length <= 5",
+      "starter": "password = input(\"\")\n// Check the length and display the result",
+      "code": "password = input(\"\")\nlength = password.length\nvalid = length >= 8 AND length <= 16\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "hints": [
+        "Read input as text without casting.",
+        "Use .length and AND to combine the inclusive lower and upper bounds.",
+        "Use selection to print exactly one result."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read input as text without casting."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use .length and AND to combine the inclusive lower and upper bounds."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use selection to print exactly one result."
+        }
+      ]
+    },
+    "h446-pilot-061": {
+      "reference": "prefix = text.substring(0, 2)\nresult = prefix + \"-\" + suffix",
+      "starter": "name = input(\"\")\n// Read batch as text, extract and join the code",
+      "code": "name = input(\"\")\nbatch = input(\"\")\nprefix = name.substring(0, 3)\ncode = prefix + \"-\" + batch\nprint(code)",
+      "hints": [
+        "Read both inputs as strings to preserve leading zeroes.",
+        "Use substring starting at index 0 with length 3.",
+        "Concatenate prefix, a hyphen and batch, then print the code."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read both inputs as strings to preserve leading zeroes."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use substring starting at index 0 with length 3."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Concatenate prefix, a hyphen and batch, then print the code."
+        }
+      ]
+    },
+    "h446-pilot-068": {
+      "reference": "function Multiply(a, b)\n    return a * b\nendfunction",
+      "starter": "function Area(length, width)\n    // Return the area\nendfunction\n// Read two dimension pairs and call Area twice",
+      "code": "function Area(length, width)\n    return length * width\nendfunction\nlength1 = int(input(\"\"))\nwidth1 = int(input(\"\"))\nlength2 = int(input(\"\"))\nwidth2 = int(input(\"\"))\nprint(Area(length1, width1))\nprint(Area(length2, width2))",
+      "hints": [
+        "Define function Area(length, width), ending with endfunction.",
+        "Use return to give back the product.",
+        "Read four integers; call Area with each pair and print both returned values."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Define function Area(length, width), ending with endfunction."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use return to give back the product."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read four integers; call Area with each pair and print both returned values."
+        }
+      ]
+    },
+    "h446-pilot-075": {
+      "reference": "array values[4]\nfor i = 0 to 3\n    // Store an element at index i\nnext i",
+      "starter": "array stock[4]\n// Read stock values and find the minimum and maximum",
+      "code": "array stock[4]\nfor i = 0 to 3\n    stock[i] = int(input(\"\"))\nnext i\nmin = stock[0]\nmax = stock[0]\nfor i = 1 to 3\n    if stock[i] < min then\n        min = stock[i]\n    endif\n    if stock[i] > max then\n        max = stock[i]\n    endif\nnext i\nprint(min)\nprint(max)",
+      "hints": [
+        "Declare array stock[4] and fill indices 0 to 3 with integer inputs.",
+        "Initialise both extremes with stock[0], then compare the remaining elements with each extreme independently.",
+        "Print min first and max second."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare array stock[4] and fill indices 0 to 3 with integer inputs."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Initialise both extremes with stock[0], then compare the remaining elements with each extreme independently."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Print min first and max second."
+        }
+      ]
     }
   }
 }
