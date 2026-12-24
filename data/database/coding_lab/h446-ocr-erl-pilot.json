@@ -1018,6 +1018,467 @@
         }
       ],
       "story": "Two prepaid accounts should each have their own balance in pence. The supplied Account class incorrectly uses a global balance, so all objects share it, and its Spend method accepts amounts that should be rejected. Correct the class. Account(opening) receives a non-negative opening balance. Spend(amount) must return false for amounts less than or equal to zero or greater than the balance; otherwise deduct the amount and return true. Balance() returns the current balance. Create accounts with 500 and 200 pence, spend 100 from the first and display both balances."
+    },
+    "h446-pilot-010": {
+      "reference": "procedure Change(n:byRef)\n    n = n + 1\nendprocedure",
+      "starter": "function DoubleValue(score:byVal)\n    // Return double\nendfunction\nprocedure AddBonus(score:byRef)\n    // Update caller's score\nendprocedure",
+      "code": "function DoubleValue(score:byVal)\n    return score * 2\nendfunction\nprocedure AddBonus(score:byRef)\n    score = score + 3\nendprocedure\nscore = int(input(\"\"))\ndoubled = DoubleValue(score)\nprint(doubled)\nprint(score)\nAddBonus(score)\nprint(score)",
+      "hints": [
+        "Declare the parameter byVal and return twice its value.",
+        "Use score:byRef in the procedure and add 3.",
+        "Read score, print the doubled and unchanged values, call AddBonus, then print score."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare the parameter byVal and return twice its value."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use score:byRef in the procedure and add 3."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read score, print the doubled and unchanged values, call AddBonus, then print score."
+        }
+      ],
+      "req": [
+        "Write DoubleValue(score:byVal), returning twice the parameter without changing the caller's variable.",
+        "Write AddBonus(score:byRef), adding 3 to the caller's score.",
+        "Read an integer score; display the doubled value, original score, and score after AddBonus."
+      ]
+    },
+    "h446-pilot-017": {
+      "reference": "temp = a[j]\na[j] = a[j + 1]\na[j + 1] = temp",
+      "starter": "procedure BubbleSort(a:byRef)\n    // Compare and swap adjacent values\nendprocedure\narray a = [5, 1, 4, 2]",
+      "code": "procedure BubbleSort(a:byRef)\n    last = a.length - 1\n    swapped = true\n    while last > 0 AND swapped\n        swapped = false\n        for j = 0 to last - 1\n            if a[j] > a[j + 1] then\n                temp = a[j]\n                a[j] = a[j + 1]\n                a[j + 1] = temp\n                swapped = true\n            endif\n        next j\n        last = last - 1\n    endwhile\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a = [5, 1, 4, 2]\nBubbleSort(a)\nprint(JoinValues(a))",
+      "hints": [
+        "Use an outer while loop and inner for loop over adjacent pairs.",
+        "Swap using a temporary variable only when the left value is larger.",
+        "Reduce last by one after each pass and stop if swapped stays false.",
+        "Join values with commas and print, including an empty array."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use an outer while loop and inner for loop over adjacent pairs."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Swap using a temporary variable only when the left value is larger."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reduce last by one after each pass and stop if swapped stays false."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Join values with commas and print, including an empty array."
+        }
+      ],
+      "req": [
+        "Write BubbleSort(a:byRef) using nested loops.",
+        "Compare adjacent values and swap only when out of order.",
+        "Reduce the unsorted range after each pass; stop early when no swaps occur.",
+        "Display the sorted array."
+      ]
+    },
+    "h446-pilot-018": {
+      "reference": "key = a[i]\na[j + 1] = a[j]",
+      "starter": "procedure InsertionSort(a:byRef)\n    // Move larger preceding entries right\nendprocedure\narray a = [5, 2, 4, 1]",
+      "code": "procedure InsertionSort(a:byRef)\n    i = 1\n    while i < a.length\n        key = a[i]\n        j = i - 1\n        shifting = true\n        while j >= 0 AND shifting\n            if a[j] > key then\n                a[j + 1] = a[j]\n                j = j - 1\n            else\n                shifting = false\n            endif\n        endwhile\n        a[j + 1] = key\n        i = i + 1\n    endwhile\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a = [5, 2, 4, 1]\nInsertionSort(a)\nprint(JoinValues(a))",
+      "hints": [
+        "Start i at 1; continue only while i is a valid index.",
+        "Save key and shift larger preceding values right; never read a negative index.",
+        "Place key in the gap at j + 1 and advance i.",
+        "Join the sorted values with commas; print the result."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Start i at 1; continue only while i is a valid index."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Save key and shift larger preceding values right; never read a negative index."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Place key in the gap at j + 1 and advance i."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Join the sorted values with commas; print the result."
+        }
+      ],
+      "req": [
+        "Write InsertionSort(a:byRef), starting at index 1.",
+        "Save the current value as key and shift larger preceding values right.",
+        "Insert key into the gap and continue until sorted.",
+        "Display the result."
+      ]
+    },
+    "h446-pilot-028": {
+      "reference": "array grid[2, 3]\ngrid[0, 0] = 2\n// Use two indices for row and column",
+      "starter": "function RowTotals(grid)\n    // Return one total per row\nendfunction",
+      "code": "function RowTotals(grid)\n    array totals[grid.length]\n    r = 0\n    while r < grid.length\n        totals[r] = 0\n        c = 0\n        while c < grid[r].length\n            totals[r] = totals[r] + grid[r,c]\n            c = c + 1\n        endwhile\n        r = r + 1\n    endwhile\n    return totals\nendfunction\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray grid = [[2, 4, 1], [3, 0, 5]]\nprint(JoinValues(RowTotals(grid)))",
+      "hints": [
+        "Use a two-dimensional array containing both rows.",
+        "Allocate totals with one element per row.",
+        "Use nested loops with each row's length; initialise its accumulator before adding.",
+        "Return totals and join them with commas."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a two-dimensional array containing both rows."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Allocate totals with one element per row."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use nested loops with each row's length; initialise its accumulator before adding."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return totals and join them with commas."
+        }
+      ]
+    },
+    "h446-pilot-035": {
+      "reference": "global counter = 10\nprocedure Increment()\n    global counter = counter + 1\nendprocedure",
+      "starter": "global count = 10\nfunction Calculate(value)\n    // Create and return a local count\nendfunction\nprocedure Increment()\n    // Update global count\nendprocedure",
+      "code": "global count = 10\nfunction Calculate(value)\n    local count = value + 2\n    return count\nendfunction\nprocedure Increment()\n    global count = count + 1\nendprocedure\nprint(Calculate(5))\nprint(count)\nIncrement()\nprint(count)",
+      "hints": [
+        "Declare count globally with initial value 10.",
+        "Use a local count inside Calculate, returning value + 2.",
+        "Explicitly update the global count in Increment.",
+        "Display the returned local result and global count before and after Increment."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare count globally with initial value 10."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use a local count inside Calculate, returning value + 2."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Explicitly update the global count in Increment."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Display the returned local result and global count before and after Increment."
+        }
+      ],
+      "req": [
+        "Declare a global count initialised to 10.",
+        "Write Calculate(value) with a local count equal to value plus 2; return it.",
+        "Write Increment() to increase the global count by one.",
+        "Call Calculate and display its return value. Display the global count, call Increment, then display the global count again."
+      ],
+      "story": "Write a program to demonstrate variable scope. A global count starts at 10. Calculate takes a whole number and returns a local count equal to that number plus 2, without changing the global count. Increment increases the global count by one. Test Calculate with 5 and display its result, the global count before Increment and the global count afterwards."
+    },
+    "h446-pilot-041": {
+      "reference": "array stock[2, 2, 2]\nstock[0, 0, 0] = 2",
+      "starter": "function Totals(stock)\n    // Accumulate totals for each warehouse\nendfunction",
+      "code": "function Totals(stock)\n    array totals[stock.length]\n    b = 0\n    while b < stock.length\n        totals[b] = 0\n        r = 0\n        while r < stock[b].length\n            c = 0\n            while c < stock[b,r].length\n                totals[b] = totals[b] + stock[b,r,c]\n                c = c + 1\n            endwhile\n            r = r + 1\n        endwhile\n        b = b + 1\n    endwhile\n    return totals\nendfunction\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray stock = [[[2, 1], [3, 4]], [[5, 0], [1, 2]]]\nprint(JoinValues(Totals(stock)))",
+      "hints": [
+        "Create the three-dimensional array using nested arrays.",
+        "Allocate one total per warehouse.",
+        "Use three nested loops and initialise each warehouse total before accumulating.",
+        "Return the array of totals and display them with commas."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create the three-dimensional array using nested arrays."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Allocate one total per warehouse."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use three nested loops and initialise each warehouse total before accumulating."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return the array of totals and display them with commas."
+        }
+      ]
+    },
+    "h446-pilot-066": {
+      "reference": "ch = record[i]\nif ch == \",\" then\n    // Record the delimiter position\nendif",
+      "starter": "class ContactParser\n    public function Format(record)\n        // Find one comma and validate fields\n    endfunction\nendclass",
+      "code": "class ContactParser\n    public function Format(record)\n        comma = -1\n        parts = 1\n        i = 0\n        while i < record.length\n            if record[i] == \",\" then\n                if comma != -1 then\n                    return \"Invalid\"\n                endif\n                comma = i\n                parts = parts + 1\n            endif\n            i = i + 1\n        endwhile\n        if comma <= 0 OR comma >= record.length - 1 then\n            return \"Invalid\"\n        endif\n        name = record.left(comma)\n        phone = record.substring(comma + 1, record.length - comma - 1)\n        return name + \" \" + phone\n    endfunction\nendclass\nparser = new ContactParser()\nprint(parser.Format(\"Ava,01234\"))",
+      "hints": [
+        "Define a public Format function within ContactParser.",
+        "Scan characters and reject a second comma, missing comma or empty field; extract the two strings.",
+        "Join with a space and return, keeping the phone as text."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Define a public Format function within ContactParser."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Scan characters and reject a second comma, missing comma or empty field; extract the two strings."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Join with a space and return, keeping the phone as text."
+        }
+      ],
+      "classes": [
+        {
+          "name": "ContactParser",
+          "fields": [],
+          "methods": [
+            "+ Format(record) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-069": {
+      "reference": "procedure Exchange(a:byRef, b:byRef)\n    temp = a\n    a = b\n    b = temp\nendprocedure",
+      "starter": "function Increase(value:byVal)\n    // Return increased value\nendfunction\nprocedure Swap(first:byRef, second:byRef)\n    // Exchange caller's values\nendprocedure",
+      "code": "function Increase(value:byVal)\n    value = value + 10\n    return value\nendfunction\nprocedure Swap(first:byRef, second:byRef)\n    temporary = first\n    first = second\n    second = temporary\nendprocedure\nx = int(input(\"\"))\ny = int(input(\"\"))\nprint(Increase(x))\nprint(x)\nSwap(x, y)\nprint(x)\nprint(y)",
+      "hints": [
+        "Declare value:byVal, add 10 and return it.",
+        "Use first:byRef and second:byRef; swap via a temporary variable.",
+        "Read both inputs and print the four values in the required order."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare value:byVal, add 10 and return it."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use first:byRef and second:byRef; swap via a temporary variable."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read both inputs and print the four values in the required order."
+        }
+      ],
+      "req": [
+        "Implement Increase with a value parameter and return the increased value.",
+        "Implement Swap with two byRef parameters and exchange the values.",
+        "Demonstrate that Increase does not change x but Swap changes the caller's variables."
+      ]
+    },
+    "h446-pilot-073": {
+      "reference": "global nextNumber = 1\n// Explicitly update the shared counter when issuing a ticket",
+      "starter": "global nextNumber = 1\nclass Ticket\n    private number\n    // Constructor and getter\nendclass",
+      "code": "global nextNumber = 1\nclass Ticket\n    private number\n    public procedure new()\n        number = nextNumber\n        global nextNumber = nextNumber + 1\n    endprocedure\n    public function GetNumber()\n        return number\n    endfunction\nendclass\nfirst = new Ticket()\nsecond = new Ticket()\nthird = new Ticket()\nprint(first.GetNumber())\nprint(third.GetNumber())\nprint(second.GetNumber())",
+      "hints": [
+        "Use a global shared counter and a private number field.",
+        "In new(), copy nextNumber and update the global counter explicitly.",
+        "Return the stored number and display first, third, second."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a global shared counter and a private number field."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "In new(), copy nextNumber and update the global counter explicitly."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return the stored number and display first, third, second."
+        }
+      ],
+      "req": [
+        "Define a shared global counter starting at 1 and a private instance number.",
+        "Assign the next number and advance the shared counter when constructing a ticket.",
+        "Return the stored number and demonstrate that creating other objects does not alter it."
+      ],
+      "classes": [
+        {
+          "name": "Ticket",
+          "fields": [
+            "− number : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ GetNumber() : integer"
+          ],
+          "association": "Shared global nextNumber"
+        }
+      ]
+    },
+    "h446-pilot-082": {
+      "reference": "array stack[4]\ncount = 0\n// Push at count, then increase count",
+      "starter": "function Balanced(text)\n    // Implement a stack with an array and count\nendfunction",
+      "code": "function Balanced(text)\n    array openings[text.length]\n    count = 0\n    i = 0\n    while i < text.length\n        ch = text[i]\n        if ch == \"(\" OR ch == \"[\" then\n            openings[count] = ch\n            count = count + 1\n        else\n            if count == 0 then\n                return false\n            endif\n            count = count - 1\n            opening = openings[count]\n            if (ch == \")\" AND opening != \"(\") OR (ch == \"]\" AND opening != \"[\") then\n                return false\n            endif\n        endif\n        i = i + 1\n    endwhile\n    return count == 0\nendfunction\ntext = input(\"\")\nif Balanced(text) then\n    print(\"Balanced\")\nelse\n    print(\"Unbalanced\")\nendif",
+      "hints": [
+        "Allocate a stack large enough for the input and traverse each character.",
+        "Push at the logical count; for a closing bracket pop the most recent opening.",
+        "Reject empty or mismatched pops and accept only if count ends at zero."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate a stack large enough for the input and traverse each character."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Push at the logical count; for a closing bracket pop the most recent opening."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reject empty or mismatched pops and accept only if count ends at zero."
+        }
+      ]
+    },
+    "h446-pilot-105": {
+      "reference": "if records[i].Key == key then\n    return records[i].Name\nendif",
+      "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass RecordFinder\n    private records\n    // Constructor and FindFirst\nendclass",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass RecordFinder\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public function FindFirst(key)\n        i = 0\n        while i < records.length\n            if records[i].Key == key then\n                return records[i].Name\n            endif\n            i = i + 1\n        endwhile\n        return \"Not found\"\n    endfunction\nendclass\narray entries = [new Entry(4, \"A\"), new Entry(2, \"B\"), new Entry(4, \"C\")]\nf = new RecordFinder(entries)\nprint(f.FindFirst(4))",
+      "hints": [
+        "Use Entry objects and store their array in RecordFinder.",
+        "Start at index 0 and return immediately on the first matching key.",
+        "Return Not found only after the whole array is searched; test key 4."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use Entry objects and store their array in RecordFinder."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Start at index 0 and return immediately on the first matching key."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return Not found only after the whole array is searched; test key 4."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Entry",
+          "fields": [
+            "+ Key : integer",
+            "+ Name : string"
+          ],
+          "methods": [
+            "+ new(k, n)"
+          ]
+        },
+        {
+          "name": "RecordFinder",
+          "fields": [
+            "− records : array of Entry"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ FindFirst(key) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-107": {
+      "reference": "if records[i].Key > records[i + 1].Key then\n    // Swap the whole records\nendif",
+      "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    // Constructor, Sort and Display\nendclass",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public procedure Sort()\n        last = records.length - 1\n        while last > 0\n            for i = 0 to last - 1\n                if records[i].Key > records[i + 1].Key then\n                    temp = records[i]\n                    records[i] = records[i + 1]\n                    records[i + 1] = temp\n                endif\n            next i\n            last = last - 1\n        endwhile\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries = [new Entry(4, \"A\"), new Entry(2, \"B\"), new Entry(4, \"C\"), new Entry(1, \"D\")]\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
+      "hints": [
+        "Store Entry objects in their original order.",
+        "Use nested passes and swap adjacent objects only for a strictly greater key.",
+        "Concatenate key:name entries with commas, or return Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store Entry objects in their original order."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use nested passes and swap adjacent objects only for a strictly greater key."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Concatenate key:name entries with commas, or return Empty."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Entry",
+          "fields": [
+            "+ Key : integer",
+            "+ Name : string"
+          ],
+          "methods": [
+            "+ new(k, n)"
+          ]
+        },
+        {
+          "name": "Ranker",
+          "fields": [
+            "− records : array of Entry"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ Sort() : procedure",
+            "+ Display() : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-108": {
+      "reference": "item = records[i]\n// Shift records with larger keys before inserting item",
+      "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    // Constructor, Sort and Display\nendclass",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public procedure Sort()\n        i = 1\n        while i < records.length\n            item = records[i]\n            j = i - 1\n            shifting = true\n            while j >= 0 AND shifting\n                if records[j].Key > item.Key then\n                    records[j + 1] = records[j]\n                    j = j - 1\n                else\n                    shifting = false\n                endif\n            endwhile\n            records[j + 1] = item\n            i = i + 1\n        endwhile\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries = [new Entry(4, \"A\"), new Entry(2, \"B\"), new Entry(4, \"C\"), new Entry(1, \"D\")]\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
+      "hints": [
+        "Store Entry objects in their original order.",
+        "Save each next object and shift only strictly larger keys right, then insert into the gap.",
+        "Concatenate key:name entries with commas, or return Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store Entry objects in their original order."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Save each next object and shift only strictly larger keys right, then insert into the gap."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Concatenate key:name entries with commas, or return Empty."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Entry",
+          "fields": [
+            "+ Key : integer",
+            "+ Name : string"
+          ],
+          "methods": [
+            "+ new(k, n)"
+          ]
+        },
+        {
+          "name": "Ranker",
+          "fields": [
+            "− records : array of Entry"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ Sort() : procedure",
+            "+ Display() : string"
+          ]
+        }
+      ]
     }
   }
 }
