@@ -1,0 +1,125 @@
+/* Shared, fail-closed Year 11 print adapter. Read the existing central records
+ * and the same artwork owners and diagram renderer as the classroom.
+ * This is an opt-in review consumer, not a new source of curriculum content.
+ */
+import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
+import {buildDatabase,summaryData} from "../../assets/h446-lesson/exit-summary.js";
+const require=(condition,message)=>{if(!condition)throw Error(message)};
+export const batchIds=Array.from({length:30},(_,i)=>String(126+i).padStart(3,"0"));
+export const batchSources={
+ lessons:"data/database/lessons.csv",objectives:"data/database/objectives.csv",vocabulary:"data/database/vocabulary.csv",
+ knowledge:"data/database/new_learning.csv",recall:"data/database/do_now.csv",i_do:"data/database/i_do.csv",we_do:"data/database/we_do.csv",
+ artwork:"data/database/visual_assets.csv",bank:"data/exam-questions/j277-rhs-practice-drafts.csv",
+ placement:"data/exam-questions/j277-youdo-lesson-map.json",points:"data/exam-questions/exam-feedback-pilot.json",
+ bands:"data/exam-questions/banded-response-preview.json",code:"lessons/j277/code-first-master-20261021.json"
+};
+const supportedBlock=b=>b&&(
+ (b.type==="text"&&typeof b.text==="string"&&b.text.trim())||
+ (b.type==="code"&&typeof b.text==="string"&&b.text.trim()&&b.language==="erl")||
+ (b.type==="comparison-table"&&Array.isArray(b.columns)&&b.columns.length&&Array.isArray(b.rows)&&b.rows.length&&b.rows.every(r=>Array.isArray(r)&&r.length===b.columns.length))
+);
+const entities=s=>String(s).replace(/&(?:amp|quot|lt|gt|#39|apos);/g,x=>({"&amp;":"&","&quot;":'"',"&lt;":"<","&gt;":">","&#39;":"'","&apos;":"'"}[x]));
+export function projectBatchPrint(s,id,draw){
+ require(batchIds.includes(id)&&!["137","155"].includes(id),"Outside batch source scope");
+ const rows=(k,fields=[])=>parseCurriculumCsv(s[k],["course","lesson_id",...fields]).filter(r=>r.course==="J277"&&r.lesson_id===id);
+ const ordered=(r,k,fields,label)=>{
+  r=r.slice().sort((a,b)=>+a[k]-+b[k]);
+  require(r.length&&r.every((v,i)=>+v[k]===i+1&&fields.every(f=>v[f]?.trim())),"Incomplete or unordered "+label);return r;
+ };
+ const meta=rows("lessons",["hub_title","hub_spec_ref","route_status"]);
+ require(meta.length===1&&meta[0].route_status==="mapped"&&meta[0].hub_title&&meta[0].year_group==="11","Specialist/protected lesson");
+ const lesson=JSON.parse(s.placement).lessons.filter(l=>l.lesson_id===id);
+ require(lesson.length===1&&lesson[0].year11_preview_delivery_mode==="retain_code_first_and_check_replace_archived_old_exam_questions_teacher_preview_only"&&lesson[0].code_first_master_entry===id,"No reconciled current Year 11 question placement");
+ const placement=lesson[0],slots=placement.additional_exam_practice;
+ require(Array.isArray(slots)&&slots.length>0&&slots.length<=6&&new Set(slots.map(x=>x.rhs_question_id)).size===slots.length,"Missing or unsupported question placement");
+ require(slots.every(q=>q.visual_decision==="no_visual_needed"),"Question-data figure requires exact print support");
+ const ownerPath="lessons/j277/autumn2-"+id+".json";
+ require(placement.lesson_content_source===ownerPath,"Unexpected lesson owner");
+ const owner=JSON.parse(s.owner)[id];
+ require(owner?.t===meta[0].hub_title&&!owner.isAssessment&&!owner.codeModelling&&!owner.doNowModelPilot,"Specialist example structure");
+ const objectives=ordered(rows("objectives",["objective_order","objective_text"]),"objective_order",["objective_text"],"objectives").map(r=>r.objective_text);
+ const vocabulary=ordered(rows("vocabulary",["term_order","term","definition"]),"term_order",["term","definition"],"vocabulary").map(r=>[r.term,r.definition]);
+ const knowledgeRows=ordered(rows("knowledge",["stage_order","stage_title","teaching_text"]),"stage_order",["stage_title","teaching_text"],"New Learning");
+ require(knowledgeRows.length>=2&&knowledgeRows.length<=6&&owner.visuals?.length===knowledgeRows.length,"Unsupported learning-stage structure");
+ const knowledge=knowledgeRows.map(r=>[r.stage_title,r.teaching_text+(r.worked_text_example?"\n"+r.worked_text_example:"")]);
+ const retrieval=ordered(rows("recall",["question_number","question_id","format","question","answer"]),"question_number",["question_id","format","question","answer"],"Do Now");
+ require(retrieval.length===4&&retrieval.every((r,i)=>r.question_id==="J277-L"+id+"-Q"+(i+1)&&!r.question_resources_json&&!r.question_code),"Do Now question-data requires exact print support");
+ require(retrieval[0].format==="true_false"&&["True","False"].includes(retrieval[0].answer)&&retrieval[1].format==="mcq","Unsupported retrieval structure");
+ const options=JSON.parse(retrieval[1].options_json);
+ require(options.length===4&&options["ABCD".indexOf(retrieval[1].correct_option)]===retrieval[1].answer,"MCQ answer mismatch");
+ const worked={};
+ retrieval.forEach((r,i)=>{
+  if(r.format==="worked_answer"){
+   const m=JSON.parse(r.worked_answer_json);
+   require(m.final?.value===r.answer&&Array.isArray(m.steps)&&m.steps.length&&m.steps.every(x=>Array.isArray(x.blocks)&&x.blocks.length&&x.blocks.every(supportedBlock)),"Unsupported worked retrieval representation Q"+(i+1));
+   worked[r.question_id]=m;
+  }else require(["true_false","mcq","constructed_response","authored_fallback"].includes(r.format),"Unsupported retrieval format");
+ });
+ const examples={};
+ for(const k of ["i_do","we_do"]){
+  const all=rows(k,["example_order","stage_order","prompt","stage_text","stage_code","reference_code","example_kind"]);
+  const primary=ordered(all.filter(x=>x.example_order==="1"),"stage_order",["prompt","stage_text"],k);
+  require(primary.length<=12&&primary.every(x=>JSON.parse(x.stage_code).length===0&&JSON.parse(x.reference_code).length===0),"Code/trace example requires exact print support");
+  require(all.filter(x=>x.example_order!=="1").every(x=>k==="we_do"&&x.example_kind==="skills_builder"),"Additional written examples require print layout support");
+  const headings=k==="i_do"?owner.m?.headings:owner.wSteps?.[0]?.map(x=>x[0]);
+  const prefix=k==="i_do"?owner.m?.title:"Solve the different example together";
+  require(prefix&&headings?.length===primary.length&&primary.every((r,i)=>r.prompt===primary[0].prompt&&r.prompt.startsWith(prefix)&&r.stage_text.startsWith(headings[i])),"Example structure or headings changed");
+  examples[k]={prompt:primary[0].prompt.slice(prefix.length),steps:primary.map((x,i)=>({text:x.stage_text.slice(headings[i].length)})),onlineSkill:all.some(x=>x.example_kind==="skills_builder")};
+  require(examples[k].prompt.trim()&&examples[k].steps.every(x=>x.text.trim()),"Empty example");
+ }
+ // Reconcile every stage against the existing visual inventory, preserving
+ // exact authored SVGs or invoking the classroom's existing diagram function.
+ const inventory=rows("artwork",["asset_id","phase","stage_order","label","asset_type"]).filter(r=>["new-learning","i-do","we-do"].includes(r.phase));
+ const seen=new Set(),artwork=[];
+ const drawSvg=(v)=>{
+  require(v&&typeof draw==="function","Missing teaching diagram");
+  const family=v.y11||(typeof v.year11==="string"&&v.year11);
+  require(family,"Unsupported teaching diagram family");
+  const html=draw({...v,y11:family});
+  const match=typeof html==="string"&&html.match(/<svg\b[\s\S]*?<\/svg>/g);
+  require(match?.length===1,"Existing diagram renderer returned no unique SVG");
+  return match[0];
+ };
+ function add(phase,stage,svg){
+  require(typeof svg==="string"&&svg.startsWith("<svg ")&&svg.endsWith("</svg>"),"Unresolved artwork "+phase+" "+stage);
+  const label=entities(svg.match(/aria-label="([^"]*)"/)?.[1]||"");
+  const match=inventory.find(r=>!seen.has(r.asset_id)&&r.phase===phase&&r.label===label&&(phase==="new-learning"?r.asset_type==="static_svg":r.asset_type==="staged_svg"&&+r.stage_order===stage&&r.example_order==="1"));
+  require(match,"Artwork no longer matches inventory: "+phase+" "+stage+" "+label);
+  seen.add(match.asset_id);artwork.push({id:match.asset_id,phase,stage,label,svg});
+ }
+ owner.visuals.forEach((v,i)=>{
+  require(v&&!v.nlCodeVisual&&!v.flowchartCode,"New Learning code/visual requires exact print support");
+  add("new-learning",i+1,v.approvedFlowchartSvg||drawSvg(v));
+ });
+ for(const [phase,v,k] of [["i-do",owner.idoVisual,"i_do"],["we-do",owner.wVisuals?.[0],"we_do"]]){
+  require(v,"Missing "+phase+" artwork");
+  examples[k].steps.forEach((_,i)=>{
+   const spec={...v,focus:i,...(phase==="i-do"&&v.rich?{rich:{...v.rich,focus:i,phase:"model"}}:{})};
+   add(phase,i+1,v.artworkStages?.[i]||drawSvg(spec));
+  });
+ }
+ require(seen.size===inventory.length&&new Set(artwork.map(x=>x.id)).size===artwork.length,"Unaccounted teaching artwork");
+ const bank=parseCurriculumCsv(s.bank,["rhs_question_id","marks","model_student_answer","rhs_question_text","rhs_verified_marking_rule","visual_status"]);
+ const points=JSON.parse(s.points),bands=JSON.parse(s.bands);
+ const questions=slots.map(slot=>{
+  const r=bank.filter(x=>x.rhs_question_id===slot.rhs_question_id);
+  require(r.length===1,"Missing unique exam-bank question");const q=r[0],marks=Number(q.marks);
+  require(q.visual_status==="not_required"&&marks===Number(slot.marks)&&marks>=1&&marks<=8&&q.ocr_reference===slot.ocr_reference&&q.model_student_answer?.trim()&&q.rhs_verified_marking_rule?.trim(),"Exam-bank identity or marking changed");
+  const point=points[q.rhs_question_id],band=bands[q.rhs_question_id];
+  require(Boolean(point)!==Boolean(band)&&(!point||point.format==="prose"),"Unsupported answer annotation format");
+  return {id:q.rhs_question_id,prompt:q.rhs_question_text,marks,model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":"banded",annotation:point||band};
+ });
+ const code=JSON.parse(s.code).lessons[id];
+ require(code?.lesson===id&&code.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
+ const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
+ require(summary?.objectives.length&&summary.preview,"Missing Lesson Summary");
+ return {course:"J277",lesson:id,title:meta[0].hub_title,spec:meta[0].hub_spec_ref,status:"review_only",canPublish:false,batch:true,
+  objectives,vocabulary,knowledge,retrieval,worked,examples,visual:{artwork},
+  assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true}};
+}
+export async function loadBatchPrint(fetchSource,id,draw){
+ require(batchIds.includes(id),"Outside batch scope");
+ const paths={...batchSources,owner:"lessons/j277/autumn2-"+id+".json"};
+ const entries=await Promise.all(Object.entries(paths).map(async ([k,p])=>{const r=await fetchSource("/"+p,{cache:"no-store"});require(r.ok,"Missing print source "+p);return [k,await r.text()]}));
+ return projectBatchPrint(Object.fromEntries(entries),id,draw);
+}

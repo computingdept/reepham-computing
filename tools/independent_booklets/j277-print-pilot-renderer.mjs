@@ -153,9 +153,38 @@ function writer(doc,pages,data,images,measureOnly){
  const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
  return {pageStart,text,rich,heading,gap,lines,picture,finish};
 }
-function render(doc,pages,d,images,measureOnly){
+function render(doc,pages,d,images,measureOnly,plan=null){
  const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
+ const originalPicture=(v,preferred=width)=>{
+  if(!d.batch)return picture(v,preferred);
+  if(!v)throw Error("Missing representative teaching artwork");
+  const g=geometry(v.svg),w=Math.max(preferred,Math.ceil(11.5*g.w/g.font));
+  if(w>540)throw new Overflow("Original diagram cannot remain legible on A4");
+  picture(v,w);
+ };
+ const workedAnswer=(m)=>{
+  for(const step of m.steps){
+   if(step.title)text(step.title,{bold:true,size:11,after:2});
+   for(const block of step.blocks){
+    if(block.type==="text")text(block.text,{after:2});
+    else if(block.type==="code")text(block.text,{mono:true,size:11,after:2});
+    else if(block.type==="comparison-table"){
+     text(block.columns.join(" | "),{bold:true,size:11,after:2});
+     for(const row of block.rows)text(row.join(" | "),{size:11,after:1});
+    }else throw Error("Unsupported worked-answer block");
+   }
+  }
+  text("Answer: "+m.final.value,{after:2});
+  if(m.final.note)text(m.final.note,{after:2});
+  // Trace questions need the recorded execution, not only the final output.
+  if(m.execution?.length){
+   for(const frame of m.execution){
+    if(!frame.values||typeof frame.values!=="object")throw Error("Unsupported execution frame");
+    text((frame.description||"Step")+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
+   }
+  }
+ };
  const recall=()=>{
   text(d.title,{size:17,bold:true,after:10});
   text("Name ____________________   Class __________   Date __________",{size:11,after:2});
@@ -165,6 +194,7 @@ function render(doc,pages,d,images,measureOnly){
    text((i+1)+". "+q.question);
    if(q.format==="mcq"){const options=JSON.parse(q.options_json);if(options.length!==4)throw Error("Missing MCQ options");text(options.map((o,j)=>"ABCD"[j]+") "+o).join("     "),{size:11,after:2});lines(1);}
    else if(q.format==="true_false"){text("Circle: True / False",{size:11,after:1});}
+   else if(d.batch&&q.format==="worked_answer"){const m=d.worked[q.question_id],blocks=m.steps.flatMap(s=>s.blocks);const needed=blocks.reduce((n,b)=>n+(b.type==="code"?b.text.split("\n").length:b.type==="comparison-table"?b.rows.length+1:1),0);lines(Math.max(3,Math.min(12,needed)));}
    else lines(compactFour?(i===3?4:2):(i===3?3:1));
    gap(3);
   }
@@ -182,22 +212,24 @@ function render(doc,pages,d,images,measureOnly){
    if(i===3)text(v.detail,{size:11,after:3});
   }
  };
- const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);picture(img("new-learning",i+1));gap(6);}};
+ const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);originalPicture(img("new-learning",i+1));gap(6);}};
  const model=(compactMode=false)=>{
   const i=d.examples.i_do,g=d.examples.we_do;
   heading("I Do - worked example");text(i.prompt,{bold:true});
   i.steps.forEach((step,n)=>text((n+1)+". "+step.text,{after:2}));
-  if(!compactMode)picture(img("i-do",4),420);
+  if(!compactMode)originalPicture(img("i-do",d.batch?i.steps.length:4),420);
   heading("We Do - guided practice");text(g.prompt,{bold:true});text("Start here: "+g.steps[0].text,{after:2});
-  if(!compactMode)picture(img("we-do",1),420);lines(compactFour?4:3);
+  if(!compactMode)originalPicture(img("we-do",1),420);lines(compactFour?4:3);
+  if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
  };
  const coding=()=>{heading("You Do - Code First");text(d.assessment.code.task,{bold:true});text(d.assessment.code.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);};
- const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(compactFour?8:q.marks===8?15:q.marks===4?6:4);gap(4);}};
+ const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(compactFour?8:q.marks===8?15:d.batch?Math.max(3,q.marks+2):q.marks===4?6:4);gap(4);}};
  const summary=()=>{heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
  const recallAnswers=()=>{
   heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});
   for(const [i,q] of d.retrieval.entries()){
    if(q.format==="worked_answer"){
+    if(d.batch){text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(d.worked[q.question_id]);continue;}
     const m=d.visual.runtime.worked;
     if(compact){
      text((i+1)+". "+m.steps[0].blocks[1].text,{check:true});
@@ -206,7 +238,7 @@ function render(doc,pages,d,images,measureOnly){
    }
    else{text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}
   }
-  heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));if(!compact||pages===8)picture(img("we-do",4),404);
+  heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));if(!d.batch&&(!compact||pages===8))picture(img("we-do",4),404);
   heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2,check:true});
  };
  const examAnswers=(start,end)=>{
@@ -229,6 +261,16 @@ function render(doc,pages,d,images,measureOnly){
   pageStart("Learn and guided practice",[1,2]);if(compact){compactLearn();model(true);}else{learn(0,d.knowledge.length);model();}
   pageStart("Independent practice",[3]);coding();questions(0,d.assessment.questions.length);summary();
   pageStart("Review & Improve",[4]);recallAnswers();examAnswers(0,d.assessment.questions.length);reattempt(false);
+ }else if(pages===8&&d.batch){
+  if(!plan)throw Error("Missing batch page allocation");
+  pageStart("Recall",[0]);recall();
+  pageStart("New Learning - part 1",[1]);learn(0,plan.learningSplit);
+  pageStart("New Learning - part 2",[1]);learn(plan.learningSplit,d.knowledge.length);
+  pageStart("Learn and guided practice",[1,2]);model();
+  pageStart("Independent practice - part 1",[3]);coding();questions(0,plan.questionSplit);
+  pageStart("Independent practice - part 2",[3]);questions(plan.questionSplit,d.assessment.questions.length);summary();
+  pageStart("Review & Improve - recall, code and exam practice",[4]);recallAnswers();examAnswers(0,plan.answerSplit);
+  pageStart("Review & Improve - exam practice",[4]);examAnswers(plan.answerSplit,d.assessment.questions.length);reattempt(true);
  }else if(pages===8){
   pageStart("Recall",[0]);recall();
   pageStart("New Learning - part 1",[1]);learn(0,2);
@@ -242,22 +284,30 @@ function render(doc,pages,d,images,measureOnly){
  return w.finish();
 }
 export function measureBooklet(jsPDF,data){
- if(data.course!=="J277"||!["137","155"].includes(data.lesson)||data.status!=="review_only"||data.retrieval.length!==4||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12||!data.exit.fullyCentral)throw Error("Unreconciled pilot content");
+ if(data.course!=="J277"||data.status!=="review_only"||data.retrieval.length!==4||!data.exit.fullyCentral||(!data.batch&&(!["137","155"].includes(data.lesson)||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12)))throw Error("Unreconciled pilot content");
  const attempts=[];
  for(const requestedPages of [4,8]){
-  try{const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});const measured=render(doc,requestedPages,data,new Map(),true);attempts.push({requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured});break;}
-  catch(e){if(!(e instanceof Overflow))throw e;attempts.push({requestedPages,actualPages:0,complete:false,legible:false,writingSpace:false,issues:[e.message]});}
+  const n=data.assessment.questions.length,k=data.knowledge.length;
+  const balanced=(max,target)=>Array.from({length:max+1},(_,i)=>i).sort((a,b)=>Math.abs(a-target)-Math.abs(b-target)||a-b);
+  const plans=data.batch&&requestedPages===8?balanced(k,Math.ceil(k/2)).filter(x=>x>0&&x<k).flatMap(learningSplit=>balanced(n,Math.floor(n/2)).flatMap(questionSplit=>balanced(n,Math.floor(n/2)).filter(x=>x<n).map(answerSplit=>({learningSplit,questionSplit,answerSplit})))):[null];
+  let candidate=null;const issues=new Set();
+  for(const plan of plans){
+   try{const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});const measured=render(doc,requestedPages,data,new Map(),true,plan);candidate={requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured,plan};break;}
+   catch(e){if(!(e instanceof Overflow))throw e;issues.add(e.message);}
+  }
+  if(candidate){attempts.push(candidate);break;}
+  attempts.push({requestedPages,actualPages:0,complete:false,legible:false,writingSpace:false,issues:[...issues]});
  }
  const layout=chooseBookletLayout(attempts);return {layout,attempts};
 }
 export async function generateBooklet(jsPDF,data){
  const {layout,attempts}=measureBooklet(jsPDF,data);
  const compactFour=data.lesson==="137"&&layout.actualPages===4;
- const selected=compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==(compactFour?1:7))throw Error("Unreconciled static print artwork");
+ const selected=data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&v.stage===1):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
+ if(selected.length!==(data.batch?data.knowledge.length+2:compactFour?1:7))throw Error("Unreconciled static print artwork");
  const images=new Map(await Promise.all(selected.map(async v=>[v.id,await raster(v.svg)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
- const measured=render(doc,layout.actualPages,data,images,false);
+ const measured=render(doc,layout.actualPages,data,images,false,layout.plan);
  if(JSON.stringify(measured)!==JSON.stringify(layout.measured))throw Error("Rendered layout differs from measured layout");
  doc.setProperties({title:"J277 Lesson "+data.lesson+" - "+data.title,subject:"Teacher review - generated from current central records",author:"RHS Computing"});
  const pdf=doc.output("blob");if(!pdf||pdf.size<1000||doc.getNumberOfPages()!==layout.actualPages)throw Error("Invalid PDF output");

@@ -1,0 +1,66 @@
+name: J277 generated lesson print batch
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/j277-generated-print-batch.yml'
+      - 'tools/independent_booklets/j277-print-batch-source.mjs'
+      - 'tools/independent_booklets/j277-print-pilot-renderer.mjs'
+      - 'tools/independent_booklets/j277-print-pilot.html'
+      - 'tools/independent_booklets/check-j277-print-batch.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF verification dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m pip install pymupdf==1.26.4
+      - name: Generate the 30 lesson batch with the actual browser generator
+        run: node tools/independent_booklets/check-j277-print-batch.mjs
+      - name: Verify each actual PDF
+        run: |
+          python3 - <<'PY'
+          import json,fitz
+          from pathlib import Path
+          root=Path('qa-output/j277-print-batch')
+          records=json.loads((root/'generation.json').read_text())
+          for row in records:
+              if row['status']!='generated': continue
+              try:
+                  with fitz.open(root/('J277_'+row['id']+'.pdf')) as pdf:
+                      assert len(pdf)==row['pages'] and len(pdf) in (4,8)
+                      for page in pdf:
+                          assert abs(page.rect.width-595.28)<3 and abs(page.rect.height-841.89)<3
+                          assert len(page.get_text().strip())>100
+                          assert all(0<=b[0]<b[2]<=page.rect.width+1 and 0<=b[1]<b[3]<=page.rect.height+1 for b in page.get_text('blocks') if len(b)>6 and b[6]==0)
+                          page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
+                      alltext=' '.join(p.get_text() for p in pdf)
+                      for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
+                          assert term in alltext,term
+                  row['status']='pdf_verified_review_pending'
+              except Exception as e:
+                  row['status']='held'
+                  row['reason']='PDF validation: '+str(e)
+              row.pop('measured',None)
+          (root/'report.json').write_text(json.dumps(records,indent=2)+'\n')
+          for row in records: print('PRINT_RESULT',json.dumps(row))
+          good=[r for r in records if r['status']=='pdf_verified_review_pending']
+          print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
+          assert {'137','155'}.issubset({r['id'] for r in good}),'Existing pilot PDF verification regression'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-generated-print-batch-review
+          path: qa-output/j277-print-batch/
+          if-no-files-found: warn
