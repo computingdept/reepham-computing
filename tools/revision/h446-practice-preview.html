@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>H446 Revision — local teacher preview</title>
+<title>H446 Revision — Guide and Practice</title>
 <style>
 :root{font:16px/1.5 system-ui,sans-serif;color:#18221e;background:#f5f7f6;--green:#006347}
 *{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d6dfda;padding:16px 24px}h1,h2,p{margin:0}h1{font-size:1.45rem}h2{font-size:1.1rem}.muted{font-size:.88rem;color:#52615a}.notice{padding:10px 24px;background:#fff4d8;border-bottom:1px solid #e8d6a8}
@@ -19,7 +19,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <link rel="stylesheet" href="../../assets/rhs-youdo/banded-response-preview.css">
 </head>
 <body>
-<header><h1 id="unitTitle">H446 Revision</h1><p class="muted">H446 Revision · teacher pilot</p></header>
+<header><h1 id="unitTitle">H446 Revision</h1><p class="muted">H446 Revision · guide and practice</p></header>
 <p class="notice" id="notice" role="status">Loading the current generated revision guide and central question records…</p>
 
 <main id="app" hidden>
@@ -51,7 +51,6 @@ import {groupModel,feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-pr
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
 import {validWorked,replaceWorkedDoNow} from "../../assets/h446-lesson/h446-do-now-q34.js";
 const $=id=>document.getElementById(id);
-const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
 const PILOT_UNITS=h446RevisionConfig.sections.map(s=>s.id);
@@ -118,7 +117,7 @@ function show(){
  setText("marks",item&&item.kind==="exam"?r.marks+" marks":"");
  setText("held",(candidates.length-state.items.length)+" of "+candidates.length+" candidates withheld here (resource/renderer, review hold or incomplete source). All remain in the central bank.");
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
- setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):"No question available in this local preview for the current selection.");
+ setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):"No question available for the current selection.");
  if(!item)return;
  if(item.kind==="exam"&&r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}
  const options=item.kind==="recall"?optionsFor(r):null;
@@ -162,7 +161,6 @@ function connectGuide(raw){
  if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=new Set([state.unit]);guide();
 }
 async function init(){
- if(!local){setText("notice","This review page runs only from a local repository server. The student revision pages are unchanged.");return;}
  try{
  const [retrievalCsv,examCsv,points,bands,guideHtml]=await Promise.all([
  get("data/database/do_now.csv"),get("data/exam-questions/h446-rhs-practice-drafts.csv"),get("data/exam-questions/exam-feedback-pilot.json"),get("data/exam-questions/banded-response-preview.json"),Promise.all(PILOT_UNITS.map(u=>get(guidePath(u))))]);
@@ -175,7 +173,7 @@ async function init(){
  $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
  selectUnit();$("app").hidden=false;
- setText("state","Central source records loaded · local preview");setText("notice","Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.");
+ setText("state","Central source records loaded");setText("notice","Revision workspace preview. Questions and mappings retain their existing review status. No student data is recorded.");
  }catch(err){setText("notice","Unable to load current central revision sources: "+err.message+". The approved specification-led guide must be present at "+guidePath(state.unit)+". No legacy fallback is used.");}
 }
 init();
