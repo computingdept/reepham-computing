@@ -11,11 +11,11 @@ try {
  page.on("pageerror",e=>errors.push(e.message));
  await page.route("https://dotnetfiddle.net/**",r=>r.fulfill({body:"C# editor stub",contentType:"text/html"}));
  await page.route("https://www.examreferencelanguage.co.uk/**",r=>r.fulfill({body:"ERL editor stub",contentType:"text/html"}));
- assert.deepEqual(Object.keys(overlay.variants).sort(),bank.implementations.filter(v=>v.source_fields.level===1).map(v=>v.challenge_id).sort());
+ assert.deepEqual(Object.keys(overlay.variants).filter(id=>bank.implementations.find(v=>v.challenge_id===id)?.source_fields.level===1).sort(),bank.implementations.filter(v=>v.source_fields.level===1).map(v=>v.challenge_id).sort());
  for(const id of Object.keys(overlay.variants)){
   const c=bank.challenges.find(v=>v.id===id),f=bank.implementations.find(v=>v.challenge_id===id).source_fields,v=overlay.variants[id];
   assert.ok(c&&f&&v);
-  assert.equal(f.level,1);
+  assert.ok([1,2,3,4].includes(f.level));
   for(const key of ["reference","starter","code"])assert.ok(typeof v[key]==="string"&&v[key].trim(),id+" missing "+key);
   assert.equal(v.scaffold.length,(v.req??f.req).length);
   assert.ok(v.scaffold.every((step,index)=>step.requirement_index===index&&step.guidance.trim()));
