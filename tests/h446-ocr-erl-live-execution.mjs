@@ -7,6 +7,35 @@ import {chromium} from "playwright";
 const overlay=JSON.parse(await readFile("data/database/coding_lab/h446-ocr-erl-pilot.json","utf8"));
 const cases = [
   [
+    1,
+    [
+      "13"
+    ],
+    [
+      "4",
+      "7",
+      "2"
+    ]
+  ],
+  [
+    2,
+    [
+      "1"
+    ],
+    [
+      "42"
+    ]
+  ],
+  [
+    3,
+    [
+      "120"
+    ],
+    [
+      "5"
+    ]
+  ],
+  [
     4,
     [
       "10",
@@ -46,6 +75,35 @@ const cases = [
       "False",
       "True",
       "True"
+    ]
+  ],
+  [
+    9,
+    [
+      "Child"
+    ],
+    [
+      "15"
+    ]
+  ],
+  [
+    10,
+    [
+      "10",
+      "5",
+      "8"
+    ],
+    [
+      "5"
+    ]
+  ],
+  [
+    11,
+    [
+      "4"
+    ],
+    [
+      "21"
     ]
   ],
   [
@@ -307,6 +365,110 @@ const cases = [
     ]
   ],
   [
+    49,
+    [
+      "475",
+      "25"
+    ],
+    [
+      "2",
+      "3",
+      "500"
+    ]
+  ],
+  [
+    50,
+    [
+      "10:35"
+    ],
+    [
+      "9",
+      "45",
+      "50"
+    ]
+  ],
+  [
+    51,
+    [
+      "Resit"
+    ],
+    [
+      "0"
+    ]
+  ],
+  [
+    52,
+    [
+      "Both"
+    ],
+    [
+      "15"
+    ]
+  ],
+  [
+    53,
+    [
+      "4",
+      "8",
+      "12",
+      "16",
+      "20"
+    ],
+    [
+      "4"
+    ]
+  ],
+  [
+    54,
+    [
+      "8"
+    ],
+    [
+      "1",
+      "1",
+      "2",
+      "0"
+    ]
+  ],
+  [
+    55,
+    [
+      "Accepted"
+    ],
+    [
+      "OPEN"
+    ]
+  ],
+  [
+    56,
+    [
+      "2",
+      "200"
+    ],
+    [
+      "30",
+      "50",
+      "80",
+      "40"
+    ]
+  ],
+  [
+    57,
+    [
+      "6",
+      "12",
+      "Winner 2"
+    ],
+    [
+      "1",
+      "2",
+      "3",
+      "3",
+      "4",
+      "5"
+    ]
+  ],
+  [
     58,
     [
       "730"
@@ -317,6 +479,37 @@ const cases = [
     [
       "12",
       "9"
+    ]
+  ],
+  [
+    60,
+    [
+      "Invalid"
+    ],
+    [
+      "1234567"
+    ]
+  ],
+  [
+    61,
+    [
+      "PEN-0042"
+    ],
+    [
+      "PENCIL",
+      "0042"
+    ]
+  ],
+  [
+    62,
+    [
+      "4"
+    ],
+    [
+      "abc",
+      "0",
+      "7",
+      "4"
     ]
   ],
   [
@@ -356,6 +549,52 @@ const cases = [
     ]
   ],
   [
+    68,
+    [
+      "12",
+      "30"
+    ],
+    [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  ],
+  [
+    69,
+    [
+      "13",
+      "3",
+      "7",
+      "3"
+    ],
+    [
+      "3",
+      "7"
+    ]
+  ],
+  [
+    70,
+    [
+      "13"
+    ],
+    [
+      "472"
+    ]
+  ],
+  [
+    71,
+    [
+      "6",
+      "6"
+    ],
+    [
+      "48",
+      "18"
+    ]
+  ],
+  [
     72,
     [
       "40",
@@ -374,6 +613,19 @@ const cases = [
     74,
     [
       "3"
+    ]
+  ],
+  [
+    75,
+    [
+      "2",
+      "12"
+    ],
+    [
+      "8",
+      "2",
+      "12",
+      "5"
     ]
   ],
   [
@@ -412,6 +664,15 @@ const cases = [
     [
       "7,8",
       "0,1"
+    ]
+  ],
+  [
+    82,
+    [
+      "Balanced"
+    ],
+    [
+      "([])"
     ]
   ],
   [
@@ -678,9 +939,17 @@ const cases = [
 const browser=await chromium.launch();
 const failures=[];
 try {
-  for(const [number,expected] of cases){
+  for(const [number,expected,inputs=[]] of cases){
     const id="h446-pilot-"+String(number).padStart(3,"0");
     const page=await browser.newPage({viewport:{width:1440,height:900}});
+    let consumed=0;
+    page.on("dialog",async dialog=>{
+      if(dialog.type()==="prompt" && consumed<inputs.length){
+        await dialog.accept(inputs[consumed++]);
+      }else{
+        await dialog.dismiss();
+      }
+    });
     const start="H446_BEGIN_"+number, end="H446_END_"+number;
     const source='print("'+start+'")\n'+overlay.variants[id].code+'\nprint("'+end+'")';
     const url="https://www.examreferencelanguage.co.uk/?"+new URLSearchParams({code:JSON.stringify([{name:"code",content:source}]),"a-level":""});
@@ -707,12 +976,13 @@ try {
       await run.click({timeout:10000});
       await page.waitForFunction(({start,end})=>{
         const lines=document.body.innerText.split(/\r?\n/).map(s=>s.trim());
-        return lines.includes(start)&&lines.indexOf(end)>lines.indexOf(start);
+        return (lines.includes(start)&&lines.indexOf(end)>lines.indexOf(start))||lines.includes('[Program terminated]');
       },{start,end},{timeout:45000});
       const result=await page.evaluate(({start,end})=>{
         const lines=document.body.innerText.split(/\r?\n/).map(s=>s.trim());
         return lines.slice(lines.indexOf(start)+1,lines.indexOf(end)).filter(Boolean);
       },{start,end});
+      assert.equal(consumed,inputs.length,'Native input prompts consumed');
       assert.deepEqual(result,expected);
       console.log(id,"LIVE EXECUTION PASS",JSON.stringify(result));
     }catch(error){
