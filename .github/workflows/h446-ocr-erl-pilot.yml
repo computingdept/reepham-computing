@@ -1,0 +1,27 @@
+name: H446 OCR ERL pilot browser acceptance
+on:
+  push:
+    branches: [pilot/h446-ocr-erl]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing database regression
+        run: node --test tests/h446-coding-lab-pilot.test.mjs tests/coding-lab-database.test.mjs
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Two-challenge acceptance and C# comparison
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/h446-erl.log 2>&1 &
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8766/exercise/h446/coding-lab/ >/dev/null && break; sleep 1; done
+          node tests/h446-ocr-erl-browser.mjs
