@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 Print pilot · Lesson 155</title><link rel="stylesheet" href="../../assets/independent-lesson-base.css"></head>
-<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>J277 · Lesson 155</h1><p>Teacher review only — generate the booklet from the current published source records. Four A4 pages preferred; eight only if necessary. Regenerated booklet awaiting teacher review.</p><button id="generate" type="button">Print</button><p id="status" role="status" aria-live="polite"></p><p id="details"></p><p><a id="previous" href="#">Open previous PDF</a> · <a href="../../j277-hub.html?year=11#lessons">Return to lessons</a></p></main>
+<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>J277 · Lesson 155</h1><p>Teacher review only — generate the booklet from the current published source records. Four A4 pages preferred; eight only if necessary. Regenerated booklet awaiting teacher review.</p><button id="generate" type="button">Print</button><p id="status" role="status" aria-live="polite"></p><p id="details"></p><p><a href="../../j277-hub.html?year=11#lessons">Return to lessons</a></p></main>
 <script src="./vendor/jspdf-4.2.0.umd.min.js"></script>
 <script src="../../lessons/j277/year11-diagrams.js?v=20261017-y11v1"></script>
 <script src="../../lessons/j277/year11-extended-diagrams.js?v=20261017-y11fix4"></script>
@@ -16,9 +16,6 @@ const params=new URLSearchParams(location.search);
 const requested=params.get("lesson")||"155";
 const lesson=batchIds.includes(requested)?requested:null;
 const automatic=params.get("auto")==="1";
-const previous=document.getElementById("previous");
-if(lesson)previous.href="../../offline/booklets/j277/J277_Lesson_"+lesson+"_Gold_Standard_4_Page.pdf";
-else previous.hidden=true;
 document.querySelector("h1").textContent="J277 · Lesson "+lesson;
 document.title="J277 Print pilot · Lesson "+lesson;
 const button=document.getElementById("generate"),status=document.getElementById("status"),details=document.getElementById("details");
@@ -54,7 +51,7 @@ async function openGeneratedPdf(sameTab=false){
   if(viewer&&!viewer.closed){try{viewer.location.replace(url);opened=true;}catch{viewer.close();}}
   status.textContent=opened?"PDF opened.":"PDF ready.";
   if(!opened){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener";link.textContent="Open PDF";details.append(link);}
- }catch(e){if(viewer&&!viewer.closed)viewer.close();status.textContent="PDF not generated: "+e.message+". The previous PDF remains available below.";}finally{button.disabled=false;}
+ }catch(e){if(viewer&&!viewer.closed)viewer.close();status.textContent="PDF not generated: "+e.message+". No legacy PDF fallback is available.";}finally{button.disabled=false;}
 }
 button.addEventListener("click",()=>openGeneratedPdf(false));
 if(!lesson){status.textContent="This lesson does not have a generated booklet available yet.";button.disabled=true;}

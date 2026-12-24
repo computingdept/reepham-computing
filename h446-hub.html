@@ -784,7 +784,7 @@ function renderLessons(){
       const href=liveMap[x];
       if(!staffPreview&&year!==13&&!href)continue;
       const specKey=lessonSpecification(x);
-      const publishedDraft=window.OfflineBooklets?.get('h446',x)||null;
+      const publishedDraft=null; // Legacy lesson PDFs retired; wait for validated runtime Print.
       const tile=Navigation.createTile({
         number:pad(x),
         title:(year===12?year12LessonTitles[x]:null)||year13Lessons[x]?.title||specificationThemes[specKey]?.label||'Lesson '+pad(x),
@@ -792,8 +792,8 @@ function renderLessons(){
         // H446 interactive catch-up lessons 001–006 uses the shared J277 engine.
         learnHref:(x>=1&&x<=160)||(x>=181&&x<=320)?'lessons/h446/lesson-'+pad(x)+'/learn.html':publishedDraft?.learn_colour||null,
         learnLabel:((x>=1&&x<=160)||(x>=181&&x<=320))?'Catch up':publishedDraft?'Catch up draft':'Catch up',
-        printHref:publishedDraft?.print_bw||null,
-        printColourHref:publishedDraft?.learn_colour||null,
+        printHref:null,
+        printColourHref:null,
         printLabel:'Print',
         color:curriculumColour(specKey),
         specPoint:specKey,
