@@ -116,7 +116,7 @@ export async function preparePrintLesson(id,draw){
  const annotations=preparePrintAnnotations(d,bank),blocks=[];
  const art=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const modelFor=q=>q.format==="worked_answer"?(d.worked?.[q.question_id]||d.visual.runtime?.worked):null;
- blocks.push({role:"Recall",groups:[group("Do Now",d.retrieval.flatMap((q,i)=>[text((i+1)+". "+q.question),...(q.question_code?[code(q.question_code)]:[]),...choiceList(q),...response(q,modelFor(q))])),group("Learning objectives",d.objectives.map(s=>text(s))),group("Key vocabulary",d.vocabulary.map(([k,v])=>text(k+": "+v)))]});
+ blocks.push({role:"Recall",groups:[...d.retrieval.map((q,i)=>group(i===0?"Do Now":"Do Now - question "+(i+1),[text((i+1)+". "+q.question),...(q.question_code?[code(q.question_code)]:[]),...choiceList(q),...response(q,modelFor(q))])),group("Learning objectives",d.objectives.map(s=>text(s))),group("Key vocabulary",d.vocabulary.map(([k,v])=>text(k+": "+v)))]});
  const teach=d.knowledge.map(([title,detail],i)=>{
   const m=d.learningCode?.[i+1],v=art("new-learning",i+1);
   const content=[text(detail)];
@@ -155,5 +155,5 @@ export async function preparePrintLesson(id,draw){
  blocks.push({role:"Review & Improve",groups:review});
  const dependencies={};
  for(const [path,promise] of cache){const r=await promise;const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(r.body));dependencies[path]=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");}
- return {schema:"rhs-print-ready-v2",course:"J277",lesson:id,title:d.title,spec:d.spec,status:"teacher_review_pending",sections:blocks,dependencies,policy:"four-or-eight-a4-v1",assessmentSelection:"current reconciled review selection"};
+ return {schema:"rhs-print-ready-v2",course:"J277",lesson:id,yearGroup:Number(id)>=100?11:10,title:d.title,spec:d.spec,status:"teacher_review_pending",sections:blocks,dependencies,policy:"four-or-eight-a4-v1",assessmentSelection:"current reconciled review selection"};
 }
