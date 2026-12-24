@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 Print pilot · Lesson 155</title><link rel="stylesheet" href="../../assets/independent-lesson-base.css"></head>
-<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>J277 · Lesson 155</h1><p>Teacher review only — generate the booklet from the current published source records. Four A4 pages preferred; eight only if necessary. Existing lesson Print links remain unchanged.</p><button id="generate" type="button">Generate PDF</button><p id="status" role="status" aria-live="polite"></p><p id="details"></p><p><a href="../../j277-hub.html#lessons">Return to lessons</a></p></main>
+<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>J277 · Lesson 155</h1><p>Teacher review only — generate the booklet from the current published source records. Four A4 pages preferred; eight only if necessary. Existing lesson Print links remain unchanged.</p><button id="generate" type="button">Print</button><p id="status" role="status" aria-live="polite"></p><p id="details"></p><p><a href="../../j277-hub.html#lessons">Return to lessons</a></p></main>
 <script src="./vendor/jspdf-4.2.0.umd.min.js"></script>
 <script type="module">
 import {loadJ277PrintPilot} from "./j277-print-pilot-source.mjs";
@@ -9,7 +9,11 @@ import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {revisionExamTip} from "../revision/revision-exam-tips.mjs";
 const button=document.getElementById("generate"),status=document.getElementById("status"),details=document.getElementById("details");
 button.addEventListener("click",async()=>{
- button.disabled=true;status.textContent="Reading current curriculum records…";details.textContent="";
+ button.disabled=true;status.textContent="Generating PDF…";details.replaceChildren();
+ // Open synchronously during the click so browser popup protection does not
+ // block the PDF after asynchronous source loading and rendering.
+ let viewer=null;
+ try{viewer=window.open("about:blank","_blank");if(viewer){viewer.document.title="Generating PDF";viewer.document.body.textContent="Generating PDF…";viewer.opener=null;}}catch{viewer=null;}
  try{
   if(!window.jspdf?.jsPDF)throw Error("Local PDF library failed to load");
   const cache=new Map();
@@ -18,11 +22,13 @@ button.addEventListener("click",async()=>{
   const bank=await read("/data/exam-questions/j277-rhs-practice-drafts.csv");if(!bank.ok)throw Error("Exam bank unavailable");
   const rows=parseCurriculumCsv(await bank.text(),["rhs_question_id"]);
   data.tips=Object.fromEntries(data.assessment.questions.map(q=>[q.id,revisionExamTip(rows.find(r=>r.rhs_question_id===q.id))]));
-  status.textContent="Checking four- and eight-page layouts…";
   const result=await generateBooklet(window.jspdf.jsPDF,data);
-  const url=URL.createObjectURL(result.pdf),link=document.createElement("a");link.href=url;link.download="J277_Lesson_155_REVIEW.pdf";link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  status.textContent="Generated "+result.pages+"-page A4 PDF. Teacher review only.";
-  details.textContent=result.attempts.filter(a=>a.issues.length).flatMap(a=>a.issues).join(" · ");
- }catch(e){status.textContent="PDF not generated: "+e.message;}finally{button.disabled=false;}
+  // Keep the object URL alive while the PDF viewer is in use.
+  const url=URL.createObjectURL(result.pdf);
+  let opened=false;
+  if(viewer&&!viewer.closed){try{viewer.location.replace(url);opened=true;}catch{viewer.close();}}
+  status.textContent=opened?"PDF opened in a new tab.":"PDF ready.";
+  if(!opened){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener";link.textContent="Open PDF";details.append(link);}
+ }catch(e){if(viewer&&!viewer.closed)viewer.close();status.textContent="PDF not generated: "+e.message;}finally{button.disabled=false;}
 });
 </script></body></html>
