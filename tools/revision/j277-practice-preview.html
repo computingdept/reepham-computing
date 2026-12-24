@@ -197,7 +197,7 @@ function connectGuide(raw){
   }
  }
  const learnerStyle=doc.createElement("style");
- learnerStyle.textContent="main{padding:12px!important}main > [hidden]{display:none!important}#sources[hidden]{display:none!important}main > section:first-of-type{margin-top:12px}main > section:first-of-type > h2:first-child{margin-top:0}details.learner-open-teaching > summary{display:none!important}details.learner-open-teaching{border:0;padding:0;margin:8px 0}";
+ learnerStyle.textContent="main{padding:12px!important}main > [hidden]{display:none!important}#sources[hidden]{display:none!important}main > section:first-of-type{margin-top:12px}main > section:first-of-type > h2:first-child{margin-top:0}details.learner-open-teaching > summary{display:none!important}details.learner-open-teaching{border:0;padding:0;margin:8px 0}.rhs-feedback-total{display:none!important}";
  doc.head.append(learnerStyle);
  const base=doc.createElement("base");base.href=path(guidePath(state.unit));doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
