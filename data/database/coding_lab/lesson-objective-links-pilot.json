@@ -81,7 +81,10 @@
         "j277-340",
         "j277-333"
       ],
-      "note": "Local variables are practised; explicit global variables and local/global constants and scope explanations are missing."
+      "note": "Local variables are practised; explicit global variables and local/global constants and scope explanations are missing. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "supplementary_practice_ids": [
+        "j277-333-scope"
+      ]
     },
     {
       "course": "J277",
@@ -114,7 +117,10 @@
       "specification_ref": "2.2.3",
       "coverage": "gap",
       "challenge_ids": [],
-      "note": "No verified existing challenge explicitly returns an array and uses the returned array."
+      "note": "No verified existing challenge explicitly returns an array and uses the returned array. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "supplementary_practice_ids": [
+        "j277-348-return-array"
+      ]
     },
     {
       "course": "J277",
@@ -151,7 +157,10 @@
         "j277-340",
         "j277-352"
       ],
-      "note": "Local variables and independent local parameter changes are practised; explicit global variables and local/global constants and scope explanations are missing."
+      "note": "Local variables and independent local parameter changes are practised; explicit global variables and local/global constants and scope explanations are missing. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "supplementary_practice_ids": [
+        "j277-352-scope-debug"
+      ]
     },
     {
       "course": "J277",
@@ -162,7 +171,10 @@
       "challenge_ids": [
         "j277-343"
       ],
-      "note": "Both forms are constructed and called; their conceptual distinction is not explicitly assessed."
+      "note": "Both forms are constructed and called; their conceptual distinction is not explicitly assessed. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "supplementary_practice_ids": [
+        "j277-343-parameter-explanation"
+      ]
     },
     {
       "course": "J277",
@@ -175,7 +187,10 @@
         "j277-342",
         "j277-343"
       ],
-      "note": "Parameter passing is practised, but explaining parameters versus arguments is not explicitly assessed."
+      "note": "Parameter passing is practised, but explaining parameters versus arguments is not explicitly assessed. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "supplementary_practice_ids": [
+        "j277-343-parameter-explanation"
+      ]
     },
     {
       "course": "J277",
@@ -189,6 +204,225 @@
         "j277-352"
       ],
       "note": "Construct and call subprograms in ERL."
+    }
+  ],
+  "supplementary_practice": [
+    {
+      "id": "j277-333-scope",
+      "base_challenge_id": "j277-333",
+      "lesson_objectives": [
+        {
+          "lesson_id": "070",
+          "objective_order": 3
+        }
+      ],
+      "title": "Receipt running total",
+      "level": 2,
+      "delivery_state": "authored_not_runtime_connected",
+      "requirements": [
+        "Extend the receipt scenario: input the number of badges and cards. Define a global running total starting at zero.",
+        "Define a procedure taking quantity and unit price. Use a local constant for a zero handling charge and a local variable for the line cost. Add the cost to the global total. Call it with the badge price of £2 and card price of £3.",
+        "Display the total after both calls. Explain which names are local, which are global and why a constant should not be changed."
+      ],
+      "model_erl": "global total = 0\nprocedure addLine(quantity,unitPrice)\n    const handling = 0\n    lineCost = quantity * unitPrice + handling\n    total = total + lineCost\nendprocedure\nbadges = int(input(\"Badges\"))\ncards = int(input(\"Cards\"))\naddLine(badges,2)\naddLine(cards,3)\nprint(total)",
+      "model_python": "total = 0\ndef addLine(quantity, unitPrice):\n    global total\n    HANDLING = 0\n    lineCost = quantity * unitPrice + HANDLING\n    total = total + lineCost\nbadges = int(input('Badges'))\ncards = int(input('Cards'))\naddLine(badges, 2)\naddLine(cards, 3)\nprint(total)",
+      "tests": [
+        {
+          "input": [
+            4,
+            3
+          ],
+          "output": [
+            "17"
+          ]
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "output": [
+            "0"
+          ]
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "output": [
+            "8"
+          ]
+        }
+      ],
+      "explanation": "total is declared global and accumulates across both calls. quantity, unitPrice and lineCost are local; handling is a local constant. A global constant would have program-wide scope and a fixed value. Python uses uppercase naming by convention, not enforced constants.",
+      "hints": [
+        "Declare total once outside the procedure.",
+        "Use a local constant handling = 0 and a local lineCost inside the procedure.",
+        "Assign to total without redeclaring global inside the ERL procedure. In Python use its global statement."
+      ],
+      "validation": "Uses the tested GCSE global assignment and local const constructs; this complete model has not been executed in the external interpreter."
+    },
+    {
+      "id": "j277-348-return-array",
+      "base_challenge_id": "j277-348",
+      "lesson_objectives": [
+        {
+          "lesson_id": "071",
+          "objective_order": 3
+        }
+      ],
+      "title": "Double a set of readings",
+      "level": 3,
+      "delivery_state": "authored_not_runtime_connected",
+      "requirements": [
+        "Input four step readings into an array.",
+        "Define a function taking the array as its parameter. Create a new four-element array containing double each reading. Return the whole new array, not an individual element or total.",
+        "Store the returned array and print its four elements in order."
+      ],
+      "model_erl": "function doubleReadings(readings)\n    array results[4]\n    for i = 0 to 3\n        results[i] = readings[i] * 2\n    next i\n    return results\nendfunction\narray steps[4]\nfor i = 0 to 3\n    steps[i] = int(input(\"Steps\"))\nnext i\nanswer = doubleReadings(steps)\nfor i = 0 to 3\n    print(answer[i])\nnext i",
+      "model_python": "def doubleReadings(readings):\n    results = [0] * 4\n    for i in range(4):\n        results[i] = readings[i] * 2\n    return results\nsteps = [0] * 4\nfor i in range(4):\n    steps[i] = int(input('Steps'))\nanswer = doubleReadings(steps)\nfor i in range(4):\n    print(answer[i])",
+      "tests": [
+        {
+          "input": [
+            100,
+            200,
+            300,
+            400
+          ],
+          "output": [
+            "200",
+            "400",
+            "600",
+            "800"
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "output": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "output": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        }
+      ],
+      "explanation": "The parameter refers to the supplied array; results is a separate array created by the function. return results returns the complete array. answer stores it so the caller can access each element.",
+      "hints": [
+        "Use a loop covering indices 0–3.",
+        "Create results inside the function, then return results rather than results[i].",
+        "Assign the call to answer before displaying its elements."
+      ],
+      "validation": "Array passing and return were verified by the teacher's two-element GCSE interpreter example. This four-element model is not individually executed."
+    },
+    {
+      "id": "j277-352-scope-debug",
+      "base_challenge_id": "j277-352",
+      "lesson_objectives": [
+        {
+          "lesson_id": "116",
+          "objective_order": 3
+        }
+      ],
+      "title": "Track score adjustments",
+      "level": 4,
+      "delivery_state": "authored_not_runtime_connected",
+      "requirements": [
+        "Extend independent score adjustments: keep a global count of the number of calls to adjustedScore, starting at zero.",
+        "Make the adjustment using a local score parameter and return the adjusted result. Increment the shared count on each call. Use a local constant step of 1.",
+        "Input an original score and two adjustments. Display both independent results, the unchanged original score and the total call count. Explain why printing a local name outside the function is incorrect."
+      ],
+      "model_erl": "global calls = 0\nfunction adjustedScore(score,change)\n    const step = 1\n    score = score + change\n    calls = calls + step\n    return score\nendfunction\noriginalScore = int(input(\"Original score\"))\nfirstChange = int(input(\"First change\"))\nsecondChange = int(input(\"Second change\"))\nfirstResult = adjustedScore(originalScore,firstChange)\nsecondResult = adjustedScore(originalScore,secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
+      "model_python": "calls = 0\ndef adjustedScore(score, change):\n    global calls\n    STEP = 1\n    score = score + change\n    calls = calls + STEP\n    return score\noriginalScore = int(input('Original score'))\nfirstChange = int(input('First change'))\nsecondChange = int(input('Second change'))\nfirstResult = adjustedScore(originalScore, firstChange)\nsecondResult = adjustedScore(originalScore, secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
+      "tests": [
+        {
+          "input": [
+            20,
+            3,
+            -4
+          ],
+          "output": [
+            "23",
+            "16",
+            "20",
+            "2"
+          ]
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "output": [
+            "0",
+            "0",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "input": [
+            10,
+            -10,
+            5
+          ],
+          "output": [
+            "0",
+            "15",
+            "10",
+            "2"
+          ]
+        }
+      ],
+      "explanation": "score and change are local parameters, step is a local constant, and calls is global. Returning score does not change originalScore. The name score is not available to the main program; it should use the returned result. A global constant would remain fixed and have wider scope.",
+      "hints": [
+        "Declare calls globally once.",
+        "Update the existing global calls rather than declaring it again inside the function.",
+        "Store each return value in its own variable."
+      ],
+      "validation": "Uses previously verified GCSE global assignment and local constant; complete model not individually executed."
+    },
+    {
+      "id": "j277-343-parameter-explanation",
+      "base_challenge_id": "j277-343",
+      "lesson_objectives": [
+        {
+          "lesson_id": "129",
+          "objective_order": 1
+        },
+        {
+          "lesson_id": "129",
+          "objective_order": 2
+        }
+      ],
+      "title": "Explain the packing label subprograms",
+      "delivery_state": "authored_not_runtime_connected",
+      "requirements": [
+        "After completing the existing challenge, identify the function and procedure.",
+        "Identify their parameters and the arguments in the call showLabel(depotCode,parcelNumber). Explain where the returned value goes."
+      ],
+      "model_explanation": "buildCode is a function because it returns the joined text. showLabel is a procedure because it displays the label without returning a function value. depot and number are parameters; depotCode and parcelNumber are arguments supplying their values. showLabel stores the result of buildCode in local variable code before printing it.",
+      "validation": "Explanation grounded in the existing model code; no new program required."
     }
   ]
 }
