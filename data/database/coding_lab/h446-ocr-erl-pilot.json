@@ -3276,6 +3276,350 @@
         }
       ],
       "story": "A hire shop rents bikes and cameras. Create an Equipment base class with a private ID, public getter and Price(days) contract. Do not instantiate Equipment directly. Bike charges 500 pence per day; Camera charges 300 pence once plus 800 pence per day. Both inherit Equipment and redefine Price. Create HireShop containing equipment objects and tracking which IDs are hired. Add(item) returns false for duplicate IDs. Hire(id,days) returns the charge and marks the item hired, or -1 for unknown ID, already-hired item or non-positive days. ReturnItem(id) returns true only for an item currently hired. Use polymorphism, without testing concrete types. Add bike 1 and camera 2, hire each for two days and attempt to hire bike 1 again. Display the three results in pence."
+    },
+    "h446-pilot-019": {
+      "reference": "mid = low + (high - low) DIV 2\n// Recursively sort both halves before merging.",
+      "starter": "procedure Sort(a:byRef,low,high)\n    // Divide, recurse and merge\nendprocedure\narray a[4]\na[0] = 5\na[1] = 2\na[2] = 4\na[3] = 1",
+      "code": "procedure Merge(a:byRef,low,mid,high)\n    array temp[high-low+1]\n    i = low\n    j = mid+1\n    k = 0\n    while i <= mid AND j <= high\n        if a[i] <= a[j] then\n            temp[k] = a[i]\n            i = i+1\n        else\n            temp[k] = a[j]\n            j = j+1\n        endif\n        k = k+1\n    endwhile\n    while i <= mid\n        temp[k] = a[i]\n        i = i+1\n        k = k+1\n    endwhile\n    while j <= high\n        temp[k] = a[j]\n        j = j+1\n        k = k+1\n    endwhile\n    for k = 0 to high-low\n        a[low+k] = temp[k]\n    next k\nendprocedure\nprocedure Sort(a:byRef,low,high)\n    if low < high then\n        mid = low+(high-low) DIV 2\n        Sort(a,low,mid)\n        Sort(a,mid+1,high)\n        Merge(a,low,mid,high)\n    endif\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a[4]\na[0] = 5\na[1] = 2\na[2] = 4\na[3] = 1\nSort(a,0,a.length-1)\nprint(JoinValues(a))",
+      "hints": [
+        "Stop recursion when low is not less than high.",
+        "Use DIV to split, then sort each half recursively.",
+        "Merge into temporary storage, advancing one read index per selected value.",
+        "Copy back to the original range and print comma-separated values."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Stop recursion when low is not less than high."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use DIV to split, then sort each half recursively."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Merge into temporary storage, advancing one read index per selected value."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Copy back to the original range and print comma-separated values."
+        }
+      ]
+    },
+    "h446-pilot-020": {
+      "reference": "pivot = a[high]\n// Scan all earlier values; exchange values <= pivot into the left partition.",
+      "starter": "function Partition(a:byRef,low,high)\n    // Partition around the final value\nendfunction\nprocedure Sort(a:byRef,low,high)\n    // Recursively sort the two remaining ranges\nendprocedure",
+      "code": "procedure Swap(a:byRef,i,j)\n    temp = a[i]\n    a[i] = a[j]\n    a[j] = temp\nendprocedure\nfunction Partition(a:byRef,low,high)\n    pivot = a[high]\n    i = low\n    j = low\n    while j < high\n        if a[j] <= pivot then\n            Swap(a,i,j)\n            i = i + 1\n        endif\n        j = j + 1\n    endwhile\n    Swap(a,i,high)\n    return i\nendfunction\nprocedure Sort(a:byRef,low,high)\n    if low < high then\n        p = Partition(a,low,high)\n        Sort(a,low,p-1)\n        Sort(a,p+1,high)\n    endif\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a[4]\na[0] = 4\na[1] = 1\na[2] = 3\na[3] = 2\nSort(a,0,a.length-1)\nprint(JoinValues(a))",
+      "hints": [
+        "Read the pivot from a[high].",
+        "Move each value <= pivot into the left partition by swapping.",
+        "Move the pivot into position, return its index and recurse on both sides.",
+        "Use low < high as the recursive guard; format the result."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read the pivot from a[high]."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Move each value <= pivot into the left partition by swapping."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Move the pivot into position, return its index and recurse on both sides."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Use low < high as the recursive guard; format the result."
+        }
+      ]
+    },
+    "h446-pilot-022": {
+      "reference": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass",
+      "starter": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass SearchTree\n    private root\n    // Insert and Contains\nendclass",
+      "code": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass SearchTree\n    private root\n    public procedure new()\n        root = null\n    endprocedure\n    private function Put(node,key)\n        if node == null then\n            return new Node(key)\n        endif\n        if key < node.Value then\n            node.Left = Put(node.Left,key)\n        elseif key > node.Value then\n            node.Right = Put(node.Right,key)\n        endif\n        return node\n    endfunction\n    public procedure Insert(key)\n        root = Put(root,key)\n    endprocedure\n    public function Contains(key)\n        current = root\n        while current != null\n            if key == current.Value then\n                return true\n            elseif key < current.Value then\n                current = current.Left\n            else\n                current = current.Right\n            endif\n        endwhile\n        return false\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nt = new SearchTree()\nt.Insert(8)\nt.Insert(3)\nt.Insert(10)\nt.Insert(6)\nShowBoolean(t.Contains(6))\nShowBoolean(t.Contains(7))",
+      "hints": [
+        "Represent a linked node with a key and left/right references.",
+        "Store a private root initially null.",
+        "Return a new node at an empty branch; assign returned child references and ignore equal keys.",
+        "Search iteratively by comparing keys, returning false at null."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Represent a linked node with a key and left/right references."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Store a private root initially null."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return a new node at an empty branch; assign returned child references and ignore equal keys."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Search iteratively by comparing keys, returning false at null."
+        }
+      ]
+    },
+    "h446-pilot-023": {
+      "reference": "// Put the root in a FIFO queue.\n// Remove one node and append its left child before its right.",
+      "starter": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nfunction BreadthFirst(root)\n    // Use a linked FIFO queue\nendfunction",
+      "code": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass QueueNode\n    public Item\n    public Next\n    public procedure new(value)\n        Item = value\n        Next = null\n    endprocedure\nendclass\nclass NodeQueue\n    private front\n    private rear\n    public procedure new()\n        front = null\n        rear = null\n    endprocedure\n    public function Empty()\n        return front == null\n    endfunction\n    public procedure Enqueue(item)\n        entry = new QueueNode(item)\n        if rear == null then\n            front = entry\n        else\n            rear.Next = entry\n        endif\n        rear = entry\n    endprocedure\n    public function Dequeue()\n        item = front.Item\n        front = front.Next\n        if front == null then\n            rear = null\n        endif\n        return item\n    endfunction\nendclass\nfunction BreadthFirst(root)\n    if root == null then\n        return \"empty\"\n    endif\n    q = new NodeQueue()\n    q.Enqueue(root)\n    result = \"\"\n    while NOT q.Empty()\n        current = q.Dequeue()\n        if result != \"\" then\n            result = result + \",\"\n        endif\n        result = result + str(current.Value)\n        if current.Left != null then\n            q.Enqueue(current.Left)\n        endif\n        if current.Right != null then\n            q.Enqueue(current.Right)\n        endif\n    endwhile\n    return result\nendfunction\nroot = new Node(8)\nroot.Left = new Node(3)\nroot.Right = new Node(10)\nroot.Left.Right = new Node(6)\nprint(BreadthFirst(root))",
+      "hints": [
+        "Use a FIFO queue of Node references and check for a null root.",
+        "Enqueue root and repeatedly remove the front node.",
+        "Enqueue existing children left before right.",
+        "Accumulate comma-separated values in dequeue order."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a FIFO queue of Node references and check for a null root."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Enqueue root and repeatedly remove the front node."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Enqueue existing children left before right."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Accumulate comma-separated values in dequeue order."
+        }
+      ],
+      "req": [
+        "Use a queue of Node references and return empty for a null root.",
+        "Enqueue the root, then repeatedly dequeue the next node and record its value.",
+        "Enqueue non-null left and right children in that order.",
+        "Return the visited values separated by commas."
+      ]
+    },
+    "h446-pilot-024": {
+      "reference": "// Visit left, then right, then the current node.",
+      "starter": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nfunction PostOrder(root)\n    // Use a recursive helper\nendfunction",
+      "code": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nfunction Join(a,b)\n    if a == \"\" then\n        return b\n    endif\n    if b == \"\" then\n        return a\n    endif\n    return a + \",\" + b\nendfunction\nfunction Visit(node)\n    if node == null then\n        return \"\"\n    endif\n    return Join(Join(Visit(node.Left),Visit(node.Right)),str(node.Value))\nendfunction\nfunction PostOrder(root)\n    if root == null then\n        return \"empty\"\n    endif\n    return Visit(root)\nendfunction\nroot = new Node(8)\nroot.Left = new Node(3)\nroot.Right = new Node(10)\nroot.Left.Right = new Node(6)\nprint(PostOrder(root))",
+      "hints": [
+        "Return the word empty only for a null root.",
+        "Use a helper that returns an empty string for a null subtree.",
+        "Recursively combine left and right results before appending the current value.",
+        "Join non-empty fragments with commas and print."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Return the word empty only for a null root."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use a helper that returns an empty string for a null subtree."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Recursively combine left and right results before appending the current value."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Join non-empty fragments with commas and print."
+        }
+      ]
+    },
+    "h446-pilot-027": {
+      "reference": "// Bounds must be checked before indexing a grid.\n// Mark a square visited before exploring its neighbours.",
+      "starter": "function Solve(grid,visited:byRef,r,c)\n    // Reject invalid squares, then recurse\nendfunction",
+      "code": "function Solve(grid,visited:byRef,r,c)\n    if r < 0 OR r >= grid.length then\n        return false\n    endif\n    if c < 0 OR c >= grid[r].length then\n        return false\n    endif\n    if grid[r,c] == 1 OR visited[r,c] then\n        return false\n    endif\n    visited[r,c] = true\n    if grid[r,c] == 2 then\n        return true\n    endif\n    if Solve(grid,visited,r,c+1) then\n        return true\n    endif\n    if Solve(grid,visited,r+1,c) then\n        return true\n    endif\n    if Solve(grid,visited,r,c-1) then\n        return true\n    endif\n    return Solve(grid,visited,r-1,c)\nendfunction\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\narray grid[3,3]\narray visited[3,3]\nfor r = 0 to 2\n    for c = 0 to 2\n        grid[r,c] = 0\n        visited[r,c] = false\n    next c\nnext r\ngrid[0,2] = 1\ngrid[1,1] = 1\ngrid[1,2] = 1\ngrid[2,2] = 2\nShowBoolean(Solve(grid,visited,0,0))",
+      "hints": [
+        "Declare the maze and a separate Boolean visited matrix.",
+        "Reject invalid row or column before checking walls and visited state.",
+        "Mark visited, check the goal, then recursively try right, down, left and up.",
+        "Return true on a successful branch and false if every branch fails."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare the maze and a separate Boolean visited matrix."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject invalid row or column before checking walls and visited state."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Mark visited, check the goal, then recursively try right, down, left and up."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return true on a successful branch and false if every branch fails."
+        }
+      ]
+    },
+    "h446-pilot-029": {
+      "reference": "slot = (key MOD 5 + probe) MOD 5\n// Limit probing to five slots.",
+      "starter": "class HashTable\n    private keys\n    private used\n    // Constructor, Add and Find\nendclass",
+      "code": "class HashTable\n    private keys\n    private used\n    public procedure new()\n        array initial[5]\n        array flags[5]\n        for i = 0 to 4\n            flags[i] = false\n        next i\n        keys = initial\n        used = flags\n    endprocedure\n    public function Add(key)\n        for probe = 0 to 4\n            slot = (key MOD 5 + probe) MOD 5\n            if NOT used[slot] then\n                keys[slot] = key\n                used[slot] = true\n                return true\n            endif\n            if keys[slot] == key then\n                return false\n            endif\n        next probe\n        return false\n    endfunction\n    public function Find(key)\n        for probe = 0 to 4\n            slot = (key MOD 5 + probe) MOD 5\n            if NOT used[slot] then\n                return -1\n            endif\n            if keys[slot] == key then\n                return slot\n            endif\n        next probe\n        return -1\n    endfunction\nendclass\nh = new HashTable()\nh.Add(4)\nh.Add(9)\nh.Add(14)\nprint(h.Find(4))\nprint(h.Find(9))\nprint(h.Find(14))",
+      "hints": [
+        "Allocate five key slots and five occupied flags.",
+        "Hash using MOD 5.",
+        "Probe with wraparound, rejecting a duplicate or a completely full table.",
+        "Search the same probe sequence, stopping at an unused slot or after five probes."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate five key slots and five occupied flags."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Hash using MOD 5."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Probe with wraparound, rejecting a duplicate or a completely full table."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Search the same probe sequence, stopping at an unused slot or after five probes."
+        }
+      ]
+    },
+    "h446-pilot-032": {
+      "reference": "// Each folder contributes its own size plus the total of every child.",
+      "starter": "class Folder\n    private ownSize\n    private children\n    private count\n    // Constructor, Add and TotalSize\nendclass",
+      "code": "class Folder\n    private ownSize\n    private children\n    private count\n    public procedure new(size)\n        ownSize = size\n        array initial[1]\n        children = initial\n        count = 0\n    endprocedure\n    public procedure Add(child)\n        if count == children.length then\n            array expanded[count+1]\n            i = 0\n            while i < count\n                expanded[i] = children[i]\n                i = i+1\n            endwhile\n            children = expanded\n        endif\n        children[count] = child\n        count = count+1\n    endprocedure\n    public function TotalSize()\n        total = ownSize\n        i = 0\n        while i < count\n            total = total + children[i].TotalSize()\n            i = i+1\n        endwhile\n        return total\n    endfunction\nendclass\nroot = new Folder(2)\na = new Folder(3)\nb = new Folder(5)\na.Add(new Folder(4))\nroot.Add(a)\nroot.Add(b)\nprint(root.TotalSize())",
+      "hints": [
+        "Store ownSize and a private growable array of child references.",
+        "Initialise the fields and append children, enlarging the array when full.",
+        "Start with ownSize and recursively add each child's total.",
+        "Construct the given hierarchy and print the root total."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store ownSize and a private growable array of child references."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Initialise the fields and append children, enlarging the array when full."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Start with ownSize and recursively add each child's total."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Construct the given hierarchy and print the root total."
+        }
+      ]
+    },
+    "h446-pilot-037": {
+      "reference": "mid = low + (high - low) DIV 2\n// Increment the examination counter before checking the candidate.",
+      "starter": "class SearchCounter\n    // Linear and Binary functions\nendclass",
+      "code": "class SearchCounter\n    public function Linear(values,target)\n        count = 0\n        i = 0\n        while i < values.length\n            count = count+1\n            if values[i] == target then\n                return count\n            endif\n            i = i+1\n        endwhile\n        return count\n    endfunction\n    public function Binary(values,target)\n        count = 0\n        low = 0\n        high = values.length-1\n        while low <= high\n            mid = low+(high-low) DIV 2\n            count = count+1\n            if values[mid] == target then\n                return count\n            elseif values[mid] < target then\n                low = mid+1\n            else\n                high = mid-1\n            endif\n        endwhile\n        return count\n    endfunction\nendclass\narray a[7]\na[0] = 1\na[1] = 3\na[2] = 5\na[3] = 7\na[4] = 9\na[5] = 11\na[6] = 13\ns = new SearchCounter()\nprint(s.Linear(a,13))\nprint(s.Binary(a,13))",
+      "hints": [
+        "Create methods that return counts, not indices.",
+        "Increase the count once per inspected element.",
+        "Scan sequentially in Linear and halve inclusive bounds in Binary.",
+        "Print both counts and repeat for absent targets and empty arrays."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create methods that return counts, not indices."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Increase the count once per inspected element."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Scan sequentially in Linear and halve inclusive bounds in Binary."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Print both counts and repeat for absent targets and empty arrays."
+        }
+      ]
+    },
+    "h446-pilot-044": {
+      "reference": "k = n\nwhile k > 1\n    k = k DIV 2\n    // Count one halving\nendwhile",
+      "starter": "n = 4\n// Count each of the five example workloads",
+      "code": "function Measure(n)\n    constant = 1\n    logarithmic = 0\n    k = n\n    while k > 1\n        k = k DIV 2\n        logarithmic = logarithmic + 1\n    endwhile\n    linear = 0\n    quadratic = 0\n    for i = 1 to n\n        linear = linear+1\n        for j = 1 to n\n            quadratic = quadratic+1\n        next j\n    next i\n    limit = 1\n    for i = 1 to n\n        limit = limit*2\n    next i\n    exponential = 0\n    for i = 1 to limit\n        exponential = exponential+1\n    next i\n    return str(constant)+\",\"+str(logarithmic)+\",\"+str(linear)+\",\"+str(quadratic)+\",\"+str(exponential)\nendfunction\nprint(Measure(4))",
+      "hints": [
+        "Count one constant operation and each integer halving while k > 1.",
+        "Use n single iterations and n by n nested iterations.",
+        "Compute 2^n and count that many loop steps; display counts in the required order.",
+        "Match the examples to the five Big O classes and explain why examples are not proofs."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Count one constant operation and each integer halving while k > 1."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use n single iterations and n by n nested iterations."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Compute 2^n and count that many loop steps; display counts in the required order."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Match the examples to the five Big O classes and explain why examples are not proofs."
+        }
+      ]
+    },
+    "h446-pilot-087": {
+      "reference": "rear = (rear + 1) MOD 4\n// The count distinguishes full and empty.",
+      "starter": "class CircularQueue\n    private jobs\n    private front\n    private rear\n    private count\n    // Constructor and queue operations\nendclass",
+      "code": "class CircularQueue\n    private jobs\n    private front\n    private rear\n    private count\n    public procedure new()\n        array initial[4]\n        jobs = initial\n        front = 0\n        rear = 0\n        count = 0\n    endprocedure\n    public function Enqueue(id)\n        if count == jobs.length then\n            return false\n        endif\n        jobs[rear] = id\n        rear = (rear+1) MOD jobs.length\n        count = count+1\n        return true\n    endfunction\n    public function Dequeue()\n        if count == 0 then\n            return -1\n        endif\n        id = jobs[front]\n        front = (front+1) MOD jobs.length\n        count = count-1\n        return id\n    endfunction\n    public function Peek()\n        if count == 0 then\n            return -1\n        endif\n        return jobs[front]\n    endfunction\n    public procedure Display()\n        if count == 0 then\n            print(\"Empty\")\n        else\n            for i = 0 to count-1\n                print(jobs[(front+i) MOD jobs.length])\n            next i\n        endif\n    endprocedure\nendclass\nq = new CircularQueue()\nq.Enqueue(10)\nq.Enqueue(20)\nq.Enqueue(30)\nq.Enqueue(40)\nprint(q.Dequeue())\nq.Enqueue(50)\nq.Display()",
+      "hints": [
+        "Allocate four slots and initialise front, rear and count to zero.",
+        "Use MOD capacity to advance indices; check count before inserting or removing.",
+        "Display count entries starting at front with wraparound, without changing state."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate four slots and initialise front, rear and count to zero."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use MOD capacity to advance indices; check count before inserting or removing."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Display count entries starting at front with wraparound, without changing state."
+        }
+      ]
+    },
+    "h446-pilot-118": {
+      "reference": "// Count a call before checking either a base case or a cache hit.",
+      "starter": "global directCalls = 0\nglobal cachedCalls = 0\n// Define Direct, Cached and Compare",
+      "code": "global directCalls = 0\nglobal cachedCalls = 0\nfunction Direct(n)\n    global directCalls = directCalls+1\n    if n <= 1 then\n        return n\n    endif\n    return Direct(n-1)+Direct(n-2)\nendfunction\nfunction Cached(n,cache:byRef,known:byRef)\n    global cachedCalls = cachedCalls+1\n    if known[n] then\n        return cache[n]\n    endif\n    if n <= 1 then\n        result = n\n    else\n        result = Cached(n-1,cache,known)+Cached(n-2,cache,known)\n    endif\n    cache[n] = result\n    known[n] = true\n    return result\nendfunction\nfunction Compare(n)\n    global directCalls = 0\n    global cachedCalls = 0\n    array cache[n+1]\n    array known[n+1]\n    for i = 0 to n\n        known[i] = false\n    next i\n    a = Direct(n)\n    b = Cached(n,cache,known)\n    return str(a)+\":\"+str(directCalls)+\":\"+str(cachedCalls)\nendfunction\nprint(Compare(5))",
+      "hints": [
+        "Count every Direct call and return n for the base cases.",
+        "Use an indexed cache with known flags and count calls even on cache hits.",
+        "Reset both counters and cache each run; report result and both counts. Explain storage versus repeated work."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Count every Direct call and return n for the base cases."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use an indexed cache with known flags and count calls even on cache hits."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reset both counters and cache each run; report result and both counts. Explain storage versus repeated work."
+        }
+      ]
     }
   }
 }
