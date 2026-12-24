@@ -1,28 +1,35 @@
 import {chromium} from "playwright";
 import fs from "node:fs/promises";
 import {spawn} from "node:child_process";
+import {request} from "node:http";
 const out="qa-output/j277-print-batch";await fs.mkdir(out,{recursive:true});
 const server=spawn("python3",["-m","http.server","8765","--bind","127.0.0.1"],{stdio:"ignore"});
 let browser;
 try{
- for(let i=0;i<40;i++){try{if((await fetch("http://127.0.0.1:8765/")).ok)break}catch{}await new Promise(r=>setTimeout(r,250));}
+ let ready=false;
+ for(let i=0;i<40;i++){ready=await new Promise(resolve=>{const req=request("http://127.0.0.1:8765/tools/independent_booklets/j277-print-pilot.html",{method:"HEAD",timeout:1000},res=>{res.resume();res.on("end",()=>resolve(res.statusCode===200));});req.on("error",()=>resolve(false));req.on("timeout",()=>req.destroy());req.end();});if(ready)break;await new Promise(r=>setTimeout(r,250));}
+ if(!ready)throw Error("Local print validation server did not start");
  browser=await chromium.launch({headless:true});
  const page=await browser.newPage();await page.goto("http://127.0.0.1:8765/tools/independent_booklets/j277-print-pilot.html");
  await page.waitForFunction(()=>window.J277PrintReview?.build);
  const ids=await page.evaluate(()=>window.J277PrintReview.ids),results=[];
+ await fs.mkdir(out+"/assembled",{recursive:true});
  for(const id of ids){
   let result;
   try{
    result=await page.evaluate(async id=>{
     try{
-     const r=await window.J277PrintReview.build(id);
+     const data=await window.J277PrintReview.assemble(id);
+     // Serialize before rendering to verify the actual lesson-record boundary.
+     const payload=JSON.stringify(data);
+     const r=await window.J277PrintReview.render(JSON.parse(payload));
      if(![4,8].includes(r.pages))throw Error("Invalid page count");
      const bytes=new Uint8Array(await r.pdf.arrayBuffer());
      let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
-     return {id,status:"generated",pages:r.pages,bytes:btoa(binary),measured:r.measured};
+     return {id,status:"generated",pages:r.pages,bytes:btoa(binary),measured:r.measured,payload};
     }catch(e){return {id,status:"held",reason:String(e.message||e)};}
    },id);
-   if(result.status==="generated"){await fs.writeFile(out+"/J277_"+id+".pdf",Buffer.from(result.bytes,"base64"));delete result.bytes;}
+   if(result.status==="generated"){await fs.writeFile(out+"/J277_"+id+".pdf",Buffer.from(result.bytes,"base64"));delete result.bytes;await fs.writeFile(out+"/assembled/"+id+".json",result.payload+"\n");delete result.payload;}
   }catch(e){result={id,status:"held",reason:String(e.message||e)};}
   results.push(result);console.log("BOOKLET",JSON.stringify(result));
  }

@@ -7,10 +7,11 @@
 <script type="module">
 import {loadJ277PrintPilot} from "./j277-print-pilot-source.mjs";
 import {loadCompactPrint} from "./j277-print-compact-source.mjs";
-import {loadBatchPrint,batchIds} from "./j277-print-batch-source.mjs?v=20261224-print-table3";
-import {generateBooklet,preparePrintAnnotations} from "./j277-print-pilot-renderer.mjs?v=20261224-print-table3";
+import {loadBatchPrint,batchIds} from "./j277-print-batch-source.mjs?v=20261224-lesson-assembly1";
+import {generateBooklet,preparePrintAnnotations} from "./j277-print-pilot-renderer.mjs?v=20261224-lesson-assembly1";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {revisionExamTip} from "../revision/revision-exam-tips.mjs";
+import {prepareLessonForPrint} from "./assemble-print-lessons.mjs";
 const params=new URLSearchParams(location.search);
 const requested=params.get("lesson")||"155";
 const lesson=batchIds.includes(requested)?requested:null;
@@ -21,7 +22,7 @@ else previous.hidden=true;
 document.querySelector("h1").textContent="J277 · Lesson "+lesson;
 document.title="J277 Print pilot · Lesson "+lesson;
 const button=document.getElementById("generate"),status=document.getElementById("status"),details=document.getElementById("details");
-async function buildReviewPdf(lesson){
+async function assembleReviewLesson(lesson){
  if(!batchIds.includes(lesson))throw Error("Outside review batch");
   if(!window.jspdf?.jsPDF)throw Error("Local PDF library failed to load");
   const cache=new Map();
@@ -31,10 +32,12 @@ async function buildReviewPdf(lesson){
   const rows=parseCurriculumCsv(await bank.text(),["rhs_question_id"]);
   data.tips=Object.fromEntries(data.assessment.questions.map(q=>[q.id,revisionExamTip(rows.find(r=>r.rhs_question_id===q.id))]));
   data.annotations=preparePrintAnnotations(data,rows);
-  return generateBooklet(window.jspdf.jsPDF,data);
+  return prepareLessonForPrint(data);
 }
  // Automated browser checks use exactly the on-click generation path.
- window.J277PrintReview={build:buildReviewPdf,ids:batchIds};
+ async function renderPreparedLesson(data){return generateBooklet(window.jspdf.jsPDF,data);}
+ async function buildReviewPdf(lesson){return renderPreparedLesson(await assembleReviewLesson(lesson));}
+ window.J277PrintReview={build:buildReviewPdf,assemble:assembleReviewLesson,render:renderPreparedLesson,ids:batchIds};
 async function openGeneratedPdf(sameTab=false){
  if(!lesson){status.textContent="This lesson does not have a generated booklet available yet.";button.disabled=true;return;}
  button.disabled=true;status.textContent="Generating PDF…";details.replaceChildren();

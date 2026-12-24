@@ -19,6 +19,10 @@ on:
       - 'data/exam-questions/visual-marking-config.json'
       - 'lessons/j277/code-first-master-20261021.json'
       - 'tools/independent_booklets/derive-print-content.mjs'
+      - 'tools/independent_booklets/assemble-print-lessons.mjs'
+      - 'tools/independent_booklets/build-j277-print-lessons.mjs'
+      - 'tools/independent_booklets/print-worked-representations.mjs'
+      - 'data/database/print_lessons_j277.jsonl'
       - 'tools/independent_booklets/build-j277-print-content.mjs'
       - 'tools/independent_booklets/verify-j277-print-content.mjs'
       - 'data/database/print_content_j277.csv'
@@ -39,8 +43,12 @@ jobs:
         run: node tools/independent_booklets/verify-j277-print-content.mjs
       - name: Regenerate the Print table from current central records
         run: node tools/independent_booklets/build-j277-print-content.mjs
+      - name: Assemble one complete source-linked Print lesson per lesson ID
+        run: node tools/independent_booklets/build-j277-print-lessons.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: j277-current-print-content
-          path: data/database/print_content_j277.csv
+          path: |
+            data/database/print_content_j277.csv
+            data/database/print_lessons_j277.jsonl
           if-no-files-found: error

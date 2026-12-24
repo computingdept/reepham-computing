@@ -1,0 +1,14 @@
+import fs from "node:fs/promises";
+import assert from "node:assert/strict";
+import {printSources} from "./derive-print-content.mjs";
+import {assemblePrintLessons,serializeLessons} from "./assemble-print-lessons.mjs";
+const source=Object.fromEntries(await Promise.all(Object.entries(printSources).map(async([k,p])=>[k,await fs.readFile(p,"utf8")])));
+const records=assemblePrintLessons(source);
+assert.equal(records.length,164);
+assert.equal(new Set(records.map(r=>r.lesson_id)).size,164);
+assert(records.every(r=>r.sections.do_now.length===4&&r.sections.lesson_summary&&r.dependencies.length&&r.status==="assembled_pending_print_validation"));
+const output=serializeLessons(records);
+assert.equal(output.trim().split("\n").length,164);
+const file="data/database/print_lessons_j277.jsonl";
+await fs.writeFile(file,output);
+console.log("PRINT_LESSON_ASSEMBLY",JSON.stringify({lessons:records.length,source_assembled:records.length,print_approved:0,unresolved:records.filter(r=>r.issues.length).length,workedModelsTransformed:records.reduce((n,r)=>n+r.sections.do_now.filter(q=>q.answer.worked).length,0),bytes:Buffer.byteLength(output)}));

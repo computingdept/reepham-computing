@@ -233,7 +233,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  };
  const workedStep=(step)=>{
    if(step.title)text(step.title,{bold:true,size:11,after:2});
-   for(const raw of step.blocks)for(const block of d.batch?representWorkedBlock(raw):[raw]){
+   for(const block of d.batch?(step.printBlocks||step.blocks.flatMap(representWorkedBlock)):step.blocks){
     if(block.type==="text")text(block.text,{after:2});
     else if(block.type==="code")text(block.text,{mono:true,size:11,after:2});
     else if(block.type==="comparison-table"){
