@@ -407,7 +407,7 @@
     "h446-pilot-059": {
       "reference": "class Example\n    private total\n    public procedure new()\n        total = 0\n    endprocedure\nendclass",
       "starter": "class ScoreTracker\n    private total\n    // Constructor and methods\nendclass\n// Create two trackers and process their scores",
-      "code": "class ScoreTracker\n    private total\n    public procedure new()\n        total = 0\n    endprocedure\n    public procedure AddScore(score)\n        total = total + score\n    endprocedure\n    public function GetTotal()\n        return total\n    endfunction\nendclass\na = new ScoreTracker()\nb = new ScoreTracker()\narray scoresA = [2, 4, 6]\narray scoresB = [1, 3, 5]\nfor i = 0 to 2\n    a.AddScore(scoresA[i])\n    b.AddScore(scoresB[i])\nnext i\nprint(a.GetTotal())\nprint(b.GetTotal())",
+      "code": "class ScoreTracker\n    private total\n    public procedure new()\n        total = 0\n    endprocedure\n    public procedure AddScore(score)\n        total = total + score\n    endprocedure\n    public function GetTotal()\n        return total\n    endfunction\nendclass\na = new ScoreTracker()\nb = new ScoreTracker()\narray scoresA[3]\nscoresA[0] = 2\nscoresA[1] = 4\nscoresA[2] = 6\narray scoresB[3]\nscoresB[0] = 1\nscoresB[1] = 3\nscoresB[2] = 5\nfor i = 0 to 2\n    a.AddScore(scoresA[i])\n    b.AddScore(scoresB[i])\nnext i\nprint(a.GetTotal())\nprint(b.GetTotal())",
       "hints": [
         "Declare a private total field and initialise it to zero in new().",
         "AddScore updates the field; GetTotal returns it without changing it.",
@@ -601,9 +601,9 @@
       "story": "A café charges 250 pence per sandwich and 120 pence per drink. A bill must be the total cost of both quantities. The supplied starter contains a missing function-ending keyword and an incorrect arithmetic operator. Correct Bill(sandwiches, drinks) so it returns the total in pence. Assume both quantities are whole numbers from 0 to 100. Display the bill for two sandwiches and three drinks. Test zero quantities as well."
     },
     "h446-pilot-002": {
-      "reference": "array values = [3, 8, 3]\ni = 0\nwhile i < values.length\n    // Inspect values[i]\n    i = i + 1\nendwhile",
-      "starter": "array ids = [17, 42, 9, 42, 31]\ntarget = int(input(\"\"))\n// Find the first matching index",
-      "code": "array ids = [17, 42, 9, 42, 31]\ntarget = int(input(\"\"))\nresult = -1\ni = 0\nwhile i < ids.length AND result == -1\n    if ids[i] == target then\n        result = i\n    endif\n    i = i + 1\nendwhile\nprint(result)",
+      "reference": "array values[3]\nvalues[0] = 3\nvalues[1] = 8\nvalues[2] = 3\ni = 0\nwhile i < values.length\n    // Inspect values[i]\n    i = i + 1\nendwhile",
+      "starter": "array ids[5]\nids[0] = 17\nids[1] = 42\nids[2] = 9\nids[3] = 42\nids[4] = 31\ntarget = int(input(\"\"))\n// Find the first matching index",
+      "code": "array ids[5]\nids[0] = 17\nids[1] = 42\nids[2] = 9\nids[3] = 42\nids[4] = 31\ntarget = int(input(\"\"))\nresult = -1\ni = 0\nwhile i < ids.length AND result == -1\n    if ids[i] == target then\n        result = i\n    endif\n    i = i + 1\nendwhile\nprint(result)",
       "hints": [
         "Declare ids using array and the five supplied values.",
         "Read target as a whole number.",
@@ -637,8 +637,8 @@
     },
     "h446-pilot-011": {
       "reference": "mid = low + (high - low) DIV 2\n// Compare the middle item with the target",
-      "starter": "array values = [3, 8, 12, 17, 21, 29, 34]\ntarget = int(input(\"\"))\n// Implement binary search",
-      "code": "array values = [3, 8, 12, 17, 21, 29, 34]\ntarget = int(input(\"\"))\nlow = 0\nhigh = values.length - 1\nresult = -1\nwhile low <= high AND result == -1\n    mid = low + (high - low) DIV 2\n    if values[mid] == target then\n        result = mid\n    elseif values[mid] < target then\n        low = mid + 1\n    else\n        high = mid - 1\n    endif\nendwhile\nprint(result)",
+      "starter": "array values[7]\nvalues[0] = 3\nvalues[1] = 8\nvalues[2] = 12\nvalues[3] = 17\nvalues[4] = 21\nvalues[5] = 29\nvalues[6] = 34\ntarget = int(input(\"\"))\n// Implement binary search",
+      "code": "array values[7]\nvalues[0] = 3\nvalues[1] = 8\nvalues[2] = 12\nvalues[3] = 17\nvalues[4] = 21\nvalues[5] = 29\nvalues[6] = 34\ntarget = int(input(\"\"))\nlow = 0\nhigh = values.length - 1\nresult = -1\nwhile low <= high AND result == -1\n    mid = low + (high - low) DIV 2\n    if values[mid] == target then\n        result = mid\n    elseif values[mid] < target then\n        low = mid + 1\n    else\n        high = mid - 1\n    endif\nendwhile\nprint(result)",
       "hints": [
         "Declare the given sorted array.",
         "Read target; set low to 0 and high to length minus 1.",
@@ -813,8 +813,8 @@
     },
     "h446-pilot-116": {
       "reference": "i = 0\nwhile i < values.length\n    // Process valid index i\n    i = i + 1\nendwhile",
-      "starter": "function Total(marks)\n    sum = 0\n    i = 1\n    while i <= marks.length\n        sum = sum + marks[i]\n        i = i + 1\n    endwhile\n    return sum\nendfunction\narray marks = [4, 7, 2]\nprint(Total(marks))",
-      "code": "function Total(marks)\n    sum = 0\n    i = 0\n    while i < marks.length\n        sum = sum + marks[i]\n        i = i + 1\n    endwhile\n    return sum\nendfunction\narray marks = [4, 7, 2]\nprint(Total(marks))",
+      "starter": "function Total(marks)\n    sum = 0\n    i = 1\n    while i <= marks.length\n        sum = sum + marks[i]\n        i = i + 1\n    endwhile\n    return sum\nendfunction\narray marks[3]\nmarks[0] = 4\nmarks[1] = 7\nmarks[2] = 2\nprint(Total(marks))",
+      "code": "function Total(marks)\n    sum = 0\n    i = 0\n    while i < marks.length\n        sum = sum + marks[i]\n        i = i + 1\n    endwhile\n    return sum\nendfunction\narray marks[3]\nmarks[0] = 4\nmarks[1] = 7\nmarks[2] = 2\nprint(Total(marks))",
       "hints": [
         "Identify the first index as 0 and the last as length minus 1.",
         "Use i = 0 and i < marks.length, advancing once per iteration.",
@@ -1050,8 +1050,8 @@
     },
     "h446-pilot-017": {
       "reference": "temp = a[j]\na[j] = a[j + 1]\na[j + 1] = temp",
-      "starter": "procedure BubbleSort(a:byRef)\n    // Compare and swap adjacent values\nendprocedure\narray a = [5, 1, 4, 2]",
-      "code": "procedure BubbleSort(a:byRef)\n    last = a.length - 1\n    swapped = true\n    while last > 0 AND swapped\n        swapped = false\n        for j = 0 to last - 1\n            if a[j] > a[j + 1] then\n                temp = a[j]\n                a[j] = a[j + 1]\n                a[j + 1] = temp\n                swapped = true\n            endif\n        next j\n        last = last - 1\n    endwhile\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a = [5, 1, 4, 2]\nBubbleSort(a)\nprint(JoinValues(a))",
+      "starter": "procedure BubbleSort(a:byRef)\n    // Compare and swap adjacent values\nendprocedure\narray a[4]\na[0] = 5\na[1] = 1\na[2] = 4\na[3] = 2",
+      "code": "procedure BubbleSort(a:byRef)\n    last = a.length - 1\n    swapped = true\n    while last > 0 AND swapped\n        swapped = false\n        for j = 0 to last - 1\n            if a[j] > a[j + 1] then\n                temp = a[j]\n                a[j] = a[j + 1]\n                a[j + 1] = temp\n                swapped = true\n            endif\n        next j\n        last = last - 1\n    endwhile\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a[4]\na[0] = 5\na[1] = 1\na[2] = 4\na[3] = 2\nBubbleSort(a)\nprint(JoinValues(a))",
       "hints": [
         "Use an outer while loop and inner for loop over adjacent pairs.",
         "Swap using a temporary variable only when the left value is larger.",
@@ -1085,8 +1085,8 @@
     },
     "h446-pilot-018": {
       "reference": "key = a[i]\na[j + 1] = a[j]",
-      "starter": "procedure InsertionSort(a:byRef)\n    // Move larger preceding entries right\nendprocedure\narray a = [5, 2, 4, 1]",
-      "code": "procedure InsertionSort(a:byRef)\n    i = 1\n    while i < a.length\n        key = a[i]\n        j = i - 1\n        shifting = true\n        while j >= 0 AND shifting\n            if a[j] > key then\n                a[j + 1] = a[j]\n                j = j - 1\n            else\n                shifting = false\n            endif\n        endwhile\n        a[j + 1] = key\n        i = i + 1\n    endwhile\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a = [5, 2, 4, 1]\nInsertionSort(a)\nprint(JoinValues(a))",
+      "starter": "procedure InsertionSort(a:byRef)\n    // Move larger preceding entries right\nendprocedure\narray a[4]\na[0] = 5\na[1] = 2\na[2] = 4\na[3] = 1",
+      "code": "procedure InsertionSort(a:byRef)\n    i = 1\n    while i < a.length\n        key = a[i]\n        j = i - 1\n        shifting = true\n        while j >= 0 AND shifting\n            if a[j] > key then\n                a[j + 1] = a[j]\n                j = j - 1\n            else\n                shifting = false\n            endif\n        endwhile\n        a[j + 1] = key\n        i = i + 1\n    endwhile\nendprocedure\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray a[4]\na[0] = 5\na[1] = 2\na[2] = 4\na[3] = 1\nInsertionSort(a)\nprint(JoinValues(a))",
       "hints": [
         "Start i at 1; continue only while i is a valid index.",
         "Save key and shift larger preceding values right; never read a negative index.",
@@ -1121,7 +1121,7 @@
     "h446-pilot-028": {
       "reference": "array grid[2, 3]\ngrid[0, 0] = 2\n// Use two indices for row and column",
       "starter": "function RowTotals(grid)\n    // Return one total per row\nendfunction",
-      "code": "function RowTotals(grid)\n    array totals[grid.length]\n    r = 0\n    while r < grid.length\n        totals[r] = 0\n        c = 0\n        while c < grid[r].length\n            totals[r] = totals[r] + grid[r,c]\n            c = c + 1\n        endwhile\n        r = r + 1\n    endwhile\n    return totals\nendfunction\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray grid = [[2, 4, 1], [3, 0, 5]]\nprint(JoinValues(RowTotals(grid)))",
+      "code": "function RowTotals(grid)\n    array totals[grid.length]\n    r = 0\n    while r < grid.length\n        totals[r] = 0\n        c = 0\n        while c < grid[r].length\n            totals[r] = totals[r] + grid[r,c]\n            c = c + 1\n        endwhile\n        r = r + 1\n    endwhile\n    return totals\nendfunction\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray grid[2, 3]\ngrid[0, 0] = 2\ngrid[0, 1] = 4\ngrid[0, 2] = 1\ngrid[1, 0] = 3\ngrid[1, 1] = 0\ngrid[1, 2] = 5\nprint(JoinValues(RowTotals(grid)))",
       "hints": [
         "Use a two-dimensional array containing both rows.",
         "Allocate totals with one element per row.",
@@ -1186,7 +1186,7 @@
     "h446-pilot-041": {
       "reference": "array stock[2, 2, 2]\nstock[0, 0, 0] = 2",
       "starter": "function Totals(stock)\n    // Accumulate totals for each warehouse\nendfunction",
-      "code": "function Totals(stock)\n    array totals[stock.length]\n    b = 0\n    while b < stock.length\n        totals[b] = 0\n        r = 0\n        while r < stock[b].length\n            c = 0\n            while c < stock[b,r].length\n                totals[b] = totals[b] + stock[b,r,c]\n                c = c + 1\n            endwhile\n            r = r + 1\n        endwhile\n        b = b + 1\n    endwhile\n    return totals\nendfunction\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray stock = [[[2, 1], [3, 4]], [[5, 0], [1, 2]]]\nprint(JoinValues(Totals(stock)))",
+      "code": "function Totals(stock)\n    array totals[stock.length]\n    b = 0\n    while b < stock.length\n        totals[b] = 0\n        r = 0\n        while r < stock[b].length\n            c = 0\n            while c < stock[b,r].length\n                totals[b] = totals[b] + stock[b,r,c]\n                c = c + 1\n            endwhile\n            r = r + 1\n        endwhile\n        b = b + 1\n    endwhile\n    return totals\nendfunction\nfunction JoinValues(a)\n    result = \"\"\n    i = 0\n    while i < a.length\n        if i > 0 then\n            result = result + \",\"\n        endif\n        result = result + str(a[i])\n        i = i + 1\n    endwhile\n    return result\nendfunction\narray stock[2, 2, 2]\nstock[0, 0, 0] = 2\nstock[0, 0, 1] = 1\nstock[0, 1, 0] = 3\nstock[0, 1, 1] = 4\nstock[1, 0, 0] = 5\nstock[1, 0, 1] = 0\nstock[1, 1, 0] = 1\nstock[1, 1, 1] = 2\nprint(JoinValues(Totals(stock)))",
       "hints": [
         "Create the three-dimensional array using nested arrays.",
         "Allocate one total per warehouse.",
@@ -1343,7 +1343,7 @@
     "h446-pilot-105": {
       "reference": "if records[i].Key == key then\n    return records[i].Name\nendif",
       "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass RecordFinder\n    private records\n    // Constructor and FindFirst\nendclass",
-      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass RecordFinder\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public function FindFirst(key)\n        i = 0\n        while i < records.length\n            if records[i].Key == key then\n                return records[i].Name\n            endif\n            i = i + 1\n        endwhile\n        return \"Not found\"\n    endfunction\nendclass\narray entries = [new Entry(4, \"A\"), new Entry(2, \"B\"), new Entry(4, \"C\")]\nf = new RecordFinder(entries)\nprint(f.FindFirst(4))",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass RecordFinder\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public function FindFirst(key)\n        i = 0\n        while i < records.length\n            if records[i].Key == key then\n                return records[i].Name\n            endif\n            i = i + 1\n        endwhile\n        return \"Not found\"\n    endfunction\nendclass\narray entries[3]\nentries[0] = new Entry(4, \"A\")\nentries[1] = new Entry(2, \"B\")\nentries[2] = new Entry(4, \"C\")\nf = new RecordFinder(entries)\nprint(f.FindFirst(4))",
       "hints": [
         "Use Entry objects and store their array in RecordFinder.",
         "Start at index 0 and return immediately on the first matching key.",
@@ -1389,7 +1389,7 @@
     "h446-pilot-107": {
       "reference": "if records[i].Key > records[i + 1].Key then\n    // Swap the whole records\nendif",
       "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    // Constructor, Sort and Display\nendclass",
-      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public procedure Sort()\n        last = records.length - 1\n        while last > 0\n            for i = 0 to last - 1\n                if records[i].Key > records[i + 1].Key then\n                    temp = records[i]\n                    records[i] = records[i + 1]\n                    records[i + 1] = temp\n                endif\n            next i\n            last = last - 1\n        endwhile\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries = [new Entry(4, \"A\"), new Entry(2, \"B\"), new Entry(4, \"C\"), new Entry(1, \"D\")]\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public procedure Sort()\n        last = records.length - 1\n        while last > 0\n            for i = 0 to last - 1\n                if records[i].Key > records[i + 1].Key then\n                    temp = records[i]\n                    records[i] = records[i + 1]\n                    records[i + 1] = temp\n                endif\n            next i\n            last = last - 1\n        endwhile\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries[4]\nentries[0] = new Entry(4, \"A\")\nentries[1] = new Entry(2, \"B\")\nentries[2] = new Entry(4, \"C\")\nentries[3] = new Entry(1, \"D\")\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
       "hints": [
         "Store Entry objects in their original order.",
         "Use nested passes and swap adjacent objects only for a strictly greater key.",
@@ -1436,7 +1436,7 @@
     "h446-pilot-108": {
       "reference": "item = records[i]\n// Shift records with larger keys before inserting item",
       "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    // Constructor, Sort and Display\nendclass",
-      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public procedure Sort()\n        i = 1\n        while i < records.length\n            item = records[i]\n            j = i - 1\n            shifting = true\n            while j >= 0 AND shifting\n                if records[j].Key > item.Key then\n                    records[j + 1] = records[j]\n                    j = j - 1\n                else\n                    shifting = false\n                endif\n            endwhile\n            records[j + 1] = item\n            i = i + 1\n        endwhile\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries = [new Entry(4, \"A\"), new Entry(2, \"B\"), new Entry(4, \"C\"), new Entry(1, \"D\")]\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public procedure Sort()\n        i = 1\n        while i < records.length\n            item = records[i]\n            j = i - 1\n            shifting = true\n            while j >= 0 AND shifting\n                if records[j].Key > item.Key then\n                    records[j + 1] = records[j]\n                    j = j - 1\n                else\n                    shifting = false\n                endif\n            endwhile\n            records[j + 1] = item\n            i = i + 1\n        endwhile\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries[4]\nentries[0] = new Entry(4, \"A\")\nentries[1] = new Entry(2, \"B\")\nentries[2] = new Entry(4, \"C\")\nentries[3] = new Entry(1, \"D\")\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
       "hints": [
         "Store Entry objects in their original order.",
         "Save each next object and shift only strictly larger keys right, then insert into the gap.",
@@ -1481,9 +1481,9 @@
       ]
     },
     "h446-pilot-042": {
-      "reference": "array point = [2, 3]\n// Index 0 is x; index 1 is y",
+      "reference": "array point[2]\npoint[0] = 2\npoint[1] = 3\n// Index 0 is x; index 1 is y",
       "starter": "function Move(point, offset)\n    // Return a fresh pair\nendfunction\nfunction Walk(start, moves)\n    // Apply all offsets\nendfunction",
-      "code": "function Move(point, offset)\n    array result[2]\n    result[0] = point[0] + offset[0]\n    result[1] = point[1] + offset[1]\n    return result\nendfunction\nfunction Walk(start, moves)\n    array position[2]\n    position[0] = start[0]\n    position[1] = start[1]\n    i = 0\n    while i < moves.length\n        position = Move(position, moves[i])\n        i = i + 1\n    endwhile\n    return position\nendfunction\narray start = [2, 3]\narray moves = [[1, -2], [-3, 4], [2, 0]]\nposition = Walk(start, moves)\nprint(str(position[0]) + \",\" + str(position[1]))",
+      "code": "function Move(point, offset)\n    array result[2]\n    result[0] = point[0] + offset[0]\n    result[1] = point[1] + offset[1]\n    return result\nendfunction\nfunction Walk(start, moves)\n    array position[2]\n    position[0] = start[0]\n    position[1] = start[1]\n    i = 0\n    while i < moves.length\n        position = Move(position, moves[i])\n        i = i + 1\n    endwhile\n    return position\nendfunction\narray start[2]\nstart[0] = 2\nstart[1] = 3\narray moves[3, 2]\nmoves[0, 0] = 1\nmoves[0, 1] = -2\nmoves[1, 0] = -3\nmoves[1, 1] = 4\nmoves[2, 0] = 2\nmoves[2, 1] = 0\nposition = Walk(start, moves)\nprint(str(position[0]) + \",\" + str(position[1]))",
       "hints": [
         "Represent each pair with a two-element array using named coordinate meanings.",
         "Return a newly allocated two-element array rather than editing either argument.",
@@ -1518,8 +1518,8 @@
     },
     "h446-pilot-063": {
       "reference": "newFile(\"practice.txt\")\nf = openWrite(\"practice.txt\")\nf.writeLine(\"Example\")\nf.close()",
-      "starter": "procedure Run(existing, entry)\n    // Create a fresh file, write lines, append, read and close\nendprocedure\narray existing = [\"Monday\", \"Tuesday\"]\nRun(existing, \"Wednesday\")",
-      "code": "procedure Run(existing, entry)\n    suffix = 0\n    filename = \"h446-diary-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-diary-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    f = openWrite(filename)\n    i = 0\n    while i < existing.length\n        f.writeLine(existing[i])\n        i = i + 1\n    endwhile\n    f.close()\n    f = openWrite(filename)\n    f.writeLine(entry)\n    f.close()\n    f = openRead(filename)\n    while NOT f.endOfFile()\n        print(f.readLine())\n    endwhile\n    f.close()\n    delFile(filename)\nendprocedure\narray existing = [\"Monday\", \"Tuesday\"]\nRun(existing, \"Wednesday\")",
+      "starter": "procedure Run(existing, entry)\n    // Create a fresh file, write lines, append, read and close\nendprocedure\narray existing[2]\nexisting[0] = \"Monday\"\nexisting[1] = \"Tuesday\"\nRun(existing, \"Wednesday\")",
+      "code": "procedure Run(existing, entry)\n    suffix = 0\n    filename = \"h446-diary-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-diary-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    f = openWrite(filename)\n    i = 0\n    while i < existing.length\n        f.writeLine(existing[i])\n        i = i + 1\n    endwhile\n    f.close()\n    f = openWrite(filename)\n    f.writeLine(entry)\n    f.close()\n    f = openRead(filename)\n    while NOT f.endOfFile()\n        print(f.readLine())\n    endwhile\n    f.close()\n    delFile(filename)\nendprocedure\narray existing[2]\nexisting[0] = \"Monday\"\nexisting[1] = \"Tuesday\"\nRun(existing, \"Wednesday\")",
       "hints": [
         "Choose a fresh filename using existsFile, create the file, and write the existing lines.",
         "Close and reopen for writing; use writeLine to append the entry.",
