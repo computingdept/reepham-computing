@@ -37,7 +37,7 @@ export function projectBatchPrint(s,id,draw){
  const ownerPath="lessons/j277/autumn2-"+id+".json";
  require(placement.lesson_content_source===ownerPath,"Unexpected lesson owner");
  const owner=JSON.parse(s.owner)[id];
- require(owner?.t===meta[0].hub_title&&!owner.isAssessment&&!owner.codeModelling&&!owner.doNowModelPilot,"Specialist example structure");
+ require(owner?.t===meta[0].hub_title&&!owner.isAssessment&&!owner.doNowModelPilot&&(!owner.codeModelling||owner.codeModelling.mode==="persistent-code"),"Specialist example structure");
  const objectives=ordered(rows("objectives",["objective_order","objective_text"]),"objective_order",["objective_text"],"objectives").map(r=>r.objective_text);
  const vocabulary=ordered(rows("vocabulary",["term_order","term","definition"]),"term_order",["term","definition"],"vocabulary").map(r=>[r.term,r.definition]);
  const knowledgeRows=ordered(rows("knowledge",["stage_order","stage_title","teaching_text"]),"stage_order",["stage_title","teaching_text"],"New Learning");
@@ -57,11 +57,28 @@ export function projectBatchPrint(s,id,draw){
   }else require(["true_false","mcq","constructed_response","authored_fallback"].includes(r.format),"Unsupported retrieval format");
  });
  const examples={};
+ const models={i_do:owner.codeModelling?.ido,we_do:owner.codeModelling?.wedo?.[0]};
+ const norm=x=>String(x??"").replace(/\s+/g," ").trim();
+ const normalizedCode=x=>String(x??"").replace(/\u00a0/g," ").split("\n").map(l=>l.trimEnd()).join("\n");
  for(const k of ["i_do","we_do"]){
   const all=rows(k,["example_order","stage_order","prompt","stage_text","stage_code","reference_code","example_kind"]);
   const primary=ordered(all.filter(x=>x.example_order==="1"),"stage_order",["prompt","stage_text"],k);
-  require(primary.length<=12&&primary.every(x=>JSON.parse(x.stage_code).length===0&&JSON.parse(x.reference_code).length===0),"Code/trace example requires exact print support");
+  require(primary.length<=16,"Too many example stages");
   require(all.filter(x=>x.example_order!=="1").every(x=>k==="we_do"&&x.example_kind==="skills_builder"),"Additional written examples require print layout support");
+  if(models[k]){
+   const m=models[k];
+   require(m.question?.trim()&&typeof m.scaffold==="string"&&m.steps?.length===primary.length,"Persistent-code source shape changed");
+   if(k==="we_do")require(owner.codeModelling.wedo.length===1,"Multiple guided coding models");
+   const steps=primary.map((row,i)=>{
+    const stage=m.steps[i],code=JSON.parse(row.stage_code),reference=JSON.parse(row.reference_code);
+    require(row.prompt.startsWith(m.question)&&stage.title&&stage.explanation&&typeof stage.code==="string"&&norm(row.stage_text).includes(norm(stage.title))&&norm(row.stage_text).includes(norm(stage.explanation))&&code.length===1&&normalizedCode(code[0])===normalizedCode(stage.code),"Central code stage differs: "+k+" "+(i+1));
+    require(reference.length===0||reference.length===1&&normalizedCode(reference[0])===normalizedCode(m.scaffold),"Central starter differs");
+    return {text:stage.title+": "+stage.explanation,code:code[0],outputSvg:stage.outputSvg||null};
+   });
+   examples[k]={prompt:m.question,steps,coding:true,starter:m.scaffold,showStarter:m.showStarter!==false,initialPrompt:m.initialPrompt||null,contextSvg:m.contextSvg||null,onlineSkill:all.some(x=>x.example_kind==="skills_builder")};
+   continue;
+  }
+  require(primary.every(x=>JSON.parse(x.stage_code).length===0&&JSON.parse(x.reference_code).length===0),"Code/trace example requires exact print support");
   const headings=k==="i_do"?owner.m?.headings:owner.wSteps?.[0]?.map(x=>x[0]);
   const prefix=k==="i_do"?owner.m?.title:"Solve the different example together";
   require(prefix&&headings?.length===primary.length&&primary.every((r,i)=>r.prompt===primary[0].prompt&&r.prompt.startsWith(prefix)&&r.stage_text.startsWith(headings[i])),"Example structure or headings changed");
@@ -88,11 +105,34 @@ export function projectBatchPrint(s,id,draw){
   require(match,"Artwork no longer matches inventory: "+phase+" "+stage+" "+label);
   seen.add(match.asset_id);artwork.push({id:match.asset_id,phase,stage,label,svg});
  }
+ const learningCode={};
  owner.visuals.forEach((v,i)=>{
-  require(v&&!v.nlCodeVisual&&!v.flowchartCode,"New Learning code/visual requires exact print support");
+  require(v&&!v.flowchartCode,"New Learning code/visual requires exact print support");
+  if(v.nlCodeVisual){
+   const m=v.nlCodeVisual;
+   require(v.approvedFlowchartSvg&&Array.isArray(m.code)&&m.code.length&&m.code.every(l=>typeof l==="string")&&(!m.execution||m.execution.every(frame=>typeof frame.description==="string"&&frame.values&&typeof frame.values==="object")),"Unsupported New Learning code model");
+   learningCode[i+1]={code:m.code.join("\n"),execution:m.execution||[]};
+  }
   add("new-learning",i+1,v.approvedFlowchartSvg||drawSvg(v));
  });
  for(const [phase,v,k] of [["i-do",owner.idoVisual,"i_do"],["we-do",owner.wVisuals?.[0],"we_do"]]){
+  if(examples[k].coding){
+   const model=examples[k],registered=inventory.filter(x=>x.phase===phase);
+   for(const row of registered.filter(x=>x.asset_type==="interactive_stepper")){
+    require(!row.label&&+row.stage_order>=0&&+row.stage_order<=model.steps.length,"Unreconciled code stepper inventory");
+    seen.add(row.asset_id);
+   }
+   if(model.contextSvg){
+    const label=entities(model.contextSvg.match(/aria-label="([^"]*)"/)?.[1]||"");
+    const record=registered.find(x=>x.asset_type==="static_svg"&&x.label===label&&!seen.has(x.asset_id));
+    require(record,"Missing code scenario image");seen.add(record.asset_id);
+    const asset={id:record.asset_id,phase,stage:0,label,svg:model.contextSvg};model.context=asset;artwork.push(asset);
+   }
+   model.steps.forEach((stage,i)=>{if(stage.outputSvg){
+    add(phase,i+1,stage.outputSvg);stage.output=artwork.at(-1);
+   }});
+   continue;
+  }
   require(v,"Missing "+phase+" artwork");
   examples[k].steps.forEach((_,i)=>{
    const spec={...v,focus:i,...(phase==="i-do"&&v.rich?{rich:{...v.rich,focus:i,phase:"model"}}:{})};
@@ -118,7 +158,7 @@ export function projectBatchPrint(s,id,draw){
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
  require(summary?.objectives.length&&summary.preview,"Missing Lesson Summary");
  return {course:"J277",lesson:id,title:meta[0].hub_title,spec:meta[0].hub_spec_ref,status:"review_only",canPublish:false,batch:true,
-  objectives,vocabulary,knowledge,retrieval,worked,examples,visual:{artwork},
+  objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},
   assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true}};
 }
 // Project only the known two-column worksheet format into a print-native

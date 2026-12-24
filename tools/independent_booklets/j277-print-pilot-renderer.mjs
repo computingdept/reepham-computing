@@ -45,7 +45,7 @@ const left=42,width=511,top=78,bottom=762;
 class Overflow extends Error {}
 function clean(v){
  const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/✓/g,"[tick]").replace(/•/g,"-");
- if(/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(s))throw Error("Unsupported printable glyph; review required");
+ if(/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(s))throw Error("Unsupported printable glyph; review required: "+[...new Set([...s].filter(c=>/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(c)))].map(c=>"U+"+c.codePointAt(0).toString(16)).join(","));
  return s;
 }
 function geometry(svg,exam=false){
@@ -325,12 +325,35 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    text(v.label,{size:11,bold:true,after:2});
    text([...new Set(labels)].join(" | "),{size:11,after:4});
   };
+  const codeSnapshots=example=>{
+   const normalized=s=>s.split("\n").map(l=>l.trimEnd()).join("\n").trim();
+   const codes=[...new Set(example.steps.map(stage=>stage.code))];
+   return codes.filter((code,i)=>!codes.slice(i+1).some(later=>normalized(later).startsWith(normalized(code)))).map(code=>({code,stage:example.steps.findIndex(s=>s.code===code)+1}));
+  };
+  const printCodeModel=(example,showStarter)=>{
+   if(showStarter&&example.showStarter&&example.starter)text(example.starter,{mono:true,size:11,after:4});
+   example.steps.forEach((step,i)=>text((i+1)+". "+step.text,{after:2}));
+   for(const snapshot of codeSnapshots(example)){
+    text("Code at step "+snapshot.stage,{bold:true,size:11,after:2});
+    text(snapshot.code,{mono:true,size:11,after:4});
+   }
+   for(const step of example.steps)if(step.output)text(step.output.label,{size:11,after:2});
+  };
   const groups=[
    {role:"Recall",active:[0],units:[recall]},
    {role:"Learn and guided practice",active:[1,2],units:[
-    ...d.knowledge.map((_,i)=>()=>learn(i,i+1)),
+    ...d.knowledge.flatMap((_,i)=>{
+     const m=d.learningCode?.[i+1];
+     if(!m)return [()=>learn(i,i+1)];
+     return [()=>{learn(i,i+1);},()=>{
+      heading(d.knowledge[i][0]+" - code");
+      text(m.code,{mono:true,size:11,after:4});
+      for(const frame of m.execution)text(frame.description+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
+     }];
+    }),
     ()=>{
      const i=d.examples.i_do;heading("I Do - worked example");text(i.prompt,{bold:true});
+     if(i.coding){printCodeModel(i,true);return;}
      i.steps.forEach((step,n)=>text((n+1)+". "+step.text,{after:2}));
      const visual=img("i-do",i.steps.length);
      // The completed model method remains written in full. Its representative
@@ -340,7 +363,12 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     },
     ()=>{
      const g=d.examples.we_do;heading("We Do - guided practice");text(g.prompt,{bold:true});
-     text("Start here: "+g.steps[0].text,{after:2});teachingExample(img("we-do",1));lines(4);
+     if(g.coding){
+      if(g.context)originalPicture(g.context,300);
+      if(g.initialPrompt)text(g.initialPrompt.title+": "+g.initialPrompt.explanation,{after:2});
+      if(g.showStarter&&g.starter)text(g.starter,{mono:true,size:11,after:3});
+      lines(Math.max(4,g.steps.at(-1).code.split("\n").length));
+     }else{text("Start here: "+g.steps[0].text,{after:2});teachingExample(img("we-do",1));lines(4);}
      if(g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
     }
    ]},
@@ -352,7 +380,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      if(q.format==="worked_answer"){text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(d.worked[q.question_id]);}
      else text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});
     }),
-    ()=>{heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
+    ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
     ()=>{heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2,check:true});},
     ...d.assessment.questions.map((_,i)=>()=>examAnswers(i,i+1)),
     ()=>reattempt(pages===8)
@@ -439,9 +467,9 @@ export function measureBooklet(jsPDF,data){
 export async function generateBooklet(jsPDF,data){
  const {layout,attempts}=measureBooklet(jsPDF,data);
  const compactFour=data.lesson==="137"&&layout.actualPages===4;
- const selected=data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&v.stage===1||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==(data.batch?data.knowledge.length+2+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
- const rendered=selected.filter(v=>!v.table&&!(layout.plan?.compact&&["i-do","we-do"].includes(v.phase)));
+ const selected=data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&!data.examples.i_do.coding&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&!data.examples.we_do.coding&&v.stage===1||v.id===data.examples.we_do.context?.id||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
+ if(selected.length!==(data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
+ const rendered=selected.filter(v=>!v.table&&!(layout.plan?.compact&&["i-do","we-do"].includes(v.phase)&&v.id!==data.examples.we_do.context?.id));
  const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"))])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false,layout.plan);
