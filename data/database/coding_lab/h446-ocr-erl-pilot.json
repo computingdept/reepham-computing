@@ -599,6 +599,425 @@
         "Test normal and zero quantities and display the result."
       ],
       "story": "A café charges 250 pence per sandwich and 120 pence per drink. A bill must be the total cost of both quantities. The supplied starter contains a missing function-ending keyword and an incorrect arithmetic operator. Correct Bill(sandwiches, drinks) so it returns the total in pence. Assume both quantities are whole numbers from 0 to 100. Display the bill for two sandwiches and three drinks. Test zero quantities as well."
+    },
+    "h446-pilot-002": {
+      "reference": "array values = [3, 8, 3]\ni = 0\nwhile i < values.length\n    // Inspect values[i]\n    i = i + 1\nendwhile",
+      "starter": "array ids = [17, 42, 9, 42, 31]\ntarget = int(input(\"\"))\n// Find the first matching index",
+      "code": "array ids = [17, 42, 9, 42, 31]\ntarget = int(input(\"\"))\nresult = -1\ni = 0\nwhile i < ids.length AND result == -1\n    if ids[i] == target then\n        result = i\n    endif\n    i = i + 1\nendwhile\nprint(result)",
+      "hints": [
+        "Declare ids using array and the five supplied values.",
+        "Read target as a whole number.",
+        "Use a while loop with a found-index sentinel so the first match stops the search.",
+        "Initialise result to -1 and print it after the loop."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare ids using array and the five supplied values."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Read target as a whole number."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use a while loop with a found-index sentinel so the first match stops the search."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Initialise result to -1 and print it after the loop."
+        }
+      ],
+      "req": [
+        "Use the array [17, 42, 9, 42, 31].",
+        "Read a member number.",
+        "Use linear search to find and display the index of the first matching number.",
+        "Display -1 if the number is absent."
+      ]
+    },
+    "h446-pilot-011": {
+      "reference": "mid = low + (high - low) DIV 2\n// Compare the middle item with the target",
+      "starter": "array values = [3, 8, 12, 17, 21, 29, 34]\ntarget = int(input(\"\"))\n// Implement binary search",
+      "code": "array values = [3, 8, 12, 17, 21, 29, 34]\ntarget = int(input(\"\"))\nlow = 0\nhigh = values.length - 1\nresult = -1\nwhile low <= high AND result == -1\n    mid = low + (high - low) DIV 2\n    if values[mid] == target then\n        result = mid\n    elseif values[mid] < target then\n        low = mid + 1\n    else\n        high = mid - 1\n    endif\nendwhile\nprint(result)",
+      "hints": [
+        "Declare the given sorted array.",
+        "Read target; set low to 0 and high to length minus 1.",
+        "Use DIV to find the middle index, then narrow the range or store the match.",
+        "Print the result, which starts at -1."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare the given sorted array."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Read target; set low to 0 and high to length minus 1."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use DIV to find the middle index, then narrow the range or store the match."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Print the result, which starts at -1."
+        }
+      ],
+      "req": [
+        "Use the sorted array [3, 8, 12, 17, 21, 29, 34].",
+        "Read the target and initialise low and high to the first and last indices.",
+        "Use binary search to compare the middle element and discard the appropriate half.",
+        "Display the matching index, or -1 if no match exists."
+      ]
+    },
+    "h446-pilot-054": {
+      "reference": "choice = int(input(\"\"))\nwhile choice != 0\n    // Process choice\n    choice = int(input(\"\"))\nendwhile",
+      "starter": "score = 0\nchoice = int(input(\"\"))\n// Process choices until 0",
+      "code": "score = 0\nchoice = int(input(\"\"))\nwhile choice != 0\n    if choice == 1 then\n        score = score + 5\n    else\n        score = score - 2\n    endif\n    choice = int(input(\"\"))\nendwhile\nprint(score)",
+      "hints": [
+        "Set score to 0 before reading the first choice.",
+        "Use a while loop that continues while choice is not zero; read another choice each iteration.",
+        "Add 5 for choice 1 or subtract 2 for choice 2; print after the loop."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Set score to 0 before reading the first choice."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use a while loop that continues while choice is not zero; read another choice each iteration."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Add 5 for choice 1 or subtract 2 for choice 2; print after the loop."
+        }
+      ]
+    },
+    "h446-pilot-055": {
+      "reference": "do\n    value = input(\"\")\nuntil value == \"STOP\"",
+      "starter": "attempts = 0\n// Use a post-condition loop to read attempts",
+      "code": "attempts = 0\ndo\n    code = input(\"\")\n    attempts = attempts + 1\nuntil code == \"OPEN\" OR attempts >= 3\nif code == \"OPEN\" then\n    print(\"Accepted\")\nelse\n    print(\"Locked\")\nendif",
+      "hints": [
+        "Initialise attempts to zero and increment after reading an attempt.",
+        "Use do ... until with success OR three attempts as the stopping condition.",
+        "Compare the final code with OPEN and print the correct message."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Initialise attempts to zero and increment after reading an attempt."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use do ... until with success OR three attempts as the stopping condition."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Compare the final code with OPEN and print the correct message."
+        }
+      ],
+      "req": [
+        "Keep a count of attempts.",
+        "Use a do-until loop that stops on success or after three attempts.",
+        "Display the appropriate final message."
+      ]
+    },
+    "h446-pilot-056": {
+      "reference": "for i = 0 to 3\n    value = int(input(\"\"))\n    // Update accumulators\nnext i",
+      "starter": "count = 0\ntotal = 0\n// Read four scores and calculate both statistics",
+      "code": "count = 0\ntotal = 0\nfor i = 0 to 3\n    score = int(input(\"\"))\n    if score >= 50 then\n        count = count + 1\n    endif\n    total = total + score\nnext i\nprint(count)\nprint(total)",
+      "hints": [
+        "Read four integer scores with an inclusive for loop.",
+        "Increase count only at 50 or above; add every score to total.",
+        "Print count then total after the loop."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read four integer scores with an inclusive for loop."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Increase count only at 50 or above; add every score to total."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Print count then total after the loop."
+        }
+      ]
+    },
+    "h446-pilot-036": {
+      "reference": "ch = text[i]\nif ch.upper == \"A\" then\n    // A vowel\nendif",
+      "starter": "function Mask(text)\n    result = \"\"\n    // Traverse and mask each character\nendfunction\nprint(Mask(\"Code\"))",
+      "code": "function Mask(text)\n    result = \"\"\n    i = 0\n    while i < text.length\n        ch = text[i]\n        upperCh = ch.upper\n        if upperCh == \"A\" OR upperCh == \"E\" OR upperCh == \"I\" OR upperCh == \"O\" OR upperCh == \"U\" then\n            result = result + \"*\"\n        else\n            result = result + ch\n        endif\n        i = i + 1\n    endwhile\n    return result\nendfunction\nprint(Mask(\"Code\"))",
+      "hints": [
+        "Define Mask(text) and initialise result to the empty string.",
+        "Traverse each valid character index with a while loop.",
+        "Convert the character to uppercase and compare with the five vowels.",
+        "Append an asterisk or the unchanged original character, then return result."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Define Mask(text) and initialise result to the empty string."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Traverse each valid character index with a while loop."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Convert the character to uppercase and compare with the five vowels."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Append an asterisk or the unchanged original character, then return result."
+        }
+      ],
+      "req": [
+        "Write Mask(text), initially setting result to an empty string.",
+        "Loop through characters using an index.",
+        "Use a case-insensitive comparison to check whether each character is an English vowel.",
+        "Append an asterisk for a vowel, otherwise the original character, then return result."
+      ]
+    },
+    "h446-pilot-062": {
+      "reference": "digit = ASC(text[i]) - ASC(\"0\")\n// Check digit before using it",
+      "starter": "// Repeat reading text until a valid size is entered",
+      "code": "do\n    text = input(\"\")\n    valid = text.length > 0\n    size = 0\n    i = 0\n    while i < text.length AND valid\n        digit = ASC(text[i]) - ASC(\"0\")\n        if digit < 0 OR digit > 9 then\n            valid = false\n        else\n            size = size * 10 + digit\n            if size > 6 then\n                valid = false\n            endif\n        endif\n        i = i + 1\n    endwhile\n    valid = valid AND size >= 1 AND size <= 6\nuntil valid\nprint(size)",
+      "hints": [
+        "Read each attempt as a string.",
+        "Check decimal digits and accumulate the number, rejecting non-digits and out-of-range values.",
+        "Use do ... until valid, then print the accepted size."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read each attempt as a string."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Check decimal digits and accumulate the number, rejecting non-digits and out-of-range values."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use do ... until valid, then print the accepted size."
+        }
+      ],
+      "req": [
+        "Read input as text.",
+        "Validate decimal digits and check the range 1 to 6.",
+        "Repeat until valid, then display the accepted integer."
+      ]
+    },
+    "h446-pilot-116": {
+      "reference": "i = 0\nwhile i < values.length\n    // Process valid index i\n    i = i + 1\nendwhile",
+      "starter": "function Total(marks)\n    sum = 0\n    i = 1\n    while i <= marks.length\n        sum = sum + marks[i]\n        i = i + 1\n    endwhile\n    return sum\nendfunction\narray marks = [4, 7, 2]\nprint(Total(marks))",
+      "code": "function Total(marks)\n    sum = 0\n    i = 0\n    while i < marks.length\n        sum = sum + marks[i]\n        i = i + 1\n    endwhile\n    return sum\nendfunction\narray marks = [4, 7, 2]\nprint(Total(marks))",
+      "hints": [
+        "Identify the first index as 0 and the last as length minus 1.",
+        "Use i = 0 and i < marks.length, advancing once per iteration.",
+        "Return the sum and repeat with empty and single-element arrays."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Identify the first index as 0 and the last as length minus 1."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use i = 0 and i < marks.length, advancing once per iteration."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return the sum and repeat with empty and single-element arrays."
+        }
+      ],
+      "story": "A teacher needs to total a set of non-negative marks. The supplied Total(marks) starter starts at index 1 and continues while its index is less than or equal to the array length. It misses the first mark and can access a location outside the array, causing a runtime error. Correct the loop so every mark is included exactly once, including when the array is empty. Demonstrate with [4,7,2], and test empty and single-element arrays."
+    },
+    "h446-pilot-006": {
+      "reference": "public function CanSpend(amount)\n    return amount > 0 AND amount <= balance\nendfunction",
+      "starter": "class Wallet\n    private balance\n    // Constructor, Spend and GetBalance\nendclass",
+      "code": "class Wallet\n    private balance\n    public procedure new(initial)\n        balance = initial\n        if balance < 0 then\n            balance = 0\n        endif\n    endprocedure\n    public function Spend(amount)\n        if amount <= 0 OR amount > balance then\n            return false\n        endif\n        balance = balance - amount\n        return true\n    endfunction\n    public function GetBalance()\n        return balance\n    endfunction\nendclass\nw = new Wallet(50)\nif w.Spend(20) then\n    print(\"True\")\nelse\n    print(\"False\")\nendif\nprint(w.GetBalance())\nif w.Spend(60) then\n    print(\"True\")\nelse\n    print(\"False\")\nendif\nprint(w.GetBalance())",
+      "hints": [
+        "Declare a private balance field.",
+        "Use new(initial); clamp a negative initial balance to zero.",
+        "Use OR to reject non-positive or unaffordable payments before changing the balance.",
+        "Subtract an accepted amount and return true.",
+        "Return balance and demonstrate both spending requests."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare a private balance field."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use new(initial); clamp a negative initial balance to zero."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use OR to reject non-positive or unaffordable payments before changing the balance."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Subtract an accepted amount and return true."
+        },
+        {
+          "requirement_index": 4,
+          "guidance": "Return balance and demonstrate both spending requests."
+        }
+      ],
+      "req": [
+        "Create a Wallet class with a private integer balance.",
+        "Initialise the balance to a non-negative value.",
+        "Write Spend(amount), returning false if the amount is not positive or exceeds the balance.",
+        "Otherwise subtract the amount and return true.",
+        "Provide GetBalance() and test valid and invalid spending."
+      ],
+      "classes": [
+        {
+          "name": "Wallet",
+          "fields": [
+            "− balance : integer"
+          ],
+          "methods": [
+            "+ new(initial)",
+            "+ Spend(amount) : boolean",
+            "+ GetBalance() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-014": {
+      "reference": "if reserved then\n    return false\nendif\nreserved = true\nreturn true",
+      "starter": "class Seat\n    private reserved\n    // Constructor, Reserve, Cancel and IsReserved\nendclass",
+      "code": "class Seat\n    private reserved\n    public procedure new()\n        reserved = false\n    endprocedure\n    public function Reserve()\n        if reserved then\n            return false\n        endif\n        reserved = true\n        return true\n    endfunction\n    public function Cancel()\n        if NOT reserved then\n            return false\n        endif\n        reserved = false\n        return true\n    endfunction\n    public function IsReserved()\n        return reserved\n    endfunction\nendclass\nprocedure Show(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nseat = new Seat()\nShow(seat.Reserve())\nShow(seat.Reserve())\nShow(seat.Cancel())\nShow(seat.Cancel())\nShow(seat.IsReserved())",
+      "hints": [
+        "Declare private reserved; initialise it to false in new().",
+        "Reject a second reservation; otherwise set reserved true.",
+        "Reject cancellation if NOT reserved; otherwise set reserved false.",
+        "Return reserved and display results for both reservations and cancellations."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare private reserved; initialise it to false in new()."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject a second reservation; otherwise set reserved true."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reject cancellation if NOT reserved; otherwise set reserved false."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return reserved and display results for both reservations and cancellations."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Seat",
+          "fields": [
+            "− reserved : boolean"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Reserve() : boolean",
+            "+ Cancel() : boolean",
+            "+ IsReserved() : boolean"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-039": {
+      "reference": "public function GetValue()\n    return value\nendfunction",
+      "starter": "class Thermostat\n    private temperature\n    // Constructor, getter and validated setter\nendclass",
+      "code": "class Thermostat\n    private temperature\n    public procedure new()\n        temperature = 20\n    endprocedure\n    public function GetTemperature()\n        return temperature\n    endfunction\n    public function SetTemperature(value)\n        if value < 10 OR value > 30 then\n            return false\n        endif\n        temperature = value\n        return true\n    endfunction\nendclass\nt = new Thermostat()\nif t.SetTemperature(25) then\n    print(\"True\")\nelse\n    print(\"False\")\nendif\nif t.SetTemperature(35) then\n    print(\"True\")\nelse\n    print(\"False\")\nendif\nprint(t.GetTemperature())",
+      "hints": [
+        "Declare temperature private and initialise it to 20.",
+        "Provide a public getter function instead of exposing the field.",
+        "Validate the new value against both limits before assigning the field.",
+        "Return true or false and display the results of the two attempts and final temperature."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare temperature private and initialise it to 20."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Provide a public getter function instead of exposing the field."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Validate the new value against both limits before assigning the field."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return true or false and display the results of the two attempts and final temperature."
+        }
+      ],
+      "req": [
+        "Create a Thermostat class with a private temperature field initially 20.",
+        "Expose a public GetTemperature() function without exposing the field directly.",
+        "Write SetTemperature to validate the requested setting before updating the field.",
+        "Return whether the change succeeded and test valid and invalid settings."
+      ],
+      "classes": [
+        {
+          "name": "Thermostat",
+          "fields": [
+            "− temperature : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ GetTemperature() : integer",
+            "+ SetTemperature(value) : boolean"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-119": {
+      "reference": "class Example\n    private balance\n    public procedure new(opening)\n        balance = opening\n    endprocedure\nendclass",
+      "starter": "global sharedBalance = 0\nclass Account\n    public procedure new(opening)\n        global sharedBalance = opening\n    endprocedure\n    public function Spend(amount)\n        global sharedBalance = sharedBalance - amount\n        return true\n    endfunction\n    public function Balance()\n        return sharedBalance\n    endfunction\nendclass\na = new Account(500)\nb = new Account(200)\na.Spend(100)\nprint(a.Balance())\nprint(b.Balance())",
+      "code": "class Account\n    private balance\n    public procedure new(opening)\n        balance = opening\n    endprocedure\n    public function Spend(amount)\n        if amount <= 0 OR amount > balance then\n            return false\n        endif\n        balance = balance - amount\n        return true\n    endfunction\n    public function Balance()\n        return balance\n    endfunction\nendclass\na = new Account(500)\nb = new Account(200)\na.Spend(100)\nprint(a.Balance())\nprint(b.Balance())",
+      "hints": [
+        "Replace shared global state with a private field per object.",
+        "Reject invalid amounts before deducting the balance.",
+        "Create two objects, spend from the first, and check both balances plus rejected transactions."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Replace shared global state with a private field per object."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject invalid amounts before deducting the balance."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Create two objects, spend from the first, and check both balances plus rejected transactions."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Account",
+          "fields": [
+            "− balance : integer"
+          ],
+          "methods": [
+            "+ new(opening)",
+            "+ Spend(amount) : boolean",
+            "+ Balance() : integer"
+          ]
+        }
+      ],
+      "story": "Two prepaid accounts should each have their own balance in pence. The supplied Account class incorrectly uses a global balance, so all objects share it, and its Spend method accepts amounts that should be rejected. Correct the class. Account(opening) receives a non-negative opening balance. Spend(amount) must return false for amounts less than or equal to zero or greater than the balance; otherwise deduct the amount and return true. Balance() returns the current balance. Create accounts with 500 and 200 pence, spend 100 from the first and display both balances."
     }
   }
 }
