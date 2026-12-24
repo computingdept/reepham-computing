@@ -1,0 +1,98 @@
+name: H446 Catch Up revision navigation migration
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/h446-catchup-revision-links.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h446-catchup-revision-links
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Migrate and audit all H446 Catch Up navigation links
+        run: |
+          python3 - <<'PY'
+          import csv, json, re
+          from pathlib import Path
+          metadata = {r['lesson_id']: r for r in csv.DictReader(open('data/database/lessons.csv', encoding='utf-8-sig')) if r['course']=='H446'}
+          cfg = Path('tools/revision/h446-practice-read-model.mjs').read_text()
+          units = set(re.findall(r'"id"\s*:\s*"([12]\.\d\.\d)"',cfg))
+          assert len(units)==24, units
+          assert all(Path(f'docs/audits/h446-spec-led-{u}.html').is_file() for u in units)
+          assert Path('tools/revision/h446-practice-preview.html').is_file()
+          assert Path('h446-hub.html').is_file()
+          paths = sorted(Path('lessons/h446').glob('lesson-*/learn.html'))
+          expected = {f'{n:03}' for n in list(range(1,161))+list(range(181,321))}
+          assert {p.parent.name.split('-')[-1] for p in paths}==expected
+          nav_pattern = re.compile(r'<nav\b[^>]*aria-label="Lesson resources"[^>]*>[\s\S]*?</nav>')
+          print_pattern = re.compile(r'<a\b[^>]*>\s*Print\s*</a>',re.I)
+          revision_pattern = re.compile(r'<a\b[^>]*>\s*Revision\s*</a>',re.I)
+          pending = {}
+          counts = dict(pages=0, topic=0, hub=0, old_print_removed=0, added=0, unchanged=0)
+          for p in paths:
+              lid=p.parent.name.split('-')[-1]
+              row=metadata[lid]
+              assert row['year_group'] in ('12','13')
+              spec=row['hub_spec_ref'].strip()
+              if spec in units:
+                  target=f'../../../tools/revision/h446-practice-preview.html?unit={spec}'
+                  counts['topic']+=1
+              else:
+                  assert spec=='mixed', (p,spec)
+                  target=f'../../../h446-hub.html?year={row["year_group"]}#revisionhub'
+                  counts['hub']+=1
+              raw=p.read_bytes()
+              s=raw.decode('utf-8')
+              newline='\r\n' if b'\r\n' in raw else '\n'
+              navs=list(nav_pattern.finditer(s))
+              assert len(navs)==1, p
+              old=navs[0].group()
+              prints=list(print_pattern.finditer(old))
+              revisions=list(revision_pattern.finditer(old))
+              assert len(prints)+len(revisions)<=1, p
+              anchor=f'<a href="{target}">Revision</a>'
+              if prints:
+                  new=print_pattern.sub(lambda _:anchor,old)
+                  counts['old_print_removed']+=1
+              elif revisions:
+                  new=revision_pattern.sub(lambda _:anchor,old)
+              else:
+                  new=old.replace('</nav>',f'  {anchor}{newline}  </nav>')
+                  counts['added']+=1
+              updated=s[:navs[0].start()]+new+s[navs[0].end():]
+              # Do not modify educational content or any shared scripts.
+              assert updated[:navs[0].start()]==s[:navs[0].start()]
+              assert updated[navs[0].start()+len(new):]==s[navs[0].end():]
+              assert len(revision_pattern.findall(new))==1 and not print_pattern.search(new), p
+              assert anchor in new and 'offline/booklets/' not in updated and 'print-link' not in updated, p
+              counts['pages']+=1
+              if updated==s: counts['unchanged']+=1
+              else: pending[p]=updated.encode('utf-8')
+          assert counts['pages']==300 and counts['topic']+counts['hub']==300
+          for p,data in pending.items(): p.write_bytes(data)
+          print('H446_CATCHUP_REVISION_AUDIT '+json.dumps(counts))
+          PY
+      - name: Publish navigation-only changes
+        run: |
+          git add -- 'lessons/h446/lesson-*/learn.html'
+          python3 - <<'PY'
+          import re, subprocess
+          paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert all(re.fullmatch(r'lessons/h446/lesson-\d{3}/learn\.html',p) for p in paths), paths
+          print('H446_CATCHUP_CHANGED',len(paths))
+          PY
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Link H446 Catch Up pages to specification-led Revision'
+          git push origin HEAD:main
