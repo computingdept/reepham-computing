@@ -20,13 +20,13 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Two-challenge acceptance and C# comparison
+      - name: All authored variants and C# comparison
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/h446-erl.log 2>&1 &
           for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8766/exercise/h446/coding-lab/ >/dev/null && break; sleep 1; done
           node tests/h446-ocr-erl-browser.mjs
 
-      - name: Live external A Level editor iframe smoke test
+      - name: Live external A Level editor top-level launch smoke test
         run: |
           python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/h446-erl-live.log 2>&1 &
           for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8767/exercise/h446/coding-lab/ >/dev/null && break; sleep 1; done
@@ -41,16 +41,21 @@ jobs:
             for(const id of ['h446-pilot-053','h446-pilot-005']){
               await page.goto('http://127.0.0.1:8767/exercise/h446/coding-lab/?workspace=1&lang=ocr-erl&id='+id,{waitUntil:'domcontentloaded'});
               await page.locator('#reviewIndependent > summary').waitFor({state:'visible'});
-              await page.waitForFunction(()=>document.querySelector('#fiddle').src.includes('a-level='));
-              const frame=await (await page.locator('#fiddle').elementHandle()).contentFrame();
-              assert.ok(frame,'Editor frame exists');
-              await frame.waitForURL(u=>u.hostname==='www.examreferencelanguage.co.uk'||u.hostname==='examreferencelanguage.co.uk',{timeout:45000});
-              const editor=frame.locator('.CodeMirror,.cm-editor,.ace_editor,.monaco-editor,textarea,[contenteditable="true"]').first();
-              await editor.waitFor({state:'visible',timeout:45000});
-              const info=await frame.evaluate(()=>({title:document.title,url:location.href,body:document.body.innerText.slice(0,1500)}));
-              assert.match(info.url,/a-level/);
-              console.log(id,JSON.stringify(info));
-              console.log(id,'live editor rendered; URL requests A Level mode (execution not tested)');
+              const launch=page.locator('#erlLaunch');
+              assert.equal(await launch.isVisible(),true);
+              assert.equal(await page.locator('#fiddle').isHidden(),true);
+              const href=await launch.getAttribute('href');
+              const url=new URL(href);
+              assert.equal(url.hostname,'www.examreferencelanguage.co.uk');
+              assert.ok(url.searchParams.has('a-level'));
+              const [external]=await Promise.all([page.waitForEvent('popup'),launch.click()]);
+              try {
+                await external.waitForURL(u=>u.hostname==='www.examreferencelanguage.co.uk'||u.hostname==='examreferencelanguage.co.uk',{timeout:45000});
+                const editor=external.locator('.CodeMirror,.cm-editor,.ace_editor,.monaco-editor,textarea,[contenteditable="true"]').first();
+                await editor.waitFor({state:'visible',timeout:45000});
+                assert.match(external.url(),/a-level/);
+                console.log(id,'external A Level editor rendered in a separate tab (execution not tested)');
+              }finally{await external.close();}
             }
           }finally{await browser.close();}
           JS
