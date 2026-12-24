@@ -977,11 +977,13 @@ try {
       await page.waitForFunction(({start,end})=>{
         const lines=document.body.innerText.split(/\r?\n/).map(s=>s.trim());
         return (lines.includes(start)&&lines.indexOf(end)>lines.indexOf(start))||lines.includes('[Program terminated]');
-      },{start,end},{timeout:45000});
+      },{start,end},{timeout:15000});
       const result=await page.evaluate(({start,end})=>{
         const lines=document.body.innerText.split(/\r?\n/).map(s=>s.trim());
+        if(!lines.includes(start)||lines.indexOf(end)<=lines.indexOf(start)) return null;
         return lines.slice(lines.indexOf(start)+1,lines.indexOf(end)).filter(Boolean);
       },{start,end});
+      assert.ok(result!==null,'Program did not reach end marker');
       assert.equal(consumed,inputs.length,'Native input prompts consumed');
       assert.deepEqual(result,expected);
       console.log(id,"LIVE EXECUTION PASS",JSON.stringify(result));
