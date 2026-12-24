@@ -936,10 +936,15 @@ const cases = [
     ]
   ]
 ];
+const selected = process.env.ERL_CASES?.trim() || '5,13,16,19,25,44,101,113';
+const numbers = selected.split(',').map(x=>Number(x.trim()));
+assert.ok(numbers.length && numbers.length<=12 && numbers.every(n=>Number.isInteger(n)&&n>=1&&n<=120),'Select 1–12 valid challenge numbers for an authorised execution batch');
+const selectedCases=cases.filter(([n])=>numbers.includes(n));
+assert.equal(selectedCases.length,numbers.length,'Duplicate or missing challenge numbers');
 const browser=await chromium.launch();
 const failures=[];
 try {
-  for(const [number,expected,inputs=[]] of cases){
+  for(const [number,expected,inputs=[]] of selectedCases){
     const id="h446-pilot-"+String(number).padStart(3,"0");
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     let consumed=0;
@@ -956,6 +961,8 @@ try {
     try{
       const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});
       assert.ok(response?.ok(), "Interpreter HTTP status "+response?.status());
+      const blocked=await page.evaluate(()=>/please wait while your request is being verified|verify (?:that )?you are human|one moment, please/i.test(document.title+"\n"+document.body.innerText.slice(0,300)));
+      if(blocked){ throw new Error("PROVIDER_VERIFICATION_REQUIRED: stopping without retry"); }
       // The provider uses icon controls as well as ordinary buttons; inspect
       // semantic attributes, IDs, input values and exact icon text.
       const runSelector='button,[role="button"],input[type="button"],input[type="submit"],a,[onclick],[title],[aria-label],[id*="run" i],[class*="run" i],.material-icons,.material-symbols-outlined,.material-symbols-rounded';
@@ -990,6 +997,11 @@ try {
     }catch(error){
       failures.push(id);
       console.log(id,"LIVE EXECUTION UNVERIFIED/FAILED",error.message.slice(0,500));
+      const blocked=await page.evaluate(()=>/please wait while your request is being verified|verify (?:that )?you are human|one moment, please/i.test(document.title+"\n"+document.body.innerText.slice(0,300))).catch(()=>false);
+      if(blocked || error.message.includes("PROVIDER_VERIFICATION_REQUIRED") || /Interpreter HTTP status (403|429|503)/.test(error.message)){
+        console.log("PROVIDER ACCESS BLOCKED: stopping this batch. Remaining cases untested; no automatic retry.");
+        break;
+      }
       console.log("UI diagnostics",JSON.stringify(await page.evaluate(()=>({
         title:document.title, controls:[...document.querySelectorAll('button,input,a,[role="button"],[title],[aria-label],[onclick],[id*="run" i],[class*="run" i],.material-icons,.material-symbols-outlined')].filter(el=>el.getClientRects().length).slice(0,70).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className).slice(0,100),title:el.getAttribute("title"),label:el.getAttribute("aria-label"),value:el.getAttribute("value"),text:el.textContent?.trim().slice(0,60)})),head:document.body.innerText.slice(0,600),tail:document.body.innerText.slice(-2000)
       })).catch(()=>({unavailable:true}))));
