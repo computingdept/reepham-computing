@@ -4,9 +4,13 @@
 <script src="./vendor/jspdf-4.2.0.umd.min.js"></script>
 <script type="module">
 import {loadJ277PrintPilot} from "./j277-print-pilot-source.mjs";
-import {generateBooklet,preparePrintAnnotations} from "./j277-print-pilot-renderer.mjs?v=20261224-annotations1";
+import {loadCompactPrint} from "./j277-print-compact-source.mjs";
+import {generateBooklet,preparePrintAnnotations} from "./j277-print-pilot-renderer.mjs?v=20261224-compact1";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {revisionExamTip} from "../revision/revision-exam-tips.mjs";
+const lesson=new URLSearchParams(location.search).get("lesson")==="137"?"137":"155";
+document.querySelector("h1").textContent="J277 · Lesson "+lesson;
+document.title="J277 Print pilot · Lesson "+lesson;
 const button=document.getElementById("generate"),status=document.getElementById("status"),details=document.getElementById("details");
 button.addEventListener("click",async()=>{
  button.disabled=true;status.textContent="Generating PDF…";details.replaceChildren();
@@ -18,7 +22,7 @@ button.addEventListener("click",async()=>{
   if(!window.jspdf?.jsPDF)throw Error("Local PDF library failed to load");
   const cache=new Map();
   const read=async (path,options)=>{if(!cache.has(path))cache.set(path,fetch(path,{...options,cache:"no-store"}).then(async r=>({ok:r.ok,body:await r.text()})));const r=await cache.get(path);return {ok:r.ok,text:async()=>r.body};};
-  const data=await loadJ277PrintPilot(read);
+  const data=await (lesson==="137"?loadCompactPrint(read):loadJ277PrintPilot(read));
   const bank=await read("/data/exam-questions/j277-rhs-practice-drafts.csv");if(!bank.ok)throw Error("Exam bank unavailable");
   const rows=parseCurriculumCsv(await bank.text(),["rhs_question_id"]);
   data.tips=Object.fromEntries(data.assessment.questions.map(q=>[q.id,revisionExamTip(rows.find(r=>r.rhs_question_id===q.id))]));

@@ -170,14 +170,24 @@ function render(doc,pages,d,images,measureOnly){
   heading("Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});
   heading("Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});
  };
+ const compact=d.lesson==="137";
+ const compactLearn=()=>{
+  heading("New Learning");
+  for(let i=0;i<d.knowledge.length;i++){
+   const [title,body]=d.knowledge[i],v=d.visual.flows[i];
+   rich(title+": "+body,{boldUntil:title.length+1,after:2});
+   text(v.parts.join(" -> "),{size:11,bold:true,after:3});
+   if(i===3)text(v.detail,{size:11,after:3});
+  }
+ };
  const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);picture(img("new-learning",i+1));gap(6);}};
- const model=()=>{
+ const model=(compactMode=false)=>{
   const i=d.examples.i_do,g=d.examples.we_do;
   heading("I Do - worked example");text(i.prompt,{bold:true});
   i.steps.forEach((step,n)=>text((n+1)+". "+step.text,{after:2}));
-  picture(img("i-do",4),420);
+  if(!compactMode)picture(img("i-do",4),420);
   heading("We Do - guided practice");text(g.prompt,{bold:true});text("Start here: "+g.steps[0].text,{after:2});
-  picture(img("we-do",1),420);lines(3);
+  if(!compactMode)picture(img("we-do",1),420);lines(3);
  };
  const coding=()=>{heading("You Do - Code First");text(d.assessment.code.task,{bold:true});text(d.assessment.code.starter,{mono:true,size:11,after:6});lines(4);};
  const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(q.marks===8?15:q.marks===4?6:4);gap(4);}};
@@ -185,10 +195,16 @@ function render(doc,pages,d,images,measureOnly){
  const recallAnswers=()=>{
   heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});
   for(const [i,q] of d.retrieval.entries()){
-   if(q.format==="worked_answer"){const m=d.visual.runtime.worked;text((i+1)+". "+m.steps[0].blocks[0].text,{check:true});text(m.steps[1].blocks[0].text,{mono:true,size:11,after:2});text(m.final.note);}
+   if(q.format==="worked_answer"){
+    const m=d.visual.runtime.worked;
+    if(compact){
+     text((i+1)+". "+m.steps[0].blocks[1].text,{check:true});
+     text(m.steps[1].blocks[1].text);text(m.final.note);
+    }else{text((i+1)+". "+m.steps[0].blocks[0].text,{check:true});text(m.steps[1].blocks[0].text,{mono:true,size:11,after:2});text(m.final.note);}
+   }
    else{text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}
   }
-  heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));picture(img("we-do",4),404);
+  heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));if(!compact||pages===8)picture(img("we-do",4),404);
   heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2,check:true});
  };
  const examAnswers=(start,end)=>{
@@ -208,7 +224,7 @@ function render(doc,pages,d,images,measureOnly){
  };
  if(pages===4){
   pageStart("Recall",[0]);recall();
-  pageStart("Learn and guided practice",[1,2]);learn(0,d.knowledge.length);model();
+  pageStart("Learn and guided practice",[1,2]);if(compact){compactLearn();model(true);}else{learn(0,d.knowledge.length);model();}
   pageStart("Independent practice",[3]);coding();questions(0,d.assessment.questions.length);summary();
   pageStart("Review & Improve",[4]);recallAnswers();examAnswers(0,d.assessment.questions.length);reattempt(false);
  }else if(pages===8){
@@ -216,15 +232,15 @@ function render(doc,pages,d,images,measureOnly){
   pageStart("New Learning - part 1",[1]);learn(0,2);
   pageStart("New Learning - part 2",[1]);learn(2,d.knowledge.length);heading("Notes and key facts");lines(5);
   pageStart("Learn and guided practice",[1,2]);model();
-  pageStart("Independent practice - part 1",[3]);coding();questions(0,2);
-  pageStart("Independent practice - part 2",[3]);questions(2,3);summary();
-  pageStart("Review & Improve - recall, code and exam practice",[4]);recallAnswers();examAnswers(0,1);
-  pageStart("Review & Improve - exam practice",[4]);examAnswers(1,d.assessment.questions.length);reattempt(true);
+  pageStart("Independent practice - part 1",[3]);coding();questions(0,compact?0:2);
+  pageStart("Independent practice - part 2",[3]);questions(compact?0:2,d.assessment.questions.length);summary();
+  pageStart("Review & Improve - recall, code and exam practice",[4]);recallAnswers();if(!compact)examAnswers(0,1);
+  pageStart("Review & Improve - exam practice",[4]);examAnswers(compact?0:1,d.assessment.questions.length);reattempt(true);
  }else throw Error("Unsupported booklet size");
  return w.finish();
 }
 export function measureBooklet(jsPDF,data){
- if(data.course!=="J277"||data.lesson!=="155"||data.status!=="review_only"||data.retrieval.length!==4||data.knowledge.length!==4||data.assessment.questions.length!==3||data.visual.artwork.length!==12||!data.exit.fullyCentral)throw Error("Unreconciled pilot content");
+ if(data.course!=="J277"||!["137","155"].includes(data.lesson)||data.status!=="review_only"||data.retrieval.length!==4||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12||!data.exit.fullyCentral)throw Error("Unreconciled pilot content");
  const attempts=[];
  for(const requestedPages of [4,8]){
   try{const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});const measured=render(doc,requestedPages,data,new Map(),true);attempts.push({requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured});break;}
@@ -234,13 +250,14 @@ export function measureBooklet(jsPDF,data){
 }
 export async function generateBooklet(jsPDF,data){
  const {layout,attempts}=measureBooklet(jsPDF,data);
- const selected=data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==7)throw Error("Unreconciled static print artwork");
+ const compactFour=data.lesson==="137"&&layout.actualPages===4;
+ const selected=compactFour?[]:data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
+ if(selected.length!==(compactFour?0:7))throw Error("Unreconciled static print artwork");
  const images=new Map(await Promise.all(selected.map(async v=>[v.id,await raster(v.svg)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false);
  if(JSON.stringify(measured)!==JSON.stringify(layout.measured))throw Error("Rendered layout differs from measured layout");
- doc.setProperties({title:"J277 Lesson 155 - "+data.title,subject:"Teacher review - generated from current central records",author:"RHS Computing"});
+ doc.setProperties({title:"J277 Lesson "+data.lesson+" - "+data.title,subject:"Teacher review - generated from current central records",author:"RHS Computing"});
  const pdf=doc.output("blob");if(!pdf||pdf.size<1000||doc.getNumberOfPages()!==layout.actualPages)throw Error("Invalid PDF output");
  return {pdf,pages:doc.getNumberOfPages(),attempts,measured};
 }
