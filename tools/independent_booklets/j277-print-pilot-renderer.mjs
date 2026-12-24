@@ -6,6 +6,7 @@
  */
 import {chooseBookletLayout} from "./j277-print-pilot-source.mjs";
 import {groupModel} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
 import {selectBandedResponse,teachingAnnotationMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 export function preparePrintAnnotations(data,rows){
  const annotations={};
@@ -14,8 +15,7 @@ export function preparePrintAnnotations(data,rows){
   if(!r||r.model_student_answer!==q.model||Number(r.marks)!==q.marks||r.rhs_verified_marking_rule!==q.rule)throw Error("Assessment identity changed: "+q.id);
   if(q.scheme==="point"){
    const m=groupModel(r,q.annotation);
-   if(m.format!=="prose")throw Error("Unreconciled print answer format");
-   annotations[q.id]={kind:"point",markers:m.groups.filter(g=>g.credited).map(g=>({pos:g.tickPos,kind:"tick"}))};
+   annotations[q.id]={kind:"point",format:m.format,codeLines:m.format==="code"?q.model.split("\n").length:m.format==="mixed"?q.annotation.code_lines:0,markers:m.groups.filter(g=>g.credited).map(g=>({pos:g.tickPos,kind:"tick"}))};
   }else if(q.scheme==="banded"){
    selectBandedResponse(r,q.annotation);
    const scaffold=teachingAnnotationMarkup(r,q.annotation);
@@ -23,6 +23,9 @@ export function preparePrintAnnotations(data,rows){
    if(scaffold.active&&q.annotation.teaching_annotations.kind!=="PEE")throw Error("Unreconciled teaching scaffold");
    annotations[q.id]={kind:"banded",markers:scaffold.active?q.annotation.teaching_annotations.labels.map(([key,anchor])=>({pos:q.model.indexOf(anchor),kind:"label",label:labels[key]})):[]};
    if(annotations[q.id].markers.some(m=>m.pos<0||!m.label))throw Error("Unreconciled print teaching anchor");
+  }else if(q.scheme==="plain"){
+   const markup=unannotatedModelMarkup(r);
+   annotations[q.id]={kind:"plain",format:markup.includes("<pre")?"code":"prose",codeLines:markup.includes("<pre")?q.model.split("\n").length:0,markers:[]};
   }else throw Error("Unreconciled assessment scheme");
  }
  return annotations;
@@ -45,12 +48,12 @@ function clean(v){
  if(/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(s))throw Error("Unsupported printable glyph; review required");
  return s;
 }
-function geometry(svg){
+function geometry(svg,exam=false){
  const m=/\bviewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
  if(!m||+m[1]<=0||+m[2]<=0)throw Error("Invalid source artwork dimensions");
- const fonts=[...svg.matchAll(/\bfont-size="([\d.]+)"/g)].map(x=>+x[1]);
- if(!fonts.length)throw Error("Unmeasured artwork font size");
- return {w:+m[1],h:+m[2],font:Math.min(...fonts)};
+ const fonts=exam?[...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].filter(x=>!/^RHS J277\s*[·|]/.test(x[2].replace(/<[^>]+>/g,"").trim())).map(x=>Number(x[1].match(/\bfont-size\s*=\s*"([\d.]+)"/)?.[1]||0)):[...svg.matchAll(/\bfont-size="([\d.]+)"/g)].map(x=>+x[1]);
+ if(fonts.some(x=>!x)||(!exam&&!fonts.length))throw Error("Unmeasured artwork font size");
+ return {w:+m[1],h:+m[2],font:fonts.length?Math.min(...fonts):Infinity};
 }
 async function raster(svg){
  const {w,h}=geometry(svg);
@@ -125,13 +128,26 @@ function writer(doc,pages,data,images,measureOnly){
   }
   y+=after;
  };
+ const codeLine=(line,ticks=0,check=false)=>{
+  font(11,false,true);const value=clean(line),reserve=ticks*13+(check?17:0);
+  if(doc.getTextWidth(value)>width-reserve+.01)throw new Overflow("Code line too wide for verified marks");
+  room(13.42,"code line");doc.text(value,left,y+11);
+  if(check)boxCheck(y);
+  doc.setDrawColor(green);doc.setLineWidth(1.25);
+  for(let i=0;i<ticks;i++){const x=left+width-(check?17:0)-13*(i+1);doc.line(x+1,y+7,x+4,y+10);doc.line(x+4,y+10,x+10,y+3);}
+  y+=13.42;
+ };
+ const measureUnit=fn=>{const old=y;y=top;try{fn();return y-top;}finally{y=old;}};
+ const drawingSpace=h=>{room(h+4,"drawing space");doc.setDrawColor(rule);doc.setLineWidth(.5);doc.rect(left,y,width,h);y+=h+4;};
  const heading=(s)=>{room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
  const gap=n=>{room(n,"spacing");y+=n;};
  const lines=n=>{room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
  const picture=(v,w=width)=>{
   if(!v)throw Error("Missing artwork");
-  const g=geometry(v.svg),h=w*g.h/g.w;
-  if(g.font*w/g.w<11.5)throw new Overflow("Artwork text would be too small");
+  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),h=w*g.h/g.w;
+  // Worksheet labels use at least 9.5pt; teaching diagrams retain 11.5pt.
+  // The decorative source-identification footer is not question data.
+  if(g.font*w/g.w<(exam?9.5:11.5))throw new Overflow("Artwork text would be too small: "+v.id);
   room(h+5,"diagram");
   if(measureOnly){doc.setDrawColor(rule);doc.rect(left+(width-w)/2,y,w,h);}
   else{const image=images.get(v.id);if(!image)throw Error("Missing rendered artwork "+v.id);doc.addImage(image,"JPEG",left+(width-w)/2,y,w,h,v.id,"FAST");}
@@ -151,16 +167,16 @@ function writer(doc,pages,data,images,measureOnly){
   font(8);doc.text(page+" / "+pages,left+width,821,{align:"right"});
  };
  const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
- const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture}=w;
+ const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const originalPicture=(v,preferred=width)=>{
   if(!d.batch)return picture(v,preferred);
   if(!v)throw Error("Missing representative teaching artwork");
-  const g=geometry(v.svg),w=Math.max(preferred,Math.ceil(11.5*g.w/g.font));
-  if(w>540)throw new Overflow("Original diagram cannot remain legible on A4");
+  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),w=Math.max(preferred,Math.ceil((exam?9.5:11.5)*g.w/g.font));
+  if(w>540)throw new Overflow("Original diagram cannot remain legible on A4: "+v.id);
   picture(v,w);
  };
  const workedAnswer=(m)=>{
@@ -212,7 +228,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(i===3)text(v.detail,{size:11,after:3});
   }
  };
- const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);originalPicture(img("new-learning",i+1));gap(6);}};
+ const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);originalPicture(img("new-learning",i+1),d.batch?300:width);gap(6);}};
  const model=(compactMode=false)=>{
   const i=d.examples.i_do,g=d.examples.we_do;
   heading("I Do - worked example");text(i.prompt,{bold:true});
@@ -223,7 +239,11 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
  };
  const coding=()=>{heading("You Do - Code First");text(d.assessment.code.task,{bold:true});text(d.assessment.code.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);};
- const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(compactFour?8:q.marks===8?15:d.batch?Math.max(3,q.marks+2):q.marks===4?6:4);gap(4);}};
+ const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
+  if(q.questionFigure)originalPicture(q.questionFigure,400);
+  if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
+  else lines(compactFour?8:q.marks===8?15:d.batch?(q.questionFigure?.answerSpace?Math.max(2,q.marks):Math.max(3,q.marks+2)):q.marks===4?6:4);
+  gap(4);}};
  const summary=()=>{heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
  const recallAnswers=()=>{
   heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});
@@ -247,7 +267,17 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(!a)throw Error("Missing verified print annotation: "+q.id);
    heading("Exam question "+(i+1)+" - model answer");
    if(a.kind==="banded"&&a.markers.length)text("Writing scaffold: [P] Point   [Ex] Example   [E] Explain (not marks)",{size:10,after:4});
-   rich(q.model,{markers:a.markers,check:true,after:4});
+   if(a.codeLines){
+    let offset=0;
+    for(const [index,line] of q.model.split("\n").entries()){
+     const markers=a.markers.filter(m=>m.pos>=offset&&m.pos<offset+line.length).map(m=>({...m,pos:m.pos-offset}));
+     if(index<a.codeLines)codeLine(line,markers.length,index===0);
+     else rich(line,{markers,after:1});
+     offset+=line.length+1;
+    }
+    gap(4);
+   }else rich(q.model,{markers:a.markers,check:true,after:4});
+   if(q.answerFigure)originalPicture(q.answerFigure,400);
    text("Mark scheme: "+q.rule,{size:11,after:5});
    const tip=studentPrintTip(d.tips?.[q.id]);
    if(tip){for(const t of tip.text)text("Exam tip: "+t,{size:11,after:2});if(tip.mistake)text("Watch out: "+tip.mistake,{size:11,after:3});}
@@ -256,6 +286,70 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  const reattempt=(extended)=>{
   heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:compactFour?6:4);
  };
+ if(d.batch){
+  // Atomic content units preserve all questions, answers and essential source
+  // artwork. Find a complete partition of exactly 4 or 8 pages, without
+  // mixing the independent-question and answer sections.
+  const groups=[
+   {role:"Recall",active:[0],units:[recall]},
+   {role:"Learn and guided practice",active:[1,2],units:[
+    ...d.knowledge.map((_,i)=>()=>learn(i,i+1)),
+    ()=>{
+     const i=d.examples.i_do;heading("I Do - worked example");text(i.prompt,{bold:true});
+     i.steps.forEach((step,n)=>text((n+1)+". "+step.text,{after:2}));
+     originalPicture(img("i-do",i.steps.length),300);
+    },
+    ()=>{
+     const g=d.examples.we_do;heading("We Do - guided practice");text(g.prompt,{bold:true});
+     text("Start here: "+g.steps[0].text,{after:2});originalPicture(img("we-do",1),300);lines(4);
+     if(g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
+    }
+   ]},
+   {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
+   {role:"Review & Improve",active:[4],units:[
+    ...d.retrieval.map((q,i)=>()=>{
+     if(i===0){heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});}
+     else heading("Do Now - answer "+(i+1));
+     if(q.format==="worked_answer"){text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(d.worked[q.question_id]);}
+     else text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});
+    }),
+    ()=>{heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
+    ()=>{heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2,check:true});},
+    ...d.assessment.questions.map((_,i)=>()=>examAnswers(i,i+1)),
+    ()=>reattempt(pages===8)
+   ]}
+  ];
+  const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
+  if(!plan){
+   const heights=units.map(u=>measureUnit(u.fn)),capacity=bottom-top;
+   const memo=new Map();
+   const solve=(start,remaining)=>{
+    if(!remaining)return start===units.length?{cost:0,ends:[]}:null;
+    if(start>=units.length||units.length-start<remaining)return null;
+    const key=start+":"+remaining;if(memo.has(key))return memo.get(key);
+    let best=null,total=0;
+    for(let end=start+1;end<=units.length&&units[end-1].gi===units[start].gi;end++){
+     total+=heights[end-1];if(total>capacity+.01)break;
+     const tail=solve(end,remaining-1);if(!tail)continue;
+     const cost=(capacity-total)**2+tail.cost;
+     if(!best||cost<best.cost)best={cost,ends:[end,...tail.ends]};
+    }
+    memo.set(key,best);return best;
+   };
+   const found=solve(0,pages);
+   if(!found)throw new Overflow("No "+pages+"-page partition; required content heights: "+groups.map((g,gi)=>g.role+" "+Math.ceil(heights.reduce((n,h,i)=>n+(units[i].gi===gi?h:0),0))+"pt").join(", "));
+   plan=found.ends;
+  }
+  let start=0;
+  for(const end of plan){
+   if(end<=start||end>units.length||units.slice(start,end).some(u=>u.gi!==units[start].gi))throw Error("Invalid page allocation");
+   const g=groups[units[start].gi];pageStart(g.role,g.active);
+   for(const u of units.slice(start,end))u.fn();
+   start=end;
+  }
+  if(start!==units.length)throw Error("Unallocated content");
+  const result=w.finish();result.plan=plan;return result;
+ }
  if(pages===4){
   pageStart("Recall",[0]);recall();
   pageStart("Learn and guided practice",[1,2]);if(compact){compactLearn();model(true);}else{learn(0,d.knowledge.length);model();}
@@ -287,24 +381,25 @@ export function measureBooklet(jsPDF,data){
  if(data.course!=="J277"||data.status!=="review_only"||data.retrieval.length!==4||!data.exit.fullyCentral||(!data.batch&&(!["137","155"].includes(data.lesson)||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12)))throw Error("Unreconciled pilot content");
  const attempts=[];
  for(const requestedPages of [4,8]){
-  const n=data.assessment.questions.length,k=data.knowledge.length;
-  const balanced=(max,target)=>Array.from({length:max+1},(_,i)=>i).sort((a,b)=>Math.abs(a-target)-Math.abs(b-target)||a-b);
-  const plans=data.batch&&requestedPages===8?balanced(k,Math.ceil(k/2)).filter(x=>x>0&&x<k).flatMap(learningSplit=>balanced(n,Math.floor(n/2)).flatMap(questionSplit=>balanced(n,Math.floor(n/2)).filter(x=>x<n).map(answerSplit=>({learningSplit,questionSplit,answerSplit})))):[null];
-  let candidate=null;const issues=new Set();
-  for(const plan of plans){
-   try{const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});const measured=render(doc,requestedPages,data,new Map(),true,plan);candidate={requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured,plan};break;}
-   catch(e){if(!(e instanceof Overflow))throw e;issues.add(e.message);}
+  try{
+   const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
+   const measured=render(doc,requestedPages,data,new Map(),true);
+   attempts.push({requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured,plan:measured.plan||null});break;
+  }catch(e){
+   if(!(e instanceof Overflow))throw e;
+   attempts.push({requestedPages,actualPages:0,complete:false,legible:false,writingSpace:false,issues:[e.message]});
   }
-  if(candidate){attempts.push(candidate);break;}
-  attempts.push({requestedPages,actualPages:0,complete:false,legible:false,writingSpace:false,issues:[...issues]});
  }
- const layout=chooseBookletLayout(attempts);return {layout,attempts};
+ let layout;
+ try{layout=chooseBookletLayout(attempts);}
+ catch(e){throw Error(e.message+": "+attempts.flatMap(a=>a.issues.map(s=>a.requestedPages+" pages: "+s)).join("; "));}
+ return {layout,attempts};
 }
 export async function generateBooklet(jsPDF,data){
  const {layout,attempts}=measureBooklet(jsPDF,data);
  const compactFour=data.lesson==="137"&&layout.actualPages===4;
- const selected=data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&v.stage===1):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==(data.batch?data.knowledge.length+2:compactFour?1:7))throw Error("Unreconciled static print artwork");
+ const selected=data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&v.stage===1||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
+ if(selected.length!==(data.batch?data.knowledge.length+2+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
  const images=new Map(await Promise.all(selected.map(async v=>[v.id,await raster(v.svg)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false,layout.plan);

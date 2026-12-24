@@ -4,6 +4,7 @@
  */
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {buildDatabase,summaryData} from "../../assets/h446-lesson/exit-summary.js";
+import {visualMarkingSvg} from "../../assets/rhs-youdo/visual-marking.mjs";
 const require=(condition,message)=>{if(!condition)throw Error(message)};
 export const batchIds=Array.from({length:30},(_,i)=>String(126+i).padStart(3,"0"));
 export const batchSources={
@@ -11,7 +12,7 @@ export const batchSources={
  knowledge:"data/database/new_learning.csv",recall:"data/database/do_now.csv",i_do:"data/database/i_do.csv",we_do:"data/database/we_do.csv",
  artwork:"data/database/visual_assets.csv",bank:"data/exam-questions/j277-rhs-practice-drafts.csv",
  placement:"data/exam-questions/j277-youdo-lesson-map.json",points:"data/exam-questions/exam-feedback-pilot.json",
- bands:"data/exam-questions/banded-response-preview.json",code:"lessons/j277/code-first-master-20261021.json"
+ bands:"data/exam-questions/banded-response-preview.json",visualMarks:"data/exam-questions/visual-marking-config.json",code:"lessons/j277/code-first-master-20261021.json"
 };
 const supportedBlock=b=>b&&(
  (b.type==="text"&&typeof b.text==="string"&&b.text.trim())||
@@ -32,7 +33,7 @@ export function projectBatchPrint(s,id,draw){
  require(lesson.length===1&&lesson[0].year11_preview_delivery_mode==="retain_code_first_and_check_replace_archived_old_exam_questions_teacher_preview_only"&&lesson[0].code_first_master_entry===id,"No reconciled current Year 11 question placement");
  const placement=lesson[0],slots=placement.additional_exam_practice;
  require(Array.isArray(slots)&&slots.length>0&&slots.length<=6&&new Set(slots.map(x=>x.rhs_question_id)).size===slots.length,"Missing or unsupported question placement");
- require(slots.every(q=>q.visual_decision==="no_visual_needed"),"Question-data figure requires exact print support");
+ require(slots.every(q=>["no_visual_needed","requires_source_figure_review"].includes(q.visual_decision)),"Unsupported assessment visual decision");
  const ownerPath="lessons/j277/autumn2-"+id+".json";
  require(placement.lesson_content_source===ownerPath,"Unexpected lesson owner");
  const owner=JSON.parse(s.owner)[id];
@@ -104,10 +105,13 @@ export function projectBatchPrint(s,id,draw){
  const questions=slots.map(slot=>{
   const r=bank.filter(x=>x.rhs_question_id===slot.rhs_question_id);
   require(r.length===1,"Missing unique exam-bank question");const q=r[0],marks=Number(q.marks);
-  require(q.visual_status==="not_required"&&marks===Number(slot.marks)&&marks>=1&&marks<=8&&q.ocr_reference===slot.ocr_reference&&q.model_student_answer?.trim()&&q.rhs_verified_marking_rule?.trim(),"Exam-bank identity or marking changed");
+  require(marks===Number(slot.marks)&&marks>=1&&marks<=8&&q.ocr_reference===slot.ocr_reference&&q.model_student_answer?.trim()&&q.rhs_verified_marking_rule?.trim()&&/^verified_/.test(q.rhs_answer_verification_status),"Exam-bank identity or marking changed");
+  const figureRequired=slot.visual_decision==="requires_source_figure_review";
+  require(figureRequired?["requires_source_figure_review","svg_required"].includes(q.visual_status)&&Boolean(q.rhs_visual_question_svg||q.rhs_visual_answer_svg):q.visual_status==="not_required"&&!q.rhs_visual_question_svg&&!q.rhs_visual_answer_svg,"Assessment figure mismatch");
   const point=points[q.rhs_question_id],band=bands[q.rhs_question_id];
-  require(Boolean(point)!==Boolean(band)&&(!point||point.format==="prose"),"Unsupported answer annotation format");
-  return {id:q.rhs_question_id,prompt:q.rhs_question_text,marks,model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":"banded",annotation:point||band};
+  require(!(point&&band)&&(!point||["prose","code","mixed"].includes(point.format)),"Unsupported answer annotation format");
+  return {id:q.rhs_question_id,prompt:q.rhs_question_text,marks,model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":band?"banded":"plain",annotation:point||band||null,
+   figurePaths:{question:q.rhs_visual_question_svg||null,answer:q.rhs_visual_answer_svg||null}};
  });
  const code=JSON.parse(s.code).lessons[id];
  require(code?.lesson===id&&code.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
@@ -121,5 +125,32 @@ export async function loadBatchPrint(fetchSource,id,draw){
  require(batchIds.includes(id),"Outside batch scope");
  const paths={...batchSources,owner:"lessons/j277/autumn2-"+id+".json"};
  const entries=await Promise.all(Object.entries(paths).map(async ([k,p])=>{const r=await fetchSource("/"+p,{cache:"no-store"});require(r.ok,"Missing print source "+p);return [k,await r.text()]}));
- return projectBatchPrint(Object.fromEntries(entries),id,draw);
+ const input=Object.fromEntries(entries),data=projectBatchPrint(input,id,draw);
+ // Reuse the exact question-bank paths. A pending source-figure review remains
+ // pending: never invent a replacement or add unverified marking ticks.
+ const bank=parseCurriculumCsv(input.bank,["rhs_question_id"]),config=JSON.parse(input.visualMarks);
+ for(const q of data.assessment.questions){
+  const record=bank.find(r=>r.rhs_question_id===q.id);
+  for(const kind of ["question","answer"]){
+   const path=q.figurePaths[kind];if(!path)continue;
+   require(/^\/assets\/j277\/exam-figures\/[A-Za-z0-9_-]+\.svg$/.test(path),"Invalid figure path");
+   const response=await fetchSource(path,{cache:"no-store"});
+   require(response.ok,"Missing existing "+kind+" figure: "+q.id);
+   let svg=(await response.text()).trim();
+   require(/^<svg\b[\s\S]*<\/svg>$/.test(svg),"Invalid existing SVG "+q.id);
+   if(kind==="answer"&&config[q.id]){
+    const raw=await response.text();
+    const bytes=new TextEncoder().encode(raw);
+    const prefix=new TextEncoder().encode("blob "+bytes.length+"\0");
+    const combined=new Uint8Array(prefix.length+bytes.length);combined.set(prefix);combined.set(bytes,prefix.length);
+    const digest=await crypto.subtle.digest("SHA-1",combined);
+    const blob=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+    svg=visualMarkingSvg(record,config[q.id],{blob,svg:raw});
+   }
+   const asset={id:q.id+"-"+kind,phase:"exam-"+kind,svg:svg.trim()};
+   if(kind==="question")asset.answerSpace=/_{5,}/.test(svg);
+   q[kind+"Figure"]=asset;data.visual.artwork.push(asset);
+  }
+ }
+ return data;
 }
