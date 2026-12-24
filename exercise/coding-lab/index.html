@@ -1678,6 +1678,11 @@ if(workspace&&requested){
  show(requested);if(journeyPilot)setupJourney(requested);labVisualPanel.open=false;
  if(pythonPilotModule){const bar=document.querySelector("#editorPane .editor-bar");const python=requested.language_id==="python";pythonPilotModule.addLanguageToggle({python,bar});if(python){pythonPilotModule.configurePythonEditor(requested,$("erlFrame"),$("externalEditor"),bar,$("labWrite").querySelector(".journey-scaffold"));const solutionPanel=el("details",undefined,"lab-section");solutionPanel.append(el("summary","Python model solution — compare after attempting"),traceCodeImage(requested.code.split("\n")));$("journeyYouDo").append(solutionPanel);}}
  $("erlFrame").src=$("externalEditor").href;
+ // Optional lesson practice is attached separately; original challenge state is untouched.
+ if(document.documentElement.dataset.codingLabSource==="database"){
+  try{const practice=await import("./supplementary-practice.mjs");await practice.attachSupplementaryPractice({challenge:requested,host:journeyPilot?$("journeyYouDo"):$("labReflection"),requestedId:params.get("practice")});}
+  catch(error){console.warn("Supplementary practice unavailable",error);}
+ }
  const split=$("splitter");
  function resize(p){p=Math.max(30,Math.min(70,Math.round(p)));document.body.style.setProperty("--left",p+"%");split.setAttribute("aria-valuenow",String(p))}
  if(journeyPilot){
