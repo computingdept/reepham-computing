@@ -11,7 +11,7 @@ try {
  page.on("pageerror",e=>errors.push(e.message));
  await page.route("https://dotnetfiddle.net/**",r=>r.fulfill({body:"C# editor stub",contentType:"text/html"}));
  await page.route("https://www.examreferencelanguage.co.uk/**",r=>r.fulfill({body:"ERL editor stub",contentType:"text/html"}));
- assert.ok(Object.keys(overlay.variants).length>=2);
+ assert.deepEqual(Object.keys(overlay.variants).sort(),bank.implementations.filter(v=>v.source_fields.level===1).map(v=>v.challenge_id).sort());
  for(const id of Object.keys(overlay.variants)){
   const c=bank.challenges.find(v=>v.id===id),f=bank.implementations.find(v=>v.challenge_id===id).source_fields,v=overlay.variants[id];
   assert.ok(c&&f&&v);
@@ -29,7 +29,7 @@ try {
   await page.waitForURL(u=>u.searchParams.get("lang")==="ocr-erl"&&u.searchParams.get("id")===id);
   await page.locator("#lab").waitFor({state:"visible"});
   assert.equal(await page.locator("#title").textContent(),c.title);
-  assert.equal(await page.locator("#story").textContent(),c.story);
+  assert.equal(await page.locator("#story").textContent(),v.story??c.story);
   assert.equal(await page.locator("#language").inputValue(),"ocr-erl");
   const workspace=new URL(await page.locator("#start").getAttribute("href"),base);
   assert.equal(workspace.searchParams.get("id"),id);
