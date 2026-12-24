@@ -1,0 +1,34 @@
+import fs from "node:fs/promises";
+import assert from "node:assert/strict";
+import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
+import {derivePrintContent,printSources,serializePrintContent,selectPrintRecords} from "./derive-print-content.mjs";
+const source=Object.fromEntries(await Promise.all(Object.entries(printSources).map(async([key,path])=>[key,await fs.readFile(path,"utf8")])));
+const all=derivePrintContent(source),csv=serializePrintContent(all);
+const ids=[...new Set(all.map(r=>r.lesson_id))];
+assert.equal(ids.length,164);
+assert.equal(new Set(all.map(r=>[r.lesson_id,r.source_table,r.source_record_id].join("|"))).size,all.length);
+assert.equal(parseCurriculumCsv(csv,["source_record_id","source_fingerprint"]).length,all.length);
+for(const id of ids){
+ const rows=all.filter(r=>r.lesson_id===id);
+ assert.equal(selectPrintRecords(rows,"lessons",{scope:"current_source"}).length,1);
+ assert.equal(selectPrintRecords(rows,"recall",{scope:"current_source"}).length,4);
+ assert.equal(selectPrintRecords(rows,"recall",{scope:"answer"}).length,4);
+ assert.equal(selectPrintRecords(rows,"placement",{scope:"placement"}).length,1);
+ assert.equal(selectPrintRecords(rows,"lessons",{scope:"derived_summary"}).length,1);
+ assert(rows.every(r=>/^[a-f0-9]{16}$/.test(r.source_fingerprint)));
+ assert(rows.every(r=>r.review_status!=="approved"));
+}
+const id="127",before=all.filter(r=>r.lesson_id===id);
+assert.equal(serializePrintContent(derivePrintContent(source,id)),serializePrintContent(before));
+const objectives=parseCurriculumCsv(source.objectives,["course","lesson_id","objective_order","objective_text"]);
+const objective=objectives.find(r=>r.course==="J277"&&r.lesson_id===id&&r.objective_order==="1");
+assert(objective);
+objective.objective_text+=" [update test]";
+const keys=Object.keys(objectives[0]),quote=x=>'"'+String(x??"").replace(/"/g,'""')+'"';
+const changed={...source,objectives:keys.join(",")+"\n"+objectives.map(r=>keys.map(k=>quote(r[k])).join(",")).join("\n")+"\n"};
+const after=derivePrintContent(changed,id);
+const fp=(rows,key)=>rows.find(r=>r.source_record_id===key).source_fingerprint;
+assert.notEqual(fp(before,"127-objective-1"),fp(after,"127-objective-1"));
+assert.equal(fp(before,"127-objective-2"),fp(after,"127-objective-2"));
+assert.notEqual(fp(before,"127-summary"),fp(after,"127-summary"));
+console.log("PASS",JSON.stringify({lessons:ids.length,rows:all.length,unique:true,sourceUpdatePropagates:true,unrelatedObjectiveUnchanged:true,summaryUpdatePropagates:true,scopeMatchesRuntime:true,teacherApprovalNotInferred:true}));
