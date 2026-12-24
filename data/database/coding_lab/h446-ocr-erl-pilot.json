@@ -198,7 +198,7 @@
     "h446-pilot-051": {
       "reference": "if value >= 10 then\n    // First category\nelseif value >= 5 then\n    // Second category\nelse\n    // Remaining values\nendif",
       "starter": "score = int(input(\"\"))\n// Assign the correct band and display it",
-      "code": "score = int(input(\"\"))\nif score >= 80 then\n    band = \"Distinction\"\nelseif score >= 60 then\n    band = \"Merit\"\nelseif score >= 40 then\n    band = \"Pass\"\nelse\n    band = \"Resit\"\nendif\nprint(band)",
+      "code": "score = int(input(\"\"))\nband = \"\"\nif score >= 80 then\n    band = \"Distinction\"\nelseif score >= 60 then\n    band = \"Merit\"\nelseif score >= 40 then\n    band = \"Pass\"\nelse\n    band = \"Resit\"\nendif\nprint(band)",
       "hints": [
         "Convert the input to an integer.",
         "Use if, elseif and else, checking the highest boundary first.",
@@ -222,7 +222,7 @@
     "h446-pilot-052": {
       "reference": "divisible = value MOD 2 == 0\nif divisible AND anotherCondition then\n    // Both are true\nendif",
       "starter": "number = int(input(\"\"))\n// Calculate both divisibility flags and classify",
-      "code": "number = int(input(\"\"))\nby3 = number MOD 3 == 0\nby5 = number MOD 5 == 0\nif by3 AND by5 then\n    result = \"Both\"\nelseif by3 then\n    result = \"Three\"\nelseif by5 then\n    result = \"Five\"\nelse\n    result = \"Neither\"\nendif\nprint(result)",
+      "code": "number = int(input(\"\"))\nby3 = number MOD 3 == 0\nby5 = number MOD 5 == 0\nresult = \"\"\nif by3 AND by5 then\n    result = \"Both\"\nelseif by3 then\n    result = \"Three\"\nelseif by5 then\n    result = \"Five\"\nelse\n    result = \"Neither\"\nendif\nprint(result)",
       "hints": [
         "Read an integer with int(input(\"\" )).",
         "Use MOD to test for zero remainder; check both flags together before individual flags.",
@@ -1539,7 +1539,8 @@
           "guidance": "Open for reading, loop until endOfFile, close and delete only the file created by this program. existsFile and delFile are interpreter extensions."
         }
       ],
-      "story": "A diary already contains Monday and Tuesday, each on its own line. Write Run(existing, entry) to create a fresh temporary text file, write the existing lines, append a new entry and display every resulting line in order. Delete the temporary file afterwards. Demonstrate with Wednesday. Use the A Level ERL interpreter's file operations; existsFile and delFile are interpreter extensions. Verify actual file behaviour rather than treating a memory simulation as file access."
+      "story": "A diary already contains Monday and Tuesday, each on its own line. Write Run(existing, entry) to create a fresh temporary text file, write the existing lines, append a new entry and display every resulting line in order. Delete the temporary file afterwards. Demonstrate with Wednesday. Use the A Level ERL interpreter's file operations; existsFile and delFile are interpreter extensions. Verify actual file behaviour rather than treating a memory simulation as file access.",
+      "online_simulation": null
     },
     "h446-pilot-076": {
       "reference": "function Insert(values, count:byRef, index, value)\n    // Validate position and shift right\nendfunction",
