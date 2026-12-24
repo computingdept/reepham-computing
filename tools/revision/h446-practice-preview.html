@@ -53,6 +53,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 import {typedRecallRule} from "./typed-recall-marking.mjs";
 import {orderRecallRule,mountRecallOrder} from "./order-recall-marking.mjs";
 import {matchRecallRule,mountRecallMatch} from "./match-recall-marking.mjs";
+import {partitionRevisionPractice} from "./revision-practice-routing.mjs";
 import {createRevisionPracticeIndex,h446RevisionConfig} from "./h446-practice-read-model.mjs";
 import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 import {groupModel,feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
@@ -114,24 +115,30 @@ function guide(){
  $("guide").src=state.guideUrl;
  setText("guideUnit",state.unit+" · "+h446RevisionConfig.sections.find(s=>s.id===state.unit).title);
 }
+function automaticRecall(item){
+ if(item.kind!=="recall")return false;
+ const r=item.record;
+ return !!(optionsFor(r)||typedRecallRule(r)||orderRecallRule(r)||matchRecallRule(r));
+}
 function show(){
- const candidates=state.model.byUnit[state.unit][state.mode];
- state.items=candidates.filter(eligible);
+ const unit=state.model.byUnit[state.unit];
+ const modes=partitionRevisionPractice(unit,eligible,automaticRecall);
+ state.items=modes[state.mode];
  state.position=Math.min(state.position,Math.max(0,state.items.length-1));
  const item=state.items[state.position],r=item?.record;
  $("answer").hidden=true;$("answer").removeAttribute("data-result");$("answer").replaceChildren();$("response").value="";$("typedResponse").value="";$("typedResponse").disabled=false;$("typedResponse").required=false;$("typed").hidden=true;state.orderActivity=null;state.matchActivity=null;$("options").replaceChildren();$("code").hidden=true;$("questionFigure").replaceChildren();$("questionFigure").hidden=true;
  $("attempt").hidden=!item;$("previous").disabled=state.position===0;$("next").disabled=state.position>=state.items.length-1;
  setText("position",item?"Question "+(state.position+1)+" of "+state.items.length:"No supported questions");
- setText("marks",item&&item.kind==="exam"?r.marks+" marks":"");
- setText("held",(candidates.length-state.items.length)+" of "+candidates.length+" candidates withheld here (resource/renderer, review hold or incomplete source). All remain in the central bank.");
+ setText("marks",item&&item.kind==="exam"?r.marks+" marks":item&&state.mode==="exam"?"Written practice":"");
+ setText("held",([ ...unit.recall, ...unit.exam ].length-modes.recall.length-modes.exam.length)+" candidates withheld here (resource/renderer, review hold or incomplete source). All remain in the central bank.");
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
- setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):"No question available for the current selection.");
+ setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
  if(!item)return;
  if(item.kind==="exam"&&r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}
- const options=item.kind==="recall"?optionsFor(r):null;
- const typed=item.kind==="recall"&&!options?typedRecallRule(r):null;
- const order=item.kind==="recall"&&!options&&!typed?orderRecallRule(r):null;
- const match=item.kind==="recall"&&!options&&!typed&&!order?matchRecallRule(r):null;
+ const options=state.mode==="recall"&&item.kind==="recall"?optionsFor(r):null;
+ const typed=state.mode==="recall"&&item.kind==="recall"&&!options?typedRecallRule(r):null;
+ const order=state.mode==="recall"&&item.kind==="recall"&&!options&&!typed?orderRecallRule(r):null;
+ const match=state.mode==="recall"&&item.kind==="recall"&&!options&&!typed&&!order?matchRecallRule(r):null;
  $("written").hidden=!!options||!!typed||!!order||!!match;$("typed").hidden=!typed;$("typedResponse").required=!!typed;
  if(options){for(const [i,choice] of options.entries()){const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="choice";input.value=String(i);label.append(input,document.createTextNode(choice));$("options").append(label);}}
  if(order)state.orderActivity=mountRecallOrder($("options"),order);
@@ -140,7 +147,7 @@ function show(){
 }
 function markRecallChoice(){
  const item=state.items[state.position];
- if(!item||item.kind!=="recall"||!$("answer").hidden)return;
+ if(state.mode!=="recall"||!item||item.kind!=="recall"||!$("answer").hidden)return;
  const r=item.record,opts=optionsFor(r),choice=$("options").querySelector("input:checked");
  if(!opts||!choice)return;
  const selected=Number(choice.value);
@@ -211,10 +218,10 @@ function markTypedRecall(item,rule){
 }
 function answer(e){
  e.preventDefault();const item=state.items[state.position];if(!item)return;const r=item.record;
- if(item.kind==="recall"&&optionsFor(r)){markRecallChoice();return;}
+ if(state.mode==="recall"&&item.kind==="recall"&&optionsFor(r)){markRecallChoice();return;}
  if(item.kind==="recall"&&state.orderActivity){markOrderRecall(item);return;}
  if(item.kind==="recall"&&state.matchActivity){markMatchRecall(item);return;}
- const typed=item.kind==="recall"?typedRecallRule(r):null;
+ const typed=state.mode==="recall"&&item.kind==="recall"?typedRecallRule(r):null;
  if(typed){markTypedRecall(item,typed);return;}
  const heading=document.createElement("h3");heading.textContent="Model answer";
  $("answer").replaceChildren(heading);
