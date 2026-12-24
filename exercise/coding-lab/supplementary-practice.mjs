@@ -7,7 +7,9 @@ export function getSupplementaryPractice(data,challengeId){
   if(typeof p.id!=="string"||ids.has(p.id)||typeof p.title!=="string"||!Array.isArray(p.requirements)||!p.requirements.length||!p.requirements.every(v=>typeof v==="string"&&v.trim())||!Array.isArray(p.lesson_objectives)||!p.lesson_objectives.length)throw Error("Invalid practice identity or content");
   ids.add(p.id);
   for(const o of p.lesson_objectives){
-   if(!data.rows.some(r=>r.course==="J277"&&r.lesson_id===o.lesson_id&&r.objective_order===o.objective_order&&r.challenge_ids.includes(p.base_challenge_id)&&r.supplementary_practice_ids?.includes(p.id))&&!data.rows.some(r=>r.course==="J277"&&r.lesson_id===o.lesson_id&&r.objective_order===o.objective_order&&r.supplementary_practice_ids?.includes(p.id)&&data.rows.some(base=>base.lesson_id===o.lesson_id&&base.challenge_ids.includes(p.base_challenge_id))))throw Error("Invalid lesson objective link");
+   const linked=data.rows.some(r=>r.course==="J277"&&r.lesson_id===o.lesson_id&&r.objective_order===o.objective_order&&r.supplementary_practice_ids?.includes(p.id));
+   const base=data.rows.some(r=>r.course==="J277"&&r.lesson_id===o.lesson_id&&r.challenge_ids.includes(p.base_challenge_id));
+   if(!linked||!base)throw Error("Invalid lesson objective link");
   }
   if(p.model_explanation){if(typeof p.model_explanation!=="string")throw Error("Invalid explanation");}
   else if(typeof p.model_erl!=="string"||typeof p.model_python!=="string"||!Array.isArray(p.tests)||!p.tests.length||!p.tests.every(t=>Array.isArray(t.input)&&Array.isArray(t.output)&&t.output.every(v=>typeof v==="string"))||!Array.isArray(p.hints)||typeof p.explanation!=="string")throw Error("Invalid programming practice");
@@ -20,7 +22,7 @@ export function practiceEvidenceText(p,language){
  return lines.join("\n");
 }
 export async function attachSupplementaryPractice({challenge,host,requestedId=null,readJSON=async()=>{
- const r=await fetch(new URL("../../data/database/coding_lab/lesson-objective-links-pilot.json",import.meta.url),{cache:"no-cache"});
+ const r=await fetch(new URL("../../data/database/coding_lab/lesson-objective-links-pilot.json",import.meta.url),{cache:"no-cache",signal:AbortSignal.timeout(2500)});
  if(!r.ok)throw Error("Practice source unavailable");
  return r.json();
  }}){
@@ -32,7 +34,8 @@ export async function attachSupplementaryPractice({challenge,host,requestedId=nu
   const details=node("details",undefined,"lab-section");details.dataset.supplementaryPractice=p.id;details.open=requestedId===p.id;
   details.append(node("summary","Additional lesson practice · "+p.title),node("p","Lesson "+[...new Set(p.lesson_objectives.map(o=>o.lesson_id))].join(" / ")+" · Complete separately after the original challenge. Use the same editor for this exercise.","notebook-note"));
   const tasks=node("ol");for(const req of p.requirements)tasks.append(node("li",req));details.append(tasks);
-  if(p.hints?.length){const hints=node("details");hints.append(node("summary","Guidance"));const list=node("ul");for(const hint of p.hints)list.append(node("li",hint));hints.append(list);details.append(hints);}
+  const guidance=language==="python"?(p.hints_python||[]):(p.hints||[]);
+  if(guidance.length){const hints=node("details");hints.append(node("summary","Guidance"));const list=node("ul");for(const hint of guidance)list.append(node("li",hint));hints.append(list);details.append(hints);}
   if(p.tests){const test=node("details");test.append(node("summary","Test cases"));for(const t of p.tests)test.append(node("p","Input: "+t.input.join(", ")+" · Expected output: "+t.output.join(" / ")));details.append(test);}
   const solution=node("details");solution.append(node("summary","Model answer — compare after attempting"));
   if(p.model_explanation)solution.append(node("p",p.model_explanation));
