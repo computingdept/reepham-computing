@@ -36,7 +36,12 @@ try {
   assert.equal(workspace.searchParams.get("lang"),"ocr-erl");
   await page.goto(workspace.href);
   await page.locator("#reviewIndependent > summary").waitFor({state:"visible"});
-  const editor=new URL(await page.locator("#fiddle").getAttribute("src"));
+  assert.equal(await page.locator("#fiddle").isHidden(),true);
+  assert.equal(await page.locator("#fiddle").getAttribute("src"),null);
+  const launch=page.locator("#erlLaunch");
+  assert.equal(await launch.isVisible(),true);
+  assert.equal(await launch.getAttribute("target"),"_blank");
+  const editor=new URL(await launch.getAttribute("href"));
   assert.equal(editor.hostname,"www.examreferencelanguage.co.uk");
   assert.equal(editor.searchParams.has("a-level"),true);
   assert.equal(await page.locator("#modelCode").textContent(),v.code);
@@ -70,7 +75,7 @@ try {
   assert.equal(await page.locator("#fiddle").getAttribute("src"),"https://dotnetfiddle.net/Widget/CsCons");
   assert.equal(await page.locator("#modelCode").textContent(),f.code);
   assert.ok(await page.locator("#notebook").isDisabled());
-  console.log(id,"browser integration passed (external editors stubbed)");
+  console.log(id,"browser integration passed (ERL external launch; C# editor stubbed)");
  }
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}
