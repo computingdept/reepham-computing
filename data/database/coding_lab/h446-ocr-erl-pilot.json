@@ -3866,6 +3866,341 @@
           ]
         }
       ]
+    },
+    "h446-pilot-008": {
+      "reference": "// Keep each book's loan state inside its own object.\n// Find the book by ID before calling Borrow or ReturnBook.",
+      "starter": "class Book\n    private id\n    private onLoan\n    // Constructor, GetId, Borrow and ReturnBook\nendclass\nclass Library\n    private books\n    private count\n    // Add and loan operations\nendclass",
+      "code": "class Book\n    private id\n    private onLoan\n    public procedure new(value)\n        id = value\n        onLoan = false\n    endprocedure\n    public function GetId()\n        return id\n    endfunction\n    public function Borrow()\n        if onLoan then\n            return false\n        endif\n        onLoan = true\n        return true\n    endfunction\n    public function ReturnBook()\n        if NOT onLoan then\n            return false\n        endif\n        onLoan = false\n        return true\n    endfunction\nendclass\nclass Library\n    private books\n    private count\n    public procedure new()\n        array initial[1]\n        books = initial\n        count = 0\n    endprocedure\n    private function Find(id)\n        i = 0\n        while i < count\n            if books[i].GetId() == id then\n                return books[i]\n            endif\n            i = i+1\n        endwhile\n        return null\n    endfunction\n    public function Add(book)\n        if Find(book.GetId()) != null then\n            return false\n        endif\n        if count == books.length then\n            array expanded[count+1]\n            i = 0\n            while i < count\n                expanded[i] = books[i]\n                i = i+1\n            endwhile\n            books = expanded\n        endif\n        books[count] = book\n        count = count+1\n        return true\n    endfunction\n    public function BorrowById(id)\n        book = Find(id)\n        if book == null then\n            return false\n        endif\n        return book.Borrow()\n    endfunction\n    public function ReturnById(id)\n        book = Find(id)\n        if book == null then\n            return false\n        endif\n        return book.ReturnBook()\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nlib = new Library()\nlib.Add(new Book(1))\nlib.Add(new Book(2))\nShowBoolean(lib.BorrowById(1))\nShowBoolean(lib.BorrowById(1))\nShowBoolean(lib.BorrowById(99))\nShowBoolean(lib.BorrowById(2))\nShowBoolean(lib.ReturnById(1))",
+      "hints": [
+        "Store ID and onLoan privately and expose a read-only getter.",
+        "Only change loan state if the requested transition is valid.",
+        "Use a growable array of Book references; reject duplicate IDs before appending.",
+        "Find the requested book and return false if no matching object exists.",
+        "Demonstrate independent state, repeated loans and missing IDs."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store ID and onLoan privately and expose a read-only getter."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Only change loan state if the requested transition is valid."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use a growable array of Book references; reject duplicate IDs before appending."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Find the requested book and return false if no matching object exists."
+        },
+        {
+          "requirement_index": 4,
+          "guidance": "Demonstrate independent state, repeated loans and missing IDs."
+        }
+      ],
+      "req": [
+        "Create a Book class with a unique ID and private on-loan state.",
+        "Write Borrow() and ReturnBook(). Return true when the loan state changes; otherwise return false.",
+        "Create a Library class that stores Book objects in a collection. Write Add(book) to add a book and return true, or return false if its ID is already stored.",
+        "Implement BorrowById(id) and ReturnById(id), returning false for an unknown ID.",
+        "Test independent book state, repeated loans and unknown IDs."
+      ],
+      "classes": [
+        {
+          "name": "Book",
+          "fields": [
+            "− id : integer",
+            "− onLoan : boolean"
+          ],
+          "methods": [
+            "+ new(value)",
+            "+ GetId() : integer",
+            "+ Borrow() : boolean",
+            "+ ReturnBook() : boolean"
+          ]
+        },
+        {
+          "name": "Library",
+          "fields": [
+            "− books : array of Book",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Add(book) : boolean",
+            "− Find(id) : Book",
+            "+ BorrowById(id) : boolean",
+            "+ ReturnById(id) : boolean"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-016": {
+      "reference": "class Rectangle inherits Shape\n    // Redefine Area for a rectangle.\nendclass",
+      "starter": "class Shape\n    // Base Area contract\nendclass\n// Define Rectangle, Square and TotalArea",
+      "code": "class Shape\n    public procedure new()\n    endprocedure\n    public function Area()\n        return 0\n    endfunction\nendclass\nclass Rectangle inherits Shape\n    private width\n    private height\n    public procedure new(w,h)\n        super.new()\n        width = w\n        height = h\n    endprocedure\n    public function Area()\n        return width*height\n    endfunction\nendclass\nclass Square inherits Shape\n    private side\n    public procedure new(s)\n        super.new()\n        side = s\n    endprocedure\n    public function Area()\n        return side*side\n    endfunction\nendclass\nfunction TotalArea(shapes)\n    total = 0\n    i = 0\n    while i < shapes.length\n        total = total+shapes[i].Area()\n        i = i+1\n    endwhile\n    return total\nendfunction\narray shapes[2]\nshapes[0] = new Rectangle(3,4)\nshapes[1] = new Square(5)\nprint(TotalArea(shapes))",
+      "hints": [
+        "Declare a Shape base class with an Area method contract; do not instantiate it directly.",
+        "Use inherits and redefine Area using each subclass's dimensions.",
+        "Traverse the collection and call Area without checking concrete types.",
+        "Create the two specified objects and display their summed areas."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare a Shape base class with an Area method contract; do not instantiate it directly."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use inherits and redefine Area using each subclass's dimensions."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Traverse the collection and call Area without checking concrete types."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Create the two specified objects and display their summed areas."
+        }
+      ],
+      "req": [
+        "Declare a Shape base class with an Area() method contract; do not instantiate it directly.",
+        "Implement Rectangle and Square classes that inherit Shape and redefine Area().",
+        "Write TotalArea(shapes) to sum each object's area using the same method call.",
+        "Create a mixed array and display its total area."
+      ],
+      "classes": [
+        {
+          "name": "Shape",
+          "fields": [],
+          "methods": [
+            "+ new()",
+            "+ Area() : integer"
+          ]
+        },
+        {
+          "name": "Rectangle",
+          "base": "Shape",
+          "fields": [
+            "− width : integer",
+            "− height : integer"
+          ],
+          "methods": [
+            "+ new(w,h)",
+            "+ Area() : integer"
+          ]
+        },
+        {
+          "name": "Square",
+          "base": "Shape",
+          "fields": [
+            "− side : integer"
+          ],
+          "methods": [
+            "+ new(s)",
+            "+ Area() : integer"
+          ]
+        }
+      ],
+      "story": "A design tool stores rectangles and squares in the same collection. Use a Shape base class and polymorphism to calculate total area. Do not instantiate Shape directly. Dimensions are positive whole numbers small enough to avoid overflow. Test a rectangle of width 3 and height 4 and a square of side 5. Display the total area; an empty collection has area zero."
+    },
+    "h446-pilot-040": {
+      "reference": "// Both objects implement the same Message method contract.\n// Send calls Message without testing object type.",
+      "starter": "class Alert\n    // Message contract\nendclass\n// Implement EmailAlert, SmsAlert and Send",
+      "code": "class Alert\n    public procedure new()\n    endprocedure\n    public function Message()\n        return \"\"\n    endfunction\nendclass\nclass EmailAlert inherits Alert\n    public procedure new()\n        super.new()\n    endprocedure\n    public function Message()\n        return \"Email\"\n    endfunction\nendclass\nclass SmsAlert inherits Alert\n    public procedure new()\n        super.new()\n    endprocedure\n    public function Message()\n        return \"SMS\"\n    endfunction\nendclass\nfunction Send(alert)\n    return alert.Message()\nendfunction\narray alerts[2]\nalerts[0] = new EmailAlert()\nalerts[1] = new SmsAlert()\nfor i = 0 to 1\n    print(Send(alerts[i]))\nnext i",
+      "hints": [
+        "Use an Alert base class to express the shared Message contract.",
+        "Inherit Alert and redefine Message in each subclass.",
+        "Call the object's Message function in Send without a concrete-type check.",
+        "Store both objects in an array and display their messages in order."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use an Alert base class to express the shared Message contract."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Inherit Alert and redefine Message in each subclass."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Call the object's Message function in Send without a concrete-type check."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Store both objects in an array and display their messages in order."
+        }
+      ],
+      "req": [
+        "Define an Alert base class with a Message method returning string.",
+        "Implement EmailAlert and SmsAlert using the shared method contract.",
+        "Write Send accepting an alert and returning its Message result.",
+        "Store both implementations in an array and display the messages using a loop."
+      ],
+      "classes": [
+        {
+          "name": "Alert",
+          "fields": [],
+          "methods": [
+            "+ new()",
+            "+ Message() : string"
+          ]
+        },
+        {
+          "name": "EmailAlert",
+          "base": "Alert",
+          "fields": [],
+          "methods": [
+            "+ new()",
+            "+ Message() : string"
+          ]
+        },
+        {
+          "name": "SmsAlert",
+          "base": "Alert",
+          "fields": [],
+          "methods": [
+            "+ new()",
+            "+ Message() : string"
+          ]
+        }
+      ],
+      "story": "Simulate email and text alerts using a common Alert base-class contract, rather than a C# interface. EmailAlert returns Email and SmsAlert returns SMS. A Send operation works with either type. Store one of each together and display their messages in that order. Do not send real messages."
+    },
+    "h446-pilot-047": {
+      "reference": "// For two children, copy the smallest key in the right subtree.\n// Then delete that successor from the right subtree.",
+      "starter": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass SearchTree\n    private root\n    // Insert and Contains\nendclass",
+      "code": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass SearchTree\n    private root\n    public procedure new()\n        root = null\n    endprocedure\n    private function Put(node,key)\n        if node == null then\n            return new Node(key)\n        endif\n        if key < node.Value then\n            node.Left = Put(node.Left,key)\n        elseif key > node.Value then\n            node.Right = Put(node.Right,key)\n        endif\n        return node\n    endfunction\n    public procedure Insert(key)\n        root = Put(root,key)\n    endprocedure\n\n    private function Remove(node,key)\n        if node == null then\n            return null\n        endif\n        if key < node.Value then\n            node.Left = Remove(node.Left,key)\n        elseif key > node.Value then\n            node.Right = Remove(node.Right,key)\n        else\n            if node.Left == null then\n                return node.Right\n            endif\n            if node.Right == null then\n                return node.Left\n            endif\n            successor = node.Right\n            while successor.Left != null\n                successor = successor.Left\n            endwhile\n            node.Value = successor.Value\n            node.Right = Remove(node.Right,successor.Value)\n        endif\n        return node\n    endfunction\n    public procedure Delete(key)\n        root = Remove(root,key)\n    endprocedure\n    private function Join(a,b)\n        if a == \"\" then\n            return b\n        endif\n        if b == \"\" then\n            return a\n        endif\n        return a+\",\"+b\n    endfunction\n    private function Visit(node)\n        if node == null then\n            return \"\"\n        endif\n        return Join(Join(Visit(node.Left),str(node.Value)),Visit(node.Right))\n    endfunction\n    public function InOrder()\n        if root == null then\n            return \"empty\"\n        endif\n        return Visit(root)\n    endfunction\n    public function Root()\n        if root == null then\n            return \"empty\"\n        endif\n        return str(root.Value)\n    endfunction\nendclass\nt = new SearchTree()\nt.Insert(8)\nt.Insert(3)\nt.Insert(12)\nt.Insert(10)\nt.Insert(14)\nt.Insert(11)\nt.Delete(8)\nprint(t.Root())\nprint(t.InOrder())",
+      "hints": [
+        "Use recursive insertion returning the root of the updated subtree.",
+        "Search recursively for the key to remove; return null for an empty branch.",
+        "Return the existing child when one or both children are missing.",
+        "Find the leftmost node in the right subtree, copy its value and delete that successor.",
+        "Assign returned subtree references and verify by inorder traversal."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use recursive insertion returning the root of the updated subtree."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Search recursively for the key to remove; return null for an empty branch."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return the existing child when one or both children are missing."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Find the leftmost node in the right subtree, copy its value and delete that successor."
+        },
+        {
+          "requirement_index": 4,
+          "guidance": "Assign returned subtree references and verify by inorder traversal."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Value : integer",
+            "+ Left : Node",
+            "+ Right : Node"
+          ],
+          "methods": [
+            "+ new(v)"
+          ]
+        },
+        {
+          "name": "SearchTree",
+          "fields": [
+            "− root : Node"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Insert(key) : procedure",
+            "+ Delete(key) : procedure",
+            "+ Root() : string",
+            "+ InOrder() : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-096": {
+      "reference": "// Explore the left branch only if the node's key exceeds low.\n// Explore the right branch only if the key is below high.",
+      "starter": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass SearchTree\n    private root\n    // Insert and Contains\nendclass",
+      "code": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass SearchTree\n    private root\n    public procedure new()\n        root = null\n    endprocedure\n    private function Put(node,key)\n        if node == null then\n            return new Node(key)\n        endif\n        if key < node.Value then\n            node.Left = Put(node.Left,key)\n        elseif key > node.Value then\n            node.Right = Put(node.Right,key)\n        endif\n        return node\n    endfunction\n    public procedure Insert(key)\n        root = Put(root,key)\n    endprocedure\n\n    private function Join(a,b)\n        if a == \"\" then\n            return b\n        endif\n        if b == \"\" then\n            return a\n        endif\n        return a+\",\"+b\n    endfunction\n    private function Visit(node,low,high)\n        if node == null then\n            return \"\"\n        endif\n        result = \"\"\n        if node.Value > low then\n            result = Visit(node.Left,low,high)\n        endif\n        if node.Value >= low AND node.Value <= high then\n            result = Join(result,str(node.Value))\n        endif\n        if node.Value < high then\n            result = Join(result,Visit(node.Right,low,high))\n        endif\n        return result\n    endfunction\n    public function Range(low,high)\n        if low > high then\n            return \"Empty\"\n        endif\n        result = Visit(root,low,high)\n        if result == \"\" then\n            return \"Empty\"\n        endif\n        return result\n    endfunction\nendclass\nt = new SearchTree()\nt.Insert(8)\nt.Insert(3)\nt.Insert(12)\nt.Insert(1)\nt.Insert(6)\nt.Insert(10)\nt.Insert(14)\nprint(t.Range(4,12))",
+      "hints": [
+        "Use ordered insertion and linked nodes with a private root.",
+        "Prune left and right branches using the inclusive bounds; visit matching nodes in order.",
+        "Join matching keys with commas and return Empty for no matches or reversed bounds."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use ordered insertion and linked nodes with a private root."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Prune left and right branches using the inclusive bounds; visit matching nodes in order."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Join matching keys with commas and return Empty for no matches or reversed bounds."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Value : integer",
+            "+ Left : Node",
+            "+ Right : Node"
+          ],
+          "methods": [
+            "+ new(v)"
+          ]
+        },
+        {
+          "name": "SearchTree",
+          "fields": [
+            "− root : Node"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Insert(key) : procedure",
+            "+ Range(low,high) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-098": {
+      "reference": "// Mark a vertex visited before recursing into any unvisited neighbour.",
+      "starter": "function DepthFirst(edges,start)\n    // Allocate visited flags and recurse\nendfunction\nfunction TraverseAll(edges)\n    // Visit every connected part\nendfunction",
+      "code": "function Join(a,b)\n    if a == \"\" then\n        return b\n    endif\n    if b == \"\" then\n        return a\n    endif\n    return a+\",\"+b\nendfunction\nfunction Visit(edges,visited:byRef,v)\n    visited[v] = true\n    result = str(v)\n    i = 0\n    while i < edges.length\n        if edges[v,i] AND NOT visited[i] then\n            result = Join(result,Visit(edges,visited,i))\n        endif\n        i = i+1\n    endwhile\n    return result\nendfunction\nfunction DepthFirst(edges,start)\n    array visited[edges.length]\n    for i = 0 to edges.length-1\n        visited[i] = false\n    next i\n    return Visit(edges,visited,start)\nendfunction\nfunction TraverseAll(edges)\n    if edges.length == 0 then\n        return \"Empty\"\n    endif\n    array visited[edges.length]\n    for i = 0 to edges.length-1\n        visited[i] = false\n    next i\n    result = \"\"\n    for i = 0 to edges.length-1\n        if NOT visited[i] then\n            result = Join(result,Visit(edges,visited,i))\n        endif\n    next i\n    return result\nendfunction\narray edges[5,5]\nfor r = 0 to 4\n    for c = 0 to 4\n        edges[r,c] = false\n    next c\nnext r\nedges[0,1] = true\nedges[0,2] = true\nedges[1,2] = true\nedges[2,0] = true\nedges[3,4] = true\nprint(DepthFirst(edges,0))\nprint(TraverseAll(edges))",
+      "hints": [
+        "Allocate visited flags once per traversal and pass the same array through recursive calls.",
+        "Mark a vertex visited, then recursively visit unvisited outgoing neighbours in ascending index order.",
+        "For a complete traversal, start at each unvisited vertex in ascending order; return Empty for an empty graph."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate visited flags once per traversal and pass the same array through recursive calls."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Mark a vertex visited, then recursively visit unvisited outgoing neighbours in ascending index order."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "For a complete traversal, start at each unvisited vertex in ascending order; return Empty for an empty graph."
+        }
+      ]
     }
   }
 }
