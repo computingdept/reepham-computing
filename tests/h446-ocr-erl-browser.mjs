@@ -11,9 +11,14 @@ try {
  page.on("pageerror",e=>errors.push(e.message));
  await page.route("https://dotnetfiddle.net/**",r=>r.fulfill({body:"C# editor stub",contentType:"text/html"}));
  await page.route("https://www.examreferencelanguage.co.uk/**",r=>r.fulfill({body:"ERL editor stub",contentType:"text/html"}));
- for(const id of ["h446-pilot-053","h446-pilot-005"]){
+ assert.ok(Object.keys(overlay.variants).length>=2);
+ for(const id of Object.keys(overlay.variants)){
   const c=bank.challenges.find(v=>v.id===id),f=bank.implementations.find(v=>v.challenge_id===id).source_fields,v=overlay.variants[id];
   assert.ok(c&&f&&v);
+  assert.equal(f.level,1);
+  for(const key of ["reference","starter","code"])assert.ok(typeof v[key]==="string"&&v[key].trim(),id+" missing "+key);
+  assert.equal(v.scaffold.length,(v.req??f.req).length);
+  assert.ok(v.scaffold.every((step,index)=>step.requirement_index===index&&step.guidance.trim()));
   assert.equal(Object.hasOwn(v,"tests"),false);
   assert.equal(Object.hasOwn(v,"trace"),false);
   await page.goto(base+"?id="+id);
