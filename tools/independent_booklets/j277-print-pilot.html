@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 Print pilot · Lesson 155</title><link rel="stylesheet" href="../../assets/independent-lesson-base.css"></head>
-<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>J277 · Lesson 155</h1><p>Teacher review only — generate the booklet from the current published source records. Four A4 pages preferred; eight only if necessary. Existing lesson Print links remain unchanged.</p><button id="generate" type="button">Print</button><p id="status" role="status" aria-live="polite"></p><p id="details"></p><p><a href="../../j277-hub.html#lessons">Return to lessons</a></p></main>
+<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>J277 · Lesson 155</h1><p>Teacher review only — generate the booklet from the current published source records. Four A4 pages preferred; eight only if necessary. Regenerated booklet awaiting teacher review.</p><button id="generate" type="button">Print</button><p id="status" role="status" aria-live="polite"></p><p id="details"></p><p><a id="previous" href="#">Open previous PDF</a> · <a href="../../j277-hub.html?year=11#lessons">Return to lessons</a></p></main>
 <script src="./vendor/jspdf-4.2.0.umd.min.js"></script>
 <script type="module">
 import {loadJ277PrintPilot} from "./j277-print-pilot-source.mjs";
@@ -8,16 +8,23 @@ import {loadCompactPrint} from "./j277-print-compact-source.mjs";
 import {generateBooklet,preparePrintAnnotations} from "./j277-print-pilot-renderer.mjs?v=20261224-compact2";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {revisionExamTip} from "../revision/revision-exam-tips.mjs";
-const lesson=new URLSearchParams(location.search).get("lesson")==="137"?"137":"155";
+const params=new URLSearchParams(location.search);
+const requested=params.get("lesson")||"155";
+const lesson=["137","155"].includes(requested)?requested:null;
+const automatic=params.get("auto")==="1";
+const previous=document.getElementById("previous");
+if(lesson)previous.href="../../offline/booklets/j277/J277_Lesson_"+lesson+"_Gold_Standard_4_Page.pdf";
+else previous.hidden=true;
 document.querySelector("h1").textContent="J277 · Lesson "+lesson;
 document.title="J277 Print pilot · Lesson "+lesson;
 const button=document.getElementById("generate"),status=document.getElementById("status"),details=document.getElementById("details");
-button.addEventListener("click",async()=>{
+async function openGeneratedPdf(sameTab=false){
+ if(!lesson){status.textContent="This lesson does not have a generated booklet available yet.";button.disabled=true;return;}
  button.disabled=true;status.textContent="Generating PDF…";details.replaceChildren();
  // Open synchronously during the click so browser popup protection does not
  // block the PDF after asynchronous source loading and rendering.
  let viewer=null;
- try{viewer=window.open("about:blank","_blank");if(viewer){viewer.document.title="Generating PDF";viewer.document.body.textContent="Generating PDF…";viewer.opener=null;}}catch{viewer=null;}
+ if(!sameTab)try{viewer=window.open("about:blank","_blank");if(viewer){viewer.document.title="Generating PDF";viewer.document.body.textContent="Generating PDF…";viewer.opener=null;}}catch{viewer=null;}
  try{
   if(!window.jspdf?.jsPDF)throw Error("Local PDF library failed to load");
   const cache=new Map();
@@ -31,9 +38,13 @@ button.addEventListener("click",async()=>{
   // Keep the object URL alive while the PDF viewer is in use.
   const url=URL.createObjectURL(result.pdf);
   let opened=false;
+  if(sameTab){try{location.replace(url);opened=true;}catch{/* Explicit PDF link below. */}}
   if(viewer&&!viewer.closed){try{viewer.location.replace(url);opened=true;}catch{viewer.close();}}
-  status.textContent=opened?"PDF opened in a new tab.":"PDF ready.";
+  status.textContent=opened?"PDF opened.":"PDF ready.";
   if(!opened){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener";link.textContent="Open PDF";details.append(link);}
- }catch(e){if(viewer&&!viewer.closed)viewer.close();status.textContent="PDF not generated: "+e.message;}finally{button.disabled=false;}
-});
+ }catch(e){if(viewer&&!viewer.closed)viewer.close();status.textContent="PDF not generated: "+e.message+". The previous PDF remains available below.";}finally{button.disabled=false;}
+}
+button.addEventListener("click",()=>openGeneratedPdf(false));
+if(!lesson){status.textContent="This lesson does not have a generated booklet available yet.";button.disabled=true;}
+else if(automatic)openGeneratedPdf(true);
 </script></body></html>

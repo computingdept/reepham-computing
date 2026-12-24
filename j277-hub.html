@@ -187,6 +187,14 @@ body.course-hub .course-nav .j277-skills-nav:focus-visible{
 @media(max-width:980px){
   body.course-hub .course-nav .j277-skills-nav{min-height:42px;padding:7px 8px 5px;margin-left:2px}
 }
+/* Print-only review cue; leave all shared navigation and classroom styles unchanged. */
+body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-print[data-print-review="pending"] {
+  background-color:#fff6e5;
+}
+body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-print[data-print-review="pending"]:hover,
+body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-print[data-print-review="pending"]:focus-visible {
+  background-color:#fff0d5;
+}
 </style><link rel="stylesheet" href="assets/guide-dashboard.css?v=20261030-unified1"><link rel="stylesheet" href="/revision/shared/revision-ui.css?v=20261101-practice-shared12"><link id="synergyHubPreviewCSS" rel="stylesheet" href="/assets/synergy-hub-preview.css?v=20261026-pilot1" media="not all">
 <script>if(new URLSearchParams(location.search).get('theme')!=='classic'){document.documentElement.classList.add('synergy-hub-preview');document.getElementById('synergyHubPreviewCSS').media='all';}</script>
 <link rel="stylesheet" href="assets/hub-monochrome.css?v=20261029-catchup-labels1">
@@ -466,6 +474,26 @@ tabs.forEach(t=>t.addEventListener('click',()=>{openTab(t.dataset.tab);history.r
 yearButtons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.year)===year)));yearButtons.forEach(b=>b.addEventListener('click',()=>{year=Number(b.dataset.year);yearButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyYearTheme();updateYearNavigation();renderLessons();const url=new URL(location.href);url.searchParams.set('year',String(year));history.replaceState(null,'',url.pathname+url.search+url.hash);}));
 
 const Navigation=window.LearningHubNavigation;
+// Review register for the on-click generator only. Remove a lesson from
+// pending review when its generated booklet is approved, not when downloaded.
+const generatedPrintReviews=new Map([[137,'pending'],[155,'pending']]);
+function generatedPrintRoute(lesson,legacy){
+  if(!legacy||!generatedPrintReviews.has(lesson))return legacy;
+  return 'tools/independent_booklets/j277-print-pilot.html?lesson='+pad(lesson)+'&auto=1';
+}
+function decoratePrintReview(tile,lesson,legacy){
+  if(!legacy||!generatedPrintReviews.has(lesson))return tile;
+  const action=tile.querySelector('.lesson-action-print');
+  if(!action)return tile;
+  action.target='_blank';
+  action.rel='noopener';
+  if(generatedPrintReviews.get(lesson)==='pending'){
+    action.dataset.printReview='pending';
+    action.title='Regenerated booklet — awaiting teacher review';
+    action.setAttribute('aria-label',action.getAttribute('aria-label')+' — regenerated booklet awaiting teacher review (opens in new tab)');
+  }
+  return tile;
+}
 function renderLessons(){
   Navigation.closeAll();
   const holder=document.getElementById('terms');
@@ -496,19 +524,21 @@ function renderLessons(){
       const catchup=catchupResourceRoute(x);
       
       const approvedPdf=(year===10&&(x===19||x===20))?null:(approvedPrintPdfRoutes[x]||null); // Old theory PDFs cannot be shown as coding print booklets.
-      // Print opens one of the 164 verified four-page A4 PDFs, never the old draft variants.
-      grid.append(window.LearningHubLessonIcons.decorate(Navigation.createTile({
+      // Regenerated review booklets are available immediately; other lessons
+      // keep their existing Print destinations until a current source is ready.
+      const tile=window.LearningHubLessonIcons.decorate(Navigation.createTile({
         number:pad(x),title:info[0],
         openHref:live?live+'#do-now':null,
         // The J277 Catch up destination is always the current interactive learning page.
         learnHref:catchup,
-        printHref:approvedPdf,
+        printHref:generatedPrintRoute(x,approvedPdf),
         learnLabel:'Catch up',
         printLabel:'Print',
         color:specPalette[sectionForLesson(x)]||assessmentColour,
         specPoint:consolidationLessons.has(x)?'Synoptic':(info[1].match(/[12]\.\d+(?:\.\d+)?/)||[])[0],
         specRaw:info[1]
-      }), 'j277', x));
+      }), 'j277', x);
+      grid.append(decoratePrintReview(tile,x,approvedPdf));
     }
     holder.append(sec);
     n=end+1;
