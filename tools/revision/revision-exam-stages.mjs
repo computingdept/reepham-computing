@@ -5,6 +5,7 @@ import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-a
 import {responseIndex,buildResponseStages,displayMarkScheme} from "../../assets/rhs-youdo/assessment-response-engine.mjs";
 import {alternativeMarkup} from "../../assets/rhs-youdo/alternative-programming-preview.mjs";
 import {loadAnswerSolutions,solutionText} from "../../data/exam-questions/answer-solutions-loader.mjs";
+import {mountExamTip} from "./revision-exam-tips.mjs";
 export function revisionExamIndex(data,rawAlternatives,bank){
  const index=responseIndex(data),held=new Set((data.holds||[]).map(h=>h.question_id));
  const bound=new Set(data.bindings.filter(b=>b.source==="exam_bank"&&b.activation==="teacher_preview").map(b=>b.question_id));
@@ -14,7 +15,7 @@ export function revisionExamIndex(data,rawAlternatives,bank){
 export function revisionExamStages(record,point,band,index){
  if(point&&band)throw Error("Conflicting assessment annotations");
  const id=record.rhs_question_id;
- const canonical=point?feedbackMarkup(record,point):band?bandedResponseMarkup(record,band):unannotatedModelMarkup(record);
+ const canonical=point?feedbackMarkup(record,point,{includeFeedback:false}):band?bandedResponseMarkup(record,band):unannotatedModelMarkup(record);
  const responses=[{title:"Model student answer",html:canonical}];
  const group=index.index.get(id)?.group;
  if(!index.held.has(id)&&index.bound.has(id)&&group?.canonical_source?.kind==="exam_bank"&&group.canonical_fingerprint===fingerprint(record)&&(point||band)){
@@ -51,6 +52,6 @@ export function mountRevisionExam(panel,stages,record,addFigure){
   stages.responses.forEach((r,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=r.title;select.append(option);});
   select.addEventListener("change",()=>showResponse(Number(select.value)));label.append(select);panel.append(label);
  }
- panel.append(model,scheme);showResponse(0);
+ panel.append(model);mountExamTip(panel,record);panel.append(scheme);showResponse(0);
  return {revealScheme(){scheme.hidden=false;}};
 }
