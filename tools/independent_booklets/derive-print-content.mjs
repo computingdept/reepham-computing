@@ -117,7 +117,7 @@ export function derivePrintContent(s,lessonId=null){
   for(const r of order(select("vocabulary",id),"term_order"))add(id,"vocabulary",id+"-vocabulary-"+r.term_order,"Vocabulary","definition","term_and_definition",r);
   const next=lessons.find(l=>l.lesson_id===lesson.next_taught_lesson_id)||null;
   const summary={lesson,objectives:select("objectives",id),next,nextObjectives:next?select("objectives",next.lesson_id):[],nextVocabulary:next?select("vocabulary",next.lesson_id):[]};
-  add(id,"lessons",id+"-summary","Lesson Summary","lesson_summary","current_and_next_lesson",summary,{reference:"data/database/lessons.csv;data/database/objectives.csv;data/database/vocabulary.csv"});
+  add(id,"lessons",id+"-summary","Lesson Summary","lesson_summary","current_and_next_lesson",summary,{scope:"derived_summary",reference:"data/database/lessons.csv;data/database/objectives.csv;data/database/vocabulary.csv"});
  }
  if(lessonId!==null)require(rows.length>0,"Unknown print lesson "+lessonId);
  // Assign deterministic order within each lesson/phase, preserving source order.
