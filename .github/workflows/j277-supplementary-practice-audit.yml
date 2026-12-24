@@ -1,0 +1,26 @@
+name: J277 supplementary practice audit
+on:
+  push:
+    branches: [audit/j277-erl-correctness]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Original database regression and supplementary Python fixtures
+        run: node --test tests/coding-lab-database.test.mjs tests/j277-supplementary-practice.test.mjs tests/h446-coding-lab-pilot.test.mjs
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check existing workspace, both languages and separate copy workflow
+        run: |
+          python3 -m http.server 8768 --bind 127.0.0.1 >/tmp/j277-practice.log 2>&1 &
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8768/exercise/coding-lab/ >/dev/null && break; sleep 1; done
+          node tests/j277-supplementary-practice-browser.mjs
