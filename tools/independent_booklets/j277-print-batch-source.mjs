@@ -5,15 +5,10 @@
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {buildDatabase,summaryData} from "../../assets/h446-lesson/exit-summary.js";
 import {visualMarkingSvg} from "../../assets/rhs-youdo/visual-marking.mjs";
+import {derivePrintContent,printSources,selectPrintRecords} from "./derive-print-content.mjs";
 const require=(condition,message)=>{if(!condition)throw Error(message)};
 export const batchIds=Array.from({length:30},(_,i)=>String(126+i).padStart(3,"0"));
-export const batchSources={
- lessons:"data/database/lessons.csv",objectives:"data/database/objectives.csv",vocabulary:"data/database/vocabulary.csv",
- knowledge:"data/database/new_learning.csv",recall:"data/database/do_now.csv",i_do:"data/database/i_do.csv",we_do:"data/database/we_do.csv",
- artwork:"data/database/visual_assets.csv",bank:"data/exam-questions/j277-rhs-practice-drafts.csv",
- placement:"data/exam-questions/j277-youdo-lesson-map.json",points:"data/exam-questions/exam-feedback-pilot.json",
- bands:"data/exam-questions/banded-response-preview.json",visualMarks:"data/exam-questions/visual-marking-config.json",code:"lessons/j277/code-first-master-20261021.json"
-};
+export const batchSources=printSources;
 const supportedBlock=b=>b&&(
  (b.type==="text"&&typeof b.text==="string"&&b.text.trim())||
  (b.type==="code"&&typeof b.text==="string"&&b.text.trim()&&b.language==="erl")||
@@ -22,14 +17,22 @@ const supportedBlock=b=>b&&(
 const entities=s=>String(s).replace(/&(?:amp|quot|lt|gt|#39|apos);/g,x=>({"&amp;":"&","&quot;":'"',"&lt;":"<","&gt;":">","&#39;":"'","&apos;":"'"}[x]));
 export function projectBatchPrint(s,id,draw){
  require(batchIds.includes(id)&&!["137","155"].includes(id),"Outside batch source scope");
- const rows=(k,fields=[])=>parseCurriculumCsv(s[k],["course","lesson_id",...fields]).filter(r=>r.course==="J277"&&r.lesson_id===id);
+ const printContent=derivePrintContent(s,id);
+ const rows=(k,fields=[])=>{
+  const records=selectPrintRecords(printContent,k,{scope:"current_source"});
+  // Skills Lab records are explicitly classified separately; keep them in
+  // the existing example validation instead of silently dropping them.
+  if(k==="we_do")records.push(...selectPrintRecords(printContent,k,{scope:"interactive_extension"}));
+  require(records.every(r=>fields.every(field=>Object.hasOwn(r,field))),"Missing Print source fields: "+k);
+  return records;
+ };
  const ordered=(r,k,fields,label)=>{
   r=r.slice().sort((a,b)=>+a[k]-+b[k]);
   require(r.length&&r.every((v,i)=>+v[k]===i+1&&fields.every(f=>v[f]?.trim())),"Incomplete or unordered "+label);return r;
  };
  const meta=rows("lessons",["hub_title","hub_spec_ref","route_status"]);
  require(meta.length===1&&meta[0].route_status==="mapped"&&meta[0].hub_title&&meta[0].year_group==="11","Specialist/protected lesson");
- const lesson=JSON.parse(s.placement).lessons.filter(l=>l.lesson_id===id);
+ const lesson=selectPrintRecords(printContent,"placement",{scope:"placement"});
  require(lesson.length===1&&lesson[0].year11_preview_delivery_mode==="retain_code_first_and_check_replace_archived_old_exam_questions_teacher_preview_only"&&lesson[0].code_first_master_entry===id,"No reconciled current Year 11 question placement");
  const placement=lesson[0],slots=placement.additional_exam_practice;
  require(Array.isArray(slots)&&slots.length>0&&slots.length<=6&&new Set(slots.map(x=>x.rhs_question_id)).size===slots.length,"Missing or unsupported question placement");
@@ -140,7 +143,7 @@ export function projectBatchPrint(s,id,draw){
   });
  }
  require(seen.size===inventory.length&&new Set(artwork.map(x=>x.id)).size===artwork.length,"Unaccounted teaching artwork");
- const bank=parseCurriculumCsv(s.bank,["rhs_question_id","marks","model_student_answer","rhs_question_text","rhs_verified_marking_rule","visual_status"]);
+ const bank=selectPrintRecords(printContent,"bank",{scope:"teacher_review_candidate",phase:"You Do"});
  const points=JSON.parse(s.points),bands=JSON.parse(s.bands);
  const questions=slots.map(slot=>{
   const r=bank.filter(x=>x.rhs_question_id===slot.rhs_question_id);
@@ -153,12 +156,12 @@ export function projectBatchPrint(s,id,draw){
   return {id:q.rhs_question_id,prompt:q.rhs_question_text,marks,model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":band?"banded":"plain",annotation:point||band||null,
    figurePaths:{question:q.rhs_visual_question_svg||null,answer:q.rhs_visual_answer_svg||null}};
  });
- const code=JSON.parse(s.code).lessons[id];
+ const code=selectPrintRecords(printContent,"code",{scope:"current_source"})[0];
  require(code?.lesson===id&&code.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
  require(summary?.objectives.length&&summary.preview,"Missing Lesson Summary");
  return {course:"J277",lesson:id,title:meta[0].hub_title,spec:meta[0].hub_spec_ref,status:"review_only",canPublish:false,batch:true,
-  objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},
+  objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},printContent:printContent.map(({record,...row})=>row),
   assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true}};
 }
 // Project only the known two-column worksheet format into a print-native
