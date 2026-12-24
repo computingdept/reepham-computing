@@ -175,7 +175,7 @@ function topics(){const options=[...new Set(selected().flatMap(c=>c.source_field
 function render(c){
  current=c;fields=c.source_fields;const f=fields,isOop=c.paradigm==="oop";
  $("number").textContent="Challenge "+c.challenge_id.slice(-3)+" · Level "+f.level+" · "+(isOop?"Object-oriented":"Procedural");
- $("title").textContent=c.title;$("story").textContent=c.story;
+ $("title").textContent=c.title;$("story").textContent=erlMode&&f.story?f.story:c.story;
  $("requirements").replaceChildren(...f.req.map((r,i)=>{if(!workspace)return el("div",r,"req");const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
  const compactPreview=!workspace;
  document.body.classList.toggle("algorithm-preview-pilot",compactPreview);
@@ -321,7 +321,7 @@ function setupReview(c){
  const planBody=el("div");planBody.append(diagram(f));plan.append(planBody);
  const scaffoldBody=el("div");
  if(["h446-pilot-115","h446-pilot-116","h446-pilot-119"].includes(c.challenge_id)){
-  const notice=el("div",undefined,"debug-starter-notice");notice.append(el("strong","Debugging challenge — intentional errors"),el("p",c.challenge_id==="h446-pilot-115"?"The starter contains a deliberate compilation error and a logic error. Correct both before running your program.":"The starter deliberately contains faults. It may compile, but it will not behave correctly until you fix it.","note"));scaffoldBody.append(notice);
+  const notice=el("div",undefined,"debug-starter-notice");notice.append(el("strong","Debugging challenge — intentional errors"),el("p",c.challenge_id==="h446-pilot-115"?(erlMode?"The starter contains a deliberate syntax error and a logic error. Correct both before running your program.":"The starter contains a deliberate compilation error and a logic error. Correct both before running your program."):"The starter deliberately contains faults. It may compile, but it will not behave correctly until you fix it.","note"));scaffoldBody.append(notice);
  }
  for(const item of f.scaffold){const step=el("div",undefined,"scaffold-step");step.append(el("p",(item.requirement_index+1)+". "+f.req[item.requirement_index]),el("p",item.guidance,"note"));scaffoldBody.append(step);}scaffoldBody.append($("starter"));scaffold.append(scaffoldBody);
  const independentBody=el("div"),reference=$("reference");
@@ -349,7 +349,7 @@ function setupReview(c){
 }
 function reviewNotebook(){
  if(!reviewReady())return "";
- if(erlMode){const score=reviewScore();return [current.title,"H446 · "+languageLabel+" · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student OCR ERL code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total,"Program execution: student self-check; not automatically marked."].join("\n");}
+ if(erlMode){const score=reviewScore();return [current.title,"H446 · "+languageLabel+" · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),fields.story||current.story,"Requirements",...fields.req,"Student OCR ERL code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total,"Program execution: student self-check; not automatically marked."].join("\n");}
  const shared=createCsharpTraceEvidence(current,reviewState,reviewScore()),score=shared.score;
  return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student C# code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...shared.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
 }
