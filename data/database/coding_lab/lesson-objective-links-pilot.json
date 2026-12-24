@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "state": "review_pilot_not_runtime_connected",
+  "state": "workspace_extension_pilot_pending_validation",
   "objective_source": "data/database/objectives.csv",
   "challenge_source": "data/database/coding_lab/manifest.json",
   "coverage_definition": {
@@ -81,7 +81,7 @@
         "j277-340",
         "j277-333"
       ],
-      "note": "Local variables are practised; explicit global variables and local/global constants and scope explanations are missing. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "note": "Local variables are practised; explicit global variables and local/global constants and scope explanations are missing. Linked supplementary practice authored and accessible via the CodeLab workspace pilot; browser and full-program execution validation pending.",
       "supplementary_practice_ids": [
         "j277-333-scope"
       ]
@@ -117,7 +117,7 @@
       "specification_ref": "2.2.3",
       "coverage": "gap",
       "challenge_ids": [],
-      "note": "No verified existing challenge explicitly returns an array and uses the returned array. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "note": "No verified existing challenge explicitly returns an array and uses the returned array. Linked supplementary practice authored and accessible via the CodeLab workspace pilot; browser and full-program execution validation pending.",
       "supplementary_practice_ids": [
         "j277-348-return-array"
       ]
@@ -157,7 +157,7 @@
         "j277-340",
         "j277-352"
       ],
-      "note": "Local variables and independent local parameter changes are practised; explicit global variables and local/global constants and scope explanations are missing. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "note": "Local variables and independent local parameter changes are practised; explicit global variables and local/global constants and scope explanations are missing. Linked supplementary practice authored and accessible via the CodeLab workspace pilot; browser and full-program execution validation pending.",
       "supplementary_practice_ids": [
         "j277-352-scope-debug"
       ]
@@ -171,7 +171,7 @@
       "challenge_ids": [
         "j277-343"
       ],
-      "note": "Both forms are constructed and called; their conceptual distinction is not explicitly assessed. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "note": "Both forms are constructed and called; their conceptual distinction is not explicitly assessed. Linked supplementary practice authored and accessible via the CodeLab workspace pilot; browser and full-program execution validation pending.",
       "supplementary_practice_ids": [
         "j277-343-parameter-explanation"
       ]
@@ -187,7 +187,7 @@
         "j277-342",
         "j277-343"
       ],
-      "note": "Parameter passing is practised, but explaining parameters versus arguments is not explicitly assessed. Linked supplementary practice authored; delivery and full-program execution are not yet verified.",
+      "note": "Parameter passing is practised, but explaining parameters versus arguments is not explicitly assessed. Linked supplementary practice authored and accessible via the CodeLab workspace pilot; browser and full-program execution validation pending.",
       "supplementary_practice_ids": [
         "j277-343-parameter-explanation"
       ]
@@ -218,11 +218,11 @@
       ],
       "title": "Receipt running total",
       "level": 2,
-      "delivery_state": "authored_not_runtime_connected",
+      "delivery_state": "workspace_extension_pilot_pending_validation",
       "requirements": [
         "Extend the receipt scenario: input the number of badges and cards. Define a global running total starting at zero.",
         "Define a procedure taking quantity and unit price in pounds. Use a local constant of 100 pence per pound and a local variable for the line cost in pence. Add the cost to the global total. Call it with the badge price of £2 and card price of £3.",
-        "Display the total in pence after both calls. Explain which names are local, which are global and why a constant should not be changed."
+        "Display the total in pence after both calls. Explain which names are local, which are global and why a constant should not be changed. Explain how a global constant for a fixed rate used by multiple subprograms differs from the local conversion constant."
       ],
       "model_erl": "global total = 0\nprocedure addLine(quantity,unitPrice)\n    const pencePerPound = 100\n    lineCost = quantity * unitPrice * pencePerPound\n    total = total + lineCost\nendprocedure\nbadges = int(input(\"Badges\"))\ncards = int(input(\"Cards\"))\naddLine(badges,2)\naddLine(cards,3)\nprint(total)",
       "model_python": "total = 0\ndef addLine(quantity, unitPrice):\n    global total\n    PENCE_PER_POUND = 100\n    lineCost = quantity * unitPrice * PENCE_PER_POUND\n    total = total + lineCost\nbadges = int(input('Badges'))\ncards = int(input('Cards'))\naddLine(badges, 2)\naddLine(cards, 3)\nprint(total)",
@@ -261,7 +261,13 @@
         "Use a local constant pencePerPound = 100 and a local lineCost inside the procedure.",
         "Assign to total without redeclaring global inside the ERL procedure. In Python use its global statement."
       ],
-      "validation": "Uses the tested GCSE global assignment and local const constructs; this complete model has not been executed in the external interpreter."
+      "validation": "Uses the tested GCSE global assignment and local const constructs; this complete model has not been executed in the external interpreter.",
+      "workspace_url": "/exercise/coding-lab/?workspace=1&id=333&practice=j277-333-scope",
+      "hints_python": [
+        "Set total to zero outside addLine; use global total inside it.",
+        "Use PENCE_PER_POUND = 100 inside the function as a constant by convention.",
+        "Add each local lineCost to total, then print total after both calls."
+      ]
     },
     {
       "id": "j277-348-return-array",
@@ -274,7 +280,7 @@
       ],
       "title": "Double a set of readings",
       "level": 3,
-      "delivery_state": "authored_not_runtime_connected",
+      "delivery_state": "workspace_extension_pilot_pending_validation",
       "requirements": [
         "Input four step readings into an array.",
         "Define a function taking the array as its parameter. Create a new four-element array containing double each reading. Return the whole new array, not an individual element or total.",
@@ -332,7 +338,13 @@
         "Create results inside the function, then return results rather than results[i].",
         "Assign the call to answer before displaying its elements."
       ],
-      "validation": "Array passing and return were verified by the teacher's two-element GCSE interpreter example. This four-element model is not individually executed."
+      "validation": "Array passing and return were verified by the teacher's two-element GCSE interpreter example. This four-element model is not individually executed.",
+      "workspace_url": "/exercise/coding-lab/?workspace=1&id=348&practice=j277-348-return-array",
+      "hints_python": [
+        "Use a list of four integers.",
+        "Create a separate list results in the function, then return results rather than a single element.",
+        "Store the returned list in answer and display its elements using range(4)."
+      ]
     },
     {
       "id": "j277-352-scope-debug",
@@ -345,11 +357,11 @@
       ],
       "title": "Track score adjustments",
       "level": 4,
-      "delivery_state": "authored_not_runtime_connected",
+      "delivery_state": "workspace_extension_pilot_pending_validation",
       "requirements": [
         "Extend independent score adjustments: keep a global count of the number of calls to adjustedScore, starting at zero.",
         "Make the adjustment using a local score parameter and return the adjusted result. Increment the shared count on each call. Use a local constant increment of 1.",
-        "Input an original score and two adjustments. Display both independent results, the unchanged original score and the total call count. Explain why printing a local name outside the function is incorrect."
+        "Input an original score and two adjustments. Display both independent results, the unchanged original score and the total call count. Explain why printing a local name outside the function is incorrect. Compare the local constant increment with a global constant used by multiple subprograms."
       ],
       "model_erl": "global calls = 0\nfunction adjustedScore(score,change)\n    const increment = 1\n    score = score + change\n    calls = calls + increment\n    return score\nendfunction\noriginalScore = int(input(\"Original score\"))\nfirstChange = int(input(\"First change\"))\nsecondChange = int(input(\"Second change\"))\nfirstResult = adjustedScore(originalScore,firstChange)\nsecondResult = adjustedScore(originalScore,secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
       "model_python": "calls = 0\ndef adjustedScore(score, change):\n    global calls\n    INCREMENT = 1\n    score = score + change\n    calls = calls + INCREMENT\n    return score\noriginalScore = int(input('Original score'))\nfirstChange = int(input('First change'))\nsecondChange = int(input('Second change'))\nfirstResult = adjustedScore(originalScore, firstChange)\nsecondResult = adjustedScore(originalScore, secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
@@ -400,7 +412,13 @@
         "Update the existing global calls rather than declaring it again inside the function.",
         "Store each return value in its own variable."
       ],
-      "validation": "Uses previously verified GCSE global assignment and local constant; complete model not individually executed."
+      "validation": "Uses previously verified GCSE global assignment and local constant; complete model not individually executed.",
+      "workspace_url": "/exercise/coding-lab/?workspace=1&id=352&practice=j277-352-scope-debug",
+      "hints_python": [
+        "Set calls = 0 in the main program; use global calls inside adjustedScore.",
+        "Update calls using the local INCREMENT constant by convention. Return the adjusted score.",
+        "Store each return value in its own variable."
+      ]
     },
     {
       "id": "j277-343-parameter-explanation",
@@ -416,13 +434,14 @@
         }
       ],
       "title": "Explain the packing label subprograms",
-      "delivery_state": "authored_not_runtime_connected",
+      "delivery_state": "workspace_extension_pilot_pending_validation",
       "requirements": [
         "After completing the existing challenge, identify the function and procedure.",
         "Identify their parameters and the arguments in the call showLabel(depotCode,parcelNumber). Explain where the returned value goes."
       ],
       "model_explanation": "buildCode is a function because it returns the joined text. showLabel is a procedure because it displays the label without returning a function value. depot and number are parameters; depotCode and parcelNumber are arguments supplying their values. showLabel stores the result of buildCode in local variable code before printing it.",
-      "validation": "Explanation grounded in the existing model code; no new program required."
+      "validation": "Explanation grounded in the existing model code; no new program required.",
+      "workspace_url": "/exercise/coding-lab/?workspace=1&id=343&practice=j277-343-parameter-explanation"
     }
   ]
 }
