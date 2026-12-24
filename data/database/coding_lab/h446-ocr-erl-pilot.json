@@ -338,6 +338,265 @@
           "guidance": "Print min first and max second."
         }
       ]
+    },
+    "h446-pilot-009": {
+      "reference": "digit = ASC(text[i]) - ASC(\"0\")\nif digit >= 0 AND digit <= 9 then\n    // Valid decimal digit\nendif",
+      "starter": "text = input(\"\")\n// Validate the text and assign the correct category",
+      "code": "text = input(\"\")\nvalid = text.length > 0\nage = 0\ni = 0\nwhile i < text.length AND valid\n    digit = ASC(text[i]) - ASC(\"0\")\n    if digit < 0 OR digit > 9 then\n        valid = false\n    else\n        age = age * 10 + digit\n        if age > 120 then\n            valid = false\n        endif\n    endif\n    i = i + 1\nendwhile\ncategory = \"Invalid\"\nif valid then\n    if age < 16 then\n        category = \"Child\"\n    else\n        category = \"Adult\"\n    endif\nendif\nprint(category)",
+      "hints": [
+        "Read age as text without converting it.",
+        "Check for at least one decimal digit, reject other characters, and accumulate the numeric value only while it is at most 120.",
+        "Start with Invalid; for valid input use the age boundary of 16."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read age as text without converting it."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Check for at least one decimal digit, reject other characters, and accumulate the numeric value only while it is at most 120."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Start with Invalid; for valid input use the age boundary of 16."
+        }
+      ],
+      "req": [
+        "Read the age as a string.",
+        "Validate the decimal digits and check that the age is between 0 and 120 inclusive.",
+        "Display Invalid for an invalid age. For a valid age, display Child if under 16, or Adult if 16 or over."
+      ]
+    },
+    "h446-pilot-058": {
+      "reference": "class Example\n    private value\n    public procedure new(initialValue)\n        // Initialise the field\n    endprocedure\nendclass",
+      "starter": "class TripFare\n    private distance\n    // Constructor and GetFare\nendclass\n// Create the trip and display the fare",
+      "code": "class TripFare\n    private distance\n    public procedure new(km)\n        distance = km\n    endprocedure\n    public function GetFare()\n        return 250 + 120 * distance\n    endfunction\nendclass\ntrip = new TripFare(4)\nprint(trip.GetFare())",
+      "hints": [
+        "Declare distance as private and assign the constructor argument to it.",
+        "Return the fixed charge plus the per-kilometre charge multiplied by distance.",
+        "Construct TripFare with 4 and print its GetFare() result."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare distance as private and assign the constructor argument to it."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Return the fixed charge plus the per-kilometre charge multiplied by distance."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Construct TripFare with 4 and print its GetFare() result."
+        }
+      ],
+      "classes": [
+        {
+          "name": "TripFare",
+          "fields": [
+            "− distance : integer"
+          ],
+          "methods": [
+            "+ new(km)",
+            "+ GetFare() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-059": {
+      "reference": "class Example\n    private total\n    public procedure new()\n        total = 0\n    endprocedure\nendclass",
+      "starter": "class ScoreTracker\n    private total\n    // Constructor and methods\nendclass\n// Create two trackers and process their scores",
+      "code": "class ScoreTracker\n    private total\n    public procedure new()\n        total = 0\n    endprocedure\n    public procedure AddScore(score)\n        total = total + score\n    endprocedure\n    public function GetTotal()\n        return total\n    endfunction\nendclass\na = new ScoreTracker()\nb = new ScoreTracker()\narray scoresA = [2, 4, 6]\narray scoresB = [1, 3, 5]\nfor i = 0 to 2\n    a.AddScore(scoresA[i])\n    b.AddScore(scoresB[i])\nnext i\nprint(a.GetTotal())\nprint(b.GetTotal())",
+      "hints": [
+        "Declare a private total field and initialise it to zero in new().",
+        "AddScore updates the field; GetTotal returns it without changing it.",
+        "Create separate trackers and two arrays, loop through indices 0 to 2, then print A's total followed by B's."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare a private total field and initialise it to zero in new()."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "AddScore updates the field; GetTotal returns it without changing it."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Create separate trackers and two arrays, loop through indices 0 to 2, then print A's total followed by B's."
+        }
+      ],
+      "classes": [
+        {
+          "name": "ScoreTracker",
+          "fields": [
+            "− total : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ AddScore(score) : procedure",
+            "+ GetTotal() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-065": {
+      "reference": "if proposed.length < 1 OR proposed.length > 20 then\n    return false\nendif",
+      "starter": "class Product\n    private name\n    // Constructor, SetName and GetName\nendclass\n// Demonstrate both calls",
+      "code": "class Product\n    private name\n    public procedure new()\n        name = \"Unknown\"\n    endprocedure\n    public function SetName(proposed)\n        if proposed.length < 1 OR proposed.length > 20 then\n            return false\n        endif\n        name = proposed\n        return true\n    endfunction\n    public function GetName()\n        return name\n    endfunction\nendclass\np = new Product()\nif p.SetName(\"Pencil\") then\n    print(\"True\")\nelse\n    print(\"False\")\nendif\nif p.SetName(\"\") then\n    print(\"True\")\nelse\n    print(\"False\")\nendif\nprint(p.GetName())",
+      "hints": [
+        "Declare name private and assign Unknown in the constructor.",
+        "Reject an invalid length before assigning the field; return a Boolean for each outcome.",
+        "Return the name in GetName. Display the two Boolean outcomes using True/False labels, then the stored name."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare name private and assign Unknown in the constructor."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject an invalid length before assigning the field; return a Boolean for each outcome."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return the name in GetName. Display the two Boolean outcomes using True/False labels, then the stored name."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Product",
+          "fields": [
+            "− name : string"
+          ],
+          "methods": [
+            "+ new()",
+            "+ SetName(proposed) : boolean",
+            "+ GetName() : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-072": {
+      "reference": "public function Calculate(quantity)\n    return quantity * price\nendfunction",
+      "starter": "class PrintOrder\n    private pricePerPage\n    // Constructor and Cost\nendclass\n// Create the order and call Cost twice",
+      "code": "class PrintOrder\n    private pricePerPage\n    public procedure new(price)\n        pricePerPage = price\n    endprocedure\n    public function Cost(pages)\n        return pages * pricePerPage\n    endfunction\nendclass\norder = new PrintOrder(8)\nprint(order.Cost(5))\nprint(order.Cost(12))",
+      "hints": [
+        "Use a private pricePerPage field and initialise it in new(price).",
+        "Return pages multiplied by the stored price without assigning to the field.",
+        "Construct one object with price 8; print its Cost results for 5 and 12 pages."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a private pricePerPage field and initialise it in new(price)."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Return pages multiplied by the stored price without assigning to the field."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Construct one object with price 8; print its Cost results for 5 and 12 pages."
+        }
+      ],
+      "classes": [
+        {
+          "name": "PrintOrder",
+          "fields": [
+            "− pricePerPage : integer"
+          ],
+          "methods": [
+            "+ new(price)",
+            "+ Cost(pages) : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-079": {
+      "reference": "class RecordExample\n    public id\n    public name\n    public procedure new(pId, pName)\n        id = pId\n        name = pName\n    endprocedure\nendclass",
+      "starter": "class StudentRecord\n    public id\n    public name\n    // Initialise the fields\nendclass\nclass Register\n    private students\n    private count\n    // Constructor, Add, Remove and Display\nendclass",
+      "code": "class StudentRecord\n    public id\n    public name\n    public procedure new(pId, pName)\n        id = pId\n        name = pName\n    endprocedure\nendclass\nclass Register\n    private students\n    private count\n    public procedure new()\n        array initial[1]\n        students = initial\n        count = 0\n    endprocedure\n    public function Add(student)\n        i = 0\n        while i < count\n            if students[i].id == student.id then\n                return false\n            endif\n            i = i + 1\n        endwhile\n        if count == students.length then\n            array expanded[count + 1]\n            for j = 0 to count - 1\n                expanded[j] = students[j]\n            next j\n            students = expanded\n        endif\n        students[count] = new StudentRecord(student.id, student.name)\n        count = count + 1\n        return true\n    endfunction\n    public function Remove(id)\n        i = 0\n        while i < count\n            if students[i].id == id then\n                j = i\n                while j < count - 1\n                    students[j] = students[j + 1]\n                    j = j + 1\n                endwhile\n                count = count - 1\n                return true\n            endif\n            i = i + 1\n        endwhile\n        return false\n    endfunction\n    public procedure Display()\n        if count == 0 then\n            print(\"Empty\")\n        else\n            for i = 0 to count - 1\n                print(str(students[i].id) + \":\" + students[i].name)\n            next i\n        endif\n    endprocedure\nendclass\nregister = new Register()\nregister.Add(new StudentRecord(1, \"Ada\"))\nregister.Add(new StudentRecord(2, \"Ben\"))\nregister.Remove(1)\nregister.Display()",
+      "hints": [
+        "Represent each record with a class holding id and name. Store records in an array with a logical count, growing it when full.",
+        "Search for a duplicate before adding a copy. When removing, shift later entries left and reduce count; return false for a missing ID.",
+        "Print the active records in insertion order as id:name, or Empty. Demonstrate the given operations."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Represent each record with a class holding id and name. Store records in an array with a logical count, growing it when full."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Search for a duplicate before adding a copy. When removing, shift later entries left and reduce count; return false for a missing ID."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Print the active records in insertion order as id:name, or Empty. Demonstrate the given operations."
+        }
+      ],
+      "req": [
+        "Define StudentRecord with ID and name fields and a Register holding a growable array of records.",
+        "Implement Add and Remove with duplicate and missing-ID checks.",
+        "Implement Display and demonstrate the specified operations."
+      ],
+      "classes": [
+        {
+          "name": "StudentRecord",
+          "fields": [
+            "+ id : integer",
+            "+ name : string"
+          ],
+          "methods": [
+            "+ new(pId, pName)"
+          ]
+        },
+        {
+          "name": "Register",
+          "fields": [
+            "− students : array of StudentRecord",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Add(student) : boolean",
+            "+ Remove(id) : boolean",
+            "+ Display() : procedure"
+          ],
+          "association": "Register holds copies of StudentRecord values"
+        }
+      ]
+    },
+    "h446-pilot-115": {
+      "reference": "function Example(quantity, price)\n    return quantity * price\nendfunction",
+      "starter": "function Bill(sandwiches, drinks)\n    food = sandwiches * 250\n    beverage = drinks * 120\n    return food - beverage\n// Missing closing keyword\nprint(Bill(2, 3))",
+      "code": "function Bill(sandwiches, drinks)\n    food = sandwiches * 250\n    beverage = drinks * 120\n    return food + beverage\nendfunction\nprint(Bill(2, 3))",
+      "hints": [
+        "Find the missing endfunction keyword in the starter.",
+        "Add the two item costs instead of subtracting.",
+        "Display Bill(2, 3), then run additional tests with zero quantities."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Find the missing endfunction keyword in the starter."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Add the two item costs instead of subtracting."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Display Bill(2, 3), then run additional tests with zero quantities."
+        }
+      ],
+      "req": [
+        "Identify and correct the missing function-ending keyword in the starter.",
+        "Correct the arithmetic so both item costs contribute to the bill.",
+        "Test normal and zero quantities and display the result."
+      ]
     }
   }
 }
