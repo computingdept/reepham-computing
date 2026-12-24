@@ -66,3 +66,6 @@ export async function prepareExitSummary(){
  const style=make('link');style.rel='stylesheet';style.href=new URL('./exit-summary.css?v=20261127-pilot1',import.meta.url).href;
  return new Promise(resolve=>{style.onload=()=>{page.replaceChildren(panel);page.classList.remove('exit-yesno','exit-yesno-generated');page.dataset.exitSummary='true';page.dataset.exitSummaryDatabase='true';page.dataset.phaseTime='1 minute';resolve(true);};style.onerror=()=>{style.remove();resolve(false);};document.head.append(style);});
 }
+
+// Read-only projection for other delivery formats; classroom behavior unchanged.
+export {buildDatabase,summaryData};

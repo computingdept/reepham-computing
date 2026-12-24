@@ -4,6 +4,7 @@
  * separately: the latter is owned by do_now.csv, not a static SVG inventory.
  */
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
+import {buildDatabase,summaryData} from "../../assets/h446-lesson/exit-summary.js";
 import {pilotCurriculumFields,resolvePilotDelivery} from "../../data/database/shared-curriculum-read-model.mjs";
 import {loadPilotAssessment,projectAssessment} from "../../data/database/central-assessment-delivery.mjs";
 const require=(condition,message)=>{if(!condition)throw Error(message)};
@@ -39,25 +40,22 @@ export function resolvePrintVisuals(inventory,placements,owner,retrieval){
  require(seen.size===rows.length,"Unaccounted visual asset");
  return {artwork,runtime:{question_id:retrieval.question_id,source:runtime.owner_ref.path,question:retrieval.question,worked,refs},runtimeCapturePresent:!!capture};
 }
-export function resolvePrintExit(csv,owner){
- const rows=parseCurriculumCsv(csv,["course","lesson_id","status","summary_1","summary_2","summary_3","source_path"]).filter(r=>r.course==="J277"&&r.lesson_id==="155");
- require(rows.length===1&&rows[0].source_path==="lessons/j277/autumn2-155.json","Exit source identity changed");
- const row=rows[0],x=owner["155"]?.x;
- require(Array.isArray(x)&&x.length===2&&typeof x[0]==="string"&&x[0].trim()&&typeof x[1]==="boolean","Original Exit Ticket unavailable");
- // Explicit review-only reference: central exit_tickets.csv stores summaries,
- // not question/answer fields. Never relabel those summaries as actual questions.
- return {summary:[row.summary_1,row.summary_2,row.summary_3],status:row.status,question:x[0],answer:x[1]?"True":"False",source:row.source_path,pointer:["155","x"],fullyCentral:false};
+// Use exactly the classroom summary projection, not a duplicate exit question.
+export function resolvePrintExit(curriculum){
+ const data=summaryData(buildDatabase(curriculum.lessons,curriculum.objectives,curriculum.vocabulary),"J277","155");
+ require(data&&data.objectives.length,"Central lesson summary unavailable");
+ return {learnedHeading:"Today we learned…",learned:data.objectives,nextHeading:"Next lesson…",next:data.preview?{title:data.preview.title,detail:data.preview.detail}:null,source:["data/database/lessons.csv","data/database/objectives.csv","data/database/vocabulary.csv"],fullyCentral:true};
 }
 export async function loadJ277PrintPilot(fetchSource){
  const read=async path=>{const r=await fetchSource("/"+path,{cache:"no-store"});require(r.ok,"Missing print source "+path);return r.text();};
  const curriculum=Object.fromEntries(await Promise.all(Object.keys(pilotCurriculumFields).map(async key=>[key,await read("data/database/"+key+".csv")])));
- const [inventory,placements,owner,exit,assessment]=await Promise.all([read("data/database/visual_assets.csv"),read("data/database/visual-placement-pilot.json"),read("lessons/j277/autumn2-155.json"),read("data/database/exit_tickets.csv"),loadPilotAssessment(fetchSource)]);
+ const [inventory,placements,owner,assessment]=await Promise.all([read("data/database/visual_assets.csv"),read("data/database/visual-placement-pilot.json"),read("lessons/j277/autumn2-155.json"),loadPilotAssessment(fetchSource)]);
  const shared=resolvePilotDelivery(curriculum,"155","J277"),original=JSON.parse(owner);
  const visual=resolvePrintVisuals(inventory,JSON.parse(placements),original,shared.selected.retrieval[3]);
  return {course:"J277",lesson:"155",title:shared.selected.meta.hub_title,spec:shared.selected.meta.hub_spec_ref,status:"review_only",canPublish:false,
   retrieval:shared.selected.retrieval,objectives:shared.selected.objectives,knowledge:shared.selected.concepts,vocabulary:shared.selected.vocab,
-  examples:shared.examples,visual,assessment:projectAssessment(assessment),exit:resolvePrintExit(exit,original),
-  blockers:["Exit Ticket question and answer are still source-linked, not centrally owned.","Assessment placement and print visual use remain review-only.","Actual PDF layout and page count require validation."]};
+  examples:shared.examples,visual,assessment:projectAssessment(assessment),exit:resolvePrintExit(curriculum),
+  blockers:["Assessment placement and print visual use remain review-only.","Actual PDF layout and page count require validation."]};
 }
 export function chooseBookletLayout(attempts){
  for(const pages of [4,8]){
