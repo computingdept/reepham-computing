@@ -163,6 +163,15 @@ function connectGuide(raw){
    if(omit)child.remove();
   }
  }
+ // Student view: keep source records and the original script intact, but
+ // hide the teacher reference control (including its empty wrapper).
+ doc.body.classList.remove("show-sources");
+ const sourceToggle=doc.getElementById("sources");
+ if(sourceToggle){
+  const wrapper=sourceToggle.parentElement;
+  if(wrapper?.tagName==="P"&&wrapper.childElementCount===1&&wrapper.textContent.trim()===sourceToggle.textContent.trim())wrapper.hidden=true;
+  sourceToggle.hidden=true;
+ }
  const base=doc.createElement("base");base.href=path(guidePath(state.unit));doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
  if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=new Set([state.unit]);guide();
