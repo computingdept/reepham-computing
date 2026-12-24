@@ -40,9 +40,11 @@
       "starter": "class Player\n    private name\n    private health\n    // Constructor and methods\nendclass\n\n// Create and test two players",
       "code": "class Player\n    private name\n    private health\n\n    public procedure new(pName, pHealth)\n        name = pName\n        health = pHealth\n        if health < 0 then\n            health = 0\n        endif\n    endprocedure\n\n    public function GetHealth()\n        return health\n    endfunction\n\n    public procedure TakeDamage(amount)\n        if amount >= 0 then\n            health = health - amount\n            if health < 0 then\n                health = 0\n            endif\n        endif\n    endprocedure\nendclass\n\nalex = new Player(\"Alex\", 100)\nsam = new Player(\"Sam\", 100)\nalex.TakeDamage(20)\nprint(alex.GetHealth())\nprint(sam.GetHealth())",
       "hints": [
-        "Use public procedure new(...) for the constructor.",
-        "Assign constructor parameters to the private fields.",
-        "Use selection to ignore negative damage and clamp health to zero."
+        "Declare the class and both fields with private access.",
+        "Use public procedure new(pName, pHealth) to initialise the fields.",
+        "Use a public function with return health.",
+        "Use a public procedure and selection to ignore negative damage and keep health non-negative.",
+        "Use new Player(...) twice, call TakeDamage on Alex, and print both health values."
       ],
       "scaffold": [
         {
