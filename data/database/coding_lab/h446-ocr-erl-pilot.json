@@ -1688,6 +1688,402 @@
           ]
         }
       ]
+    },
+    "h446-pilot-003": {
+      "reference": "function CountDown(n)\n    if n == 0 then\n        return 0\n    endif\n    return 1 + CountDown(n - 1)\nendfunction",
+      "starter": "function Factorial(n)\n    // Base case and recursive case\nendfunction\ntext = input(\"\")\n// Validate input before calling Factorial",
+      "code": "function Factorial(n)\n    if n == 0 then\n        return 1\n    endif\n    return n * Factorial(n - 1)\nendfunction\ntext = input(\"\")\nvalid = text.length > 0\nn = 0\ni = 0\nwhile i < text.length AND valid\n    digit = ASC(text[i]) - ASC(\"0\")\n    if digit < 0 OR digit > 9 then\n        valid = false\n    else\n        n = n * 10 + digit\n        if n > 10 then\n            valid = false\n        endif\n    endif\n    i = i + 1\nendwhile\nif valid then\n    print(Factorial(n))\nelse\n    print(\"Invalid\")\nendif",
+      "hints": [
+        "Read text first so malformed input can be rejected.",
+        "Check decimal digits and accumulate only values in range 0 to 10.",
+        "Define Factorial(n) as a function.",
+        "Return 1 when n is zero; otherwise multiply by Factorial(n - 1).",
+        "Call Factorial only for valid input and print the result or Invalid."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Read text first so malformed input can be rejected."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Check decimal digits and accumulate only values in range 0 to 10."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Define Factorial(n) as a function."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return 1 when n is zero; otherwise multiply by Factorial(n - 1)."
+        },
+        {
+          "requirement_index": 4,
+          "guidance": "Call Factorial only for valid input and print the result or Invalid."
+        }
+      ],
+      "req": [
+        "Read input from the console.",
+        "Reject invalid input or values outside 0–10 with Invalid.",
+        "Write a recursive function Factorial(n).",
+        "Return 1 for n = 0; otherwise multiply n by Factorial(n - 1).",
+        "Display the result."
+      ]
+    },
+    "h446-pilot-007": {
+      "reference": "class Child inherits Parent\n    public function Value()\n        return 7\n    endfunction\nendclass",
+      "starter": "class Delivery\n    // Define Charge\nendclass\nclass ExpressDelivery inherits Delivery\n    // Redefine Charge\nendclass",
+      "code": "class Delivery\n    public procedure new()\n    endprocedure\n    public function Charge()\n        return 3\n    endfunction\nendclass\nclass ExpressDelivery inherits Delivery\n    public procedure new()\n        super.new()\n    endprocedure\n    public function Charge()\n        return 7\n    endfunction\nendclass\narray deliveries[2]\ndeliveries[0] = new Delivery()\ndeliveries[1] = new ExpressDelivery()\nfor i = 0 to 1\n    print(deliveries[i].Charge())\nnext i",
+      "hints": [
+        "Define Delivery with a public function Charge returning 3.",
+        "Use inherits and define Charge in ExpressDelivery to return 7.",
+        "Allocate an array and assign both objects.",
+        "Iterate through the array using the same method call for both objects.",
+        "Print each charge on its own line."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Define Delivery with a public function Charge returning 3."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use inherits and define Charge in ExpressDelivery to return 7."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Allocate an array and assign both objects."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Iterate through the array using the same method call for both objects."
+        },
+        {
+          "requirement_index": 4,
+          "guidance": "Print each charge on its own line."
+        }
+      ],
+      "req": [
+        "Create a base Delivery class with Charge() returning 3.",
+        "Create ExpressDelivery derived from Delivery; redefine Charge() to return 7.",
+        "Store a standard and express object in an array.",
+        "Loop through the array and call Charge() on each object.",
+        "Display each charge."
+      ],
+      "classes": [
+        {
+          "name": "Delivery",
+          "fields": [],
+          "methods": [
+            "+ new()",
+            "+ Charge() : integer"
+          ]
+        },
+        {
+          "name": "ExpressDelivery",
+          "base": "Delivery",
+          "fields": [],
+          "methods": [
+            "+ new()",
+            "+ Charge() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-015": {
+      "reference": "class Child inherits Parent\n    public procedure new(value)\n        super.new(value)\n    endprocedure\nendclass",
+      "starter": "class Member\n    private name\n    // Constructor and getter\nendclass\nclass Pupil inherits Member\n    private yearGroup\n    // Constructor and getter\nendclass",
+      "code": "class Member\n    private name\n    public procedure new(givenName)\n        name = givenName\n    endprocedure\n    public function GetName()\n        return name\n    endfunction\nendclass\nclass Pupil inherits Member\n    private yearGroup\n    public procedure new(givenName, year)\n        super.new(givenName)\n        yearGroup = year\n    endprocedure\n    public function GetYearGroup()\n        return yearGroup\n    endfunction\nendclass\np = new Pupil(\"Alex\", 12)\nprint(p.GetName())\nprint(p.GetYearGroup())",
+      "hints": [
+        "Keep name private and initialise it in Member.new.",
+        "Use inherits Member and add a private yearGroup field.",
+        "Use super.new(givenName) before initialising yearGroup.",
+        "Return yearGroup and demonstrate both getters on a Pupil."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Keep name private and initialise it in Member.new."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use inherits Member and add a private yearGroup field."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use super.new(givenName) before initialising yearGroup."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return yearGroup and demonstrate both getters on a Pupil."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Member",
+          "fields": [
+            "− name : string"
+          ],
+          "methods": [
+            "+ new(givenName)",
+            "+ GetName() : string"
+          ]
+        },
+        {
+          "name": "Pupil",
+          "base": "Member",
+          "fields": [
+            "− yearGroup : integer"
+          ],
+          "methods": [
+            "+ new(givenName,year)",
+            "+ GetYearGroup() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-057": {
+      "reference": "for team = 0 to 1\n    for round = 0 to 2\n        // Process one score\n    next round\nnext team",
+      "starter": "array totals[2]\n// Read three scores for each of two teams, then report winner",
+      "code": "array totals[2]\nfor team = 0 to 1\n    totals[team] = 0\n    for round = 0 to 2\n        score = int(input(\"\"))\n        totals[team] = totals[team] + score\n    next round\nnext team\nprint(totals[0])\nprint(totals[1])\nif totals[0] > totals[1] then\n    print(\"Winner 1\")\nelseif totals[1] > totals[0] then\n    print(\"Winner 2\")\nelse\n    print(\"Draw\")\nendif",
+      "hints": [
+        "Loop over two teams and nest a loop over three rounds.",
+        "Initialise each team total before reading and accumulating its scores.",
+        "Print both totals and compare them to choose the winner or draw."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Loop over two teams and nest a loop over three rounds."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Initialise each team total before reading and accumulating its scores."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Print both totals and compare them to choose the winner or draw."
+        }
+      ]
+    },
+    "h446-pilot-070": {
+      "reference": "lastDigit = number MOD 10\nremaining = number DIV 10",
+      "starter": "function DigitSum(number)\n    // Base case and recursive case\nendfunction",
+      "code": "function DigitSum(number)\n    if number == 0 then\n        return 0\n    endif\n    return number MOD 10 + DigitSum(number DIV 10)\nendfunction\nnumber = int(input(\"\"))\nprint(DigitSum(number))",
+      "hints": [
+        "Use zero as the base case and return zero.",
+        "Use MOD 10 to extract the last digit and DIV 10 to remove it; add the recursive result.",
+        "Read the integer, call DigitSum and print."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use zero as the base case and return zero."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use MOD 10 to extract the last digit and DIV 10 to remove it; add the recursive result."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read the integer, call DigitSum and print."
+        }
+      ],
+      "req": [
+        "Define DigitSum with a terminating base case.",
+        "Use integer division and remainder to reduce the problem recursively.",
+        "Read an integer, call DigitSum and display the result."
+      ]
+    },
+    "h446-pilot-071": {
+      "reference": "remainder = a MOD b\na = b\nb = remainder",
+      "starter": "function GcdLoop(a, b)\n    // Iterative Euclidean algorithm\nendfunction\nfunction GcdRecursive(a, b)\n    // Recursive Euclidean algorithm\nendfunction",
+      "code": "function GcdLoop(a, b)\n    while b != 0\n        remainder = a MOD b\n        a = b\n        b = remainder\n    endwhile\n    return a\nendfunction\nfunction GcdRecursive(a, b)\n    if b == 0 then\n        return a\n    endif\n    return GcdRecursive(b, a MOD b)\nendfunction\na = int(input(\"\"))\nb = int(input(\"\"))\nprint(GcdLoop(a, b))\nprint(GcdRecursive(a, b))",
+      "hints": [
+        "Loop until b is zero, replacing a and b with b and the remainder.",
+        "Return a when b is zero; otherwise recurse with b and a MOD b.",
+        "Read both inputs once and display both function results."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Loop until b is zero, replacing a and b with b and the remainder."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Return a when b is zero; otherwise recurse with b and a MOD b."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read both inputs once and display both function results."
+        }
+      ]
+    },
+    "h446-pilot-083": {
+      "reference": "// Enqueue at count and increment count\n// Dequeue index 0 and shift left",
+      "starter": "array queue[5]\nglobal count = 0\n// Implement Enqueue, Dequeue and Show",
+      "code": "global queue = [0, 0, 0, 0, 0]\nglobal count = 0\nfunction Enqueue(id)\n    if count == queue.length then\n        return false\n    endif\n    queue[count] = id\n    global count = count + 1\n    return true\nendfunction\nfunction Dequeue()\n    if count == 0 then\n        return -1\n    endif\n    first = queue[0]\n    i = 0\n    while i < count - 1\n        queue[i] = queue[i + 1]\n        i = i + 1\n    endwhile\n    global count = count - 1\n    return first\nendfunction\nprocedure Show()\n    if count == 0 then\n        print(\"Empty\")\n    else\n        result = \"\"\n        for i = 0 to count - 1\n            if i > 0 then\n                result = result + \" \"\n            endif\n            result = result + str(queue[i])\n        next i\n        print(result)\n    endif\nendprocedure\nEnqueue(10)\nEnqueue(20)\nEnqueue(30)\nprint(Dequeue())\nShow()",
+      "hints": [
+        "Use five slots and a separate logical count.",
+        "Reject a full queue; append at count. Remove index zero, shift remaining entries and decrement count, or return -1 when empty.",
+        "Read only active entries and join them with spaces or display Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use five slots and a separate logical count."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject a full queue; append at count. Remove index zero, shift remaining entries and decrement count, or return -1 when empty."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read only active entries and join them with spaces or display Empty."
+        }
+      ]
+    },
+    "h446-pilot-092": {
+      "reference": "function Visit(root)\n    if root == -1 then\n        return \"\"\n    endif\n    // Recursively visit children\nendfunction",
+      "starter": "function PreOrder(values, left, right, root)\n    // Visit root, left, right\nendfunction\nfunction InOrder(values, left, right, root)\n    // Visit left, root, right\nendfunction",
+      "code": "function Join(a, b)\n    if a == \"\" then\n        return b\n    endif\n    if b == \"\" then\n        return a\n    endif\n    return a + \",\" + b\nendfunction\nfunction PreOrder(values, left, right, root)\n    if root == -1 then\n        return \"\"\n    endif\n    return Join(Join(str(values[root]), PreOrder(values, left, right, left[root])), PreOrder(values, left, right, right[root]))\nendfunction\nfunction InOrder(values, left, right, root)\n    if root == -1 then\n        return \"\"\n    endif\n    return Join(Join(InOrder(values, left, right, left[root]), str(values[root])), InOrder(values, left, right, right[root]))\nendfunction\nprocedure Show(result)\n    if result == \"\" then\n        print(\"Empty\")\n    else\n        print(result)\n    endif\nendprocedure\nvalues = [8, 3, 10, 6]\nleft = [1, -1, -1, -1]\nright = [2, 3, -1, -1]\nShow(PreOrder(values, left, right, 0))\nShow(InOrder(values, left, right, 0))",
+      "hints": [
+        "Store values and child indices in three parallel arrays.",
+        "Use -1 as the recursive base case. Combine root-left-right or left-root-right respectively.",
+        "Join non-empty parts with commas; display Empty for an empty traversal."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store values and child indices in three parallel arrays."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use -1 as the recursive base case. Combine root-left-right or left-root-right respectively."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Join non-empty parts with commas; display Empty for an empty traversal."
+        }
+      ]
+    },
+    "h446-pilot-097": {
+      "reference": "array edges[4,4]\n// edges[from,to] represents a connection",
+      "starter": "procedure AddEdge(edges, from, to, directed)\n    // Set the edge and optional reverse edge\nendprocedure\nprocedure RemoveEdge(edges, from, to, directed)\n    // Clear the edge and optional reverse edge\nendprocedure",
+      "code": "procedure AddEdge(edges, from, to, directed)\n    edges[from,to] = true\n    if NOT directed then\n        edges[to,from] = true\n    endif\nendprocedure\nprocedure RemoveEdge(edges, from, to, directed)\n    edges[from,to] = false\n    if NOT directed then\n        edges[to,from] = false\n    endif\nendprocedure\nfunction Neighbours(edges, vertex)\n    result = \"\"\n    for i = 0 to edges[vertex].length - 1\n        if edges[vertex,i] then\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(i)\n        endif\n    next i\n    if result == \"\" then\n        return \"Empty\"\n    endif\n    return result\nendfunction\narray edges[4,4]\nfor r = 0 to 3\n    for c = 0 to 3\n        edges[r,c] = false\n    next c\nnext r\nAddEdge(edges, 0, 1, false)\nAddEdge(edges, 0, 2, true)\nRemoveEdge(edges, 0, 1, false)\nprint(Neighbours(edges, 0))\nprint(Neighbours(edges, 1))\nprint(Neighbours(edges, 2))",
+      "hints": [
+        "Create the matrix and initialise every cell to false.",
+        "Set or clear the forward cell and change the reverse cell only for an undirected edge.",
+        "Read the selected row in increasing index order and join neighbour indices or return Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create the matrix and initialise every cell to false."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Set or clear the forward cell and change the reverse cell only for an undirected edge."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Read the selected row in increasing index order and join neighbour indices or return Empty."
+        }
+      ]
+    },
+    "h446-pilot-101": {
+      "reference": "slot = (key MOD 7 + probe) MOD 7\n// Probe at most seven locations",
+      "starter": "global slots = [-1, -1, -1, -1, -1, -1, -1]\n// Implement Add, Find and Display",
+      "code": "global slots = [-1, -1, -1, -1, -1, -1, -1]\nfunction Add(key)\n    for probe = 0 to 6\n        slot = (key MOD 7 + probe) MOD 7\n        if slots[slot] == key then\n            return false\n        endif\n        if slots[slot] == -1 then\n            slots[slot] = key\n            return true\n        endif\n    next probe\n    return false\nendfunction\nfunction Find(key)\n    for probe = 0 to 6\n        slot = (key MOD 7 + probe) MOD 7\n        if slots[slot] == key then\n            return slot\n        endif\n        if slots[slot] == -1 then\n            return -1\n        endif\n    next probe\n    return -1\nendfunction\nfunction Display()\n    result = \"\"\n    for i = 0 to 6\n        if i > 0 then\n            result = result + \",\"\n        endif\n        if slots[i] == -1 then\n            result = result + \"?\"\n        else\n            result = result + str(slots[i])\n        endif\n    next i\n    return result\nendfunction\nAdd(10)\nAdd(17)\nAdd(24)\nprint(Display())\nprint(Find(24))",
+      "hints": [
+        "Use seven slots and -1 as unused marker because keys are non-negative.",
+        "Probe from key MOD 7, wrapping with MOD 7 and stopping after seven attempts; reject duplicates and full storage.",
+        "Join seven entries in physical order, showing ? for unused slots, and find 24."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use seven slots and -1 as unused marker because keys are non-negative."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Probe from key MOD 7, wrapping with MOD 7 and stopping after seven attempts; reject duplicates and full storage."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Join seven entries in physical order, showing ? for unused slots, and find 24."
+        }
+      ]
+    },
+    "h446-pilot-117": {
+      "reference": "comparisons = comparisons + 1\nif values[j] > values[j + 1] then\n    // Swap and increment swaps\nendif",
+      "starter": "function Measure(values)\n    comparisons = 0\n    swaps = 0\n    // Count data comparisons and swaps during bubble sort\nendfunction",
+      "code": "function Measure(values)\n    comparisons = 0\n    swaps = 0\n    last = values.length - 1\n    changed = true\n    while last > 0 AND changed\n        changed = false\n        for j = 0 to last - 1\n            comparisons = comparisons + 1\n            if values[j] > values[j + 1] then\n                temp = values[j]\n                values[j] = values[j + 1]\n                values[j + 1] = temp\n                swaps = swaps + 1\n                changed = true\n            endif\n        next j\n        last = last - 1\n    endwhile\n    return str(comparisons) + \":\" + str(swaps)\nendfunction\na = [4, 3, 2, 1]\nb = [1, 2, 3, 4]\nc = [2, 1, 3, 4]\nprint(Measure(a))\nprint(Measure(b))\nprint(Measure(c))",
+      "hints": [
+        "Reduce the unsorted range after each pass and stop when no swap occurs.",
+        "Count one comparison per adjacent-key comparison and one swap per actual exchange.",
+        "Return comparison:swap counts and compare all three fresh arrays."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Reduce the unsorted range after each pass and stop when no swap occurs."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Count one comparison per adjacent-key comparison and one swap per actual exchange."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return comparison:swap counts and compare all three fresh arrays."
+        }
+      ]
+    },
+    "h446-pilot-106": {
+      "reference": "mid = low + (high - low) DIV 2\n// Compare records[mid].Key with key",
+      "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Catalogue\n    private records\n    // Constructor and Find\nendclass",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Catalogue\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    public function Find(key)\n        low = 0\n        high = records.length - 1\n        while low <= high\n            mid = low + (high - low) DIV 2\n            if records[mid].Key == key then\n                return records[mid].Name\n            elseif records[mid].Key < key then\n                low = mid + 1\n            else\n                high = mid - 1\n            endif\n        endwhile\n        return \"Not found\"\n    endfunction\nendclass\narray entries[4]\nentries[0] = new Entry(2, \"A\")\nentries[1] = new Entry(5, \"B\")\nentries[2] = new Entry(9, \"C\")\nentries[3] = new Entry(12, \"D\")\ncatalogue = new Catalogue(entries)\nprint(catalogue.Find(9))",
+      "hints": [
+        "Create Entry objects and pass the sorted array to Catalogue.",
+        "Use inclusive bounds and DIV to calculate the middle; discard the unsuitable half.",
+        "Return the matching name, or Not found after the search range is empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create Entry objects and pass the sorted array to Catalogue."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use inclusive bounds and DIV to calculate the middle; discard the unsuitable half."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return the matching name, or Not found after the search range is empty."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Entry",
+          "fields": [
+            "+ Key : integer",
+            "+ Name : string"
+          ],
+          "methods": [
+            "+ new(k,n)"
+          ]
+        },
+        {
+          "name": "Catalogue",
+          "fields": [
+            "− records : array of Entry"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ Find(key) : string"
+          ]
+        }
+      ]
     }
   }
 }
