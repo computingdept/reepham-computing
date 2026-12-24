@@ -2532,6 +2532,341 @@
       ],
       "story": "A marks file contains one mark per line. Some lines are malformed or outside 0–100. Write Run(lines) to create a temporary file from the supplied lines, read it, then display the number of valid marks followed by their total on separate lines. Ignore invalid lines and delete the temporary file afterwards. Demonstrate with 50, absent, 101, 70 and -1. Use the A Level interpreter's file operations; existsFile and delFile are interpreter extensions.",
       "online_simulation": null
+    },
+    "h446-pilot-021": {
+      "reference": "class Node\n    public Value\n    public Next\n    public procedure new(v)\n        Value = v\n        Next = null\n    endprocedure\nendclass\n// Link a node to the previous head",
+      "starter": "class Node\n    public Value\n    public Next\n    // Constructor\nendclass\nclass IntList\n    private head\n    // AddFirst, RemoveFirst and Values\nendclass",
+      "code": "class Node\n    public Value\n    public Next\n    public procedure new(v)\n        Value = v\n        Next = null\n    endprocedure\nendclass\nclass IntList\n    private head\n    public procedure new()\n        head = null\n    endprocedure\n    public procedure AddFirst(value)\n        item = new Node(value)\n        item.Next = head\n        head = item\n    endprocedure\n    public function RemoveFirst()\n        if head == null then\n            return false\n        endif\n        head = head.Next\n        return true\n    endfunction\n    public function Values()\n        if head == null then\n            return \"empty\"\n        endif\n        result = \"\"\n        current = head\n        while current != null\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(current.Value)\n            current = current.Next\n        endwhile\n        return result\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nlist = new IntList()\nlist.AddFirst(4)\nlist.AddFirst(7)\nprint(list.Values())\nShowBoolean(list.RemoveFirst())\nprint(list.Values())",
+      "hints": [
+        "Create a node with a value and a Next reference initially null.",
+        "Store the head privately and initialise it to null.",
+        "Insert by linking a new node to the previous head; remove by advancing head, rejecting an empty list.",
+        "Follow Next until null, joining values with commas or returning empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create a node with a value and a Next reference initially null."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Store the head privately and initialise it to null."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Insert by linking a new node to the previous head; remove by advancing head, rejecting an empty list."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Follow Next until null, joining values with commas or returning empty."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Value : integer",
+            "+ Next : Node"
+          ],
+          "methods": [
+            "+ new(value)"
+          ]
+        },
+        {
+          "name": "IntList",
+          "fields": [
+            "− head : Node"
+          ],
+          "methods": [
+            "+ AddFirst(value) : procedure",
+            "+ RemoveFirst() : boolean",
+            "+ Values() : string"
+          ],
+          "association": "Head references first Node; each Node references the next"
+        }
+      ]
+    },
+    "h446-pilot-046": {
+      "reference": "current.Next = newNode\n// Preserve the old successor in newNode.Next first",
+      "starter": "class Node\n    public Value\n    public Next\n    // Constructor\nendclass\nclass IntList\n    private head\n    // AddFirst, InsertAfter, Remove and Values\nendclass",
+      "code": "class Node\n    public Value\n    public Next\n    public procedure new(v)\n        Value = v\n        Next = null\n    endprocedure\nendclass\nclass IntList\n    private head\n    public procedure new()\n        head = null\n    endprocedure\n    public procedure AddFirst(value)\n        item = new Node(value)\n        item.Next = head\n        head = item\n    endprocedure\n    public function InsertAfter(key, value)\n        current = head\n        while current != null\n            if current.Value == key then\n                item = new Node(value)\n                item.Next = current.Next\n                current.Next = item\n                return true\n            endif\n            current = current.Next\n        endwhile\n        return false\n    endfunction\n    public function Remove(key)\n        current = head\n        previous = null\n        while current != null\n            if current.Value == key then\n                if previous == null then\n                    head = current.Next\n                else\n                    previous.Next = current.Next\n                endif\n                return true\n            endif\n            previous = current\n            current = current.Next\n        endwhile\n        return false\n    endfunction\n    public function Values()\n        if head == null then\n            return \"empty\"\n        endif\n        result = \"\"\n        current = head\n        while current != null\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(current.Value)\n            current = current.Next\n        endwhile\n        return result\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nlist = new IntList()\nlist.AddFirst(8)\nlist.AddFirst(4)\nShowBoolean(list.InsertAfter(4, 6))\nprint(list.Values())\nShowBoolean(list.Remove(6))\nprint(list.Values())",
+      "hints": [
+        "Represent nodes with Value and Next, and prepend via head.",
+        "Search for the first key, link the new node to the old successor before linking it into the list.",
+        "Track the previous node; update head or previous.Next as appropriate.",
+        "Return false on exhausted searches; traverse head to null for the display."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Represent nodes with Value and Next, and prepend via head."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Search for the first key, link the new node to the old successor before linking it into the list."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Track the previous node; update head or previous.Next as appropriate."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Return false on exhausted searches; traverse head to null for the display."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Value : integer",
+            "+ Next : Node"
+          ],
+          "methods": [
+            "+ new(value)"
+          ]
+        },
+        {
+          "name": "IntList",
+          "fields": [
+            "− head : Node"
+          ],
+          "methods": [
+            "+ AddFirst(value) : procedure",
+            "+ InsertAfter(key,value) : boolean",
+            "+ Remove(key) : boolean",
+            "+ Values() : string"
+          ],
+          "association": "Head and Next references link the list"
+        }
+      ]
+    },
+    "h446-pilot-030": {
+      "reference": "if Left != null then\n    leftHeight = Left.Height()\nendif",
+      "starter": "class Node\n    public Left\n    public Right\n    // Constructor and recursive Height\nendclass",
+      "code": "class Node\n    public Left\n    public Right\n    public procedure new()\n        Left = null\n        Right = null\n    endprocedure\n    public function Height()\n        leftHeight = 0\n        rightHeight = 0\n        if Left != null then\n            leftHeight = Left.Height()\n        endif\n        if Right != null then\n            rightHeight = Right.Height()\n        endif\n        if leftHeight > rightHeight then\n            return 1 + leftHeight\n        endif\n        return 1 + rightHeight\n    endfunction\nendclass\nroot = new Node()\nroot.Left = new Node()\nroot.Right = new Node()\nroot.Left.Right = new Node()\nprint(root.Height())",
+      "hints": [
+        "Declare public Left and Right references initially null.",
+        "Recursively call Height only for existing children.",
+        "Start missing heights at zero and return one plus the greater child height.",
+        "Construct the specified four-node tree and print the root height."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Declare public Left and Right references initially null."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Recursively call Height only for existing children."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Start missing heights at zero and return one plus the greater child height."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Construct the specified four-node tree and print the root height."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Left : Node",
+            "+ Right : Node"
+          ],
+          "methods": [
+            "+ Height() : integer"
+          ],
+          "association": "A node may reference two child nodes"
+        }
+      ]
+    },
+    "h446-pilot-074": {
+      "reference": "if inner == null then\n    return 1\nendif",
+      "starter": "class Box\n    private inner\n    // Constructor and CountBoxes\nendclass",
+      "code": "class Box\n    private inner\n    public procedure new(item)\n        inner = item\n    endprocedure\n    public function CountBoxes()\n        if inner == null then\n            return 1\n        endif\n        return 1 + inner.CountBoxes()\n    endfunction\nendclass\na = new Box(null)\nb = new Box(a)\nc = new Box(b)\nprint(c.CountBoxes())",
+      "hints": [
+        "Store the constructor argument as a private reference.",
+        "Return one for a box without an inner box; otherwise add one to the recursive count.",
+        "Create the chain from the innermost box outward and print its count."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store the constructor argument as a private reference."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Return one for a box without an inner box; otherwise add one to the recursive count."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Create the chain from the innermost box outward and print its count."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Box",
+          "fields": [
+            "− inner : Box"
+          ],
+          "methods": [
+            "+ new(inner)",
+            "+ CountBoxes() : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-090": {
+      "reference": "item.Previous = current\nitem.Next = current.Next\n// Update both adjacent links",
+      "starter": "class Node\n    public Value\n    public Previous\n    public Next\n    // Constructor\nendclass\nclass DoublyList\n    private head\n    private tail\n    // Append, insert and traverse\nendclass",
+      "code": "class Node\n    public Value\n    public Previous\n    public Next\n    public procedure new(v)\n        Value = v\n        Previous = null\n        Next = null\n    endprocedure\nendclass\nclass DoublyList\n    private head\n    private tail\n    public procedure new()\n        head = null\n        tail = null\n    endprocedure\n    public procedure AddLast(value)\n        item = new Node(value)\n        item.Previous = tail\n        if tail == null then\n            head = item\n        else\n            tail.Next = item\n        endif\n        tail = item\n    endprocedure\n    public function InsertAfter(key, value)\n        current = head\n        while current != null\n            if current.Value == key then\n                item = new Node(value)\n                item.Previous = current\n                item.Next = current.Next\n                if current.Next == null then\n                    tail = item\n                else\n                    current.Next.Previous = item\n                endif\n                current.Next = item\n                return true\n            endif\n            current = current.Next\n        endwhile\n        return false\n    endfunction\n    public function Forward()\n        result = \"\"\n        current = head\n        while current != null\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(current.Value)\n            current = current.Next\n        endwhile\n        if result == \"\" then\n            return \"Empty\"\n        endif\n        return result\n    endfunction\n    public function Backward()\n        result = \"\"\n        current = tail\n        while current != null\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(current.Value)\n            current = current.Previous\n        endwhile\n        if result == \"\" then\n            return \"Empty\"\n        endif\n        return result\n    endfunction\nendclass\nlist = new DoublyList()\nlist.AddLast(4)\nlist.AddLast(8)\nlist.InsertAfter(4, 6)\nprint(list.Forward())\nprint(list.Backward())",
+      "hints": [
+        "Define nodes with two links and initialise head and tail to null.",
+        "When inserting or appending, update the previous and next links and tail if needed.",
+        "Follow Next from head and Previous from tail, formatting both orders."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Define nodes with two links and initialise head and tail to null."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "When inserting or appending, update the previous and next links and tail if needed."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Follow Next from head and Previous from tail, formatting both orders."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Value : integer",
+            "+ Previous : Node",
+            "+ Next : Node"
+          ],
+          "methods": [
+            "+ new(value)"
+          ]
+        },
+        {
+          "name": "DoublyList",
+          "fields": [
+            "− head : Node",
+            "− tail : Node"
+          ],
+          "methods": [
+            "+ AddLast(value) : procedure",
+            "+ InsertAfter(key, value) : boolean",
+            "+ Forward() : string",
+            "+ Backward() : string"
+          ],
+          "association": "DoublyList links Node objects"
+        }
+      ]
+    },
+    "h446-pilot-094": {
+      "reference": "// Preorder: root, left, right\n// Inorder: left, root, right",
+      "starter": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass BinaryTree\n    private root\n    // Constructor and recursive traversal helpers\nendclass",
+      "code": "class Node\n    public Value\n    public Left\n    public Right\n    public procedure new(v)\n        Value = v\n        Left = null\n        Right = null\n    endprocedure\nendclass\nclass BinaryTree\n    private root\n    public procedure new(item)\n        root = item\n    endprocedure\n    private function Join(a, b)\n        if a == \"\" then\n            return b\n        endif\n        if b == \"\" then\n            return a\n        endif\n        return a + \",\" + b\n    endfunction\n    private function Pre(node)\n        if node == null then\n            return \"\"\n        endif\n        return Join(Join(str(node.Value), Pre(node.Left)), Pre(node.Right))\n    endfunction\n    private function In(node)\n        if node == null then\n            return \"\"\n        endif\n        return Join(Join(In(node.Left), str(node.Value)), In(node.Right))\n    endfunction\n    public function PreOrder()\n        if root == null then\n            return \"Empty\"\n        endif\n        return Pre(root)\n    endfunction\n    public function InOrder()\n        if root == null then\n            return \"Empty\"\n        endif\n        return In(root)\n    endfunction\nendclass\nroot = new Node(5)\nroot.Left = new Node(9)\nroot.Right = new Node(2)\nroot.Right.Left = new Node(7)\ntree = new BinaryTree(root)\nprint(tree.PreOrder())\nprint(tree.InOrder())",
+      "hints": [
+        "Represent children by Node references and store the root privately.",
+        "Return an empty fragment at null; recursively visit children in the correct order.",
+        "Join non-empty fragments with commas, return Empty for a missing root and demonstrate both orders."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Represent children by Node references and store the root privately."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Return an empty fragment at null; recursively visit children in the correct order."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Join non-empty fragments with commas, return Empty for a missing root and demonstrate both orders."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "fields": [
+            "+ Value : integer",
+            "+ Left : Node",
+            "+ Right : Node"
+          ],
+          "methods": [
+            "+ new(value)"
+          ]
+        },
+        {
+          "name": "BinaryTree",
+          "fields": [
+            "− root : Node"
+          ],
+          "methods": [
+            "+ new(root)",
+            "+ PreOrder() : string",
+            "+ InOrder() : string"
+          ],
+          "association": "BinaryTree holds linked Node objects"
+        }
+      ]
+    },
+    "h446-pilot-103": {
+      "reference": "bucket = id MOD 5\n// Traverse the chain from buckets[bucket]",
+      "starter": "class Entry\n    public Id\n    public Name\n    public Next\n    // Constructor\nendclass\nclass ChainedDictionary\n    private buckets\n    // Add, Find, Remove and Display\nendclass",
+      "code": "class Entry\n    public Id\n    public Name\n    public Next\n    public procedure new(i, n)\n        Id = i\n        Name = n\n        Next = null\n    endprocedure\nendclass\nclass ChainedDictionary\n    private buckets\n    public procedure new()\n        array heads[5]\n        for i = 0 to 4\n            heads[i] = null\n        next i\n        buckets = heads\n    endprocedure\n    public function Add(id, name)\n        bucket = id MOD 5\n        current = buckets[bucket]\n        previous = null\n        while current != null\n            if current.Id == id then\n                return false\n            endif\n            previous = current\n            current = current.Next\n        endwhile\n        item = new Entry(id, name)\n        if previous == null then\n            buckets[bucket] = item\n        else\n            previous.Next = item\n        endif\n        return true\n    endfunction\n    public function Find(id)\n        current = buckets[id MOD 5]\n        while current != null\n            if current.Id == id then\n                return current.Name\n            endif\n            current = current.Next\n        endwhile\n        return \"Not found\"\n    endfunction\n    public function Remove(id)\n        bucket = id MOD 5\n        current = buckets[bucket]\n        previous = null\n        while current != null\n            if current.Id == id then\n                if previous == null then\n                    buckets[bucket] = current.Next\n                else\n                    previous.Next = current.Next\n                endif\n                return true\n            endif\n            previous = current\n            current = current.Next\n        endwhile\n        return false\n    endfunction\n    public function Display()\n        result = \"\"\n        for i = 0 to 4\n            if i > 0 then\n                result = result + \",\"\n            endif\n            current = buckets[i]\n            chain = \"\"\n            while current != null\n                if chain != \"\" then\n                    chain = chain + \"->\"\n                endif\n                chain = chain + str(current.Id)\n                current = current.Next\n            endwhile\n            if chain == \"\" then\n                chain = \"?\"\n            endif\n            result = result + chain\n        next i\n        return result\n    endfunction\nendclass\nd = new ChainedDictionary()\nd.Add(2, \"Ada\")\nd.Add(7, \"Ben\")\nd.Add(12, \"Cal\")\nd.Remove(7)\nprint(d.Find(12))\nprint(d.Display())",
+      "hints": [
+        "Allocate five null bucket heads and Entry objects with Next links.",
+        "Hash with MOD 5; traverse to detect duplicates, append or unlink the matching entry.",
+        "Display chains in insertion order with -> and empty buckets as ?, separated by commas."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate five null bucket heads and Entry objects with Next links."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Hash with MOD 5; traverse to detect duplicates, append or unlink the matching entry."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Display chains in insertion order with -> and empty buckets as ?, separated by commas."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Entry",
+          "fields": [
+            "+ Id : integer",
+            "+ Name : string",
+            "+ Next : Entry"
+          ],
+          "methods": [
+            "+ new(id,name)"
+          ]
+        },
+        {
+          "name": "ChainedDictionary",
+          "fields": [
+            "− buckets : Entry[]"
+          ],
+          "methods": [
+            "+ Add(id,name) : boolean",
+            "+ Find(id) : string",
+            "+ Remove(id) : boolean",
+            "+ Display() : string"
+          ],
+          "association": "Each bucket refers to a linked chain of Entry objects"
+        }
+      ]
     }
   }
 }
