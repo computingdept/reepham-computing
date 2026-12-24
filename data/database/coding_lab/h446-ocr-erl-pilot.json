@@ -3600,26 +3600,26 @@
       ]
     },
     "h446-pilot-118": {
-      "reference": "// Count a call before checking either a base case or a cache hit.",
-      "starter": "global directCalls = 0\nglobal cachedCalls = 0\n// Define Direct, Cached and Compare",
-      "code": "global directCalls = 0\nglobal cachedCalls = 0\nfunction Direct(n)\n    global directCalls = directCalls+1\n    if n <= 1 then\n        return n\n    endif\n    return Direct(n-1)+Direct(n-2)\nendfunction\nfunction Cached(n,cache,known)\n    global cachedCalls = cachedCalls+1\n    if known[n] then\n        return cache[n]\n    endif\n    if n <= 1 then\n        result = n\n    else\n        result = Cached(n-1,cache,known)+Cached(n-2,cache,known)\n    endif\n    cache[n] = result\n    known[n] = true\n    return result\nendfunction\nfunction Compare(n)\n    global directCalls = 0\n    global cachedCalls = 0\n    array cache[n+1]\n    array known[n+1]\n    for i = 0 to n\n        known[i] = false\n    next i\n    a = Direct(n)\n    b = Cached(n,cache,known)\n    return str(a)+\":\"+str(directCalls)+\":\"+str(cachedCalls)\nendfunction\nprint(Compare(5))",
+      "reference": "// Share a two-element counter array across recursive calls.\n// Count every call before checking base cases or cached results.\ncalls[0] = calls[0] + 1\n// Use calls[1] for the cached method.",
+      "starter": "function Direct(n, calls)\n    // Count each call and calculate the result recursively\nendfunction\n\nfunction Cached(n, cache, known, calls)\n    // Count each call and reuse cached results\nendfunction\n\nfunction Compare(n)\n    array calls[2]\n    calls[0] = 0\n    calls[1] = 0\n    // Initialise cache and compare both methods\nendfunction",
+      "code": "function Direct(n, calls)\n    calls[0] = calls[0] + 1\n    if n <= 1 then\n        return n\n    endif\n    return Direct(n-1, calls) + Direct(n-2, calls)\nendfunction\n\nfunction Cached(n, cache, known, calls)\n    calls[1] = calls[1] + 1\n\n    if known[n] then\n        return cache[n]\n    endif\n\n    if n <= 1 then\n        result = n\n    else\n        result = Cached(n-1, cache, known, calls) + Cached(n-2, cache, known, calls)\n    endif\n\n    cache[n] = result\n    known[n] = true\n    return result\nendfunction\n\nfunction Compare(n)\n    array calls[2]\n    calls[0] = 0\n    calls[1] = 0\n\n    array cache[n+1]\n    array known[n+1]\n\n    for i = 0 to n\n        known[i] = false\n    next i\n\n    a = Direct(n, calls)\n    b = Cached(n, cache, known, calls)\n\n    return str(a) + \":\" + str(calls[0]) + \":\" + str(calls[1])\nendfunction\n\nprint(Compare(5))",
       "hints": [
-        "Count every Direct call and return n for the base cases.",
-        "Use an indexed cache with known flags and count calls even on cache hits.",
-        "Reset both counters and cache each run; report result and both counts. Explain storage versus repeated work."
+        "Pass the shared counter array into Direct and increment calls[0] at the start of each call.",
+        "Pass the same array into Cached; increment calls[1] even on cache hits and store each computed result.",
+        "Create fresh counters and cache each run; report the result and both call counts."
       ],
       "scaffold": [
         {
           "requirement_index": 0,
-          "guidance": "Count every Direct call and return n for the base cases."
+          "guidance": "Pass the shared counter array into Direct and increment calls[0] at the start of each call."
         },
         {
           "requirement_index": 1,
-          "guidance": "Use an indexed cache with known flags and count calls even on cache hits."
+          "guidance": "Pass the same array into Cached; increment calls[1] even on cache hits and store each computed result."
         },
         {
           "requirement_index": 2,
-          "guidance": "Reset both counters and cache each run; report result and both counts. Explain storage versus repeated work."
+          "guidance": "Create fresh counters and cache each run; report the result and both call counts."
         }
       ]
     },
