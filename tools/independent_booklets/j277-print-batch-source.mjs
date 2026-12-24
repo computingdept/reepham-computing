@@ -44,7 +44,7 @@ export function projectBatchPrint(s,id,draw){
  require(knowledgeRows.length>=2&&knowledgeRows.length<=6&&owner.visuals?.length===knowledgeRows.length,"Unsupported learning-stage structure");
  const knowledge=knowledgeRows.map(r=>[r.stage_title,r.teaching_text+(r.worked_text_example?"\n"+r.worked_text_example:"")]);
  const retrieval=ordered(rows("recall",["question_number","question_id","format","question","answer"]),"question_number",["question_id","format","question","answer"],"Do Now");
- require(retrieval.length===4&&retrieval.every((r,i)=>r.question_id==="J277-L"+id+"-Q"+(i+1)&&!r.question_resources_json&&!r.question_code),"Do Now question-data requires exact print support");
+ require(retrieval.length===4&&retrieval.every((r,i)=>r.question_id==="J277-L"+id+"-Q"+(i+1)&&!r.question_resources_json),"Do Now question-data requires exact print support");
  require(retrieval[0].format==="true_false"&&["True","False"].includes(retrieval[0].answer)&&retrieval[1].format==="mcq","Unsupported retrieval structure");
  const options=JSON.parse(retrieval[1].options_json);
  require(options.length===4&&options["ABCD".indexOf(retrieval[1].correct_option)]===retrieval[1].answer,"MCQ answer mismatch");
@@ -52,8 +52,8 @@ export function projectBatchPrint(s,id,draw){
  retrieval.forEach((r,i)=>{
   if(r.format==="worked_answer"){
    const m=JSON.parse(r.worked_answer_json);
-   require(m.final?.value===r.answer&&Array.isArray(m.steps)&&m.steps.length&&m.steps.every(x=>Array.isArray(x.blocks)&&x.blocks.length&&x.blocks.every(supportedBlock)),"Unsupported worked retrieval representation Q"+(i+1));
-   worked[r.question_id]=m;
+   require(m.final?.value&&Array.isArray(m.steps)&&m.steps.length&&m.steps.every(x=>Array.isArray(x.blocks)&&x.blocks.length&&x.blocks.every(supportedBlock)),"Unsupported worked retrieval representation Q"+(i+1));
+   worked[r.question_id]={...m,canonicalAnswer:r.answer};
   }else require(["true_false","mcq","constructed_response","authored_fallback"].includes(r.format),"Unsupported retrieval format");
  });
  const examples={};
@@ -121,6 +121,23 @@ export function projectBatchPrint(s,id,draw){
   objectives,vocabulary,knowledge,retrieval,worked,examples,visual:{artwork},
   assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true}};
 }
+// Project only the known two-column worksheet format into a print-native
+// table. Other diagrams and verified visual marks retain their original SVG.
+function worksheetTable(svg){
+ const xml=new DOMParser().parseFromString(svg,"image/svg+xml");
+ if(xml.querySelector("parsererror,script,foreignObject,image,circle,ellipse,polygon,polyline,use,g"))return null;
+ const labels=[...xml.querySelectorAll("text")].map(node=>({x:Number(node.getAttribute("x")),y:Number(node.getAttribute("y")),value:node.textContent.trim()})).filter(x=>x.value);
+ if(labels.some(x=>!Number.isFinite(x.x)||!Number.isFinite(x.y)))return null;
+ const left=labels.find(x=>x.value==="PROMPT / ROW");
+ const right=labels.find(x=>["YOUR ANSWER","ACCEPTABLE ANSWER"].includes(x.value));
+ if(!left||!right||left.y!==right.y||left.x>=right.x)return null;
+ const pre=labels.filter(x=>x.y<left.y);
+ const rows=labels.filter(x=>x.y>left.y&&!/^RHS J277\s*[·|]/.test(x.value));
+ const ys=[...new Set(rows.map(x=>x.y))].sort((a,b)=>a-b);
+ const values=ys.map(y=>rows.filter(x=>x.y===y).sort((a,b)=>a.x-b.x));
+ if(!pre.length||pre.length>2||!values.length||values.some(row=>row.length!==2||row[0].x>=right.x||row[1].x<right.x-4))return null;
+ return {title:pre[0].value,note:pre[1]?.value||"",columns:[left.value,right.value],rows:values.map(row=>row.map(x=>x.value))};
+}
 export async function loadBatchPrint(fetchSource,id,draw){
  require(batchIds.includes(id),"Outside batch scope");
  const paths={...batchSources,owner:"lessons/j277/autumn2-"+id+".json"};
@@ -148,6 +165,7 @@ export async function loadBatchPrint(fetchSource,id,draw){
     svg=visualMarkingSvg(record,config[q.id],{blob,svg:raw});
    }
    const asset={id:q.id+"-"+kind,phase:"exam-"+kind,svg:svg.trim()};
+   if(!config[q.id])asset.table=worksheetTable(asset.svg);
    if(kind==="question")asset.answerSpace=/_{5,}/.test(svg);
    q[kind+"Figure"]=asset;data.visual.artwork.push(asset);
   }
