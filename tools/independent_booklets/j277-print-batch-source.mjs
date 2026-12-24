@@ -165,18 +165,21 @@ export function projectBatchPrint(s,id,draw){
 // table. Other diagrams and verified visual marks retain their original SVG.
 function worksheetTable(svg){
  const xml=new DOMParser().parseFromString(svg,"image/svg+xml");
- if(xml.querySelector("parsererror,script,foreignObject,image,circle,ellipse,polygon,polyline,use,g"))return null;
- const labels=[...xml.querySelectorAll("text")].map(node=>({x:Number(node.getAttribute("x")),y:Number(node.getAttribute("y")),value:node.textContent.trim()})).filter(x=>x.value);
+ if(xml.querySelector("parsererror,script,foreignObject,image,circle,ellipse,polygon,polyline,use,g,tspan"))return null;
+ const labels=[...xml.querySelectorAll("text")].map(node=>({x:Number(node.getAttribute("x")),y:Number(node.getAttribute("y")),value:node.textContent.trim()})).filter(x=>x.value&&!/^RHS J277\s*[·|]/.test(x.value));
  if(labels.some(x=>!Number.isFinite(x.x)||!Number.isFinite(x.y)))return null;
- const left=labels.find(x=>x.value==="PROMPT / ROW");
- const right=labels.find(x=>["YOUR ANSWER","ACCEPTABLE ANSWER"].includes(x.value));
- if(!left||!right||left.y!==right.y||left.x>=right.x)return null;
- const pre=labels.filter(x=>x.y<left.y);
- const rows=labels.filter(x=>x.y>left.y&&!/^RHS J277\s*[·|]/.test(x.value));
- const ys=[...new Set(rows.map(x=>x.y))].sort((a,b)=>a-b);
- const values=ys.map(y=>rows.filter(x=>x.y===y).sort((a,b)=>a.x-b.x));
- if(!pre.length||pre.length>2||!values.length||values.some(row=>row.length!==2||row[0].x>=right.x||row[1].x<right.x-4))return null;
- return {title:pre[0].value,note:pre[1]?.value||"",columns:[left.value,right.value],rows:values.map(row=>row.map(x=>x.value))};
+ const headers=[
+  ["PROMPT / ROW","YOUR ANSWER"],["PROMPT / ROW","ACCEPTABLE ANSWER"],
+  ["Characteristic","Language"],["Change","Effects"],
+  ["Test category","Value (cm)","Expected result"]
+ ];
+ const ys=[...new Set(labels.map(x=>x.y))].sort((a,b)=>a-b);
+ const groups=ys.map(y=>labels.filter(x=>x.y===y).sort((a,b)=>a.x-b.x));
+ const index=groups.findIndex(g=>headers.some(h=>h.length===g.length&&h.every((v,i)=>v===g[i].value)));
+ if(index<1||index>2)return null;
+ const header=groups[index],before=groups.slice(0,index).flat(),rows=groups.slice(index+1);
+ if(before.length!==index||!rows.length||rows.some(row=>row.length!==header.length||row.some((c,i)=>Math.abs(c.x-header[i].x)>8)))return null;
+ return {title:before[0].value,note:before[1]?.value||"",columns:header.map(c=>c.value),rows:rows.map(row=>row.map(c=>c.value))};
 }
 export async function loadBatchPrint(fetchSource,id,draw){
  require(batchIds.includes(id),"Outside batch scope");
@@ -205,7 +208,7 @@ export async function loadBatchPrint(fetchSource,id,draw){
     svg=visualMarkingSvg(record,config[q.id],{blob,svg:raw});
    }
    const asset={id:q.id+"-"+kind,phase:"exam-"+kind,svg:svg.trim()};
-   if(!config[q.id])asset.table=worksheetTable(asset.svg);
+   if(kind==="question"||!config[q.id])asset.table=worksheetTable(asset.svg);
    if(kind==="question")asset.answerSpace=/_{5,}/.test(svg);
    q[kind+"Figure"]=asset;data.visual.artwork.push(asset);
   }

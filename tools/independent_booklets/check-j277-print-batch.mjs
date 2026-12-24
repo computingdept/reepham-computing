@@ -27,5 +27,5 @@ try{
   results.push(result);console.log("BOOKLET",JSON.stringify(result));
  }
  await fs.writeFile(out+"/generation.json",JSON.stringify(results,null,2)+"\n");
- if(results.length!==30||!["127","133","137","155"].every(id=>results.some(x=>x.id===id&&x.status==="generated")))throw Error("Existing pilot regression or missing batch results");
+ if(results.length!==30||!["127","133","135","137","155"].every(id=>results.some(x=>x.id===id&&x.status==="generated")))throw Error("Existing pilot regression or missing batch results");
 }finally{if(browser)await browser.close();server.kill();}

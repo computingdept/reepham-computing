@@ -43,9 +43,10 @@ export function studentPrintTip(tip){
 }
 const ink="#1a3d45",muted="#506267",rule="#b8c9ca",blue="#e6f1f7",green="#21613f";
 const left=42,width=511,top=78,bottom=762;
+const artworkMin=(exam,batch)=>exam?9.5:batch?10:11.5;
 class Overflow extends Error {}
 function clean(v){
- const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-");
+ const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/♪\s*/g,"").replace(/✓/g,"[tick]").replace(/•/g,"-");
  if(/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(s))throw Error("Unsupported printable glyph; review required: "+[...new Set([...s].filter(c=>/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(c)))].map(c=>"U+"+c.codePointAt(0).toString(16)).join(","));
  return s;
 }
@@ -197,7 +198,7 @@ function writer(doc,pages,data,images,measureOnly){
   const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),h=w*g.h/g.w;
   // Worksheet labels use at least 9.5pt; teaching diagrams retain 11.5pt.
   // The decorative source-identification footer is not question data.
-  if(g.font*w/g.w<(exam?9.5:11.5))throw new Overflow("Artwork text would be too small: "+v.id);
+  if(g.font*w/g.w<artworkMin(exam,data.batch))throw new Overflow("Artwork text would be too small: "+v.id);
   room(h+5,"diagram");
   if(measureOnly){doc.setDrawColor(rule);doc.rect(left+(width-w)/2,y,w,h);}
   else{const image=images.get(v.id);if(!image)throw Error("Missing rendered artwork "+v.id);doc.addImage(image,"JPEG",left+(width-w)/2,y,w,h,v.id,"FAST");}
@@ -226,12 +227,11 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!d.batch)return picture(v,preferred);
   if(!v)throw Error("Missing representative teaching artwork");
   if(v.table){nativeTable(v.table);return;}
-  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),w=Math.max(preferred,Math.ceil((exam?9.5:11.5)*g.w/g.font));
+  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),w=Math.max(preferred,Math.ceil(artworkMin(exam,d.batch)*g.w/g.font));
   if(w>width)throw new Overflow("Original diagram cannot remain legible on A4: "+v.id);
   picture(v,w);
  };
- const workedAnswer=(m)=>{
-  for(const step of m.steps){
+ const workedStep=(step)=>{
    if(step.title)text(step.title,{bold:true,size:11,after:2});
    for(const raw of step.blocks)for(const block of d.batch?representWorkedBlock(raw):[raw]){
     if(block.type==="text")text(block.text,{after:2});
@@ -243,25 +243,25 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     else if(["hierarchy","star","circuit"].includes(block.type))workedDiagram(block);
     else throw Error("Unsupported worked-answer block");
    }
-  }
+ };
+ const workedFinal=m=>{
   if(m.final.value)text("Answer: "+m.final.value,{after:2});
   if(m.final.tests)nativeTable({title:m.final.label||"Expected results",...m.final.tests});
   if(m.canonicalAnswer&&m.canonicalAnswer!==m.final.value)text(m.canonicalAnswer,{after:2});
   if(m.final.note)text(m.final.note,{after:2});
-  // Trace questions need the recorded execution, not only the final output.
-  if(m.execution?.length){
-   for(const frame of m.execution){
+ };
+ const workedFrame=frame=>{
     if(!frame.values||typeof frame.values!=="object")throw Error("Unsupported execution frame");
     text((frame.description||"Step")+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
-   }
-  }
  };
- const recall=()=>{
+ const workedAnswer=m=>{m.steps.forEach(workedStep);workedFinal(m);(m.execution||[]).forEach(workedFrame);};
+ const recallHeader=()=>{
   text(d.title,{size:17,bold:true,after:10});
   text("Name ____________________   Class __________   Date __________",{size:11,after:2});
   text("Time __________   Teacher __________________________",{size:11,after:8});
   heading("Do Now - Recall");
-  for(const [i,q] of d.retrieval.entries()){
+ };
+ const recallQuestion=(i)=>{const q=d.retrieval[i];
    text((i+1)+". "+q.question);
    if(d.batch&&q.question_code)text(q.question_code,{mono:true,size:11,after:3});
    if(q.format==="mcq"){const options=JSON.parse(q.options_json);if(options.length!==4)throw Error("Missing MCQ options");text(options.map((o,j)=>"ABCD"[j]+") "+o).join("     "),{size:11,after:2});lines(1);}
@@ -273,10 +273,10 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }
    else lines(compactFour?(i===3?4:2):(i===3?3:1));
    gap(3);
-  }
-  heading("Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});
-  heading("Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});
  };
+ const recallObjectives=()=>{heading("Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});};
+ const recallVocabulary=()=>{heading("Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});};
+ const recall=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();};
  const compact=d.lesson==="137",compactFour=compact&&pages===4;
  const compactLearn=()=>{
   heading("New Learning");
@@ -376,7 +376,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    for(const step of example.steps)if(step.output)text(step.output.label,{size:11,after:2});
   };
   const groups=[
-   {role:"Recall",active:[0],units:[recall]},
+   {role:"Recall",active:[0],units:pages===4?[recall]:[()=>{recallHeader();recallQuestion(0);},...d.retrieval.slice(1).map((_,i)=>()=>{heading("Do Now - question "+(i+2));recallQuestion(i+1);}),recallObjectives,recallVocabulary]},
    {role:"Learn and guided practice",active:[1,2],units:[
     ...d.knowledge.flatMap((_,i)=>{
      const m=d.learningCode?.[i+1];
@@ -410,11 +410,15 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    ]},
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
    {role:"Review & Improve",active:[4],units:[
-    ...d.retrieval.map((q,i)=>()=>{
-     if(i===0){heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});}
-     else heading("Do Now - answer "+(i+1));
-     if(q.format==="worked_answer"){text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(d.worked[q.question_id]);}
-     else text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});
+    ...d.retrieval.flatMap((q,i)=>{
+     const lead=()=>{if(i===0){heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});}else heading("Do Now - answer "+(i+1));};
+     if(q.format!=="worked_answer")return [()=>{lead();text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}];
+     const m=d.worked[q.question_id];
+     if(pages===4)return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(m);}];
+     const units=m.steps.map((step,j)=>()=>{if(j===0){lead();text((i+1)+". Worked answer",{bold:true,check:true});}else text("Do Now "+(i+1)+" - continued",{bold:true,size:10,after:2});workedStep(step);if(j===m.steps.length-1)workedFinal(m);});
+     const frames=m.execution||[];
+     for(let j=0;j<frames.length;j+=5){const start=j;units.push(()=>{heading("Do Now "+(i+1)+" - execution trace");frames.slice(start,start+5).forEach(workedFrame);});}
+     return units;
     }),
     ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
     ()=>{heading("Code First - model");for(const t of d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code]){if(t.label)text(t.label,{bold:true,size:11});text(t.model,{mono:true,size:11});text("Output: "+t.expected,{after:2,check:true});}},

@@ -60,7 +60,7 @@ jobs:
           for row in records: print('PRINT_RESULT',json.dumps(row))
           good=[r for r in records if r['status']=='pdf_verified_review_pending']
           print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
-          assert {'127','133','137','155'}.issubset({r['id'] for r in good}),'Existing pilot PDF verification regression'
+          assert {'127','133','135','137','155'}.issubset({r['id'] for r in good}),'Existing pilot PDF verification regression'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
