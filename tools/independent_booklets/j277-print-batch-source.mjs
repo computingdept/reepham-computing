@@ -9,11 +9,7 @@ import {derivePrintContent,printSources,selectPrintRecords} from "./derive-print
 const require=(condition,message)=>{if(!condition)throw Error(message)};
 export const batchIds=Array.from({length:30},(_,i)=>String(126+i).padStart(3,"0"));
 export const batchSources=printSources;
-const supportedBlock=b=>b&&(
- (b.type==="text"&&typeof b.text==="string"&&b.text.trim())||
- (b.type==="code"&&typeof b.text==="string"&&b.text.trim()&&b.language==="erl")||
- (b.type==="comparison-table"&&Array.isArray(b.columns)&&b.columns.length&&Array.isArray(b.rows)&&b.rows.length&&b.rows.every(r=>Array.isArray(r)&&r.length===b.columns.length))
-);
+import {supportsWorkedModel} from "./print-worked-representations.mjs";
 const entities=s=>String(s).replace(/&(?:amp|quot|lt|gt|#39|apos);/g,x=>({"&amp;":"&","&quot;":'"',"&lt;":"<","&gt;":">","&#39;":"'","&apos;":"'"}[x]));
 export function projectBatchPrint(s,id,draw){
  require(batchIds.includes(id)&&!["137","155"].includes(id),"Outside batch source scope");
@@ -46,7 +42,7 @@ export function projectBatchPrint(s,id,draw){
  const knowledgeRows=ordered(rows("knowledge",["stage_order","stage_title","teaching_text"]),"stage_order",["stage_title","teaching_text"],"New Learning");
  require(knowledgeRows.length>=2&&knowledgeRows.length<=6&&owner.visuals?.length===knowledgeRows.length,"Unsupported learning-stage structure");
  const knowledge=knowledgeRows.map(r=>[r.stage_title,r.teaching_text+(r.worked_text_example?"\n"+r.worked_text_example:"")]);
- const retrieval=ordered(rows("recall",["question_number","question_id","format","question","answer"]),"question_number",["question_id","format","question","answer"],"Do Now");
+ const retrieval=ordered(rows("recall",["question_number","question_id","format","question","answer"]),"question_number",["question_id","format","question"],"Do Now");
  require(retrieval.length===4&&retrieval.every((r,i)=>r.question_id==="J277-L"+id+"-Q"+(i+1)&&!r.question_resources_json),"Do Now question-data requires exact print support");
  require(retrieval[0].format==="true_false"&&["True","False"].includes(retrieval[0].answer)&&retrieval[1].format==="mcq","Unsupported retrieval structure");
  const options=JSON.parse(retrieval[1].options_json);
@@ -55,9 +51,9 @@ export function projectBatchPrint(s,id,draw){
  retrieval.forEach((r,i)=>{
   if(r.format==="worked_answer"){
    const m=JSON.parse(r.worked_answer_json);
-   require(m.final?.value&&Array.isArray(m.steps)&&m.steps.length&&m.steps.every(x=>Array.isArray(x.blocks)&&x.blocks.length&&x.blocks.every(supportedBlock)),"Unsupported worked retrieval representation Q"+(i+1));
+   require(supportsWorkedModel(m),"Unsupported worked retrieval representation Q"+(i+1));
    worked[r.question_id]={...m,canonicalAnswer:r.answer};
-  }else require(["true_false","mcq","constructed_response","authored_fallback"].includes(r.format),"Unsupported retrieval format");
+  }else require(r.answer?.trim()&&["true_false","mcq","constructed_response","authored_fallback"].includes(r.format),"Unsupported retrieval format");
  });
  const examples={};
  const models={i_do:owner.codeModelling?.ido,we_do:owner.codeModelling?.wedo?.[0]};
@@ -157,7 +153,8 @@ export function projectBatchPrint(s,id,draw){
    figurePaths:{question:q.rhs_visual_question_svg||null,answer:q.rhs_visual_answer_svg||null}};
  });
  const code=selectPrintRecords(printContent,"code",{scope:"current_source"})[0];
- require(code?.lesson===id&&code.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
+ require(code?.lesson===id&&["OCR ERL","SQL"].includes(code.language)&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
+ if(code.paired_tasks)require(code.paired_tasks.every(task=>["task","starter","model","expected"].every(k=>typeof task[k]==="string"&&task[k].trim())),"Unsupported paired Code First");
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
  require(summary?.objectives.length&&summary.preview,"Missing Lesson Summary");
  return {course:"J277",lesson:id,title:meta[0].hub_title,spec:meta[0].hub_spec_ref,status:"review_only",canPublish:false,batch:true,

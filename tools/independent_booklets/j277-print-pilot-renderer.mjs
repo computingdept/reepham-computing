@@ -4,6 +4,7 @@
  * Original diagrams are retained at readable size; animation stages become
  * complete text steps plus representative original artwork, not duplicates.
  */
+import {representWorkedBlock} from "./print-worked-representations.mjs";
 import {chooseBookletLayout} from "./j277-print-pilot-source.mjs";
 import {groupModel} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
@@ -44,7 +45,7 @@ const ink="#1a3d45",muted="#506267",rule="#b8c9ca",blue="#e6f1f7",green="#21613f
 const left=42,width=511,top=78,bottom=762;
 class Overflow extends Error {}
 function clean(v){
- const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/✓/g,"[tick]").replace(/•/g,"-");
+ const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-");
  if(/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(s))throw Error("Unsupported printable glyph; review required: "+[...new Set([...s].filter(c=>/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(c)))].map(c=>"U+"+c.codePointAt(0).toString(16)).join(","));
  return s;
 }
@@ -139,16 +140,16 @@ function writer(doc,pages,data,images,measureOnly){
  };
  const measureUnit=fn=>{const old=y;y=top;try{fn();return y-top;}finally{y=old;}};
  const nativeTable=(table)=>{
-  text(table.title,{size:12,bold:true,after:2});
+  if(table.title)text(table.title,{size:12,bold:true,after:2});
   if(table.note)text(table.note,{size:11,after:3});
   const row=(cells,header=false)=>{
-   const widths=[width*.55,width*.45];font(11,header);
+   const widths=cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
    const wrapped=cells.map((cell,i)=>doc.splitTextToSize(/^_{5,}$/.test(cell)?"":clean(cell),widths[i]-12));
    const blank=cells.some(cell=>/^_{5,}$/.test(cell));
    const h=Math.max(blank?30:22,Math.max(...wrapped.map(v=>v.length))*13.42+10);
    room(h,"worksheet table row");
    let x=left;
-   for(let i=0;i<2;i++){
+   for(let i=0;i<cells.length;i++){
     doc.setDrawColor(rule);if(header){doc.setFillColor(blue);doc.rect(x,y,widths[i],h,"FD");}else doc.rect(x,y,widths[i],h);
     font(11,header);
     wrapped[i].forEach((line,j)=>{if(line)doc.text(line,x+6,y+13+j*13.42);});
@@ -158,6 +159,34 @@ function writer(doc,pages,data,images,measureOnly){
    y+=h;
   };
   row(table.columns,true);table.rows.forEach(cells=>row(cells));gap(4);
+ };
+ const workedDiagram=b=>{
+  const h=b.type==="hierarchy"?118:b.type==="star"?146:112;
+  room(h+4,"worked diagram");
+  doc.setDrawColor(ink);doc.setLineWidth(0.9);font(11);
+  const label=(s,x,yy)=>doc.text(clean(s),x,yy,{align:"center"});
+  const node=(s,x,yy,w=94)=>{doc.setFillColor("#ffffff");doc.roundedRect(x-w/2,yy,w,22,3,3,"FD");label(s,x,yy+15);};
+  const mid=left+width/2;
+  if(b.type==="hierarchy"){
+   node(b.root,mid,y);
+   const xs=b.children.map((_,i)=>left+width*(i+1)/(b.children.length+1));
+   xs.forEach(x=>{doc.line(mid,y+22,mid,y+34);doc.line(mid,y+34,x,y+34);doc.line(x,y+34,x,y+44);});
+   b.children.forEach((v,i)=>node(v,xs[i],y+44));
+   if(b.branch){const x=xs[b.branch.parent],children=b.branch.children.map((_,i)=>x+(i-(b.branch.children.length-1)/2)*103);children.forEach(xx=>{doc.line(x,y+66,x,y+78);doc.line(x,y+78,xx,y+78);doc.line(xx,y+78,xx,y+88);});b.branch.children.forEach((v,i)=>node(v,children[i],y+88));}
+  }else if(b.type==="star"){
+   const positions=[[mid,y+4],[left+width*.15,y+62],[left+width*.85,y+62],[mid,y+120]],center=[mid,y+62];
+   if(b.connected)positions.forEach(([x,yy],i)=>{doc.setDrawColor(ink);if(b.failedCable===i+1)doc.setLineDashPattern([3,3],0);doc.line(center[0],center[1]+11,x,yy+11);doc.setLineDashPattern([],0);if(b.failedCable===i+1){const cx=(center[0]+x)/2,cy=(center[1]+yy)/2+11;doc.setDrawColor("#9b1c1c");doc.line(cx-5,cy-5,cx+5,cy+5);doc.line(cx+5,cy-5,cx-5,cy+5);}});
+   doc.setDrawColor(ink);node(b.switchFailed?"Switch failed":"Switch",...center);positions.forEach(([x,yy],i)=>node("PC "+(i+1),x,yy,64));
+  }else if(b.type==="circuit"){
+   // Named logic blocks retain input/output connections and intermediate X.
+   // These are schematic functional blocks, not substitute exam gate symbols.
+   const x1=left+155,x2=left+350,yy=y+25;
+   label("A",left+25,yy-9);label("B",left+25,yy+20);label("C",left+25,yy+62);
+   doc.line(left+40,yy-12,x1-47,yy-12);doc.line(x1-47,yy-12,x1-47,yy+5);doc.line(left+40,yy+17,x1-47,yy+17);
+   node(b.first,x1,yy);doc.line(x1+47,yy+11,x2-47,yy+11);label("X",(x1+x2)/2,yy+3);
+   doc.line(left+40,yy+59,x2-60,yy+59);doc.line(x2-60,yy+59,x2-60,yy+17);doc.line(x2-60,yy+17,x2-47,yy+17);node(b.second,x2,yy);doc.line(x2+47,yy+11,left+width-40,yy+11);label("Q",left+width-23,yy+15);
+  }
+  y+=h+4;
  };
  const drawingSpace=h=>{room(h+4,"drawing space");doc.setDrawColor(rule);doc.setLineWidth(.5);doc.rect(left,y,width,h);y+=h+4;};
  const heading=(s)=>{room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
@@ -188,10 +217,10 @@ function writer(doc,pages,data,images,measureOnly){
   font(8);doc.text(page+" / "+pages,left+width,821,{align:"right"});
  };
  const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
- const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace,nativeTable}=w;
+ const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const originalPicture=(v,preferred=width)=>{
   if(!d.batch)return picture(v,preferred);
@@ -204,16 +233,19 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  const workedAnswer=(m)=>{
   for(const step of m.steps){
    if(step.title)text(step.title,{bold:true,size:11,after:2});
-   for(const block of step.blocks){
+   for(const raw of step.blocks)for(const block of d.batch?representWorkedBlock(raw):[raw]){
     if(block.type==="text")text(block.text,{after:2});
     else if(block.type==="code")text(block.text,{mono:true,size:11,after:2});
     else if(block.type==="comparison-table"){
      text(block.columns.join(" | "),{bold:true,size:11,after:2});
      for(const row of block.rows)text(row.join(" | "),{size:11,after:1});
-    }else throw Error("Unsupported worked-answer block");
+    }else if(block.type==="table")nativeTable(block);
+    else if(["hierarchy","star","circuit"].includes(block.type))workedDiagram(block);
+    else throw Error("Unsupported worked-answer block");
    }
   }
-  text("Answer: "+m.final.value,{after:2});
+  if(m.final.value)text("Answer: "+m.final.value,{after:2});
+  if(m.final.tests)nativeTable({title:m.final.label||"Expected results",...m.final.tests});
   if(m.canonicalAnswer&&m.canonicalAnswer!==m.final.value)text(m.canonicalAnswer,{after:2});
   if(m.final.note)text(m.final.note,{after:2});
   // Trace questions need the recorded execution, not only the final output.
@@ -234,7 +266,11 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(d.batch&&q.question_code)text(q.question_code,{mono:true,size:11,after:3});
    if(q.format==="mcq"){const options=JSON.parse(q.options_json);if(options.length!==4)throw Error("Missing MCQ options");text(options.map((o,j)=>"ABCD"[j]+") "+o).join("     "),{size:11,after:2});lines(1);}
    else if(q.format==="true_false"){text("Circle: True / False",{size:11,after:1});}
-   else if(d.batch&&q.format==="worked_answer"){const m=d.worked[q.question_id],blocks=m.steps.flatMap(s=>s.blocks);const needed=blocks.reduce((n,b)=>n+(b.type==="code"?b.text.split("\n").length:b.type==="comparison-table"?b.rows.length+1:1),0);lines(Math.max(3,Math.min(12,needed)));}
+   else if(d.batch&&q.format==="worked_answer"){const m=d.worked[q.question_id],blocks=m.steps.flatMap(s=>s.blocks);
+    if(/\bdraw\b/i.test(q.question)&&blocks.some(b=>["simple-diagram","star-topology-grid","logic-circuit-stepper"].includes(b.type)))drawingSpace(126);
+    if(blocks.some(b=>b.type==="logic-circuit-stepper"))nativeTable({columns:["A","B","C","X","Q"],rows:Array.from({length:8},(_,i)=>[(i>>2)&1,(i>>1)&1,i&1,"_____","_____"])});
+    else{const needed=blocks.reduce((n,b)=>n+(b.type==="code"?b.text.split("\n").length:b.type==="comparison-table"?b.rows.length+1:1),0);lines(Math.max(3,Math.min(16,needed)));}
+   }
    else lines(compactFour?(i===3?4:2):(i===3?3:1));
    gap(3);
   }
@@ -262,7 +298,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!compactMode)originalPicture(img("we-do",1),420);lines(compactFour?4:3);
   if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
  };
- const coding=()=>{heading("You Do - Code First");text(d.assessment.code.task,{bold:true});text(d.assessment.code.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);};
+ const coding=()=>{heading("You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);}};
  const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
   if(q.questionFigure)originalPicture(q.questionFigure,400);
   if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
@@ -381,7 +417,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      else text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});
     }),
     ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
-    ()=>{heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2,check:true});},
+    ()=>{heading("Code First - model");for(const t of d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code]){if(t.label)text(t.label,{bold:true,size:11});text(t.model,{mono:true,size:11});text("Output: "+t.expected,{after:2,check:true});}},
     ...d.assessment.questions.map((_,i)=>()=>examAnswers(i,i+1)),
     ()=>reattempt(pages===8)
    ]}
