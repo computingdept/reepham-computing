@@ -221,11 +221,11 @@
       "delivery_state": "authored_not_runtime_connected",
       "requirements": [
         "Extend the receipt scenario: input the number of badges and cards. Define a global running total starting at zero.",
-        "Define a procedure taking quantity and unit price. Use a local constant for a zero handling charge and a local variable for the line cost. Add the cost to the global total. Call it with the badge price of £2 and card price of £3.",
-        "Display the total after both calls. Explain which names are local, which are global and why a constant should not be changed."
+        "Define a procedure taking quantity and unit price in pounds. Use a local constant of 100 pence per pound and a local variable for the line cost in pence. Add the cost to the global total. Call it with the badge price of £2 and card price of £3.",
+        "Display the total in pence after both calls. Explain which names are local, which are global and why a constant should not be changed."
       ],
-      "model_erl": "global total = 0\nprocedure addLine(quantity,unitPrice)\n    const handling = 0\n    lineCost = quantity * unitPrice + handling\n    total = total + lineCost\nendprocedure\nbadges = int(input(\"Badges\"))\ncards = int(input(\"Cards\"))\naddLine(badges,2)\naddLine(cards,3)\nprint(total)",
-      "model_python": "total = 0\ndef addLine(quantity, unitPrice):\n    global total\n    HANDLING = 0\n    lineCost = quantity * unitPrice + HANDLING\n    total = total + lineCost\nbadges = int(input('Badges'))\ncards = int(input('Cards'))\naddLine(badges, 2)\naddLine(cards, 3)\nprint(total)",
+      "model_erl": "global total = 0\nprocedure addLine(quantity,unitPrice)\n    const pencePerPound = 100\n    lineCost = quantity * unitPrice * pencePerPound\n    total = total + lineCost\nendprocedure\nbadges = int(input(\"Badges\"))\ncards = int(input(\"Cards\"))\naddLine(badges,2)\naddLine(cards,3)\nprint(total)",
+      "model_python": "total = 0\ndef addLine(quantity, unitPrice):\n    global total\n    PENCE_PER_POUND = 100\n    lineCost = quantity * unitPrice * PENCE_PER_POUND\n    total = total + lineCost\nbadges = int(input('Badges'))\ncards = int(input('Cards'))\naddLine(badges, 2)\naddLine(cards, 3)\nprint(total)",
       "tests": [
         {
           "input": [
@@ -233,7 +233,7 @@
             3
           ],
           "output": [
-            "17"
+            "1700"
           ]
         },
         {
@@ -251,14 +251,14 @@
             2
           ],
           "output": [
-            "8"
+            "800"
           ]
         }
       ],
-      "explanation": "total is declared global and accumulates across both calls. quantity, unitPrice and lineCost are local; handling is a local constant. A global constant would have program-wide scope and a fixed value. Python uses uppercase naming by convention, not enforced constants.",
+      "explanation": "total is declared global and accumulates across both calls. quantity, unitPrice and lineCost are local; pencePerPound is a local constant. A global constant would have program-wide scope and a fixed value. Python uses uppercase naming by convention, not enforced constants.",
       "hints": [
         "Declare total once outside the procedure.",
-        "Use a local constant handling = 0 and a local lineCost inside the procedure.",
+        "Use a local constant pencePerPound = 100 and a local lineCost inside the procedure.",
         "Assign to total without redeclaring global inside the ERL procedure. In Python use its global statement."
       ],
       "validation": "Uses the tested GCSE global assignment and local const constructs; this complete model has not been executed in the external interpreter."
@@ -348,11 +348,11 @@
       "delivery_state": "authored_not_runtime_connected",
       "requirements": [
         "Extend independent score adjustments: keep a global count of the number of calls to adjustedScore, starting at zero.",
-        "Make the adjustment using a local score parameter and return the adjusted result. Increment the shared count on each call. Use a local constant step of 1.",
+        "Make the adjustment using a local score parameter and return the adjusted result. Increment the shared count on each call. Use a local constant increment of 1.",
         "Input an original score and two adjustments. Display both independent results, the unchanged original score and the total call count. Explain why printing a local name outside the function is incorrect."
       ],
-      "model_erl": "global calls = 0\nfunction adjustedScore(score,change)\n    const step = 1\n    score = score + change\n    calls = calls + step\n    return score\nendfunction\noriginalScore = int(input(\"Original score\"))\nfirstChange = int(input(\"First change\"))\nsecondChange = int(input(\"Second change\"))\nfirstResult = adjustedScore(originalScore,firstChange)\nsecondResult = adjustedScore(originalScore,secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
-      "model_python": "calls = 0\ndef adjustedScore(score, change):\n    global calls\n    STEP = 1\n    score = score + change\n    calls = calls + STEP\n    return score\noriginalScore = int(input('Original score'))\nfirstChange = int(input('First change'))\nsecondChange = int(input('Second change'))\nfirstResult = adjustedScore(originalScore, firstChange)\nsecondResult = adjustedScore(originalScore, secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
+      "model_erl": "global calls = 0\nfunction adjustedScore(score,change)\n    const increment = 1\n    score = score + change\n    calls = calls + increment\n    return score\nendfunction\noriginalScore = int(input(\"Original score\"))\nfirstChange = int(input(\"First change\"))\nsecondChange = int(input(\"Second change\"))\nfirstResult = adjustedScore(originalScore,firstChange)\nsecondResult = adjustedScore(originalScore,secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
+      "model_python": "calls = 0\ndef adjustedScore(score, change):\n    global calls\n    INCREMENT = 1\n    score = score + change\n    calls = calls + INCREMENT\n    return score\noriginalScore = int(input('Original score'))\nfirstChange = int(input('First change'))\nsecondChange = int(input('Second change'))\nfirstResult = adjustedScore(originalScore, firstChange)\nsecondResult = adjustedScore(originalScore, secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)\nprint(calls)",
       "tests": [
         {
           "input": [
@@ -394,7 +394,7 @@
           ]
         }
       ],
-      "explanation": "score and change are local parameters, step is a local constant, and calls is global. Returning score does not change originalScore. The name score is not available to the main program; it should use the returned result. A global constant would remain fixed and have wider scope.",
+      "explanation": "score and change are local parameters, increment is a local constant, and calls is global. Returning score does not change originalScore. The name score is not available to the main program; it should use the returned result. A global constant would remain fixed and have wider scope.",
       "hints": [
         "Declare calls globally once.",
         "Update the existing global calls rather than declaring it again inside the function.",
