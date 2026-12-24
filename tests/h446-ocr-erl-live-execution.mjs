@@ -22,12 +22,24 @@ try {
     try{
       const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});
       assert.ok(response?.ok(), "Interpreter HTTP status "+response?.status());
-      const candidates=page.locator('button,[role="button"],[title],[aria-label]').filter({visible:true});
-      await page.waitForFunction(()=>Array.from(document.querySelectorAll('button,[role="button"],[title],[aria-label]')).some(el=>el.getClientRects().length&&[/^(run|run code|run program|execute|play_arrow|play)$/i].some(re=>[el.getAttribute('title'),el.getAttribute('aria-label'),el.innerText?.trim()].some(s=>s&&re.test(s)))),{},{timeout:35000});
-      const run=candidates.filter({hasText:/^(run|run code|run program|execute|play_arrow|play)$/i});
-      const named=page.locator('[title="Run" i],[title="Run code" i],[title="Run program" i],[aria-label="Run" i],[aria-label="Run code" i],[aria-label="Run program" i]').filter({visible:true});
-      if(await named.count()) await named.first().click();
-      else await run.first().click();
+      // The provider uses icon controls as well as ordinary buttons; inspect
+      // semantic attributes, IDs, input values and exact icon text.
+      const runSelector='button,[role="button"],input[type="button"],input[type="submit"],a,[onclick],[title],[aria-label],[id*="run" i],[class*="run" i],.material-icons,.material-symbols-outlined,.material-symbols-rounded';
+      const runHandle=await page.waitForFunction(selector=>{
+        const nodes=[...document.querySelectorAll(selector)];
+        const text=/^(run|run code|run program|execute|execute code|play_arrow|play_circle|play_circle_outline|play)$/i;
+        const ident=/^(run|runbutton|runcode|runprogram|executebutton|execute|playbutton)$/i;
+        return nodes.find(el=> {
+          if(!el.getClientRects().length || getComputedStyle(el).visibility==="hidden" || el.disabled) return false;
+          const labels=[el.getAttribute("title"),el.getAttribute("aria-label"),el.getAttribute("value"),el.textContent?.trim()];
+          const id=el.id?.replace(/[-_]/g,"");
+          return labels.some(s=>s&&text.test(s)) || (id&&ident.test(id));
+        })||null;
+      },runSelector,{timeout:20000});
+      const run=runHandle.asElement();
+      assert.ok(run,"Run control not found");
+      console.log(id,"Run control",await run.evaluate(e=>e.outerHTML.slice(0,500)));
+      await run.click({timeout:10000});
       await page.waitForFunction(({start,end})=>{
         const lines=document.body.innerText.split(/\r?\n/).map(s=>s.trim());
         return lines.includes(start)&&lines.indexOf(end)>lines.indexOf(start);
@@ -42,7 +54,7 @@ try {
       failures.push(id);
       console.log(id,"LIVE EXECUTION UNVERIFIED/FAILED",error.message.slice(0,500));
       console.log("UI diagnostics",JSON.stringify(await page.evaluate(()=>({
-        title:document.title, controls:[...document.querySelectorAll('button,[role="button"],[title],[aria-label]')].filter(el=>el.getClientRects().length).slice(0,35).map(el=>({tag:el.tagName,title:el.getAttribute("title"),label:el.getAttribute("aria-label"),text:el.innerText?.trim().slice(0,60)})),tail:document.body.innerText.slice(-1600)
+        title:document.title, controls:[...document.querySelectorAll('button,input,a,[role="button"],[title],[aria-label],[onclick],[id*="run" i],[class*="run" i],.material-icons,.material-symbols-outlined')].filter(el=>el.getClientRects().length).slice(0,70).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className).slice(0,100),title:el.getAttribute("title"),label:el.getAttribute("aria-label"),value:el.getAttribute("value"),text:el.textContent?.trim().slice(0,60)})),head:document.body.innerText.slice(0,600),tail:document.body.innerText.slice(-2000)
       })).catch(()=>({unavailable:true}))));
     }finally{await page.close();}
   }
