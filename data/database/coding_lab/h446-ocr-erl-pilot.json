@@ -2289,6 +2289,249 @@
           ]
         }
       ]
+    },
+    "h446-pilot-078": {
+      "reference": "array values[2, 2, 5]\nvalues[1,0,0] = 101\n// Use aisle, shelf and slot indices",
+      "starter": "array values[2, 2, 5]\nvalues[1,0,0] = 101\nvalues[1,0,1] = 202\nvalues[1,0,2] = 303\ncount = 3\n// Define Insert, Remove and Show",
+      "code": "function Insert(values, aisle, shelf, count:byRef, index, value)\n    if index < 0 OR index > count OR count == values[aisle,shelf].length then\n        return false\n    endif\n    i = count\n    while i > index\n        values[aisle,shelf,i] = values[aisle,shelf,i - 1]\n        i = i - 1\n    endwhile\n    values[aisle,shelf,index] = value\n    count = count + 1\n    return true\nendfunction\nfunction Remove(values, aisle, shelf, count:byRef, index)\n    if index < 0 OR index >= count then\n        return false\n    endif\n    i = index\n    while i < count - 1\n        values[aisle,shelf,i] = values[aisle,shelf,i + 1]\n        i = i + 1\n    endwhile\n    count = count - 1\n    return true\nendfunction\nprocedure Show(values, aisle, shelf, count)\n    if count == 0 then\n        print(\"Empty\")\n    else\n        result = \"\"\n        for i = 0 to count - 1\n            if i > 0 then\n                result = result + \" \"\n            endif\n            result = result + str(values[aisle,shelf,i])\n        next i\n        print(result)\n    endif\nendprocedure\narray values[2, 2, 5]\nvalues[1,0,0] = 101\nvalues[1,0,1] = 202\nvalues[1,0,2] = 303\ncount = 3\nInsert(values, 1, 0, count, 1, 404)\nRemove(values, 1, 0, count, 2)\nShow(values, 1, 0, count)",
+      "hints": [
+        "Allocate the three-dimensional array and track active positions separately.",
+        "Use count:byRef; validate the index and shift only within the selected aisle and shelf.",
+        "Show active IDs separated by spaces, or Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate the three-dimensional array and track active positions separately."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use count:byRef; validate the index and shift only within the selected aisle and shelf."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Show active IDs separated by spaces, or Empty."
+        }
+      ],
+      "req": [
+        "Use a three-dimensional array with a separate logical count.",
+        "Implement Insert and Remove with count:byRef, valid index checks and shifting within the selected shelf.",
+        "Display only the active entries in order and demonstrate the required edits."
+      ]
+    },
+    "h446-pilot-085": {
+      "reference": "// Front is index 0; rear is count - 1\n// A dequeue shifts remaining entries left",
+      "starter": "class CustomerQueue\n    private customers\n    private count\n    // Constructor, Enqueue, Dequeue, Peek and Display\nendclass",
+      "code": "class CustomerQueue\n    private customers\n    private count\n    public procedure new()\n        array initial[1]\n        customers = initial\n        count = 0\n    endprocedure\n    public procedure Enqueue(id)\n        if count == customers.length then\n            array expanded[count + 1]\n            i = 0\n            while i < count\n                expanded[i] = customers[i]\n                i = i + 1\n            endwhile\n            customers = expanded\n        endif\n        customers[count] = id\n        count = count + 1\n    endprocedure\n    public function Dequeue()\n        if count == 0 then\n            return -1\n        endif\n        first = customers[0]\n        i = 0\n        while i < count - 1\n            customers[i] = customers[i + 1]\n            i = i + 1\n        endwhile\n        count = count - 1\n        return first\n    endfunction\n    public function Peek()\n        if count == 0 then\n            return -1\n        endif\n        return customers[0]\n    endfunction\n    public procedure Display()\n        if count == 0 then\n            print(\"Empty\")\n        else\n            for i = 0 to count - 1\n                print(customers[i])\n            next i\n        endif\n    endprocedure\nendclass\nq = new CustomerQueue()\nq.Enqueue(11)\nq.Enqueue(22)\nprint(q.Peek())\nprint(q.Dequeue())\nq.Display()",
+      "hints": [
+        "Use a private growable array and logical count for the queue.",
+        "Enqueue at the rear, growing storage if needed. Dequeue index zero and shift remaining items; Peek reads index zero without removal. Both return -1 when empty.",
+        "Display active IDs from front to rear without altering count."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a private growable array and logical count for the queue."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Enqueue at the rear, growing storage if needed. Dequeue index zero and shift remaining items; Peek reads index zero without removal. Both return -1 when empty."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Display active IDs from front to rear without altering count."
+        }
+      ],
+      "req": [
+        "Create CustomerQueue with a private queue implemented using an array.",
+        "Implement Enqueue, Dequeue and Peek with empty checks.",
+        "Implement non-destructive FIFO display."
+      ],
+      "classes": [
+        {
+          "name": "CustomerQueue",
+          "fields": [
+            "− customers : array of integer",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Enqueue(id) : procedure",
+            "+ Dequeue() : integer",
+            "+ Peek() : integer",
+            "+ Display() : procedure"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-038": {
+      "reference": "class Track\n    private seconds\n    public procedure new(duration)\n        seconds = duration\n    endprocedure\n    public function GetSeconds()\n        return seconds\n    endfunction\nendclass",
+      "starter": "class Track\n    private seconds\n    // Constructor and getter\nendclass\nclass Playlist\n    private tracks\n    private count\n    // Constructor, Add and Duration\nendclass",
+      "code": "class Track\n    private seconds\n    public procedure new(duration)\n        seconds = duration\n    endprocedure\n    public function GetSeconds()\n        return seconds\n    endfunction\nendclass\nclass Playlist\n    private tracks\n    private count\n    public procedure new()\n        array initial[1]\n        tracks = initial\n        count = 0\n    endprocedure\n    public procedure Add(t)\n        if count == tracks.length then\n            array expanded[count + 1]\n            i = 0\n            while i < count\n                expanded[i] = tracks[i]\n                i = i + 1\n            endwhile\n            tracks = expanded\n        endif\n        tracks[count] = t\n        count = count + 1\n    endprocedure\n    public function Duration()\n        total = 0\n        i = 0\n        while i < count\n            total = total + tracks[i].GetSeconds()\n            i = i + 1\n        endwhile\n        return total\n    endfunction\nendclass\na = new Track(120)\nb = new Track(90)\np = new Playlist()\nq = new Playlist()\np.Add(a)\np.Add(b)\nq.Add(a)\nprint(p.Duration())\nprint(q.Duration())",
+      "hints": [
+        "Store duration privately and return it through GetSeconds().",
+        "Use a private growable array of Track references and its logical count.",
+        "Append the given reference and sum active durations without removing entries.",
+        "Add the same Track reference to both playlists and display their independent totals."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store duration privately and return it through GetSeconds()."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use a private growable array of Track references and its logical count."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Append the given reference and sum active durations without removing entries."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Add the same Track reference to both playlists and display their independent totals."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Track",
+          "fields": [
+            "− seconds : integer"
+          ],
+          "methods": [
+            "+ new(duration)",
+            "+ GetSeconds() : integer"
+          ]
+        },
+        {
+          "name": "Playlist",
+          "fields": [
+            "− tracks : array of Track",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Add(t) : procedure",
+            "+ Duration() : integer"
+          ],
+          "association": "Playlists reference independently existing tracks"
+        }
+      ]
+    },
+    "h446-pilot-109": {
+      "reference": "mid = low + (high - low) DIV 2\n// Merge sorted ranges; choose the left record on equal keys",
+      "starter": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    // Constructor, Sort and Display\nendclass",
+      "code": "class Entry\n    public Key\n    public Name\n    public procedure new(k, n)\n        Key = k\n        Name = n\n    endprocedure\nendclass\nclass Ranker\n    private records\n    public procedure new(items)\n        records = items\n    endprocedure\n    private procedure Merge(low, mid, high)\n        array temp[high - low + 1]\n        i = low\n        j = mid + 1\n        k = 0\n        while i <= mid AND j <= high\n            if records[i].Key <= records[j].Key then\n                temp[k] = records[i]\n                i = i + 1\n            else\n                temp[k] = records[j]\n                j = j + 1\n            endif\n            k = k + 1\n        endwhile\n        while i <= mid\n            temp[k] = records[i]\n            i = i + 1\n            k = k + 1\n        endwhile\n        while j <= high\n            temp[k] = records[j]\n            j = j + 1\n            k = k + 1\n        endwhile\n        for k = 0 to high - low\n            records[low + k] = temp[k]\n        next k\n    endprocedure\n    private procedure Divide(low, high)\n        if low < high then\n            mid = low + (high - low) DIV 2\n            Divide(low, mid)\n            Divide(mid + 1, high)\n            Merge(low, mid, high)\n        endif\n    endprocedure\n    public procedure Sort()\n        Divide(0, records.length - 1)\n    endprocedure\n    public function Display()\n        if records.length == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to records.length - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(records[i].Key) + \":\" + records[i].Name\n        next i\n        return result\n    endfunction\nendclass\narray entries[4]\nentries[0] = new Entry(4, \"A\")\nentries[1] = new Entry(2, \"B\")\nentries[2] = new Entry(4, \"C\")\nentries[3] = new Entry(1, \"D\")\nr = new Ranker(entries)\nr.Sort()\nprint(r.Display())",
+      "hints": [
+        "Store Entry objects and pass their array into Ranker.",
+        "Recursively divide each range, merge using temporary storage, and select the left item for equal keys.",
+        "Reuse the display contract, joining records as key:name or returning Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store Entry objects and pass their array into Ranker."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Recursively divide each range, merge using temporary storage, and select the left item for equal keys."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reuse the display contract, joining records as key:name or returning Empty."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Entry",
+          "fields": [
+            "+ Key : integer",
+            "+ Name : string"
+          ],
+          "methods": [
+            "+ new(k, n)"
+          ]
+        },
+        {
+          "name": "Ranker",
+          "fields": [
+            "− records : array of Entry"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ Sort() : procedure",
+            "+ Display() : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-033": {
+      "reference": "f = openRead(filename)\nwhile NOT f.endOfFile()\n    line = f.readLine()\n    // Process the line\nendwhile\nf.close()",
+      "starter": "function FreshFile()\n    suffix = 0\n    filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    return filename\nendfunction\nfunction TotalFile(path)\n    // Read and sum all lines\nendfunction",
+      "code": "function FreshFile()\n    suffix = 0\n    filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    return filename\nendfunction\nfunction TotalFile(path)\n    f = openRead(path)\n    total = 0\n    while NOT f.endOfFile()\n        total = total + int(f.readLine())\n    endwhile\n    f.close()\n    return total\nendfunction\npath = FreshFile()\nf = openWrite(path)\nf.writeLine(\"4\")\nf.writeLine(\"7\")\nf.writeLine(\"2\")\nf.close()\nprint(TotalFile(path))\ndelFile(path)",
+      "hints": [
+        "Choose a new filename, create it and write three lines.",
+        "Open the file for reading and loop until endOfFile().",
+        "Convert each valid line to integer, add it to a total starting at zero, and close the handle.",
+        "Print the result and delete the temporary file on normal completion. If execution fails, check and remove the temporary file manually."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Choose a new filename, create it and write three lines."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Open the file for reading and loop until endOfFile()."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Convert each valid line to integer, add it to a total starting at zero, and close the handle."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Print the result and delete the temporary file on normal completion. If execution fails, check and remove the temporary file manually."
+        }
+      ],
+      "req": [
+        "Create a temporary file and write the supplied scores, one per line.",
+        "Write TotalFile(path) to read the file line by line.",
+        "Convert each line to an integer and accumulate a total; return zero for an empty file.",
+        "Display the total, close file handles and delete the temporary file after the test."
+      ],
+      "story": "A club stores one valid whole-number score per line in a text file. Create a temporary file containing 4, 7 and 2 on separate lines, read the scores, and display their total. The total for an empty file is zero. Delete the temporary file after testing. Use the A Level interpreter's file operations. The existsFile and delFile functions are interpreter extensions; if execution fails, clean up the file manually.",
+      "online_simulation": null
+    },
+    "h446-pilot-064": {
+      "reference": "digit = ASC(text[i]) - ASC(\"0\")\n// Check the digit is in the range 0 to 9",
+      "starter": "function FreshFile()\n    suffix = 0\n    filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    return filename\nendfunction\nprocedure Run(lines)\n    // Write lines, validate marks, count and total\nendprocedure",
+      "code": "function FreshFile()\n    suffix = 0\n    filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    return filename\nendfunction\nfunction ValidMark(text)\n    if text.length == 0 then\n        return -1\n    endif\n    mark = 0\n    i = 0\n    while i < text.length\n        digit = ASC(text[i]) - ASC(\"0\")\n        if digit < 0 OR digit > 9 then\n            return -1\n        endif\n        mark = mark * 10 + digit\n        if mark > 100 then\n            return -1\n        endif\n        i = i + 1\n    endwhile\n    return mark\nendfunction\nprocedure Run(lines)\n    path = FreshFile()\n    f = openWrite(path)\n    i = 0\n    while i < lines.length\n        f.writeLine(lines[i])\n        i = i + 1\n    endwhile\n    f.close()\n    f = openRead(path)\n    count = 0\n    total = 0\n    while NOT f.endOfFile()\n        mark = ValidMark(f.readLine())\n        if mark != -1 then\n            count = count + 1\n            total = total + mark\n        endif\n    endwhile\n    f.close()\n    print(count)\n    print(total)\n    delFile(path)\nendprocedure\nlines = [\"50\", \"absent\", \"101\", \"70\", \"-1\"]\nRun(lines)",
+      "hints": [
+        "Create a fresh temporary file, write each supplied line and reopen for reading.",
+        "Validate decimal digits without unsafe integer conversion; reject empty strings, non-digits or values over 100.",
+        "Count and accumulate accepted marks, close the file, print the results and delete the temporary file."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create a fresh temporary file, write each supplied line and reopen for reading."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Validate decimal digits without unsafe integer conversion; reject empty strings, non-digits or values over 100."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Count and accumulate accepted marks, close the file, print the results and delete the temporary file."
+        }
+      ],
+      "req": [
+        "Write supplied lines to a temporary file and read each line.",
+        "Validate decimal digits and the inclusive range 0–100 to reject invalid marks.",
+        "Count and total valid marks, display both and clean up the file."
+      ],
+      "story": "A marks file contains one mark per line. Some lines are malformed or outside 0–100. Write Run(lines) to create a temporary file from the supplied lines, read it, then display the number of valid marks followed by their total on separate lines. Ignore invalid lines and delete the temporary file afterwards. Demonstrate with 50, absent, 101, 70 and -1. Use the A Level interpreter's file operations; existsFile and delFile are interpreter extensions.",
+      "online_simulation": null
     }
   }
 }
