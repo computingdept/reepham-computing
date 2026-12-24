@@ -1,0 +1,58 @@
+name: Isolated prepared-lesson Print v2 trial
+on:
+  push:
+    branches: ['draft/print-ready-v2']
+    paths:
+      - 'tools/independent_booklets/print-v2/**'
+      - '.github/workflows/print-ready-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m pip install pymupdf==1.26.4
+      - run: node tools/independent_booklets/print-v2/check.mjs
+      - name: Validate actual PDF and required sections
+        run: |
+          python3 - <<'PY'
+          import json, fitz
+          from pathlib import Path
+          root=Path('qa-output/print-v2')
+          rows=json.loads((root/'results.json').read_text())
+          for r in rows:
+              if r['status']!='generated': continue
+              try:
+                  with fitz.open(root/f"J277_{r['id']}.pdf") as pdf:
+                      assert len(pdf)==r['pages'] and len(pdf) in (4,8)
+                      for i,p in enumerate(pdf):
+                          assert abs(p.rect.width-595.28)<2 and abs(p.rect.height-841.89)<2
+                          assert len(p.get_text().strip())>100
+                          assert all(0<=b[0]<b[2]<=p.rect.width+1 and 0<=b[1]<b[3]<=p.rect.height+1 for b in p.get_text('blocks') if len(b)>6 and b[6]==0)
+                          p.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).save(root/f"{r['id']}-p{i+1}.png")
+                      text=' '.join(p.get_text() for p in pdf)
+                      for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
+                          assert term in text,term
+                  r['status']='pdf_verified_review_pending'
+              except Exception as e:
+                  r['status']='held';r['reason']='PDF validation: '+str(e)
+          (root/'report.json').write_text(json.dumps(rows,indent=2))
+          for r in rows: print('PRINT_V2_VERIFIED',json.dumps(r))
+          good=[r for r in rows if r['status']=='pdf_verified_review_pending']
+          print('PRINT_V2_SUMMARY',json.dumps({'checked':len(rows),'verified':len(good),'ids':[r['id'] for r in good]}))
+          assert len(rows)==6 and len(good)==6, 'Representative trial incomplete'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prepared-print-v2-review
+          path: qa-output/print-v2/
