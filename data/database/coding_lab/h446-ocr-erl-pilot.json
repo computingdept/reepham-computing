@@ -2867,6 +2867,415 @@
           "association": "Each bucket refers to a linked chain of Entry objects"
         }
       ]
+    },
+    "h446-pilot-031": {
+      "reference": "// Each vertex owns a row of neighbour IDs and a logical length.\n// Append a neighbour at counts[a] and increment counts[a].",
+      "starter": "class Graph\n    private edges\n    private counts\n    private size\n    // Constructor and edge operations\nendclass",
+      "code": "class Graph\n    private edges\n    private counts\n    private size\n    public procedure new(n)\n        size = n\n        array initial[n,n]\n        array lengths[n]\n        for i = 0 to n - 1\n            lengths[i] = 0\n        next i\n        edges = initial\n        counts = lengths\n    endprocedure\n    private function IndexOf(a,b)\n        i = 0\n        while i < counts[a]\n            if edges[a,i] == b then\n                return i\n            endif\n            i = i + 1\n        endwhile\n        return -1\n    endfunction\n    private procedure Append(a,b)\n        edges[a,counts[a]] = b\n        counts[a] = counts[a] + 1\n    endprocedure\n    public function AddEdge(a,b)\n        if a == b OR IndexOf(a,b) != -1 then\n            return false\n        endif\n        Append(a,b)\n        Append(b,a)\n        return true\n    endfunction\n    public function Neighbours(v)\n        if counts[v] == 0 then\n            return \"empty\"\n        endif\n        result = \"\"\n        for i = 0 to counts[v] - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(edges[v,i])\n        next i\n        return result\n    endfunction\nendclass\ng = new Graph(4)\ng.AddEdge(0,1)\ng.AddEdge(0,2)\ng.AddEdge(1,3)\nprint(g.Neighbours(0))\nprint(g.Neighbours(1))",
+      "hints": [
+        "Use a private row of adjacency entries per vertex and a separate logical count.",
+        "Allocate storage for n vertices and initialise every count to zero.",
+        "Search before appending both directions; reject duplicates and self-loops.",
+        "Read only the active entries in insertion order and join them or return empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a private row of adjacency entries per vertex and a separate logical count."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Allocate storage for n vertices and initialise every count to zero."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Search before appending both directions; reject duplicates and self-loops."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Read only the active entries in insertion order and join them or return empty."
+        }
+      ],
+      "req": [
+        "Create Graph with a private array representing one integer adjacency list per vertex.",
+        "Initialise every list in the constructor.",
+        "Implement AddEdge to add the connection in both directions without duplicates.",
+        "Implement Neighbours returning values in insertion order, or empty."
+      ],
+      "classes": [
+        {
+          "name": "Graph",
+          "fields": [
+            "− edges : array of adjacency lists",
+            "− counts : array of integer",
+            "− size : integer"
+          ],
+          "methods": [
+            "+ new(n)",
+            "+ AddEdge(a,b) : boolean",
+            "+ Neighbours(v) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-045": {
+      "reference": "// Queue the start vertex; mark it visited immediately.\n// Follow outgoing neighbours in stored order.",
+      "starter": "class DirectedGraph\n    private edges\n    private counts\n    private size\n    // Constructor and edge operations\nendclass",
+      "code": "class DirectedGraph\n    private edges\n    private counts\n    private size\n    public procedure new(n)\n        size = n\n        array initial[n,n]\n        array lengths[n]\n        for i = 0 to n - 1\n            lengths[i] = 0\n        next i\n        edges = initial\n        counts = lengths\n    endprocedure\n    private function IndexOf(a,b)\n        i = 0\n        while i < counts[a]\n            if edges[a,i] == b then\n                return i\n            endif\n            i = i + 1\n        endwhile\n        return -1\n    endfunction\n    private procedure Append(a,b)\n        edges[a,counts[a]] = b\n        counts[a] = counts[a] + 1\n    endprocedure\n    public function AddEdge(a,b)\n        if a == b OR IndexOf(a,b) != -1 then\n            return false\n        endif\n        Append(a,b)\n        return true\n    endfunction\n    private procedure DeleteAt(a,index)\n        i = index\n        while i < counts[a] - 1\n            edges[a,i] = edges[a,i+1]\n            i = i + 1\n        endwhile\n        counts[a] = counts[a] - 1\n    endprocedure\n    public function RemoveEdge(a,b)\n        index = IndexOf(a,b)\n        if index == -1 then\n            return false\n        endif\n        DeleteAt(a,index)\n        return true\n    endfunction\n    public function Traverse(start)\n        array visited[size]\n        array queue[size]\n        for i = 0 to size - 1\n            visited[i] = false\n        next i\n        front = 0\n        rear = 1\n        queue[0] = start\n        visited[start] = true\n        result = \"\"\n        while front < rear\n            v = queue[front]\n            front = front + 1\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(v)\n            i = 0\n            while i < counts[v]\n                w = edges[v,i]\n                if NOT visited[w] then\n                    visited[w] = true\n                    queue[rear] = w\n                    rear = rear + 1\n                endif\n                i = i + 1\n            endwhile\n        endwhile\n        return result\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\ng = new DirectedGraph(4)\ng.AddEdge(0,1)\ng.AddEdge(0,2)\ng.AddEdge(1,3)\ng.AddEdge(2,3)\ng.AddEdge(3,0)\nprint(g.Traverse(0))\nShowBoolean(g.RemoveEdge(0,1))\nprint(g.Traverse(0))",
+      "hints": [
+        "Allocate one row of adjacency entries per vertex and a logical length for each row.",
+        "Reject duplicate edges and shift a row left when deleting an existing edge.",
+        "Use a FIFO queue, visiting only outgoing neighbours in insertion order.",
+        "Mark a vertex visited when enqueueing it, then build the comma-separated traversal."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate one row of adjacency entries per vertex and a logical length for each row."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject duplicate edges and shift a row left when deleting an existing edge."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use a FIFO queue, visiting only outgoing neighbours in insertion order."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Mark a vertex visited when enqueueing it, then build the comma-separated traversal."
+        }
+      ],
+      "classes": [
+        {
+          "name": "DirectedGraph",
+          "fields": [
+            "− edges : array of adjacency lists",
+            "− counts : array of integer",
+            "− size : integer"
+          ],
+          "methods": [
+            "+ new(n)",
+            "+ AddEdge(a,b) : boolean",
+            "+ RemoveEdge(a,b) : boolean",
+            "+ Traverse(start) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-099": {
+      "reference": "// Examine neighbour IDs from 0 to size - 1.\n// Queue a connected vertex only if it is unvisited.",
+      "starter": "class UndirectedGraph\n    private edges\n    private counts\n    private size\n    // Constructor and edge operations\nendclass",
+      "code": "class UndirectedGraph\n    private edges\n    private counts\n    private size\n    public procedure new(n)\n        size = n\n        array initial[n,n]\n        array lengths[n]\n        for i = 0 to n - 1\n            lengths[i] = 0\n        next i\n        edges = initial\n        counts = lengths\n    endprocedure\n    private function IndexOf(a,b)\n        i = 0\n        while i < counts[a]\n            if edges[a,i] == b then\n                return i\n            endif\n            i = i + 1\n        endwhile\n        return -1\n    endfunction\n    private procedure Append(a,b)\n        edges[a,counts[a]] = b\n        counts[a] = counts[a] + 1\n    endprocedure\n    public function AddEdge(a,b)\n        if a == b OR IndexOf(a,b) != -1 then\n            return false\n        endif\n        Append(a,b)\n        Append(b,a)\n        return true\n    endfunction\n    private procedure DeleteAt(a,index)\n        i = index\n        while i < counts[a] - 1\n            edges[a,i] = edges[a,i+1]\n            i = i + 1\n        endwhile\n        counts[a] = counts[a] - 1\n    endprocedure\n    public function RemoveEdge(a,b)\n        index = IndexOf(a,b)\n        if index == -1 then\n            return false\n        endif\n        DeleteAt(a,index)\n        DeleteAt(b,IndexOf(b,a))\n        return true\n    endfunction\n    public function Traverse(start)\n        array visited[size]\n        array queue[size]\n        for i = 0 to size - 1\n            visited[i] = false\n        next i\n        front = 0\n        rear = 1\n        queue[0] = start\n        visited[start] = true\n        result = \"\"\n        while front < rear\n            v = queue[front]\n            front = front + 1\n            if result != \"\" then\n                result = result + \",\"\n            endif\n            result = result + str(v)\n            for w = 0 to size - 1\n                if IndexOf(v,w) != -1 AND NOT visited[w] then\n                    visited[w] = true\n                    queue[rear] = w\n                    rear = rear + 1\n                endif\n            next w\n        endwhile\n        return result\n    endfunction\nendclass\ng = new UndirectedGraph(4)\ng.AddEdge(0,1)\ng.AddEdge(0,2)\ng.AddEdge(1,3)\nprint(g.Traverse(0))\ng.RemoveEdge(0,1)\nprint(g.Traverse(0))",
+      "hints": [
+        "Store an active adjacency list per vertex with private counts.",
+        "Check for existing connections and self-loops before adding both directions; remove both on deletion.",
+        "Use FIFO traversal with visited flags, checking candidate neighbour IDs in ascending order."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store an active adjacency list per vertex with private counts."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Check for existing connections and self-loops before adding both directions; remove both on deletion."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use FIFO traversal with visited flags, checking candidate neighbour IDs in ascending order."
+        }
+      ],
+      "classes": [
+        {
+          "name": "UndirectedGraph",
+          "fields": [
+            "− edges : array of adjacency lists",
+            "− counts : array of integer",
+            "− size : integer"
+          ],
+          "methods": [
+            "+ new(n)",
+            "+ AddEdge(a,b) : boolean",
+            "+ RemoveEdge(a,b) : boolean",
+            "+ Traverse(start) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-081": {
+      "reference": "array pair[2]\npair[0] = x\npair[1] = y\n// Store a fresh pair for each position.",
+      "starter": "class CoordinateHistory\n    private items\n    private count\n    // Constructor, Insert, Replace, RemoveAt and Display\nendclass",
+      "code": "class CoordinateHistory\n    private items\n    private count\n    public procedure new()\n        array initial[1]\n        items = initial\n        count = 0\n    endprocedure\n    public function Insert(index, x, y)\n        if index < 0 OR index > count then\n            return false\n        endif\n        if count == items.length then\n            array expanded[count + 1]\n            i = 0\n            while i < count\n                expanded[i] = items[i]\n                i = i + 1\n            endwhile\n            items = expanded\n        endif\n        i = count\n        while i > index\n            items[i] = items[i - 1]\n            i = i - 1\n        endwhile\n        array pair[2]\n        pair[0] = x\n        pair[1] = y\n        items[index] = pair\n        count = count + 1\n        return true\n    endfunction\n    public function Replace(index,x,y)\n        if index < 0 OR index >= count then\n            return false\n        endif\n        array pair[2]\n        pair[0] = x\n        pair[1] = y\n        items[index] = pair\n        return true\n    endfunction\n    public function RemoveAt(index)\n        if index < 0 OR index >= count then\n            return false\n        endif\n        i = index\n        while i < count - 1\n            items[i] = items[i + 1]\n            i = i + 1\n        endwhile\n        count = count - 1\n        return true\n    endfunction\n    public procedure Display()\n        if count == 0 then\n            print(\"Empty\")\n        else\n            for i = 0 to count - 1\n                print(str(items[i][0]) + \",\" + str(items[i][1]))\n            next i\n        endif\n    endprocedure\nendclass\nh = new CoordinateHistory()\nh.Insert(0,2,3)\nh.Insert(1,4,5)\nh.Replace(0,7,8)\nh.Insert(1,0,1)\nh.RemoveAt(2)\nh.Display()",
+      "hints": [
+        "Store each coordinate as a two-element array in growable private storage.",
+        "Validate positions before shifting entries or replacing a pair. Do not change state on invalid indices.",
+        "Traverse active pairs and print x,y on separate lines, or Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store each coordinate as a two-element array in growable private storage."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Validate positions before shifting entries or replacing a pair. Do not change state on invalid indices."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Traverse active pairs and print x,y on separate lines, or Empty."
+        }
+      ],
+      "req": [
+        "Store coordinate pairs as two-element arrays in a growable list.",
+        "Implement insertion, replacement and removal with the correct bounds.",
+        "Display the pairs in order and demonstrate the edits."
+      ],
+      "classes": [
+        {
+          "name": "CoordinateHistory",
+          "fields": [
+            "− items : array of coordinate pairs",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Insert(index,x,y) : boolean",
+            "+ Replace(index,x,y) : boolean",
+            "+ RemoveAt(index) : boolean",
+            "+ Display() : procedure"
+          ]
+        }
+      ],
+      "story": "A drawing program records positions as pairs of whole-number coordinates. Create a CoordinateHistory class storing a growable list of two-element coordinate arrays. Insert(index,x,y) inserts a pair at a valid zero-based position, including the end. Replace(index,x,y) replaces an existing pair. RemoveAt(index) removes an existing pair. Each operation returns true on success or false for an invalid index without changing the history. Display() prints each pair as x,y on its own line, or Empty. Demonstrate inserting (2,3) at 0 and (4,5) at 1, replacing position 0 with (7,8), inserting (0,1) at 1, removing position 2 and displaying the history."
+    },
+    "h446-pilot-086": {
+      "reference": "// Back pops a page from the back stack and pushes the current page onto the forward stack.",
+      "starter": "class BrowserHistory\n    private back\n    private forward\n    private current\n    // Constructor and navigation methods\nendclass",
+      "code": "class PageNode\n    public Page\n    public Next\n    public procedure new(value,link)\n        Page = value\n        Next = link\n    endprocedure\nendclass\nclass BrowserHistory\n    private back\n    private forward\n    private current\n    public procedure new()\n        back = null\n        forward = null\n        current = \"Home\"\n    endprocedure\n    public procedure Visit(page)\n        back = new PageNode(current,back)\n        current = page\n        forward = null\n    endprocedure\n    public function Back()\n        if back == null then\n            return false\n        endif\n        forward = new PageNode(current,forward)\n        current = back.Page\n        back = back.Next\n        return true\n    endfunction\n    public function Forward()\n        if forward == null then\n            return false\n        endif\n        back = new PageNode(current,back)\n        current = forward.Page\n        forward = forward.Next\n        return true\n    endfunction\n    public function Current()\n        return current\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nh = new BrowserHistory()\nh.Visit(\"News\")\nh.Visit(\"Sport\")\nh.Back()\nprint(h.Current())\nh.Forward()\nprint(h.Current())\nh.Back()\nh.Visit(\"Music\")\nShowBoolean(h.Forward())\nprint(h.Current())",
+      "hints": [
+        "Use linked-node stacks for back and forward history and a separate current page.",
+        "Push the old page when visiting or navigating. Pop the relevant stack on Back or Forward; clear forward history on Visit.",
+        "Return current and perform the specified navigation sequence."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use linked-node stacks for back and forward history and a separate current page."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Push the old page when visiting or navigating. Pop the relevant stack on Back or Forward; clear forward history on Visit."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return current and perform the specified navigation sequence."
+        }
+      ],
+      "classes": [
+        {
+          "name": "PageNode",
+          "fields": [
+            "+ Page : string",
+            "+ Next : PageNode"
+          ],
+          "methods": [
+            "+ new(value,link)"
+          ]
+        },
+        {
+          "name": "BrowserHistory",
+          "fields": [
+            "− back : PageNode",
+            "− forward : PageNode",
+            "− current : string"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Visit(page) : procedure",
+            "+ Back() : boolean",
+            "+ Forward() : boolean",
+            "+ Current() : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-067": {
+      "reference": "f = openRead(path)\nwhile NOT f.endOfFile()\n    line = f.readLine()\n    // Store the line\nendwhile\nf.close()",
+      "starter": "function FreshFile()\n    suffix = 0\n    filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    return filename\nendfunction\nclass TaskRegister\n    private tasks\n    private count\n    // Add, Load, Save and GetTasks\nendclass",
+      "code": "function FreshFile()\n    suffix = 0\n    filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-practice-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    return filename\nendfunction\nclass TaskRegister\n    private tasks\n    private count\n    public procedure new()\n        array initial[1]\n        tasks = initial\n        count = 0\n    endprocedure\n    public procedure Add(task)\n        if count == tasks.length then\n            array expanded[count + 1]\n            i = 0\n            while i < count\n                expanded[i] = tasks[i]\n                i = i + 1\n            endwhile\n            tasks = expanded\n        endif\n        tasks[count] = task\n        count = count + 1\n    endprocedure\n    public procedure Load(path)\n        count = 0\n        f = openRead(path)\n        while NOT f.endOfFile()\n            Add(f.readLine())\n        endwhile\n        f.close()\n    endprocedure\n    public procedure Save(path)\n        if existsFile(path) then\n            delFile(path)\n        endif\n        newFile(path)\n        f = openWrite(path)\n        i = 0\n        while i < count\n            f.writeLine(tasks[i])\n            i = i + 1\n        endwhile\n        f.close()\n    endprocedure\n    public function GetTasks()\n        array result[count]\n        i = 0\n        while i < count\n            result[i] = tasks[i]\n            i = i + 1\n        endwhile\n        return result\n    endfunction\nendclass\npath = FreshFile()\nf = openWrite(path)\nf.writeLine(\"Revise\")\nf.close()\nfirst = new TaskRegister()\nfirst.Load(path)\nfirst.Add(\"Practise\")\nfirst.Save(path)\nsecond = new TaskRegister()\nsecond.Load(path)\nitems = second.GetTasks()\nfor i = 0 to items.length - 1\n    print(items[i])\nnext i\ndelFile(path)",
+      "hints": [
+        "Keep a private growable array of task strings and its logical count.",
+        "Clear logical count on Load, append new tasks, replace file contents on Save and return a fresh array of active tasks.",
+        "Use a newly created practice file; save and reload into another object, display both tasks and delete the temporary file."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Keep a private growable array of task strings and its logical count."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Clear logical count on Load, append new tasks, replace file contents on Save and return a fresh array of active tasks."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Use a newly created practice file; save and reload into another object, display both tasks and delete the temporary file."
+        }
+      ],
+      "req": [
+        "Define TaskRegister with a private growable list of strings.",
+        "Implement Load, Add, Save and GetTasks using the stated contracts.",
+        "Demonstrate save and reload into a new object; display the tasks and delete the temporary file."
+      ],
+      "classes": [
+        {
+          "name": "TaskRegister",
+          "fields": [
+            "− tasks : array of string",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Load(path) : procedure",
+            "+ Add(task) : procedure",
+            "+ Save(path) : procedure",
+            "+ GetTasks() : array of string"
+          ]
+        }
+      ],
+      "story": "Create a TaskRegister class to store task names in order. Load(path) replaces its current tasks with the lines in a text file; Add(task) adds a task; Save(path) replaces the contents of the named practice file; GetTasks() returns the active tasks as an array. Demonstrate by creating a new temporary file containing Revise, loading it, adding Practise, saving, then loading the saved file into a new register and displaying both tasks. Delete only the practice file afterwards. existsFile and delFile are interpreter extensions.",
+      "online_simulation": null
+    },
+    "h446-pilot-095": {
+      "reference": "// First child points to the first member of the ordered child list.\n// Next sibling points to the next child of the same parent.",
+      "starter": "class FolderNode\n    public Name\n    public FirstChild\n    public NextSibling\n    // Constructor\nendclass\nclass GeneralTree\n    private root\n    // Search, AddChild, Remove and PreOrder\nendclass",
+      "code": "class FolderNode\n    public Name\n    public FirstChild\n    public NextSibling\n    public procedure new(value)\n        Name = value\n        FirstChild = null\n        NextSibling = null\n    endprocedure\nendclass\nclass GeneralTree\n    private root\n    public procedure new()\n        root = new FolderNode(\"Root\")\n    endprocedure\n    private function Find(node,name)\n        if node == null then\n            return null\n        endif\n        if node.Name == name then\n            return node\n        endif\n        child = node.FirstChild\n        while child != null\n            found = Find(child,name)\n            if found != null then\n                return found\n            endif\n            child = child.NextSibling\n        endwhile\n        return null\n    endfunction\n    public function AddChild(parent,name)\n        p = Find(root,parent)\n        if p == null OR Find(root,name) != null then\n            return false\n        endif\n        item = new FolderNode(name)\n        if p.FirstChild == null then\n            p.FirstChild = item\n        else\n            child = p.FirstChild\n            while child.NextSibling != null\n                child = child.NextSibling\n            endwhile\n            child.NextSibling = item\n        endif\n        return true\n    endfunction\n    private function RemoveChild(node,name)\n        previous = null\n        child = node.FirstChild\n        while child != null\n            if child.Name == name then\n                if previous == null then\n                    node.FirstChild = child.NextSibling\n                else\n                    previous.NextSibling = child.NextSibling\n                endif\n                return true\n            endif\n            if RemoveChild(child,name) then\n                return true\n            endif\n            previous = child\n            child = child.NextSibling\n        endwhile\n        return false\n    endfunction\n    public function Remove(name)\n        if name == \"Root\" then\n            return false\n        endif\n        return RemoveChild(root,name)\n    endfunction\n    private function Visit(node)\n        result = node.Name\n        child = node.FirstChild\n        while child != null\n            result = result + \",\" + Visit(child)\n            child = child.NextSibling\n        endwhile\n        return result\n    endfunction\n    public function PreOrder()\n        return Visit(root)\n    endfunction\nendclass\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nt = new GeneralTree()\nt.AddChild(\"Root\",\"A\")\nt.AddChild(\"Root\",\"B\")\nt.AddChild(\"A\",\"C\")\nt.AddChild(\"C\",\"D\")\nShowBoolean(t.Remove(\"A\"))\nprint(t.PreOrder())",
+      "hints": [
+        "Represent an ordered child list with first-child and next-sibling references.",
+        "Search recursively through each child's subtree. Reject missing parents or duplicate names before appending.",
+        "Protect Root; recursively locate and unlink the named child without keeping its descendants in the tree.",
+        "Visit a node before visiting its children in sibling order."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Represent an ordered child list with first-child and next-sibling references."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Search recursively through each child's subtree. Reject missing parents or duplicate names before appending."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Protect Root; recursively locate and unlink the named child without keeping its descendants in the tree."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Visit a node before visiting its children in sibling order."
+        }
+      ],
+      "classes": [
+        {
+          "name": "FolderNode",
+          "fields": [
+            "+ Name : string",
+            "+ FirstChild : FolderNode",
+            "+ NextSibling : FolderNode"
+          ],
+          "methods": [
+            "+ new(value)"
+          ]
+        },
+        {
+          "name": "GeneralTree",
+          "fields": [
+            "− root : FolderNode"
+          ],
+          "methods": [
+            "+ new()",
+            "+ AddChild(parent,name) : boolean",
+            "+ Remove(name) : boolean",
+            "+ PreOrder() : string"
+          ],
+          "association": "Ordered children linked by first-child and next-sibling references"
+        }
+      ]
+    },
+    "h446-pilot-114": {
+      "reference": "class Bike inherits Equipment\n    public function Price(days)\n        return 500 * days\n    endfunction\nendclass",
+      "starter": "class Equipment\n    private id\n    // Constructor, GetId and Price contract\nendclass\n// Define Bike, Camera and HireShop",
+      "code": "class Equipment\n    private id\n    public procedure new(value)\n        id = value\n    endprocedure\n    public function GetId()\n        return id\n    endfunction\n    public function Price(days)\n        return -1\n    endfunction\nendclass\nclass Bike inherits Equipment\n    public procedure new(value)\n        super.new(value)\n    endprocedure\n    public function Price(days)\n        return 500 * days\n    endfunction\nendclass\nclass Camera inherits Equipment\n    public procedure new(value)\n        super.new(value)\n    endprocedure\n    public function Price(days)\n        return 300 + 800 * days\n    endfunction\nendclass\nclass HireShop\n    private items\n    private hired\n    private count\n    public procedure new()\n        array initial[1]\n        array flags[1]\n        items = initial\n        hired = flags\n        count = 0\n    endprocedure\n    private function Find(id)\n        i = 0\n        while i < count\n            if items[i].GetId() == id then\n                return i\n            endif\n            i = i + 1\n        endwhile\n        return -1\n    endfunction\n    public function Add(item)\n        if Find(item.GetId()) != -1 then\n            return false\n        endif\n        if count == items.length then\n            array expanded[count + 1]\n            array flags[count + 1]\n            i = 0\n            while i < count\n                expanded[i] = items[i]\n                flags[i] = hired[i]\n                i = i + 1\n            endwhile\n            items = expanded\n            hired = flags\n        endif\n        items[count] = item\n        hired[count] = false\n        count = count + 1\n        return true\n    endfunction\n    public function Hire(id,days)\n        i = Find(id)\n        if i == -1 OR days <= 0 then\n            return -1\n        endif\n        if hired[i] then\n            return -1\n        endif\n        charge = items[i].Price(days)\n        if charge < 0 then\n            return -1\n        endif\n        hired[i] = true\n        return charge\n    endfunction\n    public function ReturnItem(id)\n        i = Find(id)\n        if i == -1 then\n            return false\n        endif\n        if NOT hired[i] then\n            return false\n        endif\n        hired[i] = false\n        return true\n    endfunction\nendclass\nshop = new HireShop()\nshop.Add(new Bike(1))\nshop.Add(new Camera(2))\nprint(shop.Hire(1,2))\nprint(shop.Hire(2,2))\nprint(shop.Hire(1,2))",
+      "hints": [
+        "Use Equipment as a base class with a private ID and public getter. Define different Price methods in Bike and Camera; do not instantiate the base class.",
+        "Store equipment references and parallel hired flags privately, expanding both arrays when required.",
+        "Reject invalid requests before changing state, call Price polymorphically, and use ReturnItem to release a hired item."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use Equipment as a base class with a private ID and public getter. Define different Price methods in Bike and Camera; do not instantiate the base class."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Store equipment references and parallel hired flags privately, expanding both arrays when required."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reject invalid requests before changing state, call Price polymorphically, and use ReturnItem to release a hired item."
+        }
+      ],
+      "req": [
+        "Define the Equipment base class and two subclasses with their own Price implementations.",
+        "Use composition in HireShop to store equipment and encapsulate hire state.",
+        "Implement Add, Hire and ReturnItem with validation and polymorphic Price calls."
+      ],
+      "classes": [
+        {
+          "name": "Equipment",
+          "fields": [
+            "− id : integer"
+          ],
+          "methods": [
+            "+ new(value)",
+            "+ GetId() : integer",
+            "+ Price(days) : integer"
+          ]
+        },
+        {
+          "name": "Bike",
+          "base": "Equipment",
+          "fields": [],
+          "methods": [
+            "+ new(value)",
+            "+ Price(days) : integer"
+          ]
+        },
+        {
+          "name": "Camera",
+          "base": "Equipment",
+          "fields": [],
+          "methods": [
+            "+ new(value)",
+            "+ Price(days) : integer"
+          ]
+        },
+        {
+          "name": "HireShop",
+          "fields": [
+            "− items : array of Equipment",
+            "− hired : array of boolean",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Add(item) : boolean",
+            "+ Hire(id,days) : integer",
+            "+ ReturnItem(id) : boolean"
+          ]
+        }
+      ],
+      "story": "A hire shop rents bikes and cameras. Create an Equipment base class with a private ID, public getter and Price(days) contract. Do not instantiate Equipment directly. Bike charges 500 pence per day; Camera charges 300 pence once plus 800 pence per day. Both inherit Equipment and redefine Price. Create HireShop containing equipment objects and tracking which IDs are hired. Add(item) returns false for duplicate IDs. Hire(id,days) returns the charge and marks the item hired, or -1 for unknown ID, already-hired item or non-positive days. ReturnItem(id) returns true only for an item currently hired. Use polymorphism, without testing concrete types. Add bike 1 and camera 2, hire each for two days and attempt to hire bike 1 again. Display the three results in pence."
     }
   }
 }
