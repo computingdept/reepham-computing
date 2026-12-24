@@ -697,7 +697,7 @@
     "h446-pilot-055": {
       "reference": "do\n    value = input(\"\")\nuntil value == \"STOP\"",
       "starter": "attempts = 0\n// Use a post-condition loop to read attempts",
-      "code": "attempts = 0\ndo\n    code = input(\"\")\n    attempts = attempts + 1\nuntil code == \"OPEN\" OR attempts >= 3\nif code == \"OPEN\" then\n    print(\"Accepted\")\nelse\n    print(\"Locked\")\nendif",
+      "code": "attempts = 0\ncode = \"\"\ndo\n    code = input(\"\")\n    attempts = attempts + 1\nuntil code == \"OPEN\" OR attempts >= 3\nif code == \"OPEN\" then\n    print(\"Accepted\")\nelse\n    print(\"Locked\")\nendif",
       "hints": [
         "Initialise attempts to zero and increment after reading an attempt.",
         "Use do ... until with success OR three attempts as the stopping condition.",
@@ -785,7 +785,7 @@
     "h446-pilot-062": {
       "reference": "digit = ASC(text[i]) - ASC(\"0\")\n// Check digit before using it",
       "starter": "// Repeat reading text until a valid size is entered",
-      "code": "do\n    text = input(\"\")\n    valid = text.length > 0\n    size = 0\n    i = 0\n    while i < text.length AND valid\n        digit = ASC(text[i]) - ASC(\"0\")\n        if digit < 0 OR digit > 9 then\n            valid = false\n        else\n            size = size * 10 + digit\n            if size > 6 then\n                valid = false\n            endif\n        endif\n        i = i + 1\n    endwhile\n    valid = valid AND size >= 1 AND size <= 6\nuntil valid\nprint(size)",
+      "code": "size = 0\ndo\n    text = input(\"\")\n    valid = text.length > 0\n    size = 0\n    i = 0\n    while i < text.length AND valid\n        digit = ASC(text[i]) - ASC(\"0\")\n        if digit < 0 OR digit > 9 then\n            valid = false\n        else\n            size = size * 10 + digit\n            if size > 6 then\n                valid = false\n            endif\n        endif\n        i = i + 1\n    endwhile\n    valid = valid AND size >= 1 AND size <= 6\nuntil valid\nprint(size)",
       "hints": [
         "Read each attempt as a string.",
         "Check decimal digits and accumulate the number, rejecting non-digits and out-of-range values.",
@@ -1476,6 +1476,214 @@
             "+ new(items)",
             "+ Sort() : procedure",
             "+ Display() : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-042": {
+      "reference": "array point = [2, 3]\n// Index 0 is x; index 1 is y",
+      "starter": "function Move(point, offset)\n    // Return a fresh pair\nendfunction\nfunction Walk(start, moves)\n    // Apply all offsets\nendfunction",
+      "code": "function Move(point, offset)\n    array result[2]\n    result[0] = point[0] + offset[0]\n    result[1] = point[1] + offset[1]\n    return result\nendfunction\nfunction Walk(start, moves)\n    array position[2]\n    position[0] = start[0]\n    position[1] = start[1]\n    i = 0\n    while i < moves.length\n        position = Move(position, moves[i])\n        i = i + 1\n    endwhile\n    return position\nendfunction\narray start = [2, 3]\narray moves = [[1, -2], [-3, 4], [2, 0]]\nposition = Walk(start, moves)\nprint(str(position[0]) + \",\" + str(position[1]))",
+      "hints": [
+        "Represent each pair with a two-element array using named coordinate meanings.",
+        "Return a newly allocated two-element array rather than editing either argument.",
+        "Copy the start and apply Move for each offset in order.",
+        "Print x and y separated by a comma."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Represent each pair with a two-element array using named coordinate meanings."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Return a newly allocated two-element array rather than editing either argument."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Copy the start and apply Move for each offset in order."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Print x and y separated by a comma."
+        }
+      ],
+      "req": [
+        "Use two-element arrays representing (x, y) for position and (dx, dy) for movement.",
+        "Write Move to return a new position pair without changing its parameters.",
+        "Write Walk to apply an array of offsets in order.",
+        "Display the final x and y values separated by a comma."
+      ],
+      "story": "Write a program that represents a robot's position and movement using two-element arrays representing pairs of whole numbers. A move returns the updated position without changing its original arguments. Start at (2,3), then apply moves (1,-2), (-3,4) and (2,0) in order. Display the final x and y coordinates separated by a comma. With no moves, return the starting position."
+    },
+    "h446-pilot-063": {
+      "reference": "newFile(\"practice.txt\")\nf = openWrite(\"practice.txt\")\nf.writeLine(\"Example\")\nf.close()",
+      "starter": "procedure Run(existing, entry)\n    // Create a fresh file, write lines, append, read and close\nendprocedure\narray existing = [\"Monday\", \"Tuesday\"]\nRun(existing, \"Wednesday\")",
+      "code": "procedure Run(existing, entry)\n    suffix = 0\n    filename = \"h446-diary-\" + str(suffix) + \".txt\"\n    while existsFile(filename)\n        suffix = suffix + 1\n        filename = \"h446-diary-\" + str(suffix) + \".txt\"\n    endwhile\n    newFile(filename)\n    f = openWrite(filename)\n    i = 0\n    while i < existing.length\n        f.writeLine(existing[i])\n        i = i + 1\n    endwhile\n    f.close()\n    f = openWrite(filename)\n    f.writeLine(entry)\n    f.close()\n    f = openRead(filename)\n    while NOT f.endOfFile()\n        print(f.readLine())\n    endwhile\n    f.close()\n    delFile(filename)\nendprocedure\narray existing = [\"Monday\", \"Tuesday\"]\nRun(existing, \"Wednesday\")",
+      "hints": [
+        "Choose a fresh filename using existsFile, create the file, and write the existing lines.",
+        "Close and reopen for writing; use writeLine to append the entry.",
+        "Open for reading, loop until endOfFile, close and delete only the file created by this program. existsFile and delFile are interpreter extensions."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Choose a fresh filename using existsFile, create the file, and write the existing lines."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Close and reopen for writing; use writeLine to append the entry."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Open for reading, loop until endOfFile, close and delete only the file created by this program. existsFile and delFile are interpreter extensions."
+        }
+      ],
+      "story": "A diary already contains Monday and Tuesday, each on its own line. Write Run(existing, entry) to create a fresh temporary text file, write the existing lines, append a new entry and display every resulting line in order. Delete the temporary file afterwards. Demonstrate with Wednesday. Use the A Level ERL interpreter's file operations; existsFile and delFile are interpreter extensions. Verify actual file behaviour rather than treating a memory simulation as file access."
+    },
+    "h446-pilot-076": {
+      "reference": "function Insert(values, count:byRef, index, value)\n    // Validate position and shift right\nendfunction",
+      "starter": "array values[5]\nvalues[0] = 10\nvalues[1] = 20\nvalues[2] = 30\ncount = 3\n// Define Insert, Remove and Show",
+      "code": "function Insert(values, count:byRef, index, value)\n    if index < 0 OR index > count OR count == values.length then\n        return false\n    endif\n    i = count\n    while i > index\n        values[i] = values[i - 1]\n        i = i - 1\n    endwhile\n    values[index] = value\n    count = count + 1\n    return true\nendfunction\nfunction Remove(values, count:byRef, index)\n    if index < 0 OR index >= count then\n        return false\n    endif\n    i = index\n    while i < count - 1\n        values[i] = values[i + 1]\n        i = i + 1\n    endwhile\n    count = count - 1\n    return true\nendfunction\nprocedure Show(values, count)\n    if count == 0 then\n        print(\"Empty\")\n    else\n        result = \"\"\n        for i = 0 to count - 1\n            if i > 0 then\n                result = result + \" \"\n            endif\n            result = result + str(values[i])\n        next i\n        print(result)\n    endif\nendprocedure\narray values[5]\nvalues[0] = 10\nvalues[1] = 20\nvalues[2] = 30\ncount = 3\nInsert(values, count, 1, 15)\nRemove(values, count, 2)\nShow(values, count)",
+      "hints": [
+        "Allocate five slots and track the active count separately.",
+        "Use count:byRef; validate bounds before moving elements right for insert or left for remove.",
+        "Build a space-separated string using only active indices, or print Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate five slots and track the active count separately."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use count:byRef; validate bounds before moving elements right for insert or left for remove."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Build a space-separated string using only active indices, or print Empty."
+        }
+      ],
+      "req": [
+        "Use a one-dimensional array with a separate logical count.",
+        "Implement Insert and Remove with count:byRef, valid index checks and shifting within the selected list.",
+        "Display only the active entries in order and demonstrate the required edits."
+      ]
+    },
+    "h446-pilot-077": {
+      "reference": "array values[2, 5]\nvalues[1, 0] = 11\n// Select a row and edit its active positions",
+      "starter": "array values[2, 5]\nvalues[1,0] = 11\nvalues[1,1] = 22\nvalues[1,2] = 33\ncount = 3\n// Define Insert, Remove and Show",
+      "code": "function Insert(values, row, count:byRef, index, value)\n    if index < 0 OR index > count OR count == values[row].length then\n        return false\n    endif\n    i = count\n    while i > index\n        values[row,i] = values[row,i - 1]\n        i = i - 1\n    endwhile\n    values[row,index] = value\n    count = count + 1\n    return true\nendfunction\nfunction Remove(values, row, count:byRef, index)\n    if index < 0 OR index >= count then\n        return false\n    endif\n    i = index\n    while i < count - 1\n        values[row,i] = values[row,i + 1]\n        i = i + 1\n    endwhile\n    count = count - 1\n    return true\nendfunction\nprocedure Show(values, row, count)\n    if count == 0 then\n        print(\"Empty\")\n    else\n        result = \"\"\n        for i = 0 to count - 1\n            if i > 0 then\n                result = result + \" \"\n            endif\n            result = result + str(values[row,i])\n        next i\n        print(result)\n    endif\nendprocedure\narray values[2, 5]\nvalues[1,0] = 11\nvalues[1,1] = 22\nvalues[1,2] = 33\ncount = 3\nInsert(values, 1, count, 1, 44)\nRemove(values, 1, count, 2)\nShow(values, 1, count)",
+      "hints": [
+        "Allocate a two-dimensional array and track active seats in the chosen row.",
+        "Pass count by reference, validate against that row's length, then shift entries only in that row.",
+        "Print active IDs in order separated by spaces or Empty."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Allocate a two-dimensional array and track active seats in the chosen row."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Pass count by reference, validate against that row's length, then shift entries only in that row."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Print active IDs in order separated by spaces or Empty."
+        }
+      ],
+      "req": [
+        "Use a two-dimensional array with a separate logical count.",
+        "Implement Insert and Remove with count:byRef, valid index checks and shifting within the selected row.",
+        "Display only the active entries in order and demonstrate the required edits."
+      ]
+    },
+    "h446-pilot-080": {
+      "reference": "array expanded[count + 1]\n// Copy active elements to the larger array",
+      "starter": "class ShoppingList\n    private items\n    private count\n    // Constructor, Insert, RemoveAt and Display\nendclass",
+      "code": "class ShoppingList\n    private items\n    private count\n    public procedure new()\n        array initial[1]\n        items = initial\n        count = 0\n    endprocedure\n    public function Insert(index, item)\n        if index < 0 OR index > count then\n            return false\n        endif\n        if count == items.length then\n            array expanded[count + 1]\n            for i = 0 to count - 1\n                expanded[i] = items[i]\n            next i\n            items = expanded\n        endif\n        i = count\n        while i > index\n            items[i] = items[i - 1]\n            i = i - 1\n        endwhile\n        items[index] = item\n        count = count + 1\n        return true\n    endfunction\n    public function RemoveAt(index)\n        if index < 0 OR index >= count then\n            return false\n        endif\n        i = index\n        while i < count - 1\n            items[i] = items[i + 1]\n            i = i + 1\n        endwhile\n        count = count - 1\n        return true\n    endfunction\n    public procedure Display()\n        if count == 0 then\n            print(\"Empty\")\n        else\n            for i = 0 to count - 1\n                print(items[i])\n            next i\n        endif\n    endprocedure\nendclass\nlist = new ShoppingList()\nlist.Insert(0, \"Milk\")\nlist.Insert(1, \"Bread\")\nlist.Insert(1, \"Eggs\")\nlist.RemoveAt(0)\nlist.Display()",
+      "hints": [
+        "Use a private growable array with a separate logical count.",
+        "Check indices before shifting active items; allocate a larger array and copy when full.",
+        "Display active entries one per line or Empty, then demonstrate the specified edits."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a private growable array with a separate logical count."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Check indices before shifting active items; allocate a larger array and copy when full."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Display active entries one per line or Empty, then demonstrate the specified edits."
+        }
+      ],
+      "req": [
+        "Store items in a private array representing a growable list.",
+        "Implement indexed insertion and removal, checking valid bounds before changing the list.",
+        "Display items in order and demonstrate the required edits."
+      ],
+      "classes": [
+        {
+          "name": "ShoppingList",
+          "fields": [
+            "− items : array of string",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Insert(index,item) : boolean",
+            "+ RemoveAt(index) : boolean",
+            "+ Display() : procedure"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-084": {
+      "reference": "// Top is count - 1\ncount = count - 1\nreturn actions[count]",
+      "starter": "class UndoHistory\n    private actions\n    private count\n    // Constructor, Push, Pop, Peek and Display\nendclass",
+      "code": "class UndoHistory\n    private actions\n    private count\n    public procedure new()\n        array initial[1]\n        actions = initial\n        count = 0\n    endprocedure\n    public procedure Push(id)\n        if count == actions.length then\n            array expanded[count + 1]\n            for i = 0 to count - 1\n                expanded[i] = actions[i]\n            next i\n            actions = expanded\n        endif\n        actions[count] = id\n        count = count + 1\n    endprocedure\n    public function Pop()\n        if count == 0 then\n            return -1\n        endif\n        count = count - 1\n        return actions[count]\n    endfunction\n    public function Peek()\n        if count == 0 then\n            return -1\n        endif\n        return actions[count - 1]\n    endfunction\n    public procedure Display()\n        if count == 0 then\n            print(\"Empty\")\n        else\n            for i = count - 1 to 0 step -1\n                print(actions[i])\n            next i\n        endif\n    endprocedure\nendclass\nh = new UndoHistory()\nh.Push(4)\nh.Push(7)\nprint(h.Peek())\nprint(h.Pop())\nh.Display()",
+      "hints": [
+        "Use a private array and logical count to represent a stack.",
+        "Grow the array if full; push at count, pop by decreasing count, peek at count minus one. Return -1 when empty.",
+        "Traverse from count minus one down to 0 without changing count; print Empty if needed."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a private array and logical count to represent a stack."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Grow the array if full; push at count, pop by decreasing count, peek at count minus one. Return -1 when empty."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Traverse from count minus one down to 0 without changing count; print Empty if needed."
+        }
+      ],
+      "req": [
+        "Create an UndoHistory class with a private stack implemented using an array.",
+        "Implement Push, Pop and Peek, handling empty state.",
+        "Display the stack from newest to oldest without removing entries."
+      ],
+      "classes": [
+        {
+          "name": "UndoHistory",
+          "fields": [
+            "− actions : array of integer",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new()",
+            "+ Push(id) : procedure",
+            "+ Pop() : integer",
+            "+ Peek() : integer",
+            "+ Display() : procedure"
           ]
         }
       ]
