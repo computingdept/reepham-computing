@@ -65,7 +65,7 @@
 <body data-computing-nav="true"><div class="computing-lab-bar" aria-label="A Level Computer Science navigation"><a class="computing-home" href="/" aria-label="Learning Hub home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a><span class="computing-course-title">A Level Computer Science</span><div class="computing-course-controls"><div class="computing-years" role="group" aria-label="Year group"><a href="/h446-hub.html?year=12#lessons"><span class="year-word">Year </span>12</a><a href="/h446-hub.html?year=13#lessons"><span class="year-word">Year </span>13</a></div><nav class="course-nav" aria-label="Course resources"><div class="tabs"><a class="tab" href="/h446-hub.html#lessons">Lessons</a><a class="tab" href="/h446-hub.html#revisionhub">Revision</a><a class="tab" href="/exercise/h446/coding-lab/" aria-current="page">CodeLab</a><a class="tab" href="/exercise/h446/tools.html">Skills</a></div></nav></div><a class="computing-clock" href="/binary-clock.html" aria-label="Binary clock"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></a></div>
 <main>
 <header class="computing-lab-legacy-header"><a id="back" href="/exercise/h446/tools.html">‹ H446 Skills</a><span class="course">RHS Computing · H446</span></header>
-<div class="mast"><div class="language-heading"><h1>H446 Coding Lab</h1><label id="languagePicker" class="language-picker">Language <select id="language" aria-label="Language"><option value="csharp" selected>C#</option><option value="sql">SQL</option><option value="lmc">LMC</option><option value="web">HTML, CSS &amp; JavaScript</option></select></label></div><p class="note">C# · Procedural and object-oriented programming · Teacher pilot</p></div>
+<div class="mast"><div class="language-heading"><h1>H446 Coding Lab</h1><label id="languagePicker" class="language-picker">Language <select id="language" aria-label="Language"><option value="csharp" selected>C#</option><option value="ocr-erl">OCR ERL – A Level (pilot)</option><option value="sql">SQL</option><option value="lmc">LMC</option><option value="web">HTML, CSS &amp; JavaScript</option></select></label></div><p class="note" id="languageNote">C# · Procedural and object-oriented programming · Teacher pilot</p></div>
 <p id="loadStatus" role="status">Loading pilot challenges…</p>
 <section id="lab" hidden>
 <div class="controls" aria-label="Generate a challenge">
@@ -90,7 +90,7 @@
 </article><footer>Build your skills at your own pace. Self-checked practice.</footer>
 </section></main>
 <div id="splitter" role="separator" aria-label="Resize challenge and editor" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="70" aria-valuenow="40" tabindex="0" hidden></div>
-<section id="editorPane" aria-label="C# editor" hidden><div class="editor-bar"><strong>C# · .NET Fiddle</strong><button id="editorStarter">Copy starter code</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="fiddle" title=".NET Fiddle C# console editor" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+<section id="editorPane" aria-label="C# editor" hidden><div class="editor-bar"><strong>C# · .NET Fiddle</strong><button id="editorStarter">Copy starter code</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="fiddle" title=".NET Fiddle C# console editor" referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="erlExternal" class="editor-external" hidden style="padding:24px;max-width:520px"><h2>OCR ERL – A Level</h2><p>The external interpreter does not permit embedding. Open it in a separate tab or window, then copy and paste your starter code. You can arrange both windows side by side.</p><p><a id="erlLaunch" class="button" target="_blank" rel="noopener noreferrer">Open A Level interpreter ↗</a></p><p>Return here to compare your test results, complete the trace table and copy your evidence to OneNote.</p></div></section>
 <article id="portfolioPrint" aria-label="A4 programming portfolio"></article>
 <dialog id="portfolioDialog" aria-labelledby="portfolioDialogTitle">
 <h2 id="portfolioDialogTitle">Print / save PDF</h2>
@@ -108,6 +108,10 @@ const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.create
 const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace;
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
 let bank=[],current,fields,traceVisible=false;
+ const erlMode=params.get("lang")==="ocr-erl",languageLabel=erlMode?"OCR ERL – A Level":"C#";
+ const erlEditor="https://www.examreferencelanguage.co.uk/?"+new URLSearchParams({code:JSON.stringify([{name:"code",content:""}]),"a-level":""});
+ function challengeURL(c,lang,openWorkspace=false){const u=new URL(location.href);u.search="";if(openWorkspace)u.searchParams.set("workspace","1");if(c)u.searchParams.set("id",c.challenge_id);if(lang==="ocr-erl")u.searchParams.set("lang",lang);if(params.get("journey")==="review")u.searchParams.set("journey","review");return u.href;}
+ function configureERL(){ $("language").value="ocr-erl";$("languageNote").textContent="OCR ERL – A Level · Teacher pilot";{const supported=new Set(bank.map(c=>String(c.source_fields.level)));for(const option of [...$("level").options])if(!supported.has(option.value))option.remove();}$("reference").querySelector("summary").textContent="OCR ERL – A Level reference";$("starter").querySelector(".note").textContent="Copy into the A Level interpreter and complete the program.";$("tests").querySelector(".note").textContent="Run your program and compare results. For method tests, write the relevant object and method calls. Results are self-checked.";$("solution").querySelector(".note").textContent="Attempt the challenge first; adapt the test calls for other cases.";$("pilotNote").textContent="Existing challenges in OCR ERL A Level mode. Program execution is self-checked.";$("editorPane").setAttribute("aria-label","OCR ERL A Level editor");$("editorPane").querySelector("strong").textContent=languageLabel;$("editorPane").querySelector("a").href=erlEditor;$("fiddle").title="OCR ERL A Level interpreter";$("fiddle").hidden=true;$("erlExternal").hidden=false;$("erlLaunch").href=erlEditor;}
 const levelDescriptions=["","Practise one concept.","Combine programming concepts.","Solve a more complex problem.","Design and implement independently."];
 function algorithmPseudocode(a){
  const nodes=new Map(a.nodes.map(n=>[n.id,n])),lines=[];
@@ -171,7 +175,7 @@ function topics(){const options=[...new Set(selected().flatMap(c=>c.source_field
 function render(c){
  current=c;fields=c.source_fields;const f=fields,isOop=c.paradigm==="oop";
  $("number").textContent="Challenge "+c.challenge_id.slice(-3)+" · Level "+f.level+" · "+(isOop?"Object-oriented":"Procedural");
- $("title").textContent=c.title;$("story").textContent=c.story;
+ $("title").textContent=c.title;$("story").textContent=erlMode&&f.story?f.story:c.story;
  $("requirements").replaceChildren(...f.req.map((r,i)=>{if(!workspace)return el("div",r,"req");const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
  const compactPreview=!workspace;
  document.body.classList.toggle("algorithm-preview-pilot",compactPreview);
@@ -183,7 +187,7 @@ function render(c){
  $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));
  $("traceTitle").textContent=isOop?"Object state trace":"Trace table";traceVisible=false;$("traceTable").replaceChildren(table(f.trace.headers,f.trace.rows.map(row=>row.map((v,i)=>i===0?v:""))));$("revealTrace").textContent="Reveal worked trace";
  document.querySelectorAll(".support details").forEach(d=>d.open=false);
- clearEvidenceImage();$("copyStatus").textContent="";$("start").href="?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"");
+ clearEvidenceImage();$("copyStatus").textContent="";$("start").href=erlMode?challengeURL(c,"ocr-erl",true):"?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"");
  if(workspace){$("heading").textContent="1. Write and test";$("notebook").hidden=false;$("tests").open=true;if(review)setupReview(c);}
 }
 function choose(){const items=selected().filter(c=>c.source_fields.topics.includes($("topic").value));if(items.length){const i=items.findIndex(c=>c===current);render(items[(i+1)%items.length]);}}
@@ -308,7 +312,7 @@ function reviewPhase(id,title,icon,key){
 function reviewCodeImage(code){
  const lines=code.split("\n"),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),width=Math.max(350,...lines.map(l=>l.length*8+50)),height=lines.length*20+16;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#f3f7f4"/><g font-family="Consolas,monospace" font-size="13" fill="#1e302a" xml:space="preserve">'+lines.map((l,i)=>'<text x="9" y="'+(20+i*20)+'" fill="#687a72">'+(i+1)+'</text><text x="39" y="'+(20+i*20)+'">'+esc(l)+'</text>').join("")+'</g></svg>';
- const wrap=el("div",undefined,"review-code"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt="C# model program for tracing: "+code;img.draggable=false;wrap.append(img);return wrap;
+ const wrap=el("div",undefined,"review-code"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt=languageLabel+" model program for tracing: "+code;img.draggable=false;wrap.append(img);return wrap;
 }
 function setupReview(c){
  document.body.classList.add("review-journey");
@@ -317,12 +321,12 @@ function setupReview(c){
  const planBody=el("div");planBody.append(diagram(f));plan.append(planBody);
  const scaffoldBody=el("div");
  if(["h446-pilot-115","h446-pilot-116","h446-pilot-119"].includes(c.challenge_id)){
-  const notice=el("div",undefined,"debug-starter-notice");notice.append(el("strong","Debugging challenge — intentional errors"),el("p",c.challenge_id==="h446-pilot-115"?"The starter contains a deliberate compilation error and a logic error. Correct both before running your program.":"The starter deliberately contains faults. It may compile, but it will not behave correctly until you fix it.","note"));scaffoldBody.append(notice);
+  const notice=el("div",undefined,"debug-starter-notice");notice.append(el("strong","Debugging challenge — intentional errors"),el("p",c.challenge_id==="h446-pilot-115"?(erlMode?"The starter contains a deliberate syntax error and a logic error. Correct both before running your program.":"The starter contains a deliberate compilation error and a logic error. Correct both before running your program."):"The starter deliberately contains faults. It may compile, but it will not behave correctly until you fix it.","note"));scaffoldBody.append(notice);
  }
  for(const item of f.scaffold){const step=el("div",undefined,"scaffold-step");step.append(el("p",(item.requirement_index+1)+". "+f.req[item.requirement_index]),el("p",item.guidance,"note"));scaffoldBody.append(step);}scaffoldBody.append($("starter"));scaffold.append(scaffoldBody);
  const independentBody=el("div"),reference=$("reference");
- reference.querySelector("summary").textContent="C# syntax support";
- independentBody.append(el("p","Complete your program in the C# editor.","note"),reference);
+ reference.querySelector("summary").textContent=languageLabel+" syntax support";
+ independentBody.append(el("p","Complete your program in the "+languageLabel+" editor.","note"),reference);
  const tracePanel=$("trace");$("traceTitle").textContent="Complete trace table";tracePanel.querySelector(".note").textContent=f.trace.scenario+" "+(f.trace.mode==="returns"?"Enter each returned value.":"Record the state shown by each column after the listed operation, including unchanged values.")+" Leave a cell blank only when no value applies."; $("revealTrace").hidden=true;
  const traceWrap=$("traceTable"),traceTable=table(f.trace.headers,f.trace.rows.map(row=>row.map((v,j)=>j===0?v:"")));traceTable.className="review-trace";
  [...traceTable.tBodies[0].rows].forEach((row,i)=>{for(let j=1;j<row.cells.length;j++){const input=el("input");input.type="text";input.setAttribute("aria-label","Trace row "+(i+1)+", "+f.trace.headers[j]);input.value=reviewState.trace[i][j-1];input.addEventListener("input",()=>{reviewState.trace[i][j-1]=input.value;reviewState.checked=false;refreshReview();});row.cells[j].append(input);reviewCells.push({input,i,j:j-1,expected:f.trace.rows[i][j]});}});
@@ -335,7 +339,7 @@ function setupReview(c){
  if(f.online_simulation){reference.append(el("p","The online editor does not support disk access. Use an in-memory version for practice; it is not evidence of file access.","note"));}
  independentBody.append(tracePanel,modelPanel);independent.append(independentBody);
  $("requirements").hidden=true;$("heading").parentElement.hidden=true;$("pilotNote").hidden=true;
- const exportButton=$("notebook"),status=$("copyStatus"),exportHint=el("p","Complete the trace table correctly to unlock copying.","note");exportHint.id="traceExportHint";const printButton=el("button","Print / save PDF","notebook");printButton.type="button";printButton.id="printPortfolio";printButton.disabled=true;printButton.addEventListener("click",openPortfolioDialog);support.replaceChildren(plan,scaffold,independent,exportButton,printButton,exportHint,status);
+ const exportButton=$("notebook"),status=$("copyStatus"),exportHint=el("p","Complete the trace table correctly to unlock copying.","note");exportHint.id="traceExportHint";const printButton=el("button","Print / save PDF","notebook");printButton.type="button";printButton.id="printPortfolio";printButton.disabled=true;printButton.addEventListener("click",openPortfolioDialog);if(erlMode){printButton.hidden=true;exportHint.textContent="Complete the trace table correctly to unlock Copy to OneNote. PDF portfolio is not enabled in this pilot.";}support.replaceChildren(plan,scaffold,independent,exportButton,printButton,exportHint,status);
  for(const [panel,key] of [[plan,"plan"],[scaffold,"scaffold"]])panel.addEventListener("toggle",()=>{if(panel.open){reviewState[key]=true;refreshReview();}});
  for(const panel of [plan,scaffold,independent])panel.setAttribute("name","h446-review-phase");
  for(const panel of [plan,scaffold,independent,$("starter"),reference,tracePanel,modelPanel])panel.open=false;
@@ -345,13 +349,14 @@ function setupReview(c){
 }
 function reviewNotebook(){
  if(!reviewReady())return "";
+ if(erlMode){const score=reviewScore();return [current.title,"H446 · "+languageLabel+" · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),fields.story||current.story,"Requirements",...fields.req,"Student OCR ERL code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total,"Program execution: student self-check; not automatically marked."].join("\n");}
  const shared=createCsharpTraceEvidence(current,reviewState,reviewScore()),score=shared.score;
  return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student C# code: paste your completed program into OneNote.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...shared.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
 }
 
 const portfolioPageTitle=document.title;
 function openPortfolioDialog(){
- if(!reviewReady())return;
+ if(erlMode||!reviewReady())return;
  $("portfolioStudentCode").value="";
  $("portfolioDialog").showModal();
 }
@@ -384,9 +389,10 @@ async function init(){
  const db=await loadRegisteredCodingLab("h446-csharp",json);
  bank=db.tables.implementations.filter(v=>v.language_id==="csharp"&&v.curriculum_ids.includes("h446")).map(v=>({...v,...db.challenges.get(v.challenge_id),id:v.id}));
  if(bank.length!==db.manifest.counts.implementations)throw Error("Incomplete pilot bank");
+ if(erlMode){const overlay=await json("h446-ocr-erl-pilot.json");if(overlay.mode!=="a-level"||overlay.language_id!=="ocr-erl"||overlay.curriculum_id!=="h446")throw Error("Invalid A Level ERL pilot");bank=bank.filter(c=>Object.hasOwn(overlay.variants,c.challenge_id)).map(c=>({...c,id:c.challenge_id+"-ocr-erl",language_id:"ocr-erl",runtime:"ocr-erl-a-level",source_fields:{...c.source_fields,...overlay.variants[c.challenge_id]}}));if(!bank.length||bank.length!==Object.keys(overlay.variants).length)throw Error("Incomplete A Level ERL pilot");configureERL();if(params.has("id")&&!bank.some(c=>c.challenge_id===params.get("id")))throw Error("This challenge is not yet available in the OCR ERL pilot. Return to C# or choose an available pilot challenge.");}
  const initial=bank.find(c=>c.challenge_id===params.get("id"))||bank[0];$("level").value=String(initial.source_fields.level);$("paradigm").value=initial.paradigm;topics();$("topic").value=initial.source_fields.topic;render(initial);
  $("lab").hidden=false;$("loadStatus").hidden=true;
- if(workspace){document.body.classList.add("workspace");$("back").href=review?"?journey=review":"./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";}
+ if(workspace){document.body.classList.add("workspace");$("back").href=review?"?journey=review":"./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;if(!erlMode)$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";if(erlMode)$("back").href=challengeURL(current,"ocr-erl");}
  }catch(e){$("loadStatus").textContent="Unable to load the H446 pilot. "+e.message;}
 }
 for(const id of ["level","paradigm"]){$(id).addEventListener("change",()=>{topics();choose()});}
@@ -395,7 +401,7 @@ $("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code"
 $("revealTrace").addEventListener("click",()=>{traceVisible=!traceVisible;$("traceTable").replaceChildren(table(fields.trace.headers,fields.trace.rows.map(row=>row.map((v,i)=>traceVisible||i===0?v:""))));$("revealTrace").textContent=traceVisible?"Hide worked trace":"Reveal worked trace";});
 $("splitter").addEventListener("pointerdown",e=>{$("splitter").setPointerCapture(e.pointerId);$("fiddle").style.pointerEvents="none";setSplit(e.clientX)});$("splitter").addEventListener("pointermove",e=>{if($("splitter").hasPointerCapture(e.pointerId))setSplit(e.clientX)});$("splitter").addEventListener("lostpointercapture",()=>{$("fiddle").style.pointerEvents=""});$("splitter").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setSplit(window.innerWidth*(Number($("splitter").getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2))/100)}});
 const specialistRoutes={sql:"./sql-select.html",lmc:"./lmc-select.html",web:"./web-pilot.html"};
-$("language").addEventListener("change",()=>{const lang=$("language").value;if(Object.hasOwn(specialistRoutes,lang)){const u=new URL(specialistRoutes[lang],location.href);const back=new URL(location.href);back.searchParams.delete("lang");u.searchParams.set("return",back.href);location.assign(u.href);}});
+$("language").addEventListener("change",async()=>{const lang=$("language").value;if(lang==="ocr-erl"&&!erlMode){let overlay;try{overlay=await json("h446-ocr-erl-pilot.json");if(overlay.mode!=="a-level"||overlay.language_id!=="ocr-erl"||overlay.curriculum_id!=="h446"||!overlay.variants)throw Error("Invalid OCR ERL overlay");}catch(e){$("language").value="csharp";alert("OCR ERL is unavailable. C# remains available.");return;}if(!current||!Object.hasOwn(overlay.variants,current.challenge_id)){if(!confirm("This challenge is not yet available in OCR ERL. Open an available pilot challenge?")){$("language").value="csharp";return;}location.assign(challengeURL(null,"ocr-erl"));}else location.assign(challengeURL(current,"ocr-erl"));return;}if(lang==="csharp"&&erlMode){location.assign(challengeURL(current,"csharp"));return;}if(Object.hasOwn(specialistRoutes,lang)){const u=new URL(specialistRoutes[lang],location.href);const back=new URL(location.href);back.searchParams.delete("lang");u.searchParams.set("return",back.href);location.assign(u.href);}});
 if(Object.hasOwn(specialistRoutes,params.get("lang"))){const lang=params.get("lang"),u=new URL(specialistRoutes[lang],location.href);if(lang!=="sql"){const back=new URL(location.href);back.searchParams.delete("lang");u.searchParams.set("return",back.href);}location.replace(u.href);}else init();
 </script>
 </body></html>
