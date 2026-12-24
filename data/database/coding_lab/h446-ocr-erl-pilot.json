@@ -4201,6 +4201,204 @@
           "guidance": "For a complete traversal, start at each unvisited vertex in ascending order; return Empty for an empty graph."
         }
       ]
+    },
+    "h446-pilot-025": {
+      "reference": "// Select the unvisited vertex with the smallest finite distance.\ncandidate = dist[u]+edges[u,v]",
+      "starter": "function Search(edges,start,goal)\n    // Initialise arrays, select vertices, relax edges and reconstruct the path\nendfunction\narray edges[4,4]\nedges[0,0] = 0\nedges[0,1] = 2\nedges[0,2] = 5\nedges[0,3] = 0\nedges[1,0] = 2\nedges[1,1] = 0\nedges[1,2] = 1\nedges[1,3] = 7\nedges[2,0] = 5\nedges[2,1] = 1\nedges[2,2] = 0\nedges[2,3] = 3\nedges[3,0] = 0\nedges[3,1] = 7\nedges[3,2] = 3\nedges[3,3] = 0",
+      "code": "function Search(edges,start,goal)\n    n = edges.length\n    array dist[n]\n    array prev[n]\n    array done[n]\n    for i = 0 to n-1\n        dist[i] = 1000000000\n        prev[i] = -1\n        done[i] = false\n    next i\n    dist[start] = 0\n    for step = 0 to n-1\n        u = -1\n        best = 1000000000\n        for i = 0 to n-1\n            if NOT done[i] AND dist[i] != 1000000000 then\n                score = dist[i]\n                if score < best then\n                    best = score\n                    u = i\n                endif\n            endif\n        next i\n        if u == -1 then\n            return \"Unreachable\"\n        endif\n        done[u] = true\n        if u == goal then\n            path = str(goal)\n            v = goal\n            while v != start\n                v = prev[v]\n                path = str(v)+\",\"+path\n            endwhile\n            return str(dist[u])+\"|\"+path\n        endif\n        for v = 0 to n-1\n            if NOT done[v] AND edges[u,v] > 0 then\n                candidate = dist[u]+edges[u,v]\n                if candidate < dist[v] then\n                    dist[v] = candidate\n                    prev[v] = u\n                endif\n            endif\n        next v\n    next step\n    return \"Unreachable\"\nendfunction\narray edges[4,4]\nedges[0,0] = 0\nedges[0,1] = 2\nedges[0,2] = 5\nedges[0,3] = 0\nedges[1,0] = 2\nedges[1,1] = 0\nedges[1,2] = 1\nedges[1,3] = 7\nedges[2,0] = 5\nedges[2,1] = 1\nedges[2,2] = 0\nedges[2,3] = 3\nedges[3,0] = 0\nedges[3,1] = 7\nedges[3,2] = 3\nedges[3,3] = 0\nprint(Search(edges,0,3))",
+      "hints": [
+        "Store the given symmetric weighted adjacency matrix with zero for absent edges.",
+        "Initialise distance to a large sentinel, predecessors to -1 and visited flags to false; set start distance to zero.",
+        "Scan unvisited vertices for the smallest distance and relax positive outgoing edges only when cheaper.",
+        "Follow predecessors backwards and prepend each vertex; format cost|route or Unreachable."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store the given symmetric weighted adjacency matrix with zero for absent edges."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Initialise distance to a large sentinel, predecessors to -1 and visited flags to false; set start distance to zero."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Scan unvisited vertices for the smallest distance and relax positive outgoing edges only when cheaper."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Follow predecessors backwards and prepend each vertex; format cost|route or Unreachable."
+        }
+      ]
+    },
+    "h446-pilot-026": {
+      "reference": "score = g[i]+h[i]\n// Select the unclosed vertex with the lowest estimated total cost.",
+      "starter": "function Search(edges,h,start,goal)\n    // Initialise costs, select by g+h, relax edges and reconstruct the path\nendfunction\narray edges[4,4]\nedges[0,0] = 0\nedges[0,1] = 2\nedges[0,2] = 5\nedges[0,3] = 0\nedges[1,0] = 2\nedges[1,1] = 0\nedges[1,2] = 1\nedges[1,3] = 7\nedges[2,0] = 5\nedges[2,1] = 1\nedges[2,2] = 0\nedges[2,3] = 3\nedges[3,0] = 0\nedges[3,1] = 7\nedges[3,2] = 3\nedges[3,3] = 0\narray h[4]\nh[0] = 5\nh[1] = 4\nh[2] = 3\nh[3] = 0",
+      "code": "function Search(edges,h,start,goal)\n    n = edges.length\n    array g[n]\n    array prev[n]\n    array done[n]\n    for i = 0 to n-1\n        g[i] = 1000000000\n        prev[i] = -1\n        done[i] = false\n    next i\n    g[start] = 0\n    for step = 0 to n-1\n        u = -1\n        best = 1000000000\n        for i = 0 to n-1\n            if NOT done[i] AND g[i] != 1000000000 then\n                score = g[i]+h[i]\n                if score < best then\n                    best = score\n                    u = i\n                endif\n            endif\n        next i\n        if u == -1 then\n            return \"Unreachable\"\n        endif\n        done[u] = true\n        if u == goal then\n            path = str(goal)\n            v = goal\n            while v != start\n                v = prev[v]\n                path = str(v)+\",\"+path\n            endwhile\n            return str(g[u])+\"|\"+path\n        endif\n        for v = 0 to n-1\n            if NOT done[v] AND edges[u,v] > 0 then\n                candidate = g[u]+edges[u,v]\n                if candidate < g[v] then\n                    g[v] = candidate\n                    prev[v] = u\n                endif\n            endif\n        next v\n    next step\n    return \"Unreachable\"\nendfunction\narray edges[4,4]\nedges[0,0] = 0\nedges[0,1] = 2\nedges[0,2] = 5\nedges[0,3] = 0\nedges[1,0] = 2\nedges[1,1] = 0\nedges[1,2] = 1\nedges[1,3] = 7\nedges[2,0] = 5\nedges[2,1] = 1\nedges[2,2] = 0\nedges[2,3] = 3\nedges[3,0] = 0\nedges[3,1] = 7\nedges[3,2] = 3\nedges[3,3] = 0\narray h[4]\nh[0] = 5\nh[1] = 4\nh[2] = 3\nh[3] = 0\nprint(Search(edges,h,0,3))",
+      "hints": [
+        "Use the specified matrix and heuristic array.",
+        "Initialise g and predecessor arrays, with g[start] = 0.",
+        "Select the lowest g+h among reachable unclosed vertices and relax using actual g cost, not f.",
+        "Reconstruct the path from predecessors and report cost|route or Unreachable."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use the specified matrix and heuristic array."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Initialise g and predecessor arrays, with g[start] = 0."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Select the lowest g+h among reachable unclosed vertices and relax using actual g cost, not f."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Reconstruct the path from predecessors and report cost|route or Unreachable."
+        }
+      ]
+    },
+    "h446-pilot-112": {
+      "reference": "// Scan candidate vertices in ascending index order.\n// Update predecessor only for a strictly cheaper route.",
+      "starter": "class DeliveryGraph\n    private weights\n    // Constructor and Route\nendclass",
+      "code": "function Search(edges,start,goal)\n    n = edges.length\n    array dist[n]\n    array prev[n]\n    array done[n]\n    for i = 0 to n-1\n        dist[i] = 1000000000\n        prev[i] = -1\n        done[i] = false\n    next i\n    dist[start] = 0\n    for step = 0 to n-1\n        u = -1\n        best = 1000000000\n        for i = 0 to n-1\n            if NOT done[i] AND dist[i] != 1000000000 then\n                score = dist[i]\n                if score < best then\n                    best = score\n                    u = i\n                endif\n            endif\n        next i\n        if u == -1 then\n            return \"No route\"\n        endif\n        done[u] = true\n        if u == goal then\n            path = str(goal)\n            v = goal\n            while v != start\n                v = prev[v]\n                path = str(v)+\",\"+path\n            endwhile\n            return path+\":\"+str(dist[u])\n        endif\n        for v = 0 to n-1\n            if NOT done[v] AND edges[u,v] > 0 then\n                candidate = dist[u]+edges[u,v]\n                if candidate < dist[v] then\n                    dist[v] = candidate\n                    prev[v] = u\n                endif\n            endif\n        next v\n    next step\n    return \"No route\"\nendfunction\nclass DeliveryGraph\n    private weights\n    public procedure new(matrix)\n        weights = matrix\n    endprocedure\n    public function Route(start,goal)\n        return Search(weights,start,goal)\n    endfunction\nendclass\narray weights[4,4]\nweights[0,0] = 0\nweights[0,1] = 4\nweights[0,2] = 1\nweights[0,3] = 0\nweights[1,0] = 0\nweights[1,1] = 0\nweights[1,2] = 0\nweights[1,3] = 1\nweights[2,0] = 0\nweights[2,1] = 2\nweights[2,2] = 0\nweights[2,3] = 7\nweights[3,0] = 0\nweights[3,1] = 0\nweights[3,2] = 0\nweights[3,3] = 0\ng = new DeliveryGraph(weights)\nprint(g.Route(0,3))",
+      "hints": [
+        "Store the directed weight matrix and initialise distances, previous vertices and visited flags.",
+        "Scan in ascending index order, replacing the best vertex or predecessor only for a strict improvement.",
+        "Prepend predecessor vertices, then append :cost; return No route if the goal cannot be reached."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store the directed weight matrix and initialise distances, previous vertices and visited flags."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Scan in ascending index order, replacing the best vertex or predecessor only for a strict improvement."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Prepend predecessor vertices, then append :cost; return No route if the goal cannot be reached."
+        }
+      ],
+      "classes": [
+        {
+          "name": "DeliveryGraph",
+          "fields": [
+            "− weights : 2D integer array"
+          ],
+          "methods": [
+            "+ new(matrix)",
+            "+ Route(start,goal) : string"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-113": {
+      "reference": "row = id DIV width\ncol = id MOD width\n// Manhattan distance is absolute row difference plus absolute column difference.",
+      "starter": "class Grid\n    private cells\n    // Constructor, H and Route\nendclass",
+      "code": "class Grid\n    private cells\n    public procedure new(matrix)\n        cells = matrix\n    endprocedure\n    private function Abs(value)\n        if value < 0 then\n            return 0-value\n        endif\n        return value\n    endfunction\n    private function H(id,goal,width)\n        return Abs((id DIV width)-(goal DIV width))+Abs((id MOD width)-(goal MOD width))\n    endfunction\n    public function Route(start,goal)\n        height = cells.length\n        width = cells[0].length\n        n = height*width\n        if cells[start DIV width,start MOD width] != 0 OR cells[goal DIV width,goal MOD width] != 0 then\n            return \"No route\"\n        endif\n        array g[n]\n        array prev[n]\n        array closed[n]\n        for i = 0 to n-1\n            g[i] = n+1\n            prev[i] = -1\n            closed[i] = false\n        next i\n        g[start] = 0\n        for step = 0 to n-1\n            u = -1\n            best = 3*n+1\n            for i = 0 to n-1\n                if NOT closed[i] AND g[i] != n+1 then\n                    score = g[i]+H(i,goal,width)\n                    if score < best then\n                        best = score\n                        u = i\n                    endif\n                endif\n            next i\n            if u == -1 then\n                return \"No route\"\n            endif\n            if u == goal then\n                path = str(goal)\n                v = goal\n                while v != start\n                    v = prev[v]\n                    path = str(v)+\",\"+path\n                endwhile\n                return path+\":\"+str(g[goal])\n            endif\n            closed[u] = true\n            row = u DIV width\n            col = u MOD width\n            for v = 0 to n-1\n                r = v DIV width\n                c = v MOD width\n                if Abs(r-row)+Abs(c-col) == 1 AND cells[r,c] == 0 AND NOT closed[v] then\n                    if g[u]+1 < g[v] then\n                        g[v] = g[u]+1\n                        prev[v] = u\n                    endif\n                endif\n            next v\n        next step\n        return \"No route\"\n    endfunction\nendclass\narray cells[3,3]\ncells[0,0] = 0\ncells[0,1] = 0\ncells[0,2] = 0\ncells[1,0] = 0\ncells[1,1] = 1\ncells[1,2] = 0\ncells[2,0] = 0\ncells[2,1] = 0\ncells[2,2] = 0\ngrid = new Grid(cells)\nprint(grid.Route(0,8))",
+      "hints": [
+        "Convert IDs to row and column using DIV and MOD; use Manhattan distance and only open orthogonal neighbours.",
+        "Select the smallest f = g+h, scanning ascending IDs and updating predecessors only on strictly lower g.",
+        "Reject blocked endpoints, reconstruct the route and append :steps, or return No route."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Convert IDs to row and column using DIV and MOD; use Manhattan distance and only open orthogonal neighbours."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Select the smallest f = g+h, scanning ascending IDs and updating predecessors only on strictly lower g."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reject blocked endpoints, reconstruct the route and append :steps, or return No route."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Grid",
+          "fields": [
+            "− cells : 2D integer array"
+          ],
+          "methods": [
+            "+ new(matrix)",
+            "+ Route(start,goal) : string",
+            "− H(id,goal,width) : integer"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-093": {
+      "reference": "// Use -1 for missing links and free slots marked false.\n// Deletion returns the updated subtree index.",
+      "starter": "global root = -1\n// Initialise six slots for keys, left links, right links and used flags.\n// Implement Allocate, Insert, Contains, Delete and InOrder.",
+      "code": "global keys = [0,0,0,0,0,0]\nglobal leftLink = [-1,-1,-1,-1,-1,-1]\nglobal rightLink = [-1,-1,-1,-1,-1,-1]\nglobal used = [false,false,false,false,false,false]\nglobal root = -1\nfunction Allocate(key)\n    for i = 0 to 5\n        if NOT used[i] then\n            used[i] = true\n            keys[i] = key\n            leftLink[i] = -1\n            rightLink[i] = -1\n            return i\n        endif\n    next i\n    return -1\nendfunction\nfunction Contains(key)\n    i = root\n    while i != -1\n        if keys[i] == key then\n            return true\n        elseif key < keys[i] then\n            i = leftLink[i]\n        else\n            i = rightLink[i]\n        endif\n    endwhile\n    return false\nendfunction\nfunction Insert(key)\n    if Contains(key) then\n        return false\n    endif\n    slot = Allocate(key)\n    if slot == -1 then\n        return false\n    endif\n    if root == -1 then\n        global root = slot\n        return true\n    endif\n    i = root\n    while i != -1\n        if key < keys[i] then\n            if leftLink[i] == -1 then\n                leftLink[i] = slot\n                return true\n            endif\n            i = leftLink[i]\n        else\n            if rightLink[i] == -1 then\n                rightLink[i] = slot\n                return true\n            endif\n            i = rightLink[i]\n        endif\n    endwhile\n    return false\nendfunction\nfunction DeleteNode(i,key)\n    if i == -1 then\n        return -1\n    endif\n    if key < keys[i] then\n        leftLink[i] = DeleteNode(leftLink[i],key)\n    elseif key > keys[i] then\n        rightLink[i] = DeleteNode(rightLink[i],key)\n    else\n        if leftLink[i] == -1 OR rightLink[i] == -1 then\n            child = leftLink[i]\n            if child == -1 then\n                child = rightLink[i]\n            endif\n            used[i] = false\n            leftLink[i] = -1\n            rightLink[i] = -1\n            return child\n        endif\n        successor = rightLink[i]\n        while leftLink[successor] != -1\n            successor = leftLink[successor]\n        endwhile\n        keys[i] = keys[successor]\n        rightLink[i] = DeleteNode(rightLink[i],keys[i])\n    endif\n    return i\nendfunction\nfunction Delete(key)\n    if NOT Contains(key) then\n        return false\n    endif\n    global root = DeleteNode(root,key)\n    return true\nendfunction\nfunction Join(a,b)\n    if a == \"\" then\n        return b\n    endif\n    if b == \"\" then\n        return a\n    endif\n    return a+\",\"+b\nendfunction\nfunction Visit(i)\n    if i == -1 then\n        return \"\"\n    endif\n    return Join(Join(Visit(leftLink[i]),str(keys[i])),Visit(rightLink[i]))\nendfunction\nfunction InOrder()\n    if root == -1 then\n        return \"Empty\"\n    endif\n    return Visit(root)\nendfunction\nInsert(8)\nInsert(3)\nInsert(12)\nInsert(10)\nInsert(14)\nInsert(11)\nDelete(8)\nInsert(9)\nprint(InOrder())",
+      "hints": [
+        "Use parallel arrays of six slots with root and missing links set to -1.",
+        "Find keys using BST order; allocate the lowest unused slot only after checking duplicates.",
+        "Return the updated subtree index after removal, free the removed physical slot and use the inorder successor for two children.",
+        "Visit left, current, right and demonstrate that a freed slot accepts key 9."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use parallel arrays of six slots with root and missing links set to -1."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Find keys using BST order; allocate the lowest unused slot only after checking duplicates."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return the updated subtree index after removal, free the removed physical slot and use the inorder successor for two children."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Visit left, current, right and demonstrate that a freed slot accepts key 9."
+        }
+      ]
+    },
+    "h446-pilot-100": {
+      "reference": "// Each component receives its own group number.\n// Scan vertices in ascending order to format a component.",
+      "starter": "class Network\n    private edges\n    // Constructor, AddEdge, Visit and Components\nendclass",
+      "code": "class Network\n    private edges\n    private size\n    public procedure new(n)\n        size = n\n        array matrix[n,n]\n        r = 0\n        while r < n\n            for c = 0 to n-1\n                matrix[r,c] = false\n            next c\n            r = r+1\n        endwhile\n        edges = matrix\n    endprocedure\n    public procedure AddEdge(a,b)\n        if a != b then\n            edges[a,b] = true\n            edges[b,a] = true\n        endif\n    endprocedure\n    private procedure Visit(v,groups:byRef,group)\n        groups[v] = group\n        i = 0\n        while i < size\n            if edges[v,i] AND groups[i] == -1 then\n                Visit(i,groups,group)\n            endif\n            i = i+1\n        endwhile\n    endprocedure\n    public function Components()\n        if size == 0 then\n            return \"Empty\"\n        endif\n        array groups[size]\n        for i = 0 to size-1\n            groups[i] = -1\n        next i\n        group = 0\n        result = \"\"\n        for v = 0 to size-1\n            if groups[v] == -1 then\n                Visit(v,groups,group)\n                part = \"\"\n                for i = 0 to size-1\n                    if groups[i] == group then\n                        if part != \"\" then\n                            part = part+\",\"\n                        endif\n                        part = part+str(i)\n                    endif\n                next i\n                if result != \"\" then\n                    result = result+\";\"\n                endif\n                result = result+part\n                group = group+1\n            endif\n        next v\n        return result\n    endfunction\nendclass\nn = new Network(7)\nn.AddEdge(0,2)\nn.AddEdge(2,1)\nn.AddEdge(3,4)\nn.AddEdge(4,5)\nprint(n.Components())",
+      "hints": [
+        "Use a Boolean adjacency matrix and update both symmetric cells for each non-self edge.",
+        "Use a shared array of component labels; recursively label all reachable vertices from each unassigned vertex.",
+        "Start at the lowest unassigned index; scan group members in ascending order and separate groups with semicolons, including isolated vertices."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a Boolean adjacency matrix and update both symmetric cells for each non-self edge."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Use a shared array of component labels; recursively label all reachable vertices from each unassigned vertex."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Start at the lowest unassigned index; scan group members in ascending order and separate groups with semicolons, including isolated vertices."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Network",
+          "fields": [
+            "− edges : 2D Boolean array",
+            "− size : integer"
+          ],
+          "methods": [
+            "+ new(n)",
+            "+ AddEdge(a,b) : procedure",
+            "+ Components() : string"
+          ]
+        }
+      ]
     }
   }
 }
