@@ -4,7 +4,7 @@
 <script src="./vendor/jspdf-4.2.0.umd.min.js"></script>
 <script type="module">
 import {loadJ277PrintPilot} from "./j277-print-pilot-source.mjs";
-import {generateBooklet} from "./j277-print-pilot-renderer.mjs";
+import {generateBooklet,preparePrintAnnotations} from "./j277-print-pilot-renderer.mjs?v=20261224-annotations1";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {revisionExamTip} from "../revision/revision-exam-tips.mjs";
 const button=document.getElementById("generate"),status=document.getElementById("status"),details=document.getElementById("details");
@@ -22,6 +22,7 @@ button.addEventListener("click",async()=>{
   const bank=await read("/data/exam-questions/j277-rhs-practice-drafts.csv");if(!bank.ok)throw Error("Exam bank unavailable");
   const rows=parseCurriculumCsv(await bank.text(),["rhs_question_id"]);
   data.tips=Object.fromEntries(data.assessment.questions.map(q=>[q.id,revisionExamTip(rows.find(r=>r.rhs_question_id===q.id))]));
+  data.annotations=preparePrintAnnotations(data,rows);
   const result=await generateBooklet(window.jspdf.jsPDF,data);
   // Keep the object URL alive while the PDF viewer is in use.
   const url=URL.createObjectURL(result.pdf);

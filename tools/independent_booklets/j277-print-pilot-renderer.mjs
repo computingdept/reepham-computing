@@ -5,8 +5,39 @@
  * complete text steps plus representative original artwork, not duplicates.
  */
 import {chooseBookletLayout} from "./j277-print-pilot-source.mjs";
+import {groupModel} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {selectBandedResponse,teachingAnnotationMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
+export function preparePrintAnnotations(data,rows){
+ const annotations={};
+ for(const q of data.assessment.questions){
+  const r=rows.find(r=>r.rhs_question_id===q.id);
+  if(!r||r.model_student_answer!==q.model||Number(r.marks)!==q.marks||r.rhs_verified_marking_rule!==q.rule)throw Error("Assessment identity changed: "+q.id);
+  if(q.scheme==="point"){
+   const m=groupModel(r,q.annotation);
+   if(m.format!=="prose")throw Error("Unreconciled print answer format");
+   annotations[q.id]={kind:"point",markers:m.groups.filter(g=>g.credited).map(g=>({pos:g.tickPos,kind:"tick"}))};
+  }else if(q.scheme==="banded"){
+   selectBandedResponse(r,q.annotation);
+   const scaffold=teachingAnnotationMarkup(r,q.annotation);
+   const labels={P:"P",Example:"Ex",Explain:"E"};
+   if(scaffold.active&&q.annotation.teaching_annotations.kind!=="PEE")throw Error("Unreconciled teaching scaffold");
+   annotations[q.id]={kind:"banded",markers:scaffold.active?q.annotation.teaching_annotations.labels.map(([key,anchor])=>({pos:q.model.indexOf(anchor),kind:"label",label:labels[key]})):[]};
+   if(annotations[q.id].markers.some(m=>m.pos<0||!m.label))throw Error("Unreconciled print teaching anchor");
+  }else throw Error("Unreconciled assessment scheme");
+ }
+ return annotations;
+}
+export function studentPrintTip(tip){
+ if(!tip)return null;
+ const wording=new Map([
+  ["Responses sometimes focused on customers instead of developers.","Focus on the developers' benefits, not the customers' benefits."],
+  ["Customisation was commonly understood.","Explain how the customer can customise the software to meet their needs."],
+  ["Some compared licences but left out a definite recommendation.","Finish with a clear recommendation and explain why it suits the developer."]
+ ]);
+ return {...tip,text:tip.text.map(t=>wording.get(t)||t)};
+}
 const ink="#1a3d45",muted="#506267",rule="#b8c9ca",blue="#e6f1f7",green="#21613f";
-const left=42,width=511,top=83,bottom=754;
+const left=42,width=511,top=78,bottom=762;
 class Overflow extends Error {}
 function clean(v){
  const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/✓/g,"[tick]").replace(/•/g,"-");
@@ -40,15 +71,57 @@ function writer(doc,pages,data,images,measureOnly){
  let y=top,page=0,phase="",measured=[];
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(ink);};
  const room=(height,label)=>{if(y+height>bottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-bottom)+" more points");};
- const text=(value,{size=12,bold=false,mono=false,indent=0,after=3}={})=>{
-  const s=clean(value),w=width-indent;
+ const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
+ const text=(value,{size=12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
+  const s=clean(value),w=width-indent-(check?17:0);
   font(size,bold,mono);
   const lines=s.split("\n").flatMap(line=>{
    if(mono){if(doc.getTextWidth(line)>w+.01)throw new Overflow("Code line too wide");return [line];}
    return line?doc.splitTextToSize(line,w):[""];
   });
   const leading=size*1.22;room(leading*lines.length+after,"text");
+  if(check)boxCheck(y);
   for(const line of lines){if(line)doc.text(line,left+indent,y+size);y+=leading;}
+  y+=after;
+ };
+ // Inline markers retain the verified anchor position and reserve their own
+ // width. Wrap with the same font metrics for measurement and PDF rendering.
+ const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=12}={})=>{
+  const raw=String(value),tokens=[],ordered=markers.slice().sort((a,b)=>a.pos-b.pos);
+  const boundaries=[...new Set([0,raw.length,...ordered.map(m=>m.pos),...(boldUntil?[boldUntil]:[])])].sort((a,b)=>a-b);
+  for(let j=0;j<boundaries.length-1;j++){
+   const start=boundaries[j],end=boundaries[j+1];
+   for(const m of ordered.filter(m=>m.pos===start)){font(9,true);tokens.push({...m,w:m.kind==="tick"?12:doc.getTextWidth("["+m.label+"]")+4});}
+   const bold=start<boldUntil;
+   font(size,bold);
+   for(const part of clean(raw.slice(start,end)).match(/\n|[^\S\n]+|[^\s]+/g)||[]){
+    tokens.push({kind:part==="\n"?"break":/^\s+$/.test(part)?"space":"word",text:part,bold,w:part==="\n"?0:doc.getTextWidth(part)});
+   }
+  }
+  const max=width-(check?17:0),leading=size*1.22;
+  let rows=[[]],used=0;
+  for(let i=0;i<tokens.length;i++){
+   const t=tokens[i];
+   if(t.kind==="break"){rows.push([]);used=0;continue;}
+   if(t.kind==="space"&&!used)continue;
+   const attached=t.kind==="tick"||t.kind==="label"?tokens[i+1]?.w||0:0;
+   if(t.w+attached>max+.01)throw new Overflow("Annotation or word too wide");
+   if(used+t.w+attached>max+.01){rows.push([]);used=0;if(t.kind==="space")continue;}
+   rows[rows.length-1].push({...t,x:used});used+=t.w;
+  }
+  room(rows.length*leading+after,"annotated text");
+  if(check)boxCheck(y);
+  for(const row of rows){
+   let run=null;
+   const flush=()=>{if(run&&run.text.trim()){font(size,run.bold);doc.text(run.text,left+run.x,y+size);}run=null;};
+   for(const t of row){
+    const x=left+t.x;
+    if(t.kind==="tick"){flush();doc.setDrawColor(green);doc.setLineWidth(1.25);doc.line(x+1,y+7,x+4,y+10);doc.line(x+4,y+10,x+10,y+3);}
+    else if(t.kind==="label"){flush();font(9,true);doc.setTextColor(green);doc.text("["+t.label+"]",x,y+size);}
+    else if(t.kind==="word"||t.kind==="space"){if(!run||run.bold!==t.bold){flush();run={x:t.x,bold:t.bold,text:""};}run.text+=t.text;}
+   }
+   flush();y+=leading;
+  }
   y+=after;
  };
  const heading=(s)=>{room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
@@ -77,14 +150,15 @@ function writer(doc,pages,data,images,measureOnly){
   font(8);doc.text(page+" / "+pages,left+width,821,{align:"right"});
  };
  const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,heading,gap,lines,picture,finish};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish};
 }
 function render(doc,pages,d,images,measureOnly){
- const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,heading,gap,lines,picture}=w;
+ const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const recall=()=>{
   text(d.title,{size:17,bold:true,after:10});
-  text("Name ____________________   Class __________   Date __________",{size:11,after:8});
+  text("Name ____________________   Class __________   Date __________",{size:11,after:2});
+  text("Time __________   Teacher __________________________",{size:11,after:8});
   heading("Do Now - Recall");
   for(const [i,q] of d.retrieval.entries()){
    text((i+1)+". "+q.question);
@@ -94,7 +168,7 @@ function render(doc,pages,d,images,measureOnly){
    gap(3);
   }
   heading("Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});
-  heading("Key vocabulary");for(const [term,definition] of d.vocabulary)text(term+": "+definition,{after:3});
+  heading("Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});
  };
  const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);picture(img("new-learning",i+1));gap(6);}};
  const model=()=>{
@@ -109,34 +183,43 @@ function render(doc,pages,d,images,measureOnly){
  const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(q.marks===8?15:q.marks===4?6:4);gap(4);}};
  const summary=()=>{heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
  const recallAnswers=()=>{
-  heading("Do Now - check your answers");
+  heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});
   for(const [i,q] of d.retrieval.entries()){
-   if(q.format==="worked_answer"){const m=d.visual.runtime.worked;text((i+1)+". "+m.steps[0].blocks[0].text);text(m.steps[1].blocks[0].text,{mono:true,size:11,after:2});text(m.final.note);}
-   else{text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""));}
+   if(q.format==="worked_answer"){const m=d.visual.runtime.worked;text((i+1)+". "+m.steps[0].blocks[0].text,{check:true});text(m.steps[1].blocks[0].text,{mono:true,size:11,after:2});text(m.final.note);}
+   else{text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}
   }
-  heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1}));picture(img("we-do",4),420);
-  heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2});
+  heading("We Do - check your answer");d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));picture(img("we-do",4),404);
+  heading("Code First - model");text(d.assessment.code.model,{mono:true,size:11});text("Output: "+d.assessment.code.expected,{after:2,check:true});
  };
- const examAnswers=()=>{
-  for(const [i,q] of d.assessment.questions.entries()){heading("Exam question "+(i+1)+" - model answer");text(q.model,{after:4});text("Mark scheme: "+q.rule,{size:11,after:5});
-    const tip=d.tips?.[q.id];if(tip){for(const t of tip.text)text("Exam tip: "+t,{size:11,after:2});if(tip.mistake)text("Watch out: "+tip.mistake,{size:11,after:3});}
+ const examAnswers=(start,end)=>{
+  for(let i=start;i<end;i++){
+   const q=d.assessment.questions[i],a=d.annotations?.[q.id];
+   if(!a)throw Error("Missing verified print annotation: "+q.id);
+   heading("Exam question "+(i+1)+" - model answer");
+   if(a.kind==="banded"&&a.markers.length)text("Writing scaffold: [P] Point   [Ex] Example   [E] Explain (not marks)",{size:10,after:4});
+   rich(q.model,{markers:a.markers,check:true,after:4});
+   text("Mark scheme: "+q.rule,{size:11,after:5});
+   const tip=studentPrintTip(d.tips?.[q.id]);
+   if(tip){for(const t of tip.text)text("Exam tip: "+t,{size:11,after:2});if(tip.mistake)text("Watch out: "+tip.mistake,{size:11,after:3});}
   }
-  heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(2);text("New answer:",{size:11,bold:true,after:0});lines(4);
+ };
+ const reattempt=(extended)=>{
+  heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:4);
  };
  if(pages===4){
   pageStart("Recall",[0]);recall();
   pageStart("Learn and guided practice",[1,2]);learn(0,d.knowledge.length);model();
   pageStart("Independent practice",[3]);coding();questions(0,d.assessment.questions.length);summary();
-  pageStart("Review & Improve",[4]);recallAnswers();examAnswers();
+  pageStart("Review & Improve",[4]);recallAnswers();examAnswers(0,d.assessment.questions.length);reattempt(false);
  }else if(pages===8){
   pageStart("Recall",[0]);recall();
   pageStart("New Learning - part 1",[1]);learn(0,2);
-  pageStart("New Learning - part 2",[1]);learn(2,d.knowledge.length);
+  pageStart("New Learning - part 2",[1]);learn(2,d.knowledge.length);heading("Notes and key facts");lines(5);
   pageStart("Learn and guided practice",[1,2]);model();
   pageStart("Independent practice - part 1",[3]);coding();questions(0,2);
   pageStart("Independent practice - part 2",[3]);questions(2,3);summary();
-  pageStart("Review & Improve - recall and code",[4]);recallAnswers();
-  pageStart("Review & Improve - exam practice",[4]);examAnswers();
+  pageStart("Review & Improve - recall, code and exam practice",[4]);recallAnswers();examAnswers(0,1);
+  pageStart("Review & Improve - exam practice",[4]);examAnswers(1,d.assessment.questions.length);reattempt(true);
  }else throw Error("Unsupported booklet size");
  return w.finish();
 }
