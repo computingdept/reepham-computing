@@ -2084,6 +2084,211 @@
           ]
         }
       ]
+    },
+    "h446-pilot-012": {
+      "reference": "top = top + 1\nstack[top] = id\n// Pop reads stack[top], then decreases top",
+      "starter": "global stack = [0, 0, 0]\nglobal top = -1\n// Define Push, Pop and Peek",
+      "code": "global stack = [0, 0, 0]\nglobal top = -1\nfunction Push(id)\n    if top == stack.length - 1 then\n        return false\n    endif\n    global top = top + 1\n    stack[top] = id\n    return true\nendfunction\nfunction Pop()\n    if top == -1 then\n        return -1\n    endif\n    id = stack[top]\n    global top = top - 1\n    return id\nendfunction\nfunction Peek()\n    if top == -1 then\n        return -1\n    endif\n    return stack[top]\nendfunction\nprocedure ShowBoolean(value)\n    if value then\n        print(\"True\")\n    else\n        print(\"False\")\n    endif\nendprocedure\nShowBoolean(Push(5))\nShowBoolean(Push(9))\nprint(Peek())\nprint(Pop())\nprint(Pop())\nprint(Pop())",
+      "hints": [
+        "Create three slots and an empty top of -1.",
+        "Reject when top is the last index; otherwise advance top and store id.",
+        "Return -1 when empty; otherwise save the top item and decrement top.",
+        "Read the same item without changing top.",
+        "Call the specified operations and display every return value."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Create three slots and an empty top of -1."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Reject when top is the last index; otherwise advance top and store id."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return -1 when empty; otherwise save the top item and decrement top."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Read the same item without changing top."
+        },
+        {
+          "requirement_index": 4,
+          "guidance": "Call the specified operations and display every return value."
+        }
+      ],
+      "req": [
+        "Create an integer array with room for three positive action IDs. Set top to -1 for an empty stack.",
+        "Implement Push(id). Return true after adding the ID, or false if the stack is full.",
+        "Implement Pop(), returning the last ID or -1 if empty.",
+        "Implement Peek(), returning the last ID without removing it, or -1 if empty.",
+        "Test the stack in the main program."
+      ]
+    },
+    "h446-pilot-034": {
+      "reference": "class Result\n    public Name\n    public Score\n    public procedure new(n, s)\n        Name = n\n        Score = s\n    endprocedure\nendclass",
+      "starter": "class Result\n    public Name\n    public Score\n    // Constructor\nendclass\nfunction Best(results)\n    // Track best index, keeping the first tie\nendfunction",
+      "code": "class Result\n    public Name\n    public Score\n    public procedure new(n, s)\n        Name = n\n        Score = s\n    endprocedure\nendclass\nfunction Best(results)\n    if results.length == 0 then\n        return \"empty\"\n    endif\n    best = 0\n    i = 1\n    while i < results.length\n        if results[i].Score > results[best].Score then\n            best = i\n        endif\n        i = i + 1\n    endwhile\n    return results[best].Name\nendfunction\narray results[3]\nresults[0] = new Result(\"A\", 4)\nresults[1] = new Result(\"B\", 9)\nresults[2] = new Result(\"C\", 9)\nprint(Best(results))",
+      "hints": [
+        "Use a Result class as a record with public Name and Score.",
+        "Allocate an array of three Result objects.",
+        "Track the best index and update only for strictly greater scores.",
+        "Handle the empty array before indexing; return the winning name."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use a Result class as a record with public Name and Score."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Allocate an array of three Result objects."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Track the best index and update only for strictly greater scores."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Handle the empty array before indexing; return the winning name."
+        }
+      ],
+      "req": [
+        "Define a Result record using a class with Name and Score fields.",
+        "Create an array of Result records.",
+        "Write Best to scan the records. Keep the index of the highest score found so far; keep the earlier record if two scores are equal.",
+        "Return empty if there are no records; otherwise display the winning name."
+      ]
+    },
+    "h446-pilot-043": {
+      "reference": "function Factorial(n)\n    if n == 0 then\n        return 1\n    endif\n    return n * Factorial(n - 1)\nendfunction",
+      "starter": "global calls = 0\nglobal iterations = 0\nfunction Recursive(n)\n    // Count every call and recurse\nendfunction\nfunction Iterative(n)\n    // Count each iteration and multiply\nendfunction",
+      "code": "global calls = 0\nglobal iterations = 0\nfunction Recursive(n)\n    global calls = calls + 1\n    if n == 0 then\n        return 1\n    endif\n    return n * Recursive(n - 1)\nendfunction\nfunction Iterative(n)\n    result = 1\n    i = 1\n    while i <= n\n        global iterations = iterations + 1\n        result = result * i\n        i = i + 1\n    endwhile\n    return result\nendfunction\nn = 4\nprint(Recursive(n))\nprint(Iterative(n))\nprint(calls)\nprint(iterations)",
+      "hints": [
+        "Increment a global call counter before checking the base case.",
+        "Multiply a running result by each integer from 1 to n and increment the iteration counter.",
+        "Display recursive result, iterative result, calls and iterations in that order.",
+        "Explain why each recursive call adds a stack frame while the iterative version needs a constant number of working variables."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Increment a global call counter before checking the base case."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Multiply a running result by each integer from 1 to n and increment the iteration counter."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Display recursive result, iterative result, calls and iterations in that order."
+        },
+        {
+          "requirement_index": 3,
+          "guidance": "Explain why each recursive call adds a stack frame while the iterative version needs a constant number of working variables."
+        }
+      ]
+    },
+    "h446-pilot-088": {
+      "reference": "// New node points to the previous head\nnextIndex[slot] = head\nhead = slot",
+      "starter": "global values = [0, 0, 0, 0]\nglobal nextIndex = [-1, -1, -1, -1]\nglobal used = [false, false, false, false]\nglobal head = -1\n// Define AddFirst and Values",
+      "code": "global values = [0, 0, 0, 0]\nglobal nextIndex = [-1, -1, -1, -1]\nglobal used = [false, false, false, false]\nglobal head = -1\nfunction AddFirst(value)\n    for i = 0 to 3\n        if NOT used[i] then\n            values[i] = value\n            nextIndex[i] = head\n            used[i] = true\n            global head = i\n            return true\n        endif\n    next i\n    return false\nendfunction\nfunction Values()\n    if head == -1 then\n        return \"Empty\"\n    endif\n    result = \"\"\n    current = head\n    while current != -1\n        if result != \"\" then\n            result = result + \",\"\n        endif\n        result = result + str(values[current])\n        current = nextIndex[current]\n    endwhile\n    return result\nendfunction\nAddFirst(10)\nAddFirst(20)\nAddFirst(30)\nprint(Values())",
+      "hints": [
+        "Use parallel arrays with four slots, unused flags and links initialised to -1.",
+        "Find the lowest unused slot, point it to the old head and update head; return false if no free slot.",
+        "Start at head, follow nextIndex until -1 and join logical values in traversal order."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Use parallel arrays with four slots, unused flags and links initialised to -1."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Find the lowest unused slot, point it to the old head and update head; return false if no free slot."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Start at head, follow nextIndex until -1 and join logical values in traversal order."
+        }
+      ]
+    },
+    "h446-pilot-111": {
+      "reference": "// Include the choice, recurse, then undo if unsuccessful\n// Try excluding the choice next",
+      "starter": "class Puzzle\n    private choices\n    private selected\n    private count\n    // Constructor, Search and Solve\nendclass",
+      "code": "class Puzzle\n    private choices\n    private selected\n    private count\n    public procedure new(items)\n        choices = items\n        array initial[items.length]\n        selected = initial\n        count = 0\n    endprocedure\n    private function Search(index, remaining)\n        if remaining == 0 then\n            return true\n        endif\n        if index >= choices.length OR remaining < 0 then\n            return false\n        endif\n        selected[count] = choices[index]\n        count = count + 1\n        if Search(index + 1, remaining - choices[index]) then\n            return true\n        endif\n        count = count - 1\n        return Search(index + 1, remaining)\n    endfunction\n    public function Solve(target)\n        count = 0\n        if NOT Search(0, target) then\n            return \"No solution\"\n        endif\n        if count == 0 then\n            return \"Empty\"\n        endif\n        result = \"\"\n        for i = 0 to count - 1\n            if i > 0 then\n                result = result + \",\"\n            endif\n            result = result + str(selected[i])\n        next i\n        return result\n    endfunction\nendclass\narray items[3]\nitems[0] = 4\nitems[1] = 3\nitems[2] = 2\np = new Puzzle(items)\nprint(p.Solve(5))",
+      "hints": [
+        "Store choices, a selection array of the same maximum length and its logical count.",
+        "Try including a value first; undo the selection on failure before trying exclusion. Stop on zero remaining or exhausted choices.",
+        "Reset count every time, then return the selected values, Empty or No solution."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Store choices, a selection array of the same maximum length and its logical count."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Try including a value first; undo the selection on failure before trying exclusion. Stop on zero remaining or exhausted choices."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Reset count every time, then return the selected values, Empty or No solution."
+        }
+      ],
+      "classes": [
+        {
+          "name": "Puzzle",
+          "fields": [
+            "− choices : array of integer",
+            "− selected : array of integer",
+            "− count : integer"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ Solve(target) : string",
+            "− Search(index, remaining) : boolean"
+          ]
+        }
+      ]
+    },
+    "h446-pilot-120": {
+      "reference": "slot = (id MOD 7 + probe) MOD 7\n// Count the inspected slot, even if it is unused",
+      "starter": "class LookupComparison\n    private values\n    private keys\n    // Build hash table and implement Compare\nendclass",
+      "code": "class LookupComparison\n    private values\n    private keys\n    public procedure new(items)\n        values = items\n        array slots[7]\n        for i = 0 to 6\n            slots[i] = -1\n        next i\n        keys = slots\n        i = 0\n        while i < values.length\n            key = values[i]\n            slot = key MOD 7\n            while keys[slot] != -1\n                slot = (slot + 1) MOD 7\n            endwhile\n            keys[slot] = key\n            i = i + 1\n        endwhile\n    endprocedure\n    public function Compare(id)\n        linear = 0\n        found = false\n        i = 0\n        while i < values.length AND NOT found\n            linear = linear + 1\n            if values[i] == id then\n                found = true\n            endif\n            i = i + 1\n        endwhile\n        hash = 0\n        finished = false\n        slot = id MOD 7\n        while hash < 7 AND NOT finished\n            hash = hash + 1\n            if keys[slot] == id OR keys[slot] == -1 then\n                finished = true\n            endif\n            slot = (slot + 1) MOD 7\n        endwhile\n        status = \"Missing\"\n        if found then\n            status = \"Found\"\n        endif\n        return status + \":\" + str(linear) + \":\" + str(hash)\n    endfunction\nendclass\narray items[4]\nitems[0] = 10\nitems[1] = 17\nitems[2] = 24\nitems[3] = 3\nlookup = new LookupComparison(items)\nprint(lookup.Compare(24))\nprint(lookup.Compare(99))",
+      "hints": [
+        "Keep the original array and initialise a seven-slot hash table to -1; insert each ID by linear probing.",
+        "Count each linear array entry and each hash slot visited, stopping the hash search on a match, unused slot or seven probes.",
+        "Return Found/Missing plus both counts. Explain extra storage and collisions compared with sequential scanning."
+      ],
+      "scaffold": [
+        {
+          "requirement_index": 0,
+          "guidance": "Keep the original array and initialise a seven-slot hash table to -1; insert each ID by linear probing."
+        },
+        {
+          "requirement_index": 1,
+          "guidance": "Count each linear array entry and each hash slot visited, stopping the hash search on a match, unused slot or seven probes."
+        },
+        {
+          "requirement_index": 2,
+          "guidance": "Return Found/Missing plus both counts. Explain extra storage and collisions compared with sequential scanning."
+        }
+      ],
+      "classes": [
+        {
+          "name": "LookupComparison",
+          "fields": [
+            "− values : array of integer",
+            "− keys : array of integer"
+          ],
+          "methods": [
+            "+ new(items)",
+            "+ Compare(id) : string"
+          ]
+        }
+      ]
     }
   }
 }
