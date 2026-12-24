@@ -32,7 +32,8 @@ export function studentPrintTip(tip){
  const wording=new Map([
   ["Responses sometimes focused on customers instead of developers.","Focus on the developers' benefits, not the customers' benefits."],
   ["Customisation was commonly understood.","Explain how the customer can customise the software to meet their needs."],
-  ["Some compared licences but left out a definite recommendation.","Finish with a clear recommendation and explain why it suits the developer."]
+  ["Some compared licences but left out a definite recommendation.","Finish with a clear recommendation and explain why it suits the developer."],
+  ["Some named a keylogger (already covered by spyware) or described prevention instead of the threat.","Choose a threat not already listed. Describe how it works, not how to prevent it."]
  ]);
  return {...tip,text:tip.text.map(t=>wording.get(t)||t)};
 }
@@ -164,19 +165,20 @@ function render(doc,pages,d,images,measureOnly){
    text((i+1)+". "+q.question);
    if(q.format==="mcq"){const options=JSON.parse(q.options_json);if(options.length!==4)throw Error("Missing MCQ options");text(options.map((o,j)=>"ABCD"[j]+") "+o).join("     "),{size:11,after:2});lines(1);}
    else if(q.format==="true_false"){text("Circle: True / False",{size:11,after:1});}
-   else lines(i===3?3:1);
+   else lines(compactFour?(i===3?4:2):(i===3?3:1));
    gap(3);
   }
   heading("Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});
   heading("Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});
  };
- const compact=d.lesson==="137";
+ const compact=d.lesson==="137",compactFour=compact&&pages===4;
  const compactLearn=()=>{
   heading("New Learning");
   for(let i=0;i<d.knowledge.length;i++){
    const [title,body]=d.knowledge[i],v=d.visual.flows[i];
    rich(title+": "+body,{boldUntil:title.length+1,after:2});
-   text(v.parts.join(" -> "),{size:11,bold:true,after:3});
+   if(i===1)picture(img("new-learning",i+1),360);
+   else text(v.parts.join(" -> "),{size:11,bold:true,after:3});
    if(i===3)text(v.detail,{size:11,after:3});
   }
  };
@@ -187,10 +189,10 @@ function render(doc,pages,d,images,measureOnly){
   i.steps.forEach((step,n)=>text((n+1)+". "+step.text,{after:2}));
   if(!compactMode)picture(img("i-do",4),420);
   heading("We Do - guided practice");text(g.prompt,{bold:true});text("Start here: "+g.steps[0].text,{after:2});
-  if(!compactMode)picture(img("we-do",1),420);lines(3);
+  if(!compactMode)picture(img("we-do",1),420);lines(compactFour?4:3);
  };
- const coding=()=>{heading("You Do - Code First");text(d.assessment.code.task,{bold:true});text(d.assessment.code.starter,{mono:true,size:11,after:6});lines(4);};
- const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(q.marks===8?15:q.marks===4?6:4);gap(4);}};
+ const coding=()=>{heading("You Do - Code First");text(d.assessment.code.task,{bold:true});text(d.assessment.code.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);};
+ const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);lines(compactFour?8:q.marks===8?15:q.marks===4?6:4);gap(4);}};
  const summary=()=>{heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
  const recallAnswers=()=>{
   heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});
@@ -220,7 +222,7 @@ function render(doc,pages,d,images,measureOnly){
   }
  };
  const reattempt=(extended)=>{
-  heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:4);
+  heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:compactFour?6:4);
  };
  if(pages===4){
   pageStart("Recall",[0]);recall();
@@ -251,8 +253,8 @@ export function measureBooklet(jsPDF,data){
 export async function generateBooklet(jsPDF,data){
  const {layout,attempts}=measureBooklet(jsPDF,data);
  const compactFour=data.lesson==="137"&&layout.actualPages===4;
- const selected=compactFour?[]:data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==(compactFour?0:7))throw Error("Unreconciled static print artwork");
+ const selected=compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
+ if(selected.length!==(compactFour?1:7))throw Error("Unreconciled static print artwork");
  const images=new Map(await Promise.all(selected.map(async v=>[v.id,await raster(v.svg)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false);
