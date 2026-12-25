@@ -222,7 +222,7 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null){
   if(table.title)text(table.title,{size:12,bold:true,after:2});
   if(table.note)text(table.note,{size:11,after:3});
   const row=(cells,header=false)=>{
-   const widths=table.compactTrace&&cells.length===4?[width*.14,width*.17,width*.36,width*.33]:cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
+   const widths=table.traceWidths?.length===cells.length?table.traceWidths.map(f=>width*f):table.compactTrace&&cells.length===4?[width*.14,width*.17,width*.36,width*.33]:cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
    const wrapped=cells.map((cell,i)=>doc.splitTextToSize(/^_{5,}$/.test(cell)?"":clean(cell),widths[i]-12));
    const blank=cells.some(cell=>/^_{5,}$/.test(cell));
    const h=Math.max(blank?72*10/25.4:table.compactTrace?18:22,Math.max(...wrapped.map(v=>v.length))*13.42+(table.compactTrace?4:10));
@@ -609,7 +609,47 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    const codes=[...new Set(example.steps.map(stage=>stage.code))];
    return codes.filter((code,i)=>!codes.slice(i+1).some(later=>normalized(later).startsWith(normalized(code)))).map(code=>({code,stage:example.steps.findIndex(s=>s.code===code)+1}));
   };
+  // A persistent-code animation may append a different execution comment
+  // to identical code at every step. Recognize and reconcile the trace
+  // against the actual authored arithmetic, without altering source code.
+  const accumulatorTrace=example=>{
+   const steps=example.steps,trace=[],other=[];
+   const normalize=s=>s.split("\n").map(line=>line.trimEnd()).join("\n").trim();
+   const final=normalize(steps.at(-1).code);
+   const finalCode=final.replace(/\n\/\/ Output: -?\d+$/,"");
+   let base=null,previous=null,started=false,ended=false;
+   for(const step of steps){
+    const code=normalize(step.code);
+    const note=/\n\/\/ i = (-?\d+), total = (-?\d+)$/.exec(code);
+    if(!note){
+     if(started)ended=true;
+     if(!finalCode.startsWith(code)&&code!==final)return null;
+     other.push({step,after:started});
+     continue;
+    }
+    if(ended||step.output||step.outputSvg)return null;
+    started=true;
+    const calc=/^Iteration \d+: values\[(-?\d+)\] is (-?\d+)\. (-?\d+) \+ (-?\d+) = (-?\d+)\.$/.exec(step.text.trim());
+    if(!calc)return null;
+    const [,i,value,before,added,after]=calc.map((s,j)=>j?Number(s):s);
+    const source=code.slice(0,note.index);
+    if(i!==Number(note[1])||after!==Number(note[2])||value!==added||before+value!==after||(previous&&(i!==previous[0]+1||before!==previous[3]))||(base!==null&&base!==source)||!finalCode.startsWith(source+"\n"))return null;
+    base=source;previous=[i,value,before,after];trace.push(previous.map(String));
+   }
+   if(trace.length<2||!other.some(x=>x.after)||!/^\/\/ Output: -?\d+$/.test(final.split("\n").at(-1))||Number(final.split("\n").at(-1).split(": ")[1])!==previous[3])return null;
+   return {code:finalCode,rows:trace,before:other.filter(x=>!x.after).map(x=>x.step),after:other.filter(x=>x.after).map(x=>x.step)};
+  };
   const printCodeModel=(example,showStarter)=>{
+   const trace=pages===4&&plan?.grouped?accumulatorTrace(example):null;
+   if(trace){
+    for(const step of trace.before)text(step.text,{after:2});
+    text("Completed code",{bold:true,size:11,after:2});
+    text(trace.code,{mono:true,size:11,after:4});
+    nativeTable({columns:["Index","Value","Total before","Total after"],rows:trace.rows,compactTrace:true,traceWidths:[.17,.18,.325,.325]});
+    for(const step of trace.after)text(step.text,{after:2});
+    for(const step of example.steps)if(step.output)text(step.output.label,{size:11,after:2});
+    return;
+   }
    if(showStarter&&example.showStarter&&example.starter)text(example.starter,{mono:true,size:11,after:4});
    example.steps.forEach((step,i)=>text((i+1)+". "+step.text,{after:2}));
    for(const snapshot of codeSnapshots(example)){
