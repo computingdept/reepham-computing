@@ -17,7 +17,7 @@ const assert=require("node:assert/strict");
  await page.selectOption("#language","maze-racer");await page.waitForURL("**/maze-racer.html?*");await page.waitForFunction(()=>document.documentElement.dataset.mazeSource==="registry");
  assert.equal(await page.locator("#lesson option").count(),17);
  await page.setViewportSize({width:1440,height:900});
- const maze=page.frameLocator("#game");await maze.locator("#m2").waitFor({state:"visible"});
+ const maze=page.frameLocator("#game");await maze.locator("#snakeOpen").waitFor({state:"visible"});
  assert.equal(await maze.locator(".toolbar").count(),0);
  assert.ok(await maze.locator("#snakeOpen").isVisible());assert.ok(await maze.locator(".file #run").isHidden());assert.ok(await maze.locator("#m3").isHidden());
  await maze.locator("#snakeOpen").click();await maze.locator("#snakeDemo").waitFor({state:"visible"});await maze.locator("#snakeClose").click();
