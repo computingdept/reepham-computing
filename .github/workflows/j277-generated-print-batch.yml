@@ -1,7 +1,7 @@
 name: J277 generated lesson print batch
 on:
   push:
-    branches: [main, 'print/l137-connected-review']
+    branches: [main, 'print/j277-batch-standard']
     paths:
       - '.github/workflows/j277-generated-print-batch.yml'
       - 'tools/independent_booklets/j277-print-batch-source.mjs'
@@ -35,6 +35,7 @@ jobs:
       - name: Generate the 30 lesson batch with the actual browser generator
         run: node tools/independent_booklets/check-j277-print-batch.mjs
       - name: Verify each actual PDF
+        if: always()
         run: |
           python3 - <<'PY'
           import json,fitz
@@ -52,8 +53,8 @@ jobs:
                           assert all(0<=b[0]<b[2]<=page.rect.width+1 and 0<=b[1]<b[3]<=page.rect.height+1 for b in page.get_text('blocks') if len(b)>6 and b[6]==0)
                           page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
                       alltext=' '.join(p.get_text() for p in pdf)
-                      if row['id']=='137':
-                          assert len(pdf)==8
+                      if row['id']!='155':
+                          if row['id']=='137': assert len(pdf)==4
                           terms=('1  Do Now','2  Learning objectives','3  Key Vocabulary','4  New Learning','5  I Do','6  We Do','7  You Do','8  Exit Ticket','9  Model Answers','10  Review & Improve')
                           # PDF extraction may normalise whitespace in headings.
                           alltext=' '.join(alltext.split())
@@ -71,7 +72,7 @@ jobs:
           (root/'report.json').write_text(json.dumps(records,indent=2)+'\n')
           for row in records: print('PRINT_RESULT',json.dumps(row))
           good=[r for r in records if r['status']=='pdf_verified_review_pending']
-          print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
+          print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'four_pages':sum(r['pages']==4 for r in good),'eight_pages':sum(r['pages']==8 for r in good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
           assert {'127','133','135','137','155'}.issubset({r['id'] for r in good}),'Existing pilot PDF verification regression'
           PY
       - uses: actions/upload-artifact@v4
