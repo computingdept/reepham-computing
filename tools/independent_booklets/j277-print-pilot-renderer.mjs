@@ -680,6 +680,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }
    practice.push({id:"full",draw:()=>{weDo();independent[0]();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
    choose("page3",practice);
+   if(plan.diagnostic?.page===3){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
    pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");
    const review=[{id:"full",draw:()=>{run(answerUnits)();answers.at(-1)();}}];
    for(let n=1;n<answerUnits.length;n++)for(const r of ratios){
@@ -944,22 +945,22 @@ export async function generateBooklet(jsPDF,data){
 }
 
 // Separate teacher-only PDF. The original render still rejects overflow.
-export async function generateFailurePreview(jsPDF,data){
+export async function generateFailurePreview(jsPDF,data,failedPage=3){
  if(!data.batch)throw Error("Only batch diagnostic previews are supported");
  let count=0;const boundaries=[0];for(let i=0;i<data.knowledge.length;i++){count+=data.learningCode?.[i+1]?2:1;boundaries.push(count);}
  const candidates=[];
  for(const spillLearning of boundaries)for(const compact of [true,false]){
   try{
-   const plan={compact,grouped:true,spillLearning,diagnostic:{page:2}};
+   const plan={compact,grouped:true,spillLearning,diagnostic:{page:failedPage}};
    const m=render(new jsPDF({orientation:"portrait",unit:"pt",format:"a4"}),4,data,new Map(),true,plan);
-   if(m.length===2&&m[1].remaining<0)candidates.push(m);
+   if(m.length===failedPage&&m[failedPage-1].remaining<0)candidates.push(m);
   }catch(e){if(!(e instanceof Overflow)&&!String(e.message).startsWith("No drawable diagnostic candidate"))throw e;}
  }
- const measurement=candidates.sort((a,b)=>b[1].remaining-a[1].remaining)[0];
- if(!measurement)throw Error("No drawable page 2 overflow diagnostic");
+ const measurement=candidates.sort((a,b)=>b[failedPage-1].remaining-a[failedPage-1].remaining)[0];
+ if(!measurement)throw Error("No drawable page "+failedPage+" overflow diagnostic");
  const images=new Map(await Promise.all(measurement.artwork.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),true,v.paperGeometry||null)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
- const finalPlan={...measurement.plan,diagnostic:{page:2,height:Math.max(841.89,top+measurement[1].used+45)}};
+ const finalPlan={...measurement.plan,diagnostic:{page:failedPage,height:Math.max(841.89,top+measurement[failedPage-1].used+45)}};
  const result=render(doc,4,data,images,false,finalPlan);
  doc.setProperties({title:"Lesson "+data.lesson+" - FAILED layout diagnostic - NOT FOR STUDENTS"});
  return {pdf:doc.output("blob"),measured:result.map(m=>({page:m.page,phase:m.phase,used:m.used,remaining:m.remaining})),plan:result.plan};
