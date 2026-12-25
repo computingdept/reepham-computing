@@ -623,8 +623,14 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    {role:"Learn and guided practice",active:[1,2],units:[
     ...d.knowledge.flatMap((_,i)=>{
      const m=d.learningCode?.[i+1];
-     if(!m)return [()=>{if(i===0)heading("4  New Learning");learn(i,i+1);}];
-     return [()=>{if(i===0)heading("4  New Learning");learn(i,i+1);},()=>{
+     // Only split at a selected page boundary, not arbitrarily inside a
+     // teaching stage. Preserve the source explanation and entire diagram.
+     const learning=plan?.splitStage===i+1?[
+      ()=>{if(i===0)heading("4  New Learning");const [title,body]=d.knowledge[i];text(title,{bold:true,size:12,after:2});text(body);},
+      ()=>{text(d.knowledge[i][0]+" - diagram (continued)",{bold:true,size:11,after:2});originalPicture(img("new-learning",i+1),0);gap(6);}
+     ]:[()=>{if(i===0)heading("4  New Learning");learn(i,i+1);}];
+     if(!m)return learning;
+     return [...learning,()=>{
       heading(d.knowledge[i][0]+" - code");
       text(m.code,{mono:true,size:11,after:4});
       for(const frame of m.execution)text(frame.description+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
@@ -679,6 +685,29 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    const run=units=>()=>units.forEach(fn=>fn());
    const ratios=[.5,.55,.6,.65,.45,.4,.35];
    const selected={};
+   // Measure ordered, independent full-width or two-column bands. This
+   // permits a different width for each band, including wide code blocks.
+   const addTeachingBands=(key,units,candidates)=>{
+    const drawBand=([start,mid,end,ratio])=>mid===end?run(units.slice(start,end))():w.columns(run(units.slice(start,mid)),run(units.slice(mid,end)),ratio);
+    const draw=bands=>()=>{for(const band of bands)drawBand(band);};
+    if(measureOnly){
+     const n=units.length,best=Array(n+1).fill(null);best[n]={height:0,bands:[]};
+     for(let start=n-1;start>=0;start--)for(let end=start+1;end<=n;end++){
+      if(!best[end])continue;
+      const variants=[[start,end,end,1]];
+      for(let mid=start+1;mid<end;mid++)for(const ratio of [.5,.6,.4,.65,.35])variants.push([start,mid,end,ratio]);
+      for(const band of variants){
+       const h=w.probe(()=>drawBand(band),true);
+       if(typeof h!=="number")continue;
+       const height=h+best[end].height;
+       if(!best[start]||height<best[start].height)best[start]={height,bands:[band,...best[end].bands]};
+      }
+     }
+     if(best[0])candidates.push({id:"bands:"+JSON.stringify(best[0].bands),draw:draw(best[0].bands)});
+    }else if(plan.selected?.[key]?.startsWith("bands:")){
+     candidates.push({id:plan.selected[key],draw:draw(JSON.parse(plan.selected[key].slice(6)))});
+    }
+   };
    const choose=(key,candidates)=>{
     let candidate;
     if(measureOnly){
@@ -712,6 +741,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     for(let n=1;n<prefix.length;n++)for(const r of ratios){
      choices.push({id:"columns-"+n+"-"+r,draw:()=>w.columns(run(prefix.slice(0,n)),run(prefix.slice(n)),r)});
     }
+    addTeachingBands("page1Learning",prefix,choices);
     choose("page1Learning",choices);
    }
    pageStart("New Learning and I Do",[1,2]);
@@ -741,6 +771,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      teaching.push({id:"paired-learning-and-practice-"+n+"-"+r,draw:()=>{w.columns(run(learnUnits.slice(0,n)),run(learnUnits.slice(n)),r);w.columns(iDo,weDo,r);}});
     }
    }
+   addTeachingBands("page2",[...learnUnits,iDo,...(spillGuided?[weDo]:[])],teaching);
    choose("page2",teaching);
    if(plan.diagnostic?.page===2){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
    pageStart("Guided and independent practice",[2,3]);
@@ -1014,18 +1045,25 @@ function renderConnected137(doc,pages,d,measureOnly){
  return finish();
 }
 
+// Prefer complete stages, then permit a labelled diagram continuation
+// at the page boundary if all complete-stage allocations fail.
+function learningFlowBoundaries(data){
+ const whole=[{spillLearning:0}],partial=[];let units=0;
+ for(let i=0;i<data.knowledge.length;i++){
+  partial.push({spillLearning:units+1,splitStage:i+1});
+  units+=data.learningCode?.[i+1]?2:1;
+  whole.push({spillLearning:units});
+ }
+ return [...whole,...partial];
+}
 export function measureBooklet(jsPDF,data){
  if(data.course!=="J277"||data.status!=="review_only"||data.retrieval.length!==4||!data.exit.fullyCentral||(!data.batch&&(!["137","155"].includes(data.lesson)||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12)))throw Error("Unreconciled pilot content");
  const attempts=[];
  // A whole teaching stage includes its optional code and execution block.
  // Test the original allocation first, then move consecutive whole stages
  // to page 1 only when needed. Every candidate is measured end-to-end.
- const boundaries=[];let units=0;
- for(let i=0;i<data.knowledge.length;i++){
-  units+=data.learningCode?.[i+1]?2:1;
-  boundaries.push(units);
- }
- const plans=data.batch?[...([0,...boundaries].flatMap(spillLearning=>[true,false].flatMap(compact=>[false,true].map(spillGuided=>({compact,grouped:true,spillLearning,spillGuided})))))]:[null];
+ const boundaries=learningFlowBoundaries(data);
+ const plans=data.batch?boundaries.flatMap(boundary=>[true,false].flatMap(compact=>[false,true].map(spillGuided=>({compact,grouped:true,...boundary,spillGuided})))):[null];
  for(const requestedPages of [4]){
   let success=false,issues=[];
   for(const plan of plans){
@@ -1062,11 +1100,10 @@ export async function generateBooklet(jsPDF,data){
 // Separate teacher-only PDF. The original render still rejects overflow.
 export async function generateFailurePreview(jsPDF,data,failedPage=3){
  if(!data.batch)throw Error("Only batch diagnostic previews are supported");
- let count=0;const boundaries=[0];for(let i=0;i<data.knowledge.length;i++){count+=data.learningCode?.[i+1]?2:1;boundaries.push(count);}
  const candidates=[];
- for(const spillLearning of boundaries)for(const compact of [true,false])for(const spillGuided of [false,true]){
+ for(const boundary of learningFlowBoundaries(data))for(const compact of [true,false])for(const spillGuided of [false,true]){
   try{
-   const plan={compact,grouped:true,spillLearning,spillGuided,diagnostic:{page:failedPage}};
+   const plan={compact,grouped:true,...boundary,spillGuided,diagnostic:{page:failedPage}};
    const m=render(new jsPDF({orientation:"portrait",unit:"pt",format:"a4"}),4,data,new Map(),true,plan);
    if(m.length===failedPage&&m[failedPage-1].remaining<0)candidates.push(m);
   }catch(e){if(!(e instanceof Overflow)&&!String(e.message).startsWith("No drawable diagnostic candidate"))throw e;}
