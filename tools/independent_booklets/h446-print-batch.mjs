@@ -187,24 +187,43 @@ async function raster(v){
  }finally{URL.revokeObjectURL(url);}
 }
 const LEFT=34,WIDTH=515,TOP=65,BOTTOM=793,ROOM=BOTTOM-TOP;
-function measure(doc,group,size,compact=false){
+function measure(doc,group,size,compact=false,width=WIDTH){
  let y=0;const items=[];
  for(const item of group.items){
   if(item.type==="svg"){
-   const limit=compact===2||compact===5?300:compact===4?360:compact?410:WIDTH;
-   const w=Math.min(limit,item.width),h=w*item.height/item.width;
+   const limit=compact===2||compact>=5?300:compact===4?360:compact?410:width;
+   const w=Math.min(limit,width,item.width),h=w*item.height/item.width;
    if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
-   doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),WIDTH);
+   doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),width);
    items.push({...item,w,h,y,caption});y+=h+caption.length*11+6;continue;
   }
   const s=clean(item.s);
   need(!/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(s),"Unsupported printable glyph in "+group.label+": "+[...new Set([...s].filter(c=>/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(c)))].join(""));
   const font=item.heading?size+4:item.mono?size-.5:size;
   doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(font);
-  const lines=doc.splitTextToSize(s,WIDTH-6).flatMap(line=>{if(doc.getTextWidth(line)<=WIDTH-3)return [line];const out=[];let piece="";for(const ch of line){if(piece&&doc.getTextWidth(piece+ch)>WIDTH-3){out.push(piece);piece="";}piece+=ch;}if(piece)out.push(piece);return out;}),line=font*(compact?1.14:1.23);
+  const lines=doc.splitTextToSize(s,width-6).flatMap(line=>{if(doc.getTextWidth(line)<=width-3)return [line];const out=[];let piece="";for(const ch of line){if(piece&&doc.getTextWidth(piece+ch)>width-3){out.push(piece);piece="";}piece+=ch;}if(piece)out.push(piece);return out;}),line=font*(compact?1.14:1.23);
   items.push({...item,lines,font,line,y});y+=lines.length*line+(compact?2:item.heading?7:4);
  }
  return {...group,items,height:y+(compact?2:4)};
+}
+// Preserve original artwork and its caption alongside short teaching passages.
+// Do not put code or a complex diagram into a narrow column.
+function measurePaired(doc,g,size){
+ const figs=g.items.filter(x=>x.type==="svg"),copy=g.items.filter(x=>x.type!=="svg");
+ const normal=measure(doc,g,size,4);
+ if(figs.length!==1||!copy.length||copy.some(x=>x.mono||x.heading)||!["New Learning","5  I Do stage","6  We Do stage"].some(p=>g.label.startsWith(p)))return normal;
+ const figure=figs[0],svg=new DOMParser().parseFromString(figure.svg,"image/svg+xml");
+ const labels=[...svg.querySelectorAll("text,tspan")].filter(n=>n.textContent.trim());
+ const fontSize=n=>{for(let p=n;p&&p.nodeType===1;p=p.parentElement){const v=p.getAttribute("font-size")||p.style?.fontSize;if(v){if(!/^\d+(?:\.\d+)?(?:px)?$/.test(v))return 0;return parseFloat(v);}}return 0;};
+ const figWidth=Math.min(300,figure.width);
+ if(labels.some(n=>fontSize(n)*figWidth/figure.width<8))return normal;
+ const leftWidth=WIDTH-figWidth-12;
+ if(leftWidth<180)return normal;
+ const left=measure(doc,{...g,items:copy},size,4,leftWidth);
+ const right=measure(doc,{...g,items:figs},size,5,figWidth);
+ const height=Math.max(left.height,right.height)+2;
+ if(height>=normal.height-10||height>ROOM)return normal;
+ return {...g,height,parallel:true,items:[...left.items,...right.items.map(x=>({...x,x:leftWidth+12}))]};
 }
 // A long section may flow across pages, without deleting authored teaching.
 function splitMeasured(groups){
@@ -235,11 +254,12 @@ function splitFine(groups){
  function add(item,h,name){if(!pending.length)label=name;pending.push({...item,y:height});height+=h;}
  function flush(){if(pending.length)out.push({label,items:pending,height});pending=[];height=0;label="";}
  for(const g of groups){
+  if(g.parallel){flush();out.push(g);continue;}
   for(const [i,item] of g.items.entries()){
    const total=(g.items[i+1]?.y??g.height)-item.y;
    if(item.type==="svg"){add(item,total,g.label);flush();continue;}
    if(item.heading||(item.bold&&item.lines.length<=2)){add(item,total,g.label);continue;}
-   const limit=item.mono?8:4;
+   const limit=item.mono?4:2;
    for(let at=0;at<item.lines.length;at+=limit){
     const lines=item.lines.slice(at,at+limit),last=at+lines.length===item.lines.length;
     const h=last?total-at*item.line:lines.length*item.line;
@@ -268,11 +288,11 @@ export async function render(data,jsPDF){
  for(const pageCount of [4,8])for(let count=maxQuestions;count>=1;count--){
   const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
-  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true],[9.5,3],[9.5,4],...(pageCount===8?[[9.5,2],[9.5,5]]:[])]){
+  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true],[9.5,3],[9.5,4],[9.5,6],...(pageCount===8?[[9.5,2],[9.5,5]]:[])]){
    const doc=new jsPDF({unit:"pt",format:"a4",compress:true});
-   const measured=content.map(g=>measure(doc,g,size,compact));
+   const measured=content.map(g=>compact===6?measurePaired(doc,g,size):measure(doc,g,size,compact));
    const groups=compact>=3?splitFine(measured):compact?splitMeasured(measured):measured;
-   const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size,compact));
+   const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size,compact===6?4:compact));
    const answerHeight=answerGroups.reduce((sum,g)=>sum+g.height,0);
    const pages=partition(groups,pageCount-1);
    diagnostics.push({pageCount,questionCount:count,font:size,compact,answerPageHeight:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
@@ -287,9 +307,9 @@ export async function render(data,jsPDF){
     let y=TOP;
     for(const g of page){
      for(const item of g.items){
-      const yy=y+item.y;
-      if(item.type==="svg"){const png=await raster(item);doc.addImage(png,"PNG",LEFT,yy,item.w,item.h);doc.setFontSize(9);doc.text(item.caption,LEFT,yy+item.h+9);continue;}
-      doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(item.font);doc.text(item.lines,LEFT,yy+item.font,{lineHeightFactor:compact?1.14:1.23});
+      const yy=y+item.y,xx=LEFT+(item.x||0);
+      if(item.type==="svg"){const png=await raster(item);doc.addImage(png,"PNG",xx,yy,item.w,item.h);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(item.caption,xx,yy+item.h+9);continue;}
+      doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(item.font);doc.text(item.lines,xx,yy+item.font,{lineHeightFactor:compact?1.14:1.23});
      }
      y+=g.height;
     }
