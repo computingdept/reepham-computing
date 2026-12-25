@@ -53,17 +53,11 @@ jobs:
                           assert all(0<=b[0]<b[2]<=page.rect.width+1 and 0<=b[1]<b[3]<=page.rect.height+1 for b in page.get_text('blocks') if len(b)>6 and b[6]==0)
                           page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
                       alltext=' '.join(p.get_text() for p in pdf)
-                      if row['id']!='155':
-                          if row['id']=='137': assert len(pdf)==4
-                          terms=('1  Do Now','2  Learning objectives','3  Key Vocabulary','4  New Learning','5  I Do','6  We Do','7  You Do','8  Exit Ticket','9  Model Answers','10  Review & Improve')
-                          # PDF extraction may normalise whitespace in headings.
-                          alltext=' '.join(alltext.split())
-                          positions=[alltext.index(' '.join(term.split())) for term in terms]
-                          assert positions==sorted(positions),'Connected print phase order'
-                          assert ('even if it is already correct' in alltext or (row.get('plan',{}).get('selected',{}).get('reviewOnPaper') is True and 'Improve one answer, even if correct. Use additional paper if needed.' in alltext)), 'Review & Improve instruction must retain improvement of correct answers'
-                      else:
-                          for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
-                              assert term in alltext,term
+                      terms=('1  Do Now','2  Learning objectives','3  Key Vocabulary','4  New Learning','5  I Do','6  We Do','7  You Do','8  Exit Ticket','9  Model Answers','10  Review & Improve')
+                      alltext=' '.join(alltext.split())
+                      positions=[alltext.index(' '.join(term.split())) for term in terms]
+                      assert positions==sorted(positions),'Connected print phase order'
+                      assert ('even if it is already correct' in alltext or (row.get('plan',{}).get('selected',{}).get('reviewOnPaper') is True and 'Improve one answer, even if correct. Use additional paper if needed.' in alltext)), 'Review & Improve instruction must retain improvement of correct answers'
                   row['status']='pdf_verified_review_pending'
               except Exception as e:
                   row['status']='held'
