@@ -7,7 +7,7 @@ import {buildDatabase,summaryData} from "../../assets/h446-lesson/exit-summary.j
 import {visualMarkingSvg} from "../../assets/rhs-youdo/visual-marking.mjs";
 import {derivePrintContent,printSources,selectPrintRecords} from "./derive-print-content.mjs";
 const require=(condition,message)=>{if(!condition)throw Error(message)};
-export const batchIds=Array.from({length:69},(_,i)=>String(96+i).padStart(3,"0"));
+export const batchIds=Array.from({length:164},(_,i)=>String(i+1).padStart(3,"0"));
 export const batchSources=printSources;
 import {supportsWorkedModel} from "./print-worked-representations.mjs";
 const entities=s=>String(s).replace(/&(?:amp|quot|lt|gt|#39|apos);/g,x=>({"&amp;":"&","&quot;":'"',"&lt;":"<","&gt;":">","&#39;":"'","&apos;":"'"}[x]));
@@ -193,11 +193,89 @@ function worksheetTable(svg){
  if(before.length!==index||!rows.length||rows.some(row=>row.length!==header.length||row.some((c,i)=>Math.abs(c.x-header[i].x)>8)))return null;
  return {title:before[0].value,note:before[1]?.value||"",columns:header.map(c=>c.value),rows:rows.map(row=>row.map(c=>c.value))};
 }
+// Older classroom records use different authored layouts. Use the central
+// text and the first complete worked/guided example, not guessed mappings.
+// Only self-contained question/answer pairs are eligible for this fallback.
+function projectTextHandout(s,id){
+ const content=derivePrintContent(s,id);
+ const rows=(k,scope="current_source",phase=null)=>selectPrintRecords(content,k,{scope,phase});
+ const meta=rows("lessons")[0],owner=JSON.parse(s.owner||"{}")[id];
+ require(meta?.route_status==="mapped"&&!owner?.isAssessment&&!/\bassessment\b|timed paper|target setting|assessment feedback/i.test(meta.hub_title),"Specialist assessment or feedback lesson");
+ require(owner&&Array.isArray(owner.x)&&typeof owner.x[0]==="string"&&typeof owner.x[1]==="boolean","No authored Exit Ticket in supported source");
+ const objectives=rows("objectives").sort((a,b)=>+a.objective_order-+b.objective_order).map(r=>r.objective_text);
+ const vocabulary=rows("vocabulary").sort((a,b)=>+a.term_order-+b.term_order).map(r=>[r.term,r.definition]);
+ const kr=rows("knowledge").sort((a,b)=>+a.stage_order-+b.stage_order);
+ require(objectives.length&&vocabulary.length&&kr.length&&kr.every(r=>r.stage_title&&r.teaching_text),"Incomplete central teaching records");
+ const knowledge=kr.map(r=>[r.stage_title,r.teaching_text+(r.worked_text_example?"\n"+r.worked_text_example:"")]);
+ const artwork=[],learningCode={},inventory=rows("artwork").filter(r=>r.phase==="new-learning"&&r.asset_type==="static_svg");
+ kr.forEach((r,i)=>{
+  const v=owner.visuals?.[i],svg=v?.approvedFlowchartSvg;
+  if(typeof svg==="string"&&svg.startsWith("<svg ")&&svg.endsWith("</svg>")){
+   const label=entities(svg.match(/aria-label="([^"]*)"/)?.[1]||"");
+   const rec=inventory.find(x=>x.label===label&&!artwork.some(a=>a.id===x.asset_id));
+   if(rec)artwork.push({id:rec.asset_id,phase:"new-learning",stage:i+1,label,svg});
+  }
+  const m=v?.nlCodeVisual;
+  if(Array.isArray(m?.code)&&m.code.length&&m.code.every(x=>typeof x==="string"))learningCode[i+1]={code:m.code.join("\n"),execution:[]};
+ });
+ const retrieval=rows("recall").sort((a,b)=>+a.question_number-+b.question_number),worked={};
+ require(retrieval.length===4,"Missing central retrieval records");
+ for(const r of retrieval){
+  if(r.question_resources_json){r.printOmit=true;continue;}
+  if(r.format==="worked_answer"){
+   const m=JSON.parse(r.worked_answer_json||"null");
+   if(m&&supportsWorkedModel(m))worked[r.question_id]={...m,canonicalAnswer:r.answer};else r.printOmit=true;
+  }else if(!r.answer?.trim()||!["true_false","mcq","constructed_response","authored_fallback"].includes(r.format))r.printOmit=true;
+ }
+ require(retrieval.filter(r=>!r.printOmit).length>=2,"Insufficient printable recall pairs");
+ const examples={};
+ for(const k of ["i_do","we_do"]){
+  const primary=rows(k).filter(r=>r.example_order==="1"&&r.example_kind!=="protected").sort((a,b)=>+a.stage_order-+b.stage_order);
+  require(primary.length&&primary.every(r=>r.prompt?.trim()&&r.stage_text?.trim()),"Incomplete first example: "+k);
+  const m=k==="i_do"?owner.codeModelling?.ido:owner.codeModelling?.wedo?.[0];
+  if(m?.question&&m.steps?.length&&m.steps.every(st=>typeof st.code==="string"&&st.explanation)){
+   examples[k]={prompt:m.question,steps:m.steps.map(st=>({text:(st.title?st.title+": ":"")+st.explanation,code:st.code})),coding:true,starter:m.scaffold||"",showStarter:m.showStarter!==false,initialPrompt:m.initialPrompt||null};
+  }else{
+   const steps=primary.map(r=>{const code=JSON.parse(r.stage_code||"[]");return {text:r.stage_text+(code.length?"\n"+code.join("\n"):"")};});
+   examples[k]={prompt:primary[0].prompt,steps};
+  }
+ }
+ const code=rows("code")[0];
+ require(code?.lesson===id&&["OCR ERL","SQL"].includes(code.language)&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
+ const points=JSON.parse(s.points),bands=JSON.parse(s.bands),questions=[];
+ // Prefer placed bank questions with no dependent figure and verified answers.
+ for(const q of rows("bank","teacher_review_candidate","You Do")){
+  if(q.visual_status!=="not_required"||q.rhs_visual_question_svg||q.rhs_visual_answer_svg||!/^verified_/.test(q.rhs_answer_verification_status)||!q.model_student_answer?.trim()||!q.rhs_verified_marking_rule?.trim())continue;
+  const point=points[q.rhs_question_id],band=bands[q.rhs_question_id];
+  if(point&&band)continue;
+  questions.push({id:q.rhs_question_id,prompt:q.rhs_question_text,marks:Number(q.marks),model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":band?"banded":"plain",annotation:point||band||null,figurePaths:{question:null,answer:null}});
+ }
+ // When no mapped bank items are printable, retain actual paired classroom
+ // questions and model answers. Do not claim independent OCR verification.
+ if(!questions.length)for(const q of rows("you_do","existing_classroom_snapshot")){
+  if(q.record_type!=="exam_question"||q.granularity!=="individual_question"||q.mapping_status!=="live_prompt_match"||!q.question_text?.trim()||!q.answer_text?.trim())continue;
+  if(JSON.parse(q.question_visuals||"[]").length||JSON.parse(q.question_code||"[]").length||JSON.parse(q.answer_visuals||"[]").length||JSON.parse(q.answer_code||"[]").length)continue;
+  const mark=/^(\d+)\s*MARKS?\b/i.exec(q.marks_label||"");
+  const marker="MODEL ANSWER · MARKING POINTS",pos=q.answer_text.indexOf(marker);
+  if(pos<0)continue;
+  const model=q.answer_text.slice(pos+marker.length).trim();
+  if(!model)continue;
+  const prompt=q.question_text.replace(/^\d+\s*MARKS?\s*/i,"");
+  questions.push({id:q.record_id,prompt,marks:mark?Number(mark[1]):null,model,rule:"",scheme:"classroom",figurePaths:{question:null,answer:null}});
+ }
+ require(questions.length,"No self-contained matched practice question");
+ const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
+ require(summary?.objectives?.length,"Missing Lesson Summary");
+ return {course:"J277",lesson:id,title:meta.hub_title,spec:meta.hub_spec_ref,status:"review_only",canPublish:false,batch:true,paperSnapshot:true,yearGroup:meta.year_group,objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},exitCheck:{statement:owner.x[0],answer:owner.x[1]},assessment:{code,questions:questions.slice(0,3)},exit:{learned:summary.objectives,next:summary.preview||null,fullyCentral:true}};
+}
 export async function loadBatchPrint(fetchSource,id,draw){
  require(batchIds.includes(id),"Outside batch scope");
- const paths={...batchSources,owner:"lessons/j277/autumn2-"+id+".json"};
+ const n=Number(id),owner=n<=3?null:n<=8?"lessons/j277/autumn1-004-008.json":n<=13?"lessons/j277/autumn1-009-013.json":n<=18?"lessons/j277/autumn1-014-018.json":"lessons/j277/autumn2-"+id+".json";
+ const paths={...batchSources,...(owner?{owner}:{})};
  const entries=await Promise.all(Object.entries(paths).map(async ([k,p])=>{const r=await fetchSource("/"+p,{cache:"no-store"});require(r.ok,"Missing print source "+p);return [k,await r.text()]}));
- const input=Object.fromEntries(entries),data=projectBatchPrint(input,id,draw);
+ const input=Object.fromEntries(entries);let data;
+ if(n>=96){try{data=projectBatchPrint(input,id,draw);}catch(e){data=projectTextHandout(input,id);data.sourceFallbackReason=e.message;}}
+ else data=projectTextHandout(input,id);
  // Reuse the exact question-bank paths. A pending source-figure review remains
  // pending: never invent a replacement or add unverified marking ticks.
  const bank=parseCurriculumCsv(input.bank,["rhs_question_id"]),config=JSON.parse(input.visualMarks);
