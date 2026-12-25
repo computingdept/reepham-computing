@@ -1,0 +1,299 @@
+{
+  "id": "h446-maze-racer-071",
+  "lesson_id": "071",
+  "course": "H446",
+  "title": "Meet the game engine",
+  "source_path": "lessons/h446/lesson-071/index.html",
+  "previous_challenge_id": null,
+  "questions": [
+    [
+      {
+        "q": "Which computational method is demonstrated by separating a game into smaller tasks?",
+        "a": "Decomposition",
+        "w": [
+          "Backtracking",
+          "Data mining",
+          "Performance modelling"
+        ],
+        "f": "Decomposition breaks a complex problem into manageable parts."
+      },
+      {
+        "q": "A developer separates input handling, drawing and scoring into distinct tasks. Why is this useful?",
+        "a": "Each task can be developed and tested separately.",
+        "w": [
+          "Each task must use a different language.",
+          "The game no longer needs any algorithms.",
+          "The game must run all tasks simultaneously."
+        ],
+        "f": "Separating tasks makes a complex problem easier to develop and test."
+      }
+    ],
+    [
+      {
+        "q": "A game has separate scenes for the menu and each level. How does this demonstrate decomposition?",
+        "a": "The game is divided into manageable parts.",
+        "w": [
+          "The game automatically searches possible routes.",
+          "The game estimates its execution time.",
+          "The game stores all objects in one variable."
+        ],
+        "f": "Separate scenes organise a larger game into smaller parts."
+      },
+      {
+        "q": "Which design best applies decomposition to a game with a menu and two levels?",
+        "a": "Separate the menu and levels into distinct scene components.",
+        "w": [
+          "Use one shared variable to represent every object.",
+          "Use backtracking to decide the order of all rendering.",
+          "Combine all menu and level logic into one large method."
+        ],
+        "f": "Distinct scene components separate responsibilities."
+      }
+    ],
+    [
+      {
+        "q": "What object-oriented technique is demonstrated by extending a parent scene class?",
+        "a": "Inheritance",
+        "w": [
+          "Encapsulation",
+          "Instantiation",
+          "Polymorphism"
+        ],
+        "f": "Inheritance allows a child class to reuse behaviour from a parent class."
+      },
+      {
+        "q": "What is the role of super() in the child constructor?",
+        "a": "Call the parent class constructor.",
+        "w": [
+          "Call the child update method.",
+          "Declare a new parent class.",
+          "Override every inherited method."
+        ],
+        "f": "super() calls the parent constructor to initialise inherited functionality."
+      }
+    ],
+    [
+      {
+        "q": "Which is an attribute of the vehicle object?",
+        "a": "Its current position.",
+        "w": [
+          "A method that moves it.",
+          "The definition of its parent class.",
+          "A constructor that initialises it."
+        ],
+        "f": "An attribute stores state; methods perform operations."
+      },
+      {
+        "q": "Which statement correctly distinguishes an object from a method?",
+        "a": "The vehicle is an object; moving it is an operation defined by a method.",
+        "w": [
+          "The vehicle is a method; its position is a class.",
+          "The vehicle is a constructor; moving it is an attribute.",
+          "The vehicle is a parent class; moving it is an object."
+        ],
+        "f": "Objects have state and behaviour; methods define operations."
+      }
+    ],
+    [
+      {
+        "q": "Why is initial object creation separated from repeated movement in different methods?",
+        "a": "Each module has a distinct responsibility.",
+        "w": [
+          "Every method must execute exactly once.",
+          "All variables become global automatically.",
+          "The engine no longer needs to update game state."
+        ],
+        "f": "Modularity separates responsibilities into manageable units."
+      },
+      {
+        "q": "Which design best demonstrates modularity in the game loop?",
+        "a": "Use separate methods for setup and repeated state changes.",
+        "w": [
+          "Repeat object creation every frame whether needed or not.",
+          "Store every game rule inside a single variable.",
+          "Combine setup and movement into one repeated block."
+        ],
+        "f": "Separate methods make responsibilities clearer and easier to maintain."
+      }
+    ],
+    [
+      {
+        "q": "Why might a developer use a cloud-hosted virtual machine for a game project?",
+        "a": "To provide a consistent, isolated development environment.",
+        "w": [
+          "To remove the need for physical hardware.",
+          "To avoid using libraries.",
+          "To guarantee faster execution than native hardware."
+        ],
+        "f": "A VM can provide a consistent, isolated software environment while sharing physical hardware."
+      },
+      {
+        "q": "A student opens an IDE in a web browser. What can we conclude about virtualisation?",
+        "a": "A browser-based IDE does not necessarily use a virtual machine.",
+        "w": [
+          "Every browser-based IDE runs a remote guest OS.",
+          "A browser is always a hypervisor.",
+          "Every browser-based IDE emulates an entire physical computer."
+        ],
+        "f": "A web editor can run in the local browser; a cloud development service may use a remote VM."
+      }
+    ]
+  ],
+  "quizSelection": [
+    0,
+    2,
+    5
+  ],
+  "introTitles": [
+    "What is a game engine?",
+    "What is a scene?",
+    "Classes and inheritance",
+    "Create an object",
+    "The game loop",
+    "Virtualisation and IDEs"
+  ],
+  "theoryLinks": [
+    [
+      "2.2.2(c) · Problem decomposition",
+      "A game involves smaller tasks, such as drawing objects, processing input and implementing rules. Decomposition separates these tasks so they can be developed and tested individually."
+    ],
+    [
+      "2.2.2(c) · Problem decomposition",
+      "Separate a game into manageable parts, such as a menu and individual levels. Each scene can have its own objects and behaviour."
+    ],
+    [
+      "2.2.1(f) · Object-oriented techniques",
+      "Inheritance allows a child class to reuse the behaviour of a parent class. A constructor initialises an object; super() invokes the parent constructor."
+    ],
+    [
+      "2.2.1(f) · Object-oriented techniques",
+      "An object is an instance of a class. Attributes describe its state (such as position); methods define operations that can be performed on it."
+    ],
+    [
+      "2.2.1(d) · Modularity",
+      "Separate the initial setup from the repeated changes to game state. Each method has a defined responsibility, making the code easier to understand and maintain."
+    ]
+  ],
+  "modes": [
+    {
+      "id": "phaser",
+      "stages": [
+        {
+          "html": "<small> I Do · Step 1 of 6</small><h2>What is a game engine?</h2><p>A game engine is a library that handles tasks such as drawing objects and updating the display. We write the rules of the game.</p><h3>Try it</h3><p>Press <b>Run</b>. You should see part of the supplied maze world. There is no car yet. The map is 2,400 × 1,800 world pixels; the camera shows only one part. In 3D, the supplied world uses 40 world pixels per scene unit.</p><p>CodeLab loads Phaser 3.90.0 and starts the engine for you. You do not need to install anything.</p><p><b>Editor ≠ engine:</b> VS Code is where you write JavaScript. Phaser is the library your browser runs. CodeLab supplies both the editor and the game setup.</p><details><summary>Using your own IDE (e.g. VS Code)</summary><p>In a standalone web project, create two files: <code>index.html</code> and <code>game.js</code>. The HTML loads the Phaser library first, then your own JavaScript.</p><pre>&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;body&gt;\n  &lt;script src=\"https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js\"&gt;&lt;/script&gt;\n  &lt;script src=\"game.js\"&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;</pre><p>In <code>game.js</code>, keep the scene class from the editor and add the following after it to start the engine. This basic standalone example does not include CodeLab’s supplied maze, camera or vehicle artwork:</p><pre>const config = {\n  type: Phaser.AUTO,\n  width: 640,\n  height: 360,\n  scene: MazeRacer\n};\n\nnew Phaser.Game(config);</pre><p>Open or serve the HTML page in a browser with internet access. VS Code for the Web (vscode.dev) lets you edit these files; it does not automatically provide a local development server. VS Code Desktop or GitHub Codespaces can provide a fuller development environment. You do not need this setup for today's CodeLab task.</p></details><section class=\"theory-link\"><h3>H446 theory link · 2.2.2(c) · Problem decomposition</h3><p>A game involves smaller tasks, such as drawing objects, processing input and implementing rules. Decomposition separates these tasks so they can be developed and tested individually.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 2 of 6</small><h2>What is a scene?</h2><p>A scene is one part of a game, such as a menu or a level. Maze Racer begins with one large scene. The maze and camera are provided by CodeLab; your code creates and controls the objects within it. The minimap shows your location. Walls are visual only in this first lesson; collision rules come later.</p><p><b>Optional demonstration:</b> explore a menu, instructions, race, results and leaderboard as separate scenes in one project.</p><button id=\"multiOpen\">▶ Play multi-screen example</button><p>Here a method changes the background of the main camera.</p><h3>Try it</h3><p>Run the code. Change <code>'#285348'</code> to <code>'#864d35'</code>, then run again.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.2(c) · Problem decomposition</h3><p>Separate a game into manageable parts, such as a menu and individual levels. Each scene can have its own objects and behaviour.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 3 of 6</small><h2>Classes and inheritance</h2><p><code>Phaser.Scene</code> is a built-in class supplied by Phaser. It provides the tools needed to create a scene.</p><p><code>class MazeRacer extends Phaser.Scene</code> defines our own class that inherits functionality from its parent class. This is <b>inheritance</b>, just like in C#.</p><p>The <code>constructor()</code> initialises an instance. <code>super('MazeRacer')</code> calls the parent constructor, giving the scene a name.</p><h3>Try it</h3><p>Run the scene. Identify the child class, parent class and constructor in the code.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(f) · Object-oriented techniques</h3><p>Inheritance allows a child class to reuse the behaviour of a parent class. A constructor initialises an object; super() invokes the parent constructor.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 4 of 6</small><h2>Create an object</h2><p><code>create()</code> runs once when the scene starts. Use it to create game objects.</p><p>The rectangle method creates an object and returns it. We store the object reference in <code>this.car</code>. The arguments specify X, Y, width, height and colour.</p><h3>Try it</h3><p>Run the code. Change the first position value from 100 to 200. Run again. Where does the car appear?</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(f) · Object-oriented techniques</h3><p>An object is an instance of a class. Attributes describe its state (such as position); methods define operations that can be performed on it.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 5 of 6</small><h2>The game loop</h2><p><code>update()</code> runs repeatedly while the game is running. It is part of the game loop. Unlike <code>create()</code>, it is used to change game state over time.</p><h3>Try it</h3><p>Run the code and watch the car rotate. Change <code>1</code> to <code>3</code>. Run again.</p><div class=\"callout\"><b>Think:</b> Why is the rotation in <code>update()</code> and not <code>create()</code>?</div><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(d) · Modularity</h3><p>Separate the initial setup from the repeated changes to game state. Each method has a defined responsibility, making the code easier to understand and maintain.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 6 of 6</small><h2>Virtualisation and IDEs</h2><p><b>VS Code for the Web:</b> an editor in your browser. Editing code online does not itself mean you are using a virtual machine.</p><p><b>Cloud development environment:</b> a service such as GitHub Codespaces can provide a remote virtual machine, with a configured environment for building and testing code.</p><div class=\"callout\"><b>Compare:</b><p>CodeLab → browser JavaScript engine → local operating system and hardware.</p><p>Cloud IDE → remote development environment → virtual machine → physical host hardware.</p></div><h3>Try it</h3><p>Run the existing game. The preview executes in your browser. A cloud IDE could host your development tools remotely, but the game preview can still execute locally.</p><section class=\"theory-link\"><h3>H446 synoptic link · 1.2.1(h) · Virtual machines</h3><p>A virtual machine uses software to provide the functions of a machine. Virtualisation can isolate development environments and share physical resources. Browser sandboxing alone is not evidence of a system virtual machine.</p></section>"
+        },
+        {
+          "html": "<h2>Objects and attributes</h2><p>Work through one small task at a time. Press <b>Run</b> after each change to check your work.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.2.1(f)</h3><p>Objects have attributes that describe their state. Methods create or manipulate objects. Separating object creation into small tasks also reinforces decomposition.</p></div>"
+        },
+        {
+          "html": "<h2>Finish the vehicle controls</h2><p>Right and left movement are already supplied. Complete just one line in the down-arrow condition.</p><p>When the down arrow is held, increase the Y coordinate by 2.</p><details><summary>Hint</summary><p>Use the same pattern as the right-arrow statement, but change the Y attribute.</p></details><div class=\"callout\"><b>Exam link:</b> Explain why separating setup and repeated movement demonstrates modularity. (2 marks)</div><p><b>NEA link:</b> Where could you use keyboard input in your own project?</p><details><summary>H446 specification links</summary><p>2.2.2(c) · decomposition; 2.2.1(f) · object-oriented techniques; 2.2.1(a) · selection (You Do). Scene lifecycle is an application of these concepts, not a separate specification requirement.</p></details>"
+        }
+      ],
+      "guided": {
+        "titles": [
+          "Change the vehicle’s position",
+          "Create a gold coin",
+          "Reposition the coin"
+        ],
+        "bodies": [
+          "<p>Find the line that creates the car inside <code>create()</code>.</p><pre>this.add.rectangle(x, y, width, height, colour);</pre><p>Change the first coordinate from 100 to 200. Keep Y at 100. Press Run and observe the new position.</p>",
+          "<p>Phaser can create a circle using the <code>add.circle()</code> method. A circle will represent a coin in Maze Racer.</p><pre>this.add.circle(x, y, radius, colour);</pre><table><tr><th>Parameter</th><th>Purpose</th></tr><tr><td>x</td><td>Horizontal position</td></tr><tr><td>y</td><td>Vertical position</td></tr><tr><td>radius</td><td>Distance from centre to edge</td></tr><tr><td>colour</td><td>Hexadecimal colour value</td></tr></table><p><b>Example:</b> a red circle at (80, 60) with radius 5:</p><pre>this.add.circle(80, 60, 5, 0xff0000);</pre><p><b>Your task:</b> create a gold coin at (300, 100), radius 10, colour <code>0xffd34e</code>. Store the object in <code>this.coin</code>.</p><details><summary>Hint 1 · Where to write it</summary><p>Add a line inside <code>create()</code>, below the car creation line.</p></details><details><summary>Hint 2 · Fill the gaps</summary><pre>this.coin = this.add.circle(…, …, …, …);</pre></details>",
+          "<p>Each game object has position attributes. You can change its state using its X and Y attributes.</p><pre>this.coin.x = …;\nthis.coin.y = …;</pre><p>Below the coin creation line, move the same coin to (250, 150). Keep its radius and colour unchanged.</p><details><summary>Hint</summary><p>Assign 250 to the X attribute and 150 to Y. Do not create another coin.</p></details>"
+        ]
+      }
+    },
+    {
+      "id": "three",
+      "stages": [
+        {
+          "html": "<small> I Do · Step 1 of 6</small><h2>What is a game engine?</h2><p>A game engine is a library that handles tasks such as drawing objects and updating the display. We write the rules of the game.</p><h3>Try it</h3><p>Press <b>Run</b>. You should see part of the supplied maze world. There is no car yet. The map is 2,400 × 1,800 world pixels; the camera shows only one part. In 3D, the supplied world uses 40 world pixels per scene unit.</p><p>CodeLab loads Three.js and a small teaching wrapper and starts the engine for you. You do not need to install anything.</p><p>The 3D teaching wrapper is supplied by CodeLab; it is not a standard Three.js class. A standalone 3D project needs its own setup.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.2(c) · Problem decomposition</h3><p>A game involves smaller tasks, such as drawing objects, processing input and implementing rules. Decomposition separates these tasks so they can be developed and tested individually.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 2 of 6</small><h2>What is a scene?</h2><p>A scene is one part of a game, such as a menu or a level. Maze Racer begins with one large scene. The maze and camera are provided by CodeLab; your code creates and controls the objects within it. The minimap shows your location. Walls are visual only in this first lesson; collision rules come later.</p><p><b>Optional demonstration:</b> explore a menu, instructions, race, results and leaderboard as separate scenes in one project.</p><button id=\"multiOpen\">▶ Play multi-screen example</button><p>Here a method sets the world background.</p><h3>Try it</h3><p>Run the code. Change <code>0x285348</code> to <code>0x864d35</code>, then run again.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.2(c) · Problem decomposition</h3><p>Separate a game into manageable parts, such as a menu and individual levels. Each scene can have its own objects and behaviour.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 3 of 6</small><h2>Classes and inheritance</h2><p><code>GameScene</code> is a base class provided by CodeLab around Three.js.</p><p><code>class MazeRacer extends GameScene</code> defines our own class that inherits functionality from its parent class. This is <b>inheritance</b>, just like in C#.</p><p>The <code>constructor()</code> initialises an instance. <code>super()</code> calls the parent constructor.</p><h3>Try it</h3><p>Run the scene. Identify the child class, parent class and constructor in the code.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(f) · Object-oriented techniques</h3><p>Inheritance allows a child class to reuse the behaviour of a parent class. A constructor initialises an object; super() invokes the parent constructor.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 4 of 6</small><h2>Create an object</h2><p><code>create()</code> runs once when the scene starts. Use it to create game objects.</p><p>A mesh combines a shape and a material. The position has X, Y and Z components.</p><h3>Try it</h3><p>Run the code. Change the first position value from −2 to 0. Run again. Where does the car appear?</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(f) · Object-oriented techniques</h3><p>An object is an instance of a class. Attributes describe its state (such as position); methods define operations that can be performed on it.</p></section>"
+        },
+        {
+          "html": "<small> I Do · Step 5 of 6</small><h2>The game loop</h2><p><code>update()</code> runs repeatedly while the game is running. It is part of the game loop. Unlike <code>create()</code>, it is used to change game state over time.</p><h3>Try it</h3><p>Run the code and watch the car rotate. Change <code>0.02</code> to <code>0.05</code>. Run again.</p><div class=\"callout\"><b>Think:</b> Why is the rotation in <code>update()</code> and not <code>create()</code>?</div><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(d) · Modularity</h3><p>Separate the initial setup from the repeated changes to game state. Each method has a defined responsibility, making the code easier to understand and maintain.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 6 of 6</small><h2>Virtualisation and IDEs</h2><p><b>VS Code for the Web:</b> an editor in your browser. Editing code online does not itself mean you are using a virtual machine.</p><p><b>Cloud development environment:</b> a service such as GitHub Codespaces can provide a remote virtual machine, with a configured environment for building and testing code.</p><div class=\"callout\"><b>Compare:</b><p>CodeLab → browser JavaScript engine → local operating system and hardware.</p><p>Cloud IDE → remote development environment → virtual machine → physical host hardware.</p></div><h3>Try it</h3><p>Run the existing game. The preview executes in your browser. A cloud IDE could host your development tools remotely, but the game preview can still execute locally.</p><section class=\"theory-link\"><h3>H446 synoptic link · 1.2.1(h) · Virtual machines</h3><p>A virtual machine uses software to provide the functions of a machine. Virtualisation can isolate development environments and share physical resources. Browser sandboxing alone is not evidence of a system virtual machine.</p></section>"
+        },
+        {
+          "html": "<h2>Objects and attributes</h2><p>Work through one small task at a time. Press <b>Run</b> after each change to check your work.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.2.1(f)</h3><p>Objects have attributes that describe their state. Methods create or manipulate objects. Separating object creation into small tasks also reinforces decomposition.</p></div>"
+        },
+        {
+          "html": "<h2>Finish the vehicle controls</h2><p>Right and left movement are already supplied. Complete just one line in the down-arrow condition.</p><p>When the down arrow is held, increase the Z coordinate by 0.04.</p><details><summary>Hint</summary><p>Use the same pattern as the right-arrow statement, but change the Z attribute.</p></details><div class=\"callout\"><b>Exam link:</b> Explain why separating setup and repeated movement demonstrates modularity. (2 marks)</div><p><b>NEA link:</b> Where could you use keyboard input in your own project?</p><details><summary>H446 specification links</summary><p>2.2.2(c) · decomposition; 2.2.1(f) · object-oriented techniques; 2.2.1(a) · selection (You Do). Scene lifecycle is an application of these concepts, not a separate specification requirement.</p><p>Three.js extension uses a supplied GameScene class; it is not Phaser 3D.</p></details>"
+        }
+      ],
+      "guided": {
+        "titles": [
+          "Move the vehicle to the centre",
+          "Create a gold cube",
+          "Reposition the cube"
+        ],
+        "bodies": [
+          "<p>Find the existing <code>this.car.position.set(...)</code> call in <code>create()</code>.</p><pre>this.car.position.set(x, y, z);</pre><p>Change X from −2 to 0. Keep Y at 0.25 and Z at 0. Run to see the vehicle move.</p>",
+          "<p>A 3D object needs geometry (shape), material (appearance) and a position. The car already uses a mesh. Create a second mesh called <code>this.coin</code>.</p><pre>new THREE.Mesh(geometry, material)</pre><table><tr><th>Component</th><th>What it controls</th></tr><tr><td>BoxGeometry(w, h, d)</td><td>Width, height, depth</td></tr><tr><td>MeshStandardMaterial</td><td>Colour and surface</td></tr><tr><td>scene.add(object)</td><td>Places the object in the scene</td></tr></table><p>Inside <code>create()</code>, create a gold cube with dimensions 0.4 × 0.4 × 0.4, colour <code>0xffd34e</code>, and position (2, 0.5, 0). Add it to the scene.</p><details><summary>Hint 1 · Where to start</summary><p>Use the existing car creation code as a pattern. Change the attribute name, geometry and colour.</p></details><details><summary>Hint 2 · Fill the gaps</summary><pre>this.coin = new THREE.Mesh(\n  new THREE.BoxGeometry(…, …, …),\n  new THREE.MeshStandardMaterial({color: …})\n);\nthis.coin.position.set(…, …, …);\nthis.scene.add(this.coin);</pre></details>",
+          "<p>Change the cube’s position without creating another cube. The <code>position.set(x, y, z)</code> method changes its coordinates.</p><p>Move it to (2, 0.5, 1). Keep the same gold colour and size.</p><details><summary>Hint</summary><p>Find <code>this.coin.position.set(...)</code> and change Z.</p></details>"
+        ]
+      }
+    }
+  ],
+  "code_arrays": {
+    "intro2": [
+      "// CodeLab loads the Phaser library and starts the game.\n// In your own project, index.html must load Phaser and game.js.\nclass MazeRacer extends Phaser.Scene {\n  create() {\n    // An empty scene.\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    this.cameras.main.setBackgroundColor('#285348');\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  constructor() {\n    super('MazeRacer');\n  }\n  create() {\n    // Phaser runs this method once when the scene starts.\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    this.car = this.add.rectangle(100, 100, 40, 24, 0x181c22);\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  constructor() {\n    super('MazeRacer');\n  }\n\n  create() {\n    this.car = this.add.rectangle(100, 100, 40, 24, 0x181c22);\n  }\n\n  update() {\n    this.car.angle += 1;\n  }\n}"
+    ],
+    "intro3": [
+      "// Three.js and GameScene are supplied by CodeLab.\nclass MazeRacer extends GameScene {\n  create() {\n    // An empty 3D world.\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.scene.background = new THREE.Color(0x285348);\n  }\n}",
+      "class MazeRacer extends GameScene {\n  constructor() {\n    super();\n  }\n  create() {\n    // CodeLab calls this method once.\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(-2, 0.25, 0);\n    this.scene.add(this.car);\n  }\n\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(-2, 0.25, 0);\n    this.scene.add(this.car);\n  }\n\n  update() {\n    this.car.rotation.y += 0.02;\n  }\n}"
+    ],
+    "code2": [
+      "class MazeRacer extends Phaser.Scene {\n  constructor() {\n    super('MazeRacer');\n  }\n\n  create() {\n    this.car = this.add.rectangle(100, 100, 40, 24, 0x181c22);\n  }\n\n  update() {\n    this.car.angle += 1;\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    this.car = this.add.rectangle(100, 100, 40, 24, 0x181c22);\n    // Change the car position to (200, 100).\n    // Create a gold coin using this.add.circle(...).\n  }\n\n  update() {\n    this.car.angle += 1;\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x181c22);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n  }\n\n  update() {\n    if (this.keys.right.isDown) {\n      this.car.x += 2;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= 2;\n    }\n    if (this.keys.down.isDown) {\n      // TODO: increase the Y coordinate by 2.\n    }\n  }\n}"
+    ],
+    "code3": [
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(-2, 0.25, 0);\n    this.scene.add(this.car);\n  }\n\n  update() {\n    this.car.rotation.y += 0.02;\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(-2, 0.25, 0);\n    this.scene.add(this.car);\n    // Move the car to (0, 0.25, 0).\n    // Add a gold cube above the floor.\n  }\n\n  update() {\n    this.car.rotation.y += 0.02;\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n  }\n\n  update() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += 0.04;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= 0.04;\n    }\n    if (this.keys.ArrowDown) {\n      // TODO: increase the Z coordinate by 0.04.\n    }\n  }\n}"
+    ],
+    "solutions": [
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x181c22);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n  }\n\n  update() {\n    if (this.keys.right.isDown) {\n      this.car.x += 2;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= 2;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += 2;\n    }\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n  }\n\n  update() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += 0.04;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= 0.04;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += 0.04;\n    }\n  }\n}"
+    ],
+    "guidedSolutions": [
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x181c22);\n    this.coin = this.add.circle(300, 100, 10, 0xffd34e);\n    this.coin.x = 250;\n    this.coin.y = 150;\n  }\n\n  update() {\n    this.car.angle += 1;\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x181c22 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(\n      new THREE.BoxGeometry(0.4, 0.4, 0.4),\n      new THREE.MeshStandardMaterial({ color: 0xffd34e })\n    );\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n  }\n\n  update() {\n    this.car.rotation.y += 0.02;\n  }\n}"
+    ]
+  },
+  "curriculum_title": "Computational Methods Review",
+  "hub_spec_ref": "2.2.2",
+  "year_group": 12,
+  "half_term": "Spring 1"
+}
