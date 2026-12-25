@@ -81,7 +81,7 @@ function writer(doc,pages,data,images,measureOnly){
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
  const room=(height,label)=>{if(y+height>bottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-bottom)+" more points");};
  const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
- const text=(value,{size=12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
+ const text=(value,{size=data.batch&&pages===4?11.5:12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
   const s=clean(value),w=width-indent-(check?17:0);
   font(size,bold,mono);
   const lines=s.split("\n").flatMap(line=>{
@@ -95,7 +95,7 @@ function writer(doc,pages,data,images,measureOnly){
  };
  // Inline markers retain the verified anchor position and reserve their own
  // width. Wrap with the same font metrics for measurement and PDF rendering.
- const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=12}={})=>{
+ const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=data.batch&&pages===4?11.5:12}={})=>{
   const raw=String(value),tokens=[],ordered=markers.slice().sort((a,b)=>a.pos-b.pos);
   const boundaries=[...new Set([0,raw.length,...ordered.map(m=>m.pos),...(boldUntil?[boldUntil]:[])])].sort((a,b)=>a-b);
   for(let j=0;j<boundaries.length-1;j++){
@@ -150,14 +150,14 @@ function writer(doc,pages,data,images,measureOnly){
    const widths=cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
    const wrapped=cells.map((cell,i)=>doc.splitTextToSize(/^_{5,}$/.test(cell)?"":clean(cell),widths[i]-12));
    const blank=cells.some(cell=>/^_{5,}$/.test(cell));
-   const h=Math.max(blank?30:22,Math.max(...wrapped.map(v=>v.length))*13.42+10);
+   const h=Math.max(blank?72*10/25.4:22,Math.max(...wrapped.map(v=>v.length))*13.42+10);
    room(h,"worksheet table row");
    let x=left;
    for(let i=0;i<cells.length;i++){
     doc.setDrawColor(rule);if(header){doc.setFillColor(blue);doc.rect(x,y,widths[i],h,"FD");}else doc.rect(x,y,widths[i],h);
     font(11,header);
     wrapped[i].forEach((line,j)=>{if(line)doc.text(line,x+6,y+13+j*13.42);});
-    if(/^_{5,}$/.test(cells[i]))doc.line(x+6,y+h-6,x+widths[i]-6,y+h-6);
+    if(/^_{5,}$/.test(cells[i])){if(standard)doc.setLineDashPattern([1,2.4],0);doc.line(x+6,y+h-6,x+widths[i]-6,y+h-6);doc.setLineDashPattern([],0);}
     x+=widths[i];
    }
    y+=h;
@@ -277,6 +277,17 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     text((frame.description||"Step")+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
  };
  const workedAnswer=m=>{m.steps.forEach(workedStep);workedFinal(m);(m.execution||[]).forEach(workedFrame);};
+ // Compact test-data worksheets are derived from the actual worked-answer
+ // tables. Only the input column is shown to students; the remaining cells
+ // are blank. Restrict this to known test classification questions.
+ const testTable=(q)=>{
+  if(!d.batch||q.format!=="worked_answer"||!/classify|test data|test input/i.test(q.question))return null;
+  const m=d.worked[q.question_id],blocks=m.steps.flatMap(s=>s.blocks);
+  if(!blocks.length||!blocks.every(b=>b.type==="comparison-table"&&b.columns.length===3&&/^input$/i.test(b.columns[0])&&/^test type$/i.test(b.columns[1])&&/^(outcome|expected outcome|expected result)$/i.test(b.columns[2])))return null;
+  const rows=blocks.flatMap(b=>b.rows);
+  if(!rows.length||!rows.every(row=>row.length===3))return null;
+  return {columns:blocks[0].columns,rows,model:m};
+ };
  const recallHeader=()=>{
   if(!d.batch){text(d.title,{size:17,bold:true,after:10});text("Name ____________________   Class __________   Date __________",{size:11,after:2});text("Time __________   Teacher __________________________",{size:11,after:8});}
   heading(d.batch?"1  Do Now":"Do Now - Recall");
@@ -284,9 +295,11 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  const recallQuestion=(i)=>{const q=d.retrieval[i];
    text((i+1)+". "+q.question);
    if(d.batch&&q.question_code)text(q.question_code,{mono:true,size:11,after:3});
-   if(q.format==="mcq"){const options=JSON.parse(q.options_json);if(options.length!==4)throw Error("Missing MCQ options");text(options.map((o,j)=>"ABCD"[j]+") "+o).join("     "),{size:11,after:2});lines(1);}
+   if(q.format==="mcq"){const options=JSON.parse(q.options_json);if(options.length!==4)throw Error("Missing MCQ options");text((d.batch&&pages===4?"Circle: ":"")+options.map((o,j)=>"ABCD"[j]+") "+o).join("     "),{size:11,after:2});if(!(d.batch&&pages===4))lines(1);}
    else if(q.format==="true_false"){text("Circle: True / False",{size:11,after:1});}
    else if(d.batch&&q.format==="worked_answer"){const m=d.worked[q.question_id],blocks=m.steps.flatMap(s=>s.blocks);
+    const table=pages===4?testTable(q):null;
+    if(table){nativeTable({columns:table.columns,rows:table.rows.map(row=>[row[0],"_____","_____"])});gap(3);return;}
     if(/\bdraw\b/i.test(q.question)&&blocks.some(b=>["simple-diagram","star-topology-grid","logic-circuit-stepper"].includes(b.type)))drawingSpace(126);
     if(blocks.some(b=>b.type==="logic-circuit-stepper"))nativeTable({columns:["A","B","C","X","Q"],rows:Array.from({length:8},(_,i)=>[(i>>2)&1,(i>>1)&1,i&1,"_____","_____"])});
     else{const needed=blocks.reduce((n,b)=>n+(b.type==="code"?b.text.split("\n").length:b.type==="comparison-table"?b.rows.length+1:1),0);lines(Math.max(3,Math.min(16,needed)));}
@@ -308,7 +321,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(i===3)text(v.detail,{size:11,after:3});
   }
  };
- const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];if(d.batch){text(title,{bold:true,size:12,after:2});}else heading(title);text(body);originalPicture(img("new-learning",i+1),d.batch?300:width);gap(6);}};
+ const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];if(d.batch){text(title,{bold:true,size:12,after:2});}else heading(title);text(body);originalPicture(img("new-learning",i+1),d.batch?(pages===4&&plan?.grouped?0:300):width);gap(6);}};
  const model=(compactMode=false)=>{
   const i=d.examples.i_do,g=d.examples.we_do;
   heading("I Do - worked example");text(i.prompt,{bold:true});
@@ -322,7 +335,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];if(d.batch)text("Exam question "+(i+1)+" - "+q.marks+" marks",{bold:true,size:12});else heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
   if(q.questionFigure)originalPicture(q.questionFigure,400);
   if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
-  else lines(compactFour?8:q.marks===8?15:d.batch?(q.questionFigure?.answerSpace?Math.max(2,q.marks):Math.max(3,q.marks+2)):q.marks===4?6:4);
+  else lines(compactFour?8:q.marks===8?15:d.batch?(pages===4&&plan?.grouped?Math.max(2,q.marks):q.questionFigure?.answerSpace?Math.max(2,q.marks):Math.max(3,q.marks+2)):q.marks===4?6:4);
   gap(4);}};
  const summary=()=>{if(d.batch){heading("8  Exit Ticket");text(d.exitCheck.statement+" (True / False)");text("Explain your answer.",{size:11});lines(2);return;}heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
  const recallAnswers=()=>{
@@ -345,7 +358,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   for(let i=start;i<end;i++){
    const q=d.assessment.questions[i],a=d.annotations?.[q.id];
    if(!a)throw Error("Missing verified print annotation: "+q.id);
-   heading("Exam question "+(i+1)+" - model answer");
+   if(d.batch&&pages===4&&plan?.grouped)text("Exam question "+(i+1)+" - model answer",{bold:true,size:11.5,after:3});else heading("Exam question "+(i+1)+" - model answer");
    if(a.kind==="banded"&&a.markers.length)text("Writing scaffold: [P] Point   [Ex] Example   [E] Explain (not marks)",{size:10,after:4});
    if(a.codeLines){
     let offset=0;
@@ -358,7 +371,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     gap(4);
    }else rich(q.model,{markers:a.markers,check:true,after:4});
    if(q.answerFigure)originalPicture(q.answerFigure,400);
-   text("Mark scheme: "+q.rule,{size:11,after:5});
+   // Retain verified marking rules; omit only exact duplicate model text.
+   if(q.rule.trim()!==q.model.trim())text("Mark scheme: "+q.rule,{size:11,after:5});
    const tip=studentPrintTip(d.tips?.[q.id]);
    if(tip){for(const t of tip.text)text("Exam tip: "+t,{size:11,after:2});if(tip.mistake)text("Watch out: "+tip.mistake,{size:11,after:3});}
   }
@@ -432,10 +446,10 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
    {role:"Review & Improve",active:[4],units:[
     ...d.retrieval.flatMap((q,i)=>{
-     const lead=()=>{if(i===0){heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text("Tick each box when your answer is correct.",{size:11,after:4});}else heading("Do Now - answer "+(i+1));};
+     const lead=()=>{if(i===0){heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text("Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
      if(q.format!=="worked_answer")return [()=>{lead();text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}];
      const m=d.worked[q.question_id];
-     if(pages===4)return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(m);}];
+     if(pages===4)return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});const table=plan?.grouped?testTable(q):null;if(table){nativeTable({columns:table.columns,rows:table.rows});if(m.final.note)text(m.final.note,{size:11,after:2});}else workedAnswer(m);}];
      const units=m.steps.map((step,j)=>()=>{if(j===0){lead();text((i+1)+". Worked answer",{bold:true,check:true});}else text("Do Now "+(i+1)+" - continued",{bold:true,size:10,after:2});workedStep(step);if(j===m.steps.length-1)workedFinal(m);});
      const frames=m.execution||[];
      for(let j=0;j<frames.length;j+=5){const start=j;units.push(()=>{heading("Do Now "+(i+1)+" - execution trace");frames.slice(start,start+5).forEach(workedFrame);});}
@@ -452,10 +466,10 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    const learnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
    const independent=groups[2].units,answers=groups[3].units;
    const run=units=>()=>units.forEach(fn=>fn());
-   pageStart("Recall and New Learning",[0,1]);w.columns(run(groups[0].units),run(learnUnits));
-   pageStart("Worked and guided practice",[1,2]);w.columns(iDo,weDo);
-   pageStart("Independent practice",[3]);w.columns(independent[0],()=>{heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());});independent.at(-1)();
-   pageStart("Model Answers and Review",[4]);const split=Math.ceil((answers.length-1)/2);w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)));answers.at(-1)();w.fillLines();
+   pageStart("Recall",[0]);recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();
+   pageStart("New Learning and I Do",[1]);w.columns(run(learnUnits),iDo,plan.learningRatio||.5);
+   pageStart("Guided and independent practice",[2,3]);w.columns(weDo,independent[0]);heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());independent.at(-1)();
+   pageStart("Model Answers and Review",[4]);const split=answers.length-d.assessment.questions.length-2;w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)));answers.at(-1)();w.fillLines();
    const result=w.finish();result.plan=plan;return result;
   }
   const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
@@ -673,7 +687,7 @@ export function measureBooklet(jsPDF,data){
  const attempts=[];
  for(const requestedPages of [4,8]){
   let success=false,issues=[];
-  for(const plan of data.batch?(requestedPages===4?[{compact:false,grouped:true},{compact:true,grouped:true},{compact:false},{compact:true}]:[{compact:false},{compact:true}]):[null]){
+  for(const plan of data.batch?(requestedPages===4?[{compact:false,grouped:true},{compact:false,grouped:true,learningRatio:.58},{compact:true,grouped:true},{compact:true,grouped:true,learningRatio:.58},{compact:false},{compact:true}]:[{compact:false},{compact:true}]):[null]){
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
