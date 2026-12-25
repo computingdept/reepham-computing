@@ -42,8 +42,8 @@ export function studentPrintTip(tip){
  return {...tip,text:tip.text.map(t=>wording.get(t)||t)};
 }
 const ink="#1a3d45",muted="#506267",rule="#b8c9ca",blue="#e6f1f7",green="#21613f";
-const left=42,width=511,top=78,bottom=762;
-const artworkMin=(exam,batch)=>exam?9.5:batch?10:11.5;
+const left=34,width=527,top=78,bottom=792;
+const artworkMin=(exam,batch)=>batch?9:exam?9.5:11.5;
 class Overflow extends Error {}
 function clean(v){
  const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/♪\s*/g,"").replace(/✓/g,"[tick]").replace(/•/g,"-");
@@ -78,7 +78,7 @@ function paperFigure(asset,target,exam){
   }
   const vb=xml.documentElement.getAttribute("viewBox")?.trim().split(/[ ,]+/).map(Number);
   if(vb?.length!==4||vb[0]!==0||vb[1]!==0||vb[2]<=0||vb[3]<=0)return null;
-  const [,,sw,sh]=vb,min=exam?9.5:10;
+  const [,,sw,sh]=vb,min=9;
   root=document.importNode(xml.documentElement,true);
   root.setAttribute("width",sw);root.setAttribute("height",sh);
   const priorStyle=root.getAttribute("style");
@@ -148,13 +148,14 @@ async function raster(svg,exam=false,monochrome=false,verifiedGeometry=null){
  }finally{URL.revokeObjectURL(url);}
 }
 function writer(doc,pages,data,images,measureOnly){
- let y=top,page=0,phase="",measured=[],left=42,width=511;const usedImages=new Map();
+ let y=top,page=0,phase="",measured=[],left=34,width=527;const usedImages=new Map();
  const connected=data.lesson==="137"&&!!data.connected137,standard=connected||!!data.batch;
  const ink=standard?"#000000":"#1a3d45",muted=standard?"#000000":"#506267",rule=standard?"#444444":"#b8c9ca",blue=standard?"#ffffff":"#e6f1f7",green=standard?"#000000":"#21613f";
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
- const room=(height,label)=>{if(y+height>bottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-bottom)+" more points");};
+ const pageBottom=standard?bottom:762;
+ const room=(height,label)=>{if(y+height>pageBottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-pageBottom)+" more points");};
  const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
- const text=(value,{size=data.batch&&pages===4?11.5:12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
+ const text=(value,{size=data.batch&&pages===4?10.5:12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
   const s=clean(value),w=width-indent-(check?17:0);
   font(size,bold,mono);
   const lines=s.split("\n").flatMap(line=>{
@@ -168,7 +169,7 @@ function writer(doc,pages,data,images,measureOnly){
  };
  // Inline markers retain the verified anchor position and reserve their own
  // width. Wrap with the same font metrics for measurement and PDF rendering.
- const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=data.batch&&pages===4?11.5:12}={})=>{
+ const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=data.batch&&pages===4?10.5:12}={})=>{
   const raw=String(value),tokens=[],ordered=markers.slice().sort((a,b)=>a.pos-b.pos);
   const boundaries=[...new Set([0,raw.length,...ordered.map(m=>m.pos),...(boldUntil?[boldUntil]:[])])].sort((a,b)=>a-b);
   for(let j=0;j<boundaries.length-1;j++){
@@ -267,7 +268,7 @@ function writer(doc,pages,data,images,measureOnly){
   y+=h+4;
  };
  const drawingSpace=h=>{room(h+4,"drawing space");doc.setDrawColor(rule);doc.setLineWidth(.5);doc.rect(left,y,width,h);y+=h+4;};
- const heading=(s)=>{if(standard){room(35,"section heading");gap(5);text(s,{size:16,bold:true,after:4});doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,y,left+width,y);gap(6);return;}room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
+ const heading=(s)=>{if(standard){room(27,"section heading");gap(3);text(s,{size:14,bold:true,after:2});doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,y,left+width,y);gap(4);return;}room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
  const gap=n=>{room(n,"spacing");y+=n;};
  const lines=n=>{if(standard){const step=72*10/25.4;room(n*step+3,"writing space");doc.setDrawColor("#000000");doc.setLineWidth(.45);doc.setLineDashPattern([1,2.4],0);for(let i=0;i<n;i++){y+=step;doc.line(left,y,left+width,y);}doc.setLineDashPattern([],0);y+=3;return;}room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
 
@@ -324,7 +325,7 @@ function writer(doc,pages,data,images,measureOnly){
   y+=h+5;
  };
  const pageStart=(role,active)=>{
-  left=42;width=511;
+  left=34;width=527;
   if(page){measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});doc.addPage("a4","portrait");}
   page++;phase=role;y=top;
   if(standard){
@@ -349,7 +350,7 @@ function writer(doc,pages,data,images,measureOnly){
   font(8);doc.text(page+" / "+pages,left+width,821,{align:"right"});
  };
  const columns=(a,b,ratio=.5)=>{
-  const x=left,w=width,ys=y,gutter=16,lw=(w-gutter)*ratio;let endA=ys,endB=ys;
+  const x=left,w=width,ys=y,gutter=14,lw=(w-gutter)*ratio;let endA=ys,endB=ys;
   try{left=x;width=lw;a();endA=y;left=x+lw+gutter;width=w-lw-gutter;y=ys;b();endB=y;}
   finally{left=x;width=w;y=Math.max(endA,endB);}
  };
@@ -589,9 +590,9 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    const learnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
    const independent=groups[2].units,answers=groups[3].units;
    const run=units=>()=>units.forEach(fn=>fn());
-   pageStart("Recall",[0]);recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();
+   pageStart("Recall",[0]);if(plan.recallColumns){w.columns(()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));},()=>{recallObjectives();recallVocabulary();},plan.recallRatio||.60);}else{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();}
    pageStart("New Learning and I Do",[1]);w.columns(run(learnUnits),iDo,plan.learningRatio||.5);
-   pageStart("Guided and independent practice",[2,3]);w.columns(weDo,independent[0]);heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());independent.at(-1)();
+   pageStart("Guided and independent practice",[2,3]);w.columns(weDo,independent[0],plan.practiceRatio||.5);heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());independent.at(-1)();
    pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");const split=answers.length-d.assessment.questions.length-2;w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)),plan.answersRatio||.5);answers.at(-1)();w.fillLines();
    const result=w.finish();result.plan=plan;return result;
   }
@@ -810,7 +811,7 @@ export function measureBooklet(jsPDF,data){
  const attempts=[];
  for(const requestedPages of [4,8]){
   let success=false,issues=[];
-  for(const plan of data.batch?(requestedPages===4?[{compact:false,grouped:true},{compact:false,grouped:true,learningRatio:.58,answersRatio:.44},{compact:true,grouped:true},{compact:true,grouped:true,learningRatio:.58,answersRatio:.44},{compact:false},{compact:true}]:[{compact:false},{compact:true}]):[null]){
+  for(const plan of data.batch?(requestedPages===4?[{compact:true,grouped:true,recallColumns:true,recallRatio:.60,learningRatio:.50,practiceRatio:.55,answersRatio:.44},{compact:true,grouped:true,recallColumns:true,recallRatio:.55,learningRatio:.60,practiceRatio:.45,answersRatio:.40},{compact:true,grouped:true,learningRatio:.60,answersRatio:.45},{compact:false,grouped:true,learningRatio:.60,answersRatio:.45},{compact:true},{compact:false}]:[{compact:false},{compact:true}]):[null]){
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
