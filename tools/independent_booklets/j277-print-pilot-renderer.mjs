@@ -578,9 +578,10 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }else rich(q.model,{markers:a.markers,check:true,after:4});
    if(q.answerFigure&&!redundantCPUFigure(q,"answer"))originalPicture(q.answerFigure,400);
    // Retain verified marking rules; omit only exact duplicate model text.
-   if(q.rule.trim()!==q.model.trim())text("Mark scheme: "+q.rule,{size:11,after:5});
+   if(q.rule.trim()!==q.model.trim())rich("Mark scheme: "+q.rule,{boldUntil:"Mark scheme:".length,size:11,after:5});
    const tip=studentPrintTip(d.tips?.[q.id]);
-   if(tip){for(const t of tip.text)text("Exam tip: "+t,{size:11,after:2});if(tip.mistake)text("Watch out: "+tip.mistake,{size:11,after:3});}
+   if(tip){for(const t of tip.text)rich("Exam tip: "+t,{boldUntil:"Exam tip:".length,size:11,after:2});if(tip.mistake)rich("Watch out: "+tip.mistake,{boldUntil:"Watch out:".length,size:11,after:3});}
+   if(plan?.continuous)gap(3);
   }
  };
  let paperReview=false;
@@ -735,43 +736,76 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     const full=units.map(u=>w.probe(u.fn,true));
     const side=Object.fromEntries(ratios.map(r=>[r,units.map(u=>w.probe(()=>w.columns(u.fn,()=>{},r),true))]));
     const sum=(values,start,end)=>{let h=0;for(let i=start;i<end;i++){if(typeof values[i]!=="number")return Infinity;h+=values[i];}return h;};
-    const band=Array.from({length:n},()=>Array(n+1).fill(null));
-    for(let start=0;start<n;start++)for(let end=start+1;end<=n;end++){
-     // A distinct full-width heading separates model answers from practice.
-     if(units[start].gi!==3&&units[end-1].gi===3)break;
-     let best={height:sum(full,start,end),band:[start,end,end,1]};
-     for(let mid=start+1;mid<end;mid++)for(const r of ratios){
-      const h=Math.max(sum(side[r],start,mid),sum(side[Number((1-r).toFixed(2))],mid,end));
-      if(h<best.height)best={height:h,band:[start,mid,end,r]};
+    // The last unit is Review & Improve: always full-width.
+    // Try full-width throughout, then equal columns, then flexible widths.
+    // Within each tier prefer fewer column bands and fewer columned units.
+    const pairable=(start,end)=>end<n&&(units[start].gi===3)===(units[end-1].gi===3);
+    let result=null,shortest=Infinity;
+    for(const allowed of [[],[.5],ratios]){
+     const paired=Array.from({length:n},()=>Array(n+1).fill(null));
+     for(let start=0;start<n;start++)for(let end=start+2;end<=n;end++){
+      if(!pairable(start,end))continue;
+      for(let mid=start+1;mid<end;mid++)for(const r of allowed){
+       const height=Math.max(sum(side[r],start,mid),sum(side[Number((1-r).toFixed(2))],mid,end));
+       if(!Number.isFinite(height))continue;
+       const entry={height,band:[start,mid,end,r],penalty:25+(end-start)*4+(r===.5?0:15)};
+       const previous=paired[start][end];
+       if(!previous||height<previous.height)paired[start][end]=entry;
+      }
      }
-     if(Number.isFinite(best.height))band[start][end]=best;
+     // Compact fallback, only used if simpler full-width or one-band pages
+     // cannot fit. Every band retains complete ordered activity units.
+     const ranges=Array.from({length:n},()=>Array(n+1).fill(null));
+     for(let start=0;start<n;start++){
+      ranges[start][start]={height:0,bands:[],penalty:0};
+      for(let end=start+1;end<=n;end++)for(let mid=start;mid<end;mid++){
+       const a=ranges[start][mid];if(!a)continue;
+       const options=[{height:sum(full,mid,end),band:[mid,end,end,1],penalty:0},paired[mid][end]].filter(Boolean);
+       for(const b of options){
+        const height=a.height+b.height,penalty=a.penalty+b.penalty;
+        if(!Number.isFinite(height))continue;
+        const old=ranges[start][end];
+        if(!old||height<old.height-.001||(Math.abs(height-old.height)<.001&&penalty<old.penalty))ranges[start][end]={height,bands:[...a.bands,b.band],penalty};
+       }
+      }
+     }
+     shortest=Math.min(shortest,ranges[0][n]?.height??Infinity);
+     const pageChoice=(start,end,capacity)=>{
+      let best=null;
+      const consider=entry=>{
+       if(!entry||entry.height>capacity+.001||!Number.isFinite(entry.height))return;
+       // Readability cost dominates small differences in white space.
+       const cost=entry.penalty*10000+(capacity-entry.height)**2/10000;
+       if(!best||cost<best.cost)best={...entry,cost};
+      };
+      consider({height:sum(full,start,end),bands:[[start,end,end,1]],penalty:0});
+      if(best)return best;
+      for(let lo=start;lo<end;lo++)for(let hi=lo+2;hi<=end;hi++){
+       const p=paired[lo][hi];if(!p)continue;
+       const before=sum(full,start,lo),after=sum(full,hi,end);
+       consider({height:before+p.height+after,penalty:p.penalty,bands:[...(lo>start?[[start,lo,lo,1]]:[]),p.band,...(hi<end?[[hi,end,end,1]]:[])]});
+      }
+      const compactRange=ranges[start][end];
+      if(compactRange)consider({...compactRange,penalty:compactRange.penalty+20});
+      return best;
+     };
+     const memo=new Map();
+     const solve=(start,p)=>{
+      if(p===pages)return start===n?{cost:0,layout:[]}:null;
+      const key=start+":"+p;if(memo.has(key))return memo.get(key);
+      let best=null;
+      for(let end=start+1;end<=n-(pages-p-1);end++){
+       const range=pageChoice(start,end,capacities[p]);if(!range)continue;
+       const tail=solve(end,p+1);if(!tail)continue;
+       const cost=range.cost+tail.cost;
+       if(!best||cost<best.cost)best={cost,layout:[{start,end,bands:range.bands},...tail.layout]};
+      }
+      memo.set(key,best);return best;
+     };
+     result=solve(0,0);
+     if(result)break;
     }
-    // Shortest layout for each contiguous range of units.
-    const ranges=Array.from({length:n},()=>Array(n+1).fill(null));
-    for(let start=0;start<n;start++){
-     ranges[start][start]={height:0,bands:[]};
-     for(let end=start+1;end<=n;end++)for(let mid=start;mid<end;mid++){
-      const a=ranges[start][mid],b=band[mid][end];
-      if(!a||!b)continue;
-      const height=a.height+b.height;
-      if(!ranges[start][end]||height<ranges[start][end].height)ranges[start][end]={height,bands:[...a.bands,b.band]};
-     }
-    }
-    const memo=new Map();
-    const solve=(start,p)=>{
-     if(p===pages)return start===n?{cost:0,layout:[]}:null;
-     const key=start+":"+p;if(memo.has(key))return memo.get(key);
-     let best=null;
-     for(let end=start+1;end<=n-(pages-p-1);end++){
-      const range=ranges[start][end];if(!range||range.height>capacities[p]+.001)continue;
-      const tail=solve(end,p+1);if(!tail)continue;
-      const cost=(capacities[p]-range.height)**2+tail.cost;
-      if(!best||cost<best.cost)best={cost,layout:[{start,end,bands:range.bands},...tail.layout]};
-     }
-     memo.set(key,best);return best;
-    };
-    const result=solve(0,0);
-    if(!result)throw new Overflow("Continuous four-page handout cannot fit all "+n+" units; shortest measured content "+Math.ceil(ranges[0][n]?.height??Infinity)+" points");
+    if(!result)throw new Overflow("Continuous four-page handout cannot fit all "+n+" units; shortest measured content "+Math.ceil(shortest)+" points");
     layout=result.layout;
    }
    if(!layout||layout.length!==pages)throw Error("Missing continuous handout allocation");
