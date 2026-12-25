@@ -12,7 +12,7 @@ export const batchSources=printSources;
 import {supportsWorkedModel} from "./print-worked-representations.mjs";
 const entities=s=>String(s).replace(/&(?:amp|quot|lt|gt|#39|apos);/g,x=>({"&amp;":"&","&quot;":'"',"&lt;":"<","&gt;":">","&#39;":"'","&apos;":"'"}[x]));
 export function projectBatchPrint(s,id,draw){
- require(batchIds.includes(id)&&!["137","155"].includes(id),"Outside batch source scope");
+ require(batchIds.includes(id)&&id!=="137","Outside batch source scope");
  const printContent=derivePrintContent(s,id);
  const rows=(k,fields=[])=>{
   const records=selectPrintRecords(printContent,k,{scope:"current_source"});
@@ -112,7 +112,15 @@ export function projectBatchPrint(s,id,draw){
    require(v.approvedFlowchartSvg&&Array.isArray(m.code)&&m.code.length&&m.code.every(l=>typeof l==="string")&&(!m.execution||m.execution.every(frame=>typeof frame.description==="string"&&frame.values&&typeof frame.values==="object")),"Unsupported New Learning code model");
    learningCode[i+1]={code:m.code.join("\n"),execution:m.execution||[]};
   }
-  add("new-learning",i+1,v.approvedFlowchartSvg||drawSvg(v));
+  // Two known classroom-native teaching diagrams have no year11 renderer
+  // family. Use their exact registered description as a paper representation.
+  if(!v.approvedFlowchartSvg&&((id==="140"&&i===2&&v==="compression")||(id==="145"&&i===2&&v.layout==="logic-not"&&v.boxes?.join(",")==="A,NOT A"))){
+   const label=id==="140"?"Lossless compression can restore an original text file exactly, whereas lossy compression reduces size by permanently discarding some image detail.":"NOT GATE · INVERT: A, NOT A";
+   const record=inventory.find(r=>r.phase==="new-learning"&&r.asset_type==="static_svg"&&r.label===label&&!seen.has(r.asset_id));
+   require(record,"Missing registered teaching diagram description");
+   seen.add(record.asset_id);
+   artwork.push({id:record.asset_id,phase:"new-learning",stage:i+1,label,table:id==="145"?{title:v.title,columns:["A","NOT A"],rows:[["0","1"],["1","0"]],note:v.foot}:{columns:["Compression"],rows:[[label]]}});
+  }else add("new-learning",i+1,v.approvedFlowchartSvg||drawSvg(v));
  });
  for(const [phase,v,k] of [["i-do",owner.idoVisual,"i_do"],["we-do",owner.wVisuals?.[0],"we_do"]]){
   if(examples[k].coding){
