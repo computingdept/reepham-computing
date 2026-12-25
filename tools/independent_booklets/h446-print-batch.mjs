@@ -1,0 +1,214 @@
+import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
+import {representWorkedBlock} from "./print-worked-representations.mjs";
+const pad=n=>String(n).padStart(3,"0");
+export const ids=Array.from({length:320},(_,i)=>pad(i+1));
+const tables=["lessons","objectives","vocabulary","new_learning","do_now","i_do","we_do","you_do","visual_assets"];
+const need=(ok,msg)=>{if(!ok)throw Error(msg)};
+let database;
+async function records(){
+ if(!database)database=Promise.all(tables.map(async k=>{
+  const r=await fetch("/data/database/"+k+".csv",{cache:"no-store"});need(r.ok,"Source unavailable: "+k);
+  return [k,parseCurriculumCsv(await r.text(),["course","lesson_id"]).filter(x=>x.course==="H446")];
+ })).then(Object.fromEntries);
+ return database;
+}
+const array=s=>s?JSON.parse(s):[];
+const order=(r,k)=>r.slice().sort((a,b)=>Number(a[k])-Number(b[k]));
+const unique=a=>[...new Set(a.filter(Boolean))];
+const text=(s,options={})=>({type:"text",s:String(s||""),...options});
+const code=s=>text(s,{mono:true});
+const heading=s=>text(s,{heading:true});
+const block=(label,items)=>({label,items:items.filter(x=>x&&String(x.s||x.svg||"").trim())});
+const questionCode=r=>array(r.question_code).map(code);
+const answerCode=r=>array(r.answer_code).map(code);
+function worked(r){
+ if(!r.worked_answer_json)return [text([r.answer,r.explanation].filter(Boolean).join(". "))];
+ const m=JSON.parse(r.worked_answer_json),out=[];
+ for(const step of m.steps||[]){
+  if(step.title)out.push(text(step.title,{bold:true}));
+  for(const b of (step.blocks||[]).flatMap(representWorkedBlock)){
+   if(b.type==="text"||b.type==="code")out.push(b.type==="code"?code(b.text):text(b.text));
+   else if(["table","comparison-table"].includes(b.type)){out.push(code(b.columns.join(" | ")));for(const row of b.rows)out.push(code(row.join(" | ")));}
+   else throw Error("Unsupported recall worked diagram");
+  }
+ }
+ if(m.final?.value)out.push(text(m.final.value));
+ if(m.final?.note)out.push(text(m.final.note));
+ if(!out.length)out.push(text(r.answer));
+ return out;
+}
+async function artwork(doc,row){
+ let svg;
+ if(row.asset_type==="external_svg"&&row.linked_asset){
+  const u=new URL(row.linked_asset,location.origin+"/"+row.source_path);
+  need(u.origin===location.origin,"External figure not available for Print");
+  const r=await fetch(u,{cache:"no-store"});need(r.ok,"Missing linked diagram");
+  svg=new DOMParser().parseFromString(await r.text(),"image/svg+xml").documentElement;
+ }else{
+  try{svg=doc.querySelector(row.locator);}catch{}
+ }
+ need(svg?.localName==="svg","Unresolved diagram: "+row.label);
+ const clone=svg.cloneNode(true);clone.setAttribute("xmlns","http://www.w3.org/2000/svg");
+ const vb=(clone.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);
+ need(vb.length===4&&vb[2]>0&&vb[3]>0,"Diagram has no printable dimensions: "+row.label);
+ clone.setAttribute("width",String(vb[2]));clone.setAttribute("height",String(vb[3]));
+ for(const t of clone.querySelectorAll("text")){t.setAttribute("fill","#111");if(!t.getAttribute("font-family"))t.setAttribute("font-family","Arial, sans-serif");}
+ return {type:"svg",svg:new XMLSerializer().serializeToString(clone),width:vb[2],height:vb[3],label:row.label||"Source diagram"};
+}
+export async function assemble(id){
+ need(ids.includes(id),"Unknown H446 lesson");
+ const db=await records(),get=k=>db[k].filter(x=>x.lesson_id===id),meta=get("lessons")[0];
+ need(meta?.route_status==="mapped"&&meta.source_path,"No mapped teaching lesson");
+ need(!/\b(?:assessment|mock examination|synoptic test|test feedback|timed paper|target setting)\b/i.test(meta.hub_title),"Specialist assessment or feedback lesson");
+ const src=await fetch("/"+meta.source_path,{cache:"no-store"});need(src.ok,"Lesson source unavailable");
+ const doc=new DOMParser().parseFromString(await src.text(),"text/html");
+ const recall=order(get("do_now"),"question_number"),objectives=order(get("objectives"),"objective_order"),vocab=order(get("vocabulary"),"term_order"),knowledge=order(get("new_learning"),"stage_order");
+ need(recall.length===4&&recall.every(r=>r.question&&r.answer),"Incomplete Do Now");
+ need(objectives.every(r=>r.objective_text)&&objectives.length&&vocab.every(r=>r.term&&r.definition)&&vocab.length&&knowledge.every(r=>r.stage_title&&r.teaching_text)&&knowledge.length,"Incomplete central learning records");
+ const content=[],answers=[],omissions=[];
+ content.push(block("1  Do Now",[heading("1  Do Now"),text("Answer on paper in black pen.")]));
+ const selectedRecall=[];
+ for(const r of recall){
+  try{
+   if(r.question_resources_json&&array(r.question_resources_json).length)throw Error("Recall uses dependent resources");
+   const model=worked(r);need(model.length&&model.every(x=>x.s),"Incomplete recall model");
+   selectedRecall.push({r,model});
+  }catch(e){omissions.push("Recall "+r.question_number+": "+e.message);}
+ }
+ need(selectedRecall.length>=2,"Insufficient self-contained recall");
+ for(const {r,model} of selectedRecall){
+  const options=array(r.options_json);
+  content.push(block("Do Now Q"+r.question_number,[text(r.question_number+". "+r.question,{bold:true}),...(r.question_code?[code(r.question_code)]:[]),...options.map((o,i)=>text("ABCD"[i]+". "+o))]));
+  answers.push(block("Do Now Q"+r.question_number,[text("Do Now "+r.question_number,{bold:true}),...model]));
+ }
+ content.push(block("2  Learning objectives",[heading("2  Learning objectives"),...objectives.map(r=>text("- "+r.objective_text))]));
+ content.push(block("3  Key Vocabulary",[heading("3  Key Vocabulary"),...vocab.map(r=>text(r.term+": "+r.definition))]));
+ const figures=get("visual_assets").filter(r=>r.phase==="new-learning"&&["static_svg","staged_svg","external_svg","animated_svg"].includes(r.asset_type));
+ const printed=new Set();
+ for(const [i,r] of knowledge.entries()){
+  const items=[...(i===0?[heading("4  New Learning")]:[]),text(r.stage_title,{bold:true}),text(r.teaching_text),...(r.worked_text_example?[code(r.worked_text_example)]:[])];
+  for(const v of figures.filter(v=>Number(v.stage_order)===Number(r.stage_order))){
+   if(printed.has(v.fingerprint))continue;
+   items.push(await artwork(doc,v));printed.add(v.fingerprint);
+  }
+  content.push(block("New Learning "+r.stage_order,items));
+ }
+ // Every indexed teaching diagram must be reconciled; a missing source diagram is not silently omitted.
+ for(const v of figures.filter(v=>!printed.has(v.fingerprint))){
+  content.push(block("New Learning diagram",[await artwork(doc,v)]));printed.add(v.fingerprint);
+ }
+ for(const [key,label] of [["i_do","5  I Do"],["we_do","6  We Do"]]){
+  const rows=order(get(key).filter(r=>r.example_order==="1"&&r.prompt&&r.stage_text),"stage_order");
+  need(rows.length,"Missing authored "+label);
+  const first=rows[0];
+  content.push(block(label,[heading(label),text(first.prompt),...array(first.reference_code).map(code)]));
+  const seen=new Set();
+  for(const r of rows){
+   const codes=array(r.stage_code).filter(s=>!seen.has(s));codes.forEach(s=>seen.add(s));
+   const pieces=[text(r.stage_text),...codes.map(code)];
+   // Retain source guidance and model steps, including the final worked state.
+   content.push(block(label+" stage "+r.stage_order,pieces));
+  }
+ }
+ const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&r.mapping_status.startsWith("paired")&&r.granularity==="individual_question"),"question_stage");
+ const selected=[];
+ for(const q of questions){
+  if(array(q.question_visuals).length||array(q.answer_visuals).length){omissions.push(q.record_id+": dependent question figure");continue;}
+  if(/teacher approval|teacher check|turn and talk/i.test(q.question_text)){omissions.push(q.record_id+": teacher-dependent task");continue;}
+  selected.push(q);
+ }
+ need(selected.length,"No self-contained matched You Do question and answer");
+ // Keep at most four paired questions. Additional classroom questions stay in their source.
+ for(const [i,q] of selected.slice(0,4).entries()){
+  content.push(block("You Do Q"+(i+1),[...(i===0?[heading("7  You Do")]:[]),text("Question "+(i+1)+(q.marks_label?" - "+q.marks_label:""),{bold:true}),text(q.question_text),...questionCode(q)]));
+  answers.push(block("You Do Q"+(i+1),[text("You Do "+(i+1),{bold:true}),text(q.answer_text.replace(/^(?:WORKED ANSWER \/ MARKS\s*)?Completed answer\s*/i,"")),...answerCode(q)]));
+ }
+ const exit=doc.querySelector("#exit"),q=exit?.querySelector(".exit-check-question")?.textContent.trim(),truth=exit?.dataset.exitCorrect,explanation=exit?.dataset.exitExplanation;
+ need(q&&["yes","no","true","false"].includes(truth),"Missing authored Exit Ticket");
+ content.push(block("8  Exit Ticket",[heading("8  Exit Ticket"),text(q)]));
+ answers.push(block("Exit Ticket",[text("Exit Ticket: "+(["yes","true"].includes(truth)?"True":"False")+(explanation?". "+explanation:""))]));
+ return {id,title:meta.hub_title,year:meta.year_group,spec:meta.hub_spec_ref,content,answers,omissions};
+}
+const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)/g,m=>"^"+[...m].map(x=>"0123456789n"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ".indexOf(x)]).join("")).replace(/\u00a0/g," ").replace(/\t/g,"    ");
+async function raster(v){
+ const url=URL.createObjectURL(new Blob([v.svg],{type:"image/svg+xml"}));
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const canvas=document.createElement("canvas");canvas.width=1600;canvas.height=Math.max(1,Math.round(1600*v.height/v.width));
+  const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height),d=data.data;
+  for(let i=0;i<d.length;i+=4){const g=Math.round(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);d[i]=d[i+1]=d[i+2]=g;}
+  ctx.putImageData(data,0,0);return canvas.toDataURL("image/png");
+ }finally{URL.revokeObjectURL(url);}
+}
+const LEFT=34,WIDTH=527,TOP=65,BOTTOM=793,ROOM=BOTTOM-TOP;
+function measure(doc,group,size){
+ let y=0;const items=[];
+ for(const item of group.items){
+  if(item.type==="svg"){
+   const w=Math.min(WIDTH,item.width),h=w*item.height/item.width;
+   if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
+   items.push({...item,w,h,y});y+=h+16;continue;
+  }
+  const s=clean(item.s);
+  need(!/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(s),"Unsupported printable glyph in "+group.label+": "+[...new Set([...s].filter(c=>/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(c)))].join(""));
+  const font=item.heading?size+4:item.mono?size-.5:size;
+  doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(font);
+  const lines=doc.splitTextToSize(s,WIDTH),line=font*1.23;
+  items.push({...item,lines,font,line,y});y+=lines.length*line+(item.heading?7:4);
+ }
+ return {...group,items,height:y+4};
+}
+// Balanced continuous flow over seven teaching pages; each original question
+// and its answer remain atomic. Page eight is the separate answer/review key.
+function partition(groups){
+ const n=groups.length,sums=[0];for(const g of groups)sums.push(sums.at(-1)+g.height);
+ const goal=sums.at(-1)/7,dp=Array.from({length:8},()=>Array(n+1).fill(Infinity)),prev=Array.from({length:8},()=>Array(n+1).fill(-1));dp[0][0]=0;
+ for(let p=1;p<=7;p++)for(let j=p;j<=n;j++)for(let i=p-1;i<j;i++){
+  const h=sums[j]-sums[i];if(h>ROOM)continue;
+  const cost=dp[p-1][i]+(h-goal)**2;
+  if(cost<dp[p][j]){dp[p][j]=cost;prev[p][j]=i;}
+ }
+ if(!Number.isFinite(dp[7][n]))return null;
+ let j=n,pages=[];for(let p=7;p>0;p--){const i=prev[p][j];pages.unshift(groups.slice(i,j));j=i;}
+ return pages;
+}
+export async function render(data,jsPDF){
+ const diagnostics=[];
+ for(const count of [Math.min(4,data.answers.filter(x=>x.label.startsWith("You Do")).length),3,2,1].filter((v,i,a)=>v>0&&a.indexOf(v)===i)){
+  const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
+  const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
+  for(const size of [11,10.5,10,9.5]){
+   const doc=new jsPDF({unit:"pt",format:"a4",compress:true});
+   const groups=content.map(g=>measure(doc,g,size));
+   const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size));
+   const answerHeight=answerGroups.reduce((sum,g)=>sum+g.height,0);
+   const pages=partition(groups);
+   diagnostics.push({questionCount:count,font:size,page8Height:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
+   if(!pages||answerHeight>ROOM)continue;
+   pages.push(answerGroups);
+   for(const [i,page] of pages.entries()){
+    if(i)doc.addPage();
+    doc.setTextColor(0);doc.setDrawColor(0);doc.setFont("helvetica","bold");doc.setFontSize(12);
+    doc.text("OCR H446  |  Lesson "+data.id+"  |  Year "+data.year,LEFT,25);
+    doc.setFontSize(10);doc.setFont("helvetica","normal");doc.text(doc.splitTextToSize(clean(data.title),WIDTH),LEFT,40);
+    doc.setDrawColor(120);doc.line(LEFT,53,LEFT+WIDTH,53);doc.line(LEFT,805,LEFT+WIDTH,805);doc.text("RHS Computing  |  "+(i===7?"Green pen":"Black pen")+"  |  "+(i+1)+" / 8",LEFT,820);
+    let y=TOP;
+    for(const g of page){
+     for(const item of g.items){
+      const yy=y+item.y;
+      if(item.type==="svg"){const png=await raster(item);doc.addImage(png,"PNG",LEFT,yy,item.w,item.h);doc.setFontSize(9);doc.text(doc.splitTextToSize(clean(item.label),WIDTH),LEFT,yy+item.h+9);continue;}
+      doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(item.font);doc.text(item.lines,LEFT,yy+item.font,{lineHeightFactor:1.23});
+     }
+     y+=g.height;
+    }
+    need(y<=BOTTOM,"Page "+(i+1)+" overflow");
+   }
+   need(doc.getNumberOfPages()===8,"Physical page count is not eight");
+   doc.setProperties({title:"H446 Lesson "+data.id+" - "+data.title,subject:"Teacher review - current central lesson records"});
+   return {pdf:doc.output("blob"),pages:8,diagnostics,selectedQuestions:count,omissions:data.omissions,pageGroups:pages.map(p=>p.map(g=>g.label))};
+  }
+ }
+ const last=diagnostics.at(-1);
+ throw Error("Eight-page layout failed: "+JSON.stringify(last)+"; page 8 capacity "+ROOM+"pt; pages 1-7 total capacity "+(7*ROOM)+"pt");
+}
