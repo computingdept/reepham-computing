@@ -199,9 +199,17 @@ function worksheetTable(svg){
 function projectTextHandout(s,id){
  const content=derivePrintContent(s,id);
  const rows=(k,scope="current_source",phase=null)=>selectPrintRecords(content,k,{scope,phase});
- const meta=rows("lessons")[0],owner=JSON.parse(s.owner||"{}")[id];
+ const meta=rows("lessons")[0],owner=JSON.parse(s.owner||"{}")[id]||{};
+ let exit=owner.x;
+ if(s.staticExit){
+  const doc=new DOMParser().parseFromString(s.staticExit,"text/html");
+  if(id==="001"){const q=doc.querySelector(".exit-yn-question-stage .exit-yn-question"),answer=doc.querySelector(".exit-yn-answer-stage .exit-yn-choices");if(q&&answer?.getAttribute("aria-label")==="Correct answer: Yes")exit=[q.textContent.trim().replace(/^Is (.*)\?$/,"$1 is correct."),true];}
+  if(id==="002"){const q=doc.querySelector("#exit .exit-check-question"),section=doc.querySelector("#exit");if(q&&section?.dataset.exitCorrect==="yes")exit=[q.textContent.trim(),true];}
+  if(id==="003"){const section=doc.querySelector("[data-label=\"Exit Ticket\"]"),q=section?.querySelector(".exit-grid .card p"),answer=section?.querySelector("[data-reveal-group=exit] .step strong");if(q&&answer?.textContent.trim()==="False.")exit=[q.textContent.trim().replace(/^True or False:\s*/i,""),false];}
+ }
+ if(id==="001"&&exit?.[1]===true)exit=["255 is the largest unsigned number that can be stored in 8 bits.",true];
  require(meta?.route_status==="mapped"&&!owner?.isAssessment&&!/\bassessment\b|timed paper|target setting|assessment feedback/i.test(meta.hub_title),"Specialist assessment or feedback lesson");
- require(owner&&Array.isArray(owner.x)&&typeof owner.x[0]==="string"&&typeof owner.x[1]==="boolean","No authored Exit Ticket in supported source");
+ require(Array.isArray(exit)&&typeof exit[0]==="string"&&typeof exit[1]==="boolean","No authored Exit Ticket in supported source");
  const objectives=rows("objectives").sort((a,b)=>+a.objective_order-+b.objective_order).map(r=>r.objective_text);
  const vocabulary=rows("vocabulary").sort((a,b)=>+a.term_order-+b.term_order).map(r=>[r.term,r.definition]);
  const kr=rows("knowledge").sort((a,b)=>+a.stage_order-+b.stage_order);
@@ -245,15 +253,17 @@ function projectTextHandout(s,id){
    examples[k]={prompt:primary[0].prompt,steps};
   }
  }
- const code=rows("code")[0];
+ let code=rows("code")[0];
+ if(id==="078"&&!code&&owner.k?.code&&owner.k.p?.length>=2&&owner.k.a?.startsWith("Original output: 15."))code={lesson:id,language:"OCR ERL",task:owner.k.p.slice(0,2).join(" "),starter:owner.k.code,model:owner.k.code,expected:owner.k.a.split(" A negative value")[0]};
  require(code?.lesson===id&&["OCR ERL","SQL"].includes(code.language)&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
  const points=JSON.parse(s.points),bands=JSON.parse(s.bands),questions=[];
  // Prefer placed bank questions with no dependent figure and verified answers.
  for(const q of rows("bank","teacher_review_candidate","You Do")){
-  if(q.visual_status!=="not_required"||q.rhs_visual_question_svg||q.rhs_visual_answer_svg||!/^verified_/.test(q.rhs_answer_verification_status)||!q.model_student_answer?.trim()||!q.rhs_verified_marking_rule?.trim())continue;
+  const figure=Boolean(q.rhs_visual_question_svg||q.rhs_visual_answer_svg),allowFigure=["107","115"].includes(id)&&figure&&["requires_source_figure_review","svg_required"].includes(q.visual_status);
+  if((!allowFigure&&(q.visual_status!=="not_required"||figure))||!/^verified_/.test(q.rhs_answer_verification_status)||!q.model_student_answer?.trim()||!q.rhs_verified_marking_rule?.trim())continue;
   const point=points[q.rhs_question_id],band=bands[q.rhs_question_id];
   if(point&&band)continue;
-  questions.push({id:q.rhs_question_id,prompt:q.rhs_question_text,marks:Number(q.marks),model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":band?"banded":"plain",annotation:point||band||null,figurePaths:{question:null,answer:null}});
+  questions.push({id:q.rhs_question_id,prompt:q.rhs_question_text,marks:Number(q.marks),model:q.model_student_answer,rule:q.rhs_verified_marking_rule,scheme:point?"point":band?"banded":"plain",annotation:point||band||null,figurePaths:{question:q.rhs_visual_question_svg||null,answer:q.rhs_visual_answer_svg||null}});
  }
  // When no mapped bank items are printable, retain actual paired classroom
  // questions and model answers. Do not claim independent OCR verification.
@@ -268,15 +278,21 @@ function projectTextHandout(s,id){
   const prompt=q.question_text.replace(/^\d+\s*MARKS?\s*/i,"");
   questions.push({id:q.record_id,prompt,marks:mark?Number(mark[1]):null,model,rule:"",scheme:"classroom",figurePaths:{question:null,answer:null}});
  }
+ if(!questions.length&&id==="095"&&Array.isArray(owner.e))for(const [i,pair] of owner.e.entries()){
+  if(!Array.isArray(pair)||pair.length!==2||!pair.every(x=>typeof x==="string"&&x.trim()))continue;
+  const mark=/\[(\d+)\s*marks?\]/i.exec(pair[0]);if(!mark)continue;
+  questions.push({id:"J277-095-authored-"+(i+1),prompt:pair[0],marks:Number(mark[1]),model:pair[1],rule:"",scheme:"classroom",figurePaths:{question:null,answer:null}});
+ }
  require(questions.length,"No self-contained matched practice question");
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
  require(summary?.objectives?.length,"Missing Lesson Summary");
- return {course:"J277",lesson:id,title:meta.hub_title,spec:meta.hub_spec_ref,status:"review_only",canPublish:false,batch:true,paperSnapshot:true,yearGroup:meta.year_group,objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},exitCheck:{statement:owner.x[0],answer:owner.x[1]},assessment:{code,questions:questions.slice(0,3)},exit:{learned:summary.objectives,next:summary.preview||null,fullyCentral:true}};
+ return {course:"J277",lesson:id,title:meta.hub_title,spec:meta.hub_spec_ref,status:"review_only",canPublish:false,batch:true,paperSnapshot:true,yearGroup:meta.year_group,objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},exitCheck:{statement:exit[0],answer:exit[1]},assessment:{code,questions:questions.slice(0,3)},exit:{learned:summary.objectives,next:summary.preview||null,fullyCentral:true}};
 }
 export async function loadBatchPrint(fetchSource,id,draw){
  require(batchIds.includes(id),"Outside batch scope");
  const n=Number(id),owner=n<=3?null:n<=8?"lessons/j277/autumn1-004-008.json":n<=13?"lessons/j277/autumn1-009-013.json":n<=18?"lessons/j277/autumn1-014-018.json":"lessons/j277/autumn2-"+id+".json";
- const paths={...batchSources,...(owner?{owner}:{})};
+ const staticExit=n===1||n===2?"lessons/j277/lesson-"+id+"/index.html":n===3?"lessons/j277/lesson-003.html":null;
+ const paths={...batchSources,...(owner?{owner}:{}),...(staticExit?{staticExit}:{})};
  const entries=await Promise.all(Object.entries(paths).map(async ([k,p])=>{const r=await fetchSource("/"+p,{cache:"no-store"});require(r.ok,"Missing print source "+p);return [k,await r.text()]}));
  const input=Object.fromEntries(entries);let data;
  if(n>=96){try{data=projectBatchPrint(input,id,draw);}catch(e){data=projectTextHandout(input,id);data.sourceFallbackReason=e.message;}}
