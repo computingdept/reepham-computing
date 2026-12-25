@@ -24,7 +24,7 @@ async function assembleReviewLesson(lesson){
   if(!window.jspdf?.jsPDF)throw Error("Local PDF library failed to load");
   const cache=new Map();
   const read=async (path,options)=>{if(!cache.has(path))cache.set(path,fetch(path,{...options,cache:"no-store"}).then(async r=>({ok:r.ok,body:await r.text()})));const r=await cache.get(path);return {ok:r.ok,text:async()=>r.body};};
-  const data=await (lesson==="137"?loadCompactPrint(read):lesson==="155"?loadJ277PrintPilot(read):loadBatchPrint(read,lesson,window.J277Y11Diagram));
+  const data=await (lesson==="137"?loadCompactPrint(read):loadBatchPrint(read,lesson,window.J277Y11Diagram));
   const bank=await read("/data/exam-questions/j277-rhs-practice-drafts.csv");if(!bank.ok)throw Error("Exam bank unavailable");
   const rows=parseCurriculumCsv(await bank.text(),["rhs_question_id"]);
   data.tips=Object.fromEntries(data.assessment.questions.map(q=>[q.id,revisionExamTip(rows.find(r=>r.rhs_question_id===q.id))]));
