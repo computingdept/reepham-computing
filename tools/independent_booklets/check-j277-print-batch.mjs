@@ -38,29 +38,10 @@ try{
    }
   }catch(e){result={id,status:"held",reason:String(e.message||e)};}
   results.push(result);console.log("BOOKLET",JSON.stringify(result));
-  // Save progress before the stop; keep the failing source for review.
+  // Record every result and continue: held lessons must not block the batch.
   await fs.writeFile(out+"/generation.json",JSON.stringify(results,null,2)+"\n");
   if(result.status!=="generated"||result.pages!==4){
-   const stop={id,reason:result.reason||"Page count differs from four",checked:results.length,remaining:ids.slice(results.length)};
-   await fs.writeFile(out+"/first-failure.json",JSON.stringify(stop,null,2)+"\n");
-   console.log("FIRST_FAILURE",JSON.stringify(stop));
-   if(/No fitting page[234] layout/.test(result.reason||"")){
-    try{
-     const failedPage=result.reason.includes("No fitting page4 layout")?4:result.reason.includes("No fitting page3 layout")?3:2;
-     const preview=await page.evaluate(async ({id,failedPage})=>{
-      const {generateFailurePreview}=await import("/tools/independent_booklets/j277-print-pilot-renderer.mjs?v=20261224-lesson-assembly1");
-      const data=await window.J277PrintReview.assemble(id);
-      const r=await generateFailurePreview(window.jspdf.jsPDF,data,failedPage);
-      const bytes=new Uint8Array(await r.pdf.arrayBuffer());
-      let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
-      return {bytes:btoa(binary),measured:r.measured,plan:r.plan};
-     },{id,failedPage});
-     await fs.writeFile(out+"/DIAGNOSTIC_ONLY_"+id+".pdf",Buffer.from(preview.bytes,"base64"));delete preview.bytes;
-     await fs.writeFile(out+"/diagnostic.json",JSON.stringify(preview,null,2)+"\n");
-     console.log("DIAGNOSTIC_PREVIEW",JSON.stringify(preview));
-    }catch(e){console.log("DIAGNOSTIC_FAILED",String(e.message||e));}
-   }
-   break;
+   console.log("HELD_LESSON",JSON.stringify({id,reason:result.reason||"Page count differs from four"}));
   }
  }
  await fs.writeFile(out+"/generation.json",JSON.stringify(results,null,2)+"\n");
