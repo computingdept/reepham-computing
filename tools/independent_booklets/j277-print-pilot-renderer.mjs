@@ -537,7 +537,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    gap(3);
   }
  };
- const recallGrid=()=>{recallHeader();gridRows(d.retrieval.map((_,i)=>Object.assign(()=>recallQuestion(i),{gridKey:"q"+i})));};
+ const recallGrid=()=>{recallHeader();gridRows(d.retrieval.slice(0,plan?.recallCount||4).map((_,i)=>Object.assign(()=>recallQuestion(i),{gridKey:"q"+i})));};
  const recallObjectives=()=>{heading(d.batch?"2  Learning objectives":"Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});};
  const recallVocabulary=()=>{heading(d.batch?"3  Key Vocabulary":"Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});};
  const recall=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();};
@@ -552,7 +552,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(i===3)text(v.detail,{size:11,after:3});
   }
  };
- const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];if(d.batch){text(title,{bold:true,size:12,after:2});}else heading(title);text(body);originalPicture(img("new-learning",i+1),d.batch?(pages===4&&plan?.grouped?0:300):width);gap(6);}};
+ const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];if(d.batch){text(title,{bold:true,size:12,after:2});}else heading(title);text(body);const v=img("new-learning",i+1);if(plan?.lean&&i>0&&v?.label&&!/logic|gate|topology|circuit/i.test(title)){if(!/^NEW LEARNING\s*[·|]/i.test(v.label))text(v.label,{size:11,after:2});}else originalPicture(v,d.batch?(pages===4&&plan?.grouped?0:300):width);gap(plan?.lean?2:6);}};
  const model=(compactMode=false)=>{
   const i=d.examples.i_do,g=d.examples.we_do;
   heading("I Do - worked example");text(i.prompt,{bold:true});
@@ -683,6 +683,12 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    return {code:finalCode,rows:trace,before:other.filter(x=>!x.after).map(x=>x.step),after:other.filter(x=>x.after).map(x=>x.step)};
   };
   const printCodeModel=(example,showStarter)=>{
+   if(plan?.lean){
+    example.steps.forEach((step,i)=>text((i+1)+". "+step.text,{after:1}));
+    const final=example.steps.at(-1);if(final?.code){text("Completed code",{bold:true,size:11,after:1});text(final.code,{mono:true,size:11,after:2});}
+    const outputs=[...new Set(example.steps.map(s=>s.output?.label).filter(Boolean))];if(outputs.length)text(outputs.at(-1),{size:11,after:2});
+    return;
+   }
    const trace=pages===4&&plan?.grouped?accumulatorTrace(example):null;
    if(trace){
     for(const step of trace.before)text(step.text,{after:2});
@@ -747,7 +753,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      heading("9  Model Answers - GREEN PEN");
      text("Do Now - check your answers",{bold:true,size:12});
      text("Tick correct answers on your paper.",{size:11,after:4});
-     gridRows(d.retrieval.map((q,i)=>Object.assign(()=>{
+     gridRows(d.retrieval.slice(0,plan?.recallCount||4).map((q,i)=>Object.assign(()=>{
       if(q.format!=="worked_answer"){text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""));return;}
       text((i+1)+". Worked answer",{bold:true,after:2});
       const m=d.worked[q.question_id],table=testTable(q);
@@ -1275,7 +1281,7 @@ export function measureBooklet(jsPDF,data){
   choices.sort((a,b)=>b.reduce((s,i)=>s+Number(data.assessment.questions[i].marks),0)-a.reduce((s,i)=>s+Number(data.assessment.questions[i].marks),0));
   subsets.push(...choices);
  }
- const plans=data.batch?[{...base,compact:false},{...base,compact:true,dense:true},{...base,compact:true,dense:true,omitTips:true},...boundaries.filter(b=>b.splitStage).map(b=>({...base,compact:true,dense:true,omitTips:true,splitStage:b.splitStage})),...subsets.map(examIndices=>({...base,compact:true,dense:true,omitTips:true,examIndices}))]:[null];
+ const plans=data.batch?[{...base,compact:false},{...base,compact:true,dense:true},{...base,compact:true,dense:true,omitTips:true},...boundaries.filter(b=>b.splitStage).map(b=>({...base,compact:true,dense:true,omitTips:true,splitStage:b.splitStage})),...subsets.map(examIndices=>({...base,compact:true,dense:true,omitTips:true,examIndices})),... [3,2].flatMap(recallCount=>[indexes,...subsets].map(examIndices=>({...base,compact:true,dense:true,omitTips:true,lean:true,recallCount,examIndices})))]:[null];
  for(const requestedPages of [4]){
   let success=false,issues=[];
   for(const plan of plans){
