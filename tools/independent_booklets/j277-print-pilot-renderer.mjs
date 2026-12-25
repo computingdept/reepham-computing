@@ -395,7 +395,7 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null){
  };
  const setOverflow=v=>{allowOverflow=!!v;};
  const finish=()=>{measured.artwork=[...usedImages.values()];measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,setOverflow,diagnosticFinish,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,setOverflow,diagnosticFinish,columnWidth:()=>width,fillLines:()=>{const n=Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4)));if(n>0)lines(n);}};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
  if(d.lesson==="137"&&d.connected137)return pages===4?renderCompact137(doc,d,measureOnly):renderConnected137(doc,pages,d,measureOnly);
@@ -763,7 +763,11 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }else if(plan.selected?.page4?.startsWith("bands:")){
     review.push({id:plan.selected.page4,draw:drawBands(JSON.parse(plan.selected.page4.slice(6)))});
    }
-   choose("page4",review);w.fillLines();
+   choose("page4",review);
+   // Diagnostic must finish before optional handwriting-space padding.
+   // Otherwise the normal overflow guard rejects the intentionally tall page.
+   if(plan.diagnostic?.page===4){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
+   w.fillLines();
    const result=w.finish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;
   }
   const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
