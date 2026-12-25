@@ -616,7 +616,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    ]}
   ];
   if(pages===4&&plan?.grouped){
-   const learnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
+   const allLearnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
+   const spill=plan.spillLearning||0,learnUnits=allLearnUnits.slice(spill);
    const independent=groups[2].units,answers=groups[3].units;
    const examUnits=independent.slice(1,-1);
    const answerUnits=answers.slice(0,-1);
@@ -645,9 +646,21 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    };
    const doNow=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));};
    const objectivesVocab=()=>{recallObjectives();recallVocabulary();};
-   pageStart("Recall",[0]);
+   pageStart(spill?"Recall and New Learning":"Recall",spill?[0,1]:[0]);
    choose("page1",[{id:"full",draw:()=>{doNow();objectivesVocab();}},...ratios.map(r=>({id:"columns-"+r,draw:()=>w.columns(doNow,objectivesVocab,r)})),...ratios.map(r=>({id:"mixed-"+r,draw:()=>{doNow();w.columns(recallObjectives,recallVocabulary,r);}}))]);
+   // Fill spare page-1 space with consecutive, complete New Learning
+   // stages, never split a diagram or its associated code explanation.
+   if(spill){
+    const prefix=allLearnUnits.slice(0,spill);
+    const choices=[{id:"full",draw:run(prefix)}];
+    // Keep the New Learning heading above both columns.
+    for(let n=1;n<prefix.length;n++)for(const r of ratios){
+     choices.push({id:"columns-"+n+"-"+r,draw:()=>w.columns(run(prefix.slice(0,n)),run(prefix.slice(n)),r)});
+    }
+    choose("page1Learning",choices);
+   }
    pageStart("New Learning and I Do",[1,2]);
+   if(spill&&learnUnits.length)heading("New Learning (continued)");
    const teaching=[{id:"full",draw:()=>{run(learnUnits)();iDo();}},...ratios.map(r=>({id:"columns-"+r,draw:()=>w.columns(run(learnUnits),iDo,r)}))];
    // If a diagram needs full width, teach that section first, then put
    // the remaining learning beside the worked example. Keep source order.
@@ -888,14 +901,23 @@ function renderConnected137(doc,pages,d,measureOnly){
 export function measureBooklet(jsPDF,data){
  if(data.course!=="J277"||data.status!=="review_only"||data.retrieval.length!==4||!data.exit.fullyCentral||(!data.batch&&(!["137","155"].includes(data.lesson)||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12)))throw Error("Unreconciled pilot content");
  const attempts=[];
+ // A whole teaching stage includes its optional code and execution block.
+ // Test the original allocation first, then move consecutive whole stages
+ // to page 1 only when needed. Every candidate is measured end-to-end.
+ const boundaries=[];let units=0;
+ for(let i=0;i<data.knowledge.length;i++){
+  units+=data.learningCode?.[i+1]?2:1;
+  boundaries.push(units);
+ }
+ const plans=data.batch?[...([0,...boundaries].flatMap(spillLearning=>[true,false].map(compact=>({compact,grouped:true,spillLearning}))))]:[null];
  for(const requestedPages of [4]){
   let success=false,issues=[];
-  for(const plan of data.batch?([{compact:true,grouped:true},{compact:false,grouped:true}]):[null]){
+  for(const plan of plans){
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
     attempts.push({requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured,artwork:measured.artwork||[],plan:measured.plan||null});success=true;break;
-   }catch(e){if(!(e instanceof Overflow))throw e;issues.push(e.message);}
+   }catch(e){if(!(e instanceof Overflow))throw e;issues.push((plan?.spillLearning?"Flow "+plan.spillLearning+" learning units onto page 1: ":"")+e.message);}
   }
   if(success)break;
   attempts.push({requestedPages,actualPages:0,complete:false,legible:false,writingSpace:false,issues});
@@ -924,9 +946,17 @@ export async function generateBooklet(jsPDF,data){
 // Separate teacher-only PDF. The original render still rejects overflow.
 export async function generateFailurePreview(jsPDF,data){
  if(!data.batch)throw Error("Only batch diagnostic previews are supported");
- const plan={compact:true,grouped:true,diagnostic:{page:2}};
- const measurement=render(new jsPDF({orientation:"portrait",unit:"pt",format:"a4"}),4,data,new Map(),true,plan);
- if(measurement.length!==2||measurement[1].remaining>=0)throw Error("Expected a page 2 overflow for diagnostic");
+ let count=0;const boundaries=[0];for(let i=0;i<data.knowledge.length;i++){count+=data.learningCode?.[i+1]?2:1;boundaries.push(count);}
+ const candidates=[];
+ for(const spillLearning of boundaries)for(const compact of [true,false]){
+  try{
+   const plan={compact,grouped:true,spillLearning,diagnostic:{page:2}};
+   const m=render(new jsPDF({orientation:"portrait",unit:"pt",format:"a4"}),4,data,new Map(),true,plan);
+   if(m.length===2&&m[1].remaining<0)candidates.push(m);
+  }catch(e){if(!(e instanceof Overflow)&&!String(e.message).startsWith("No drawable diagnostic candidate"))throw e;}
+ }
+ const measurement=candidates.sort((a,b)=>b[1].remaining-a[1].remaining)[0];
+ if(!measurement)throw Error("No drawable page 2 overflow diagnostic");
  const images=new Map(await Promise.all(measurement.artwork.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),true,v.paperGeometry||null)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const finalPlan={...measurement.plan,diagnostic:{page:2,height:Math.max(841.89,top+measurement[1].used+45)}};
