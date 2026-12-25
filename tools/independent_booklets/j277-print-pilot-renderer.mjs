@@ -537,7 +537,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    gap(3);
   }
  };
- const recallGrid=()=>{recallHeader();gridRows(d.retrieval.slice(0,plan?.recallCount||4).map((_,i)=>Object.assign(()=>recallQuestion(i),{gridKey:"q"+i})));};
+ const recallGrid=()=>{recallHeader();gridRows(d.retrieval.slice(0,plan?.recallCount||4).flatMap((q,i)=>q.printOmit?[]:[Object.assign(()=>recallQuestion(i),{gridKey:"q"+i})]));};
  const recallObjectives=()=>{heading(d.batch?"2  Learning objectives":"Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});};
  const recallVocabulary=()=>{heading(d.batch?"3  Key Vocabulary":"Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});};
  const recall=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();};
@@ -753,13 +753,13 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      heading("9  Model Answers - GREEN PEN");
      text("Do Now - check your answers",{bold:true,size:12});
      text("Tick correct answers on your paper.",{size:11,after:4});
-     gridRows(d.retrieval.slice(0,plan?.recallCount||4).map((q,i)=>Object.assign(()=>{
+     gridRows(d.retrieval.slice(0,plan?.recallCount||4).flatMap((q,i)=>q.printOmit?[]:[Object.assign(()=>{
       if(q.format!=="worked_answer"){text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""));return;}
       text((i+1)+". Worked answer",{bold:true,after:2});
       const m=d.worked[q.question_id],table=testTable(q);
       if(table){nativeTable({columns:table.columns,rows:table.rows});if(m.final.note)text(m.final.note,{size:11,after:2});}
       else workedAnswer(m);
-     },{gridKey:"a"+i})));
+     },{gridKey:"a"+i})]));
     }]:[
     ...d.retrieval.flatMap((q,i)=>{
      const lead=()=>{if(i===0){if(plan?.continuous||!(pages===4&&plan?.grouped))heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text(d.batch?"Tick correct answers on your paper.":"Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
