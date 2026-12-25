@@ -103,6 +103,10 @@ export async function loadRegisteredCodingLab(bankId,readJSON=createCodingLabRea
   const check=(ok,message)=>{if(!ok)throw Error("Coding Lab registry: "+message);};
   const manifest=await readJSON("manifest.json");
   check(manifest?.schema_version===1,"unsupported schema version");
+  if(manifest.project_banks&&Object.hasOwn(manifest.project_banks,bankId)){
+    const {loadRegisteredMazeRacer}=await import("./maze-racer/registered.mjs");
+    return loadRegisteredMazeRacer(bankId,manifest,readJSON);
+  }
   if(manifest.specialist_banks&&Object.hasOwn(manifest.specialist_banks,bankId))return loadSpecialistCodingLab(bankId,readJSON);
   check(manifest.core_banks&&Object.hasOwn(manifest.core_banks,bankId),"unknown bank "+bankId);
   const record=manifest.core_banks[bankId];let database;

@@ -1,0 +1,305 @@
+{
+  "id": "h446-maze-racer-073",
+  "lesson_id": "073",
+  "course": "H446",
+  "title": "Trace tables and boundary testing",
+  "source_path": "lessons/h446/lesson-073/index.html",
+  "previous_challenge_id": "h446-maze-racer-072",
+  "questions": [
+    [
+      {
+        "q": "A trace table records what?",
+        "a": "Changes to variables as instructions execute",
+        "w": [
+          "Only the final output",
+          "Only syntax errors",
+          "The names of libraries"
+        ],
+        "f": "A trace records intermediate values and decisions."
+      },
+      {
+        "q": "Why trace a movement algorithm?",
+        "a": "To predict changes to the coordinates",
+        "w": [
+          "To create new graphics",
+          "To compile the engine",
+          "To encrypt coordinates"
+        ],
+        "f": "Tracing shows how each step changes the state."
+      }
+    ],
+    [
+      {
+        "q": "Which test uses a valid value well inside the permitted range?",
+        "a": "Normal test",
+        "w": [
+          "Boundary test",
+          "Invalid test",
+          "Syntax test"
+        ],
+        "f": "Normal data represents typical valid inputs."
+      },
+      {
+        "q": "A vehicle moving from x=100 to x=102 within a 25–2375 range is what?",
+        "a": "Normal test",
+        "w": [
+          "Invalid data",
+          "A syntax error",
+          "A boundary test"
+        ],
+        "f": "Both positions are well inside the valid range."
+      }
+    ],
+    [
+      {
+        "q": "For a valid range of 25–2375, which value is immediately below the lower limit?",
+        "a": "24",
+        "w": [
+          "25",
+          "26",
+          "2375"
+        ],
+        "f": "24 is one below the minimum of 25."
+      },
+      {
+        "q": "For a valid range of 25–2375, which value is the lower boundary?",
+        "a": "25",
+        "w": [
+          "24",
+          "26",
+          "0"
+        ],
+        "f": "The minimum allowed value is 25."
+      }
+    ],
+    [
+      {
+        "q": "For a valid range of 25–2375, which test checks just outside the upper boundary?",
+        "a": "2376",
+        "w": [
+          "2374",
+          "2375",
+          "200"
+        ],
+        "f": "2376 is immediately greater than 2375."
+      },
+      {
+        "q": "A proposed position is 2378 and the maximum is 2375. What should a clamp return?",
+        "a": "2375",
+        "w": [
+          "2378",
+          "25",
+          "0"
+        ],
+        "f": "A clamp returns the maximum when the proposed value exceeds it."
+      }
+    ],
+    [
+      {
+        "q": "Why use separate checks for both axes?",
+        "a": "A diagonal move can cross either or both limits",
+        "w": [
+          "The axes always have identical values",
+          "One axis never changes",
+          "The checks remove the need for input"
+        ],
+        "f": "Each axis has its own range and must be validated."
+      },
+      {
+        "q": "Which construct determines whether a proposed coordinate needs correcting?",
+        "a": "Selection",
+        "w": [
+          "Inheritance",
+          "Instantiation",
+          "Recursion"
+        ],
+        "f": "An if condition selects whether the correction runs."
+      }
+    ],
+    [
+      {
+        "q": "Why use expected results in a test plan?",
+        "a": "To compare the actual output with the intended result",
+        "w": [
+          "To guarantee no faults",
+          "To replace all code",
+          "To hide errors"
+        ],
+        "f": "A test passes when the observed result matches the expected result."
+      },
+      {
+        "q": "Why test an overshoot of several units?",
+        "a": "To detect algorithms that only handle a one-unit overshoot",
+        "w": [
+          "To prove all inputs are valid",
+          "To increase the frame rate",
+          "To avoid boundary tests"
+        ],
+        "f": "Testing different overshoots helps expose incorrect assumptions."
+      }
+    ]
+  ],
+  "quizSelection": [
+    0,
+    2,
+    5
+  ],
+  "introTitles": [
+    "Trace movement",
+    "Normal test data",
+    "Lower boundary",
+    "Upper boundary",
+    "Both axes",
+    "Expected and actual"
+  ],
+  "theoryLinks": [
+    [
+      "2.3.1(a) · Algorithm design",
+      "Trace the sequence of instructions and changes to variables."
+    ],
+    [
+      "2.3.1(a) · Testing algorithms",
+      "Use typical valid data to check expected behaviour."
+    ],
+    [
+      "2.3.1(a) · Boundary testing",
+      "Test values at and immediately outside a limit."
+    ],
+    [
+      "2.2.1(a) · Selection",
+      "Use a Boolean condition to correct an out-of-range value."
+    ],
+    [
+      "2.2.1(d) · Modularity",
+      "A separate validation method makes the limits easier to test."
+    ],
+    [
+      "2.3.1(a) · Testing algorithms",
+      "Compare actual and expected outcomes, including edge cases."
+    ]
+  ],
+  "modes": [
+    {
+      "id": "phaser",
+      "stages": [
+        {
+          "html": "<small>I Do · Step 1 of 6</small><h2>Trace movement</h2><p>Trace the code from Lesson 072. Each right-arrow update adds the speed to X.</p><table style=\"width:100%;text-align:center;border-collapse:collapse\"><tr><th>Step</th><th>X before</th><th>Speed</th><th>X after</th></tr><tr><td>1</td><td>200</td><td>2</td><td>202</td></tr><tr><td>2</td><td>202</td><td>2</td><td>204</td></tr><tr><td>3</td><td>204</td><td>2</td><td>206</td></tr></table><h3>Try it</h3><p>Run and hold Right. The car moves each time update() runs. Without limits it can leave the track.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Algorithm design</h3><p>Trace the sequence of instructions and changes to variables.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 2 of 6</small><h2>Normal test data</h2><p>The allowed X range is 25 to 2375. The allowed Y range is 20 to 1780.</p><h3>Try it</h3><p>Drive within the track. Predict a normal movement before testing it. Notice that the empty keepOnTrack() method does not yet enforce the limits.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Testing algorithms</h3><p>Use typical valid data to check expected behaviour.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 3 of 6</small><h2>Lower boundary</h2><p>If X becomes smaller than 25, reset it to 25. This is a lower-bound check.</p><pre>if (this.car.x &lt; 25) {\n  this.car.x = 25;\n}</pre><h3>Try it</h3><p>Run and hold Left until the car stops. The supplied condition prevents it crossing the left boundary. Right is not protected yet.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Boundary testing</h3><p>Test values at and immediately outside a limit.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 4 of 6</small><h2>Upper boundary</h2><p>The upper limit is 2375. A proposed coordinate greater than this must be corrected to 2375.</p><pre>if (this.car.x &gt; 2375) {\n  this.car.x = 2375;\n}</pre><h3>Try it</h3><p>Run and hold Right until the car stops. Change the speed and try again: a large step must still stop at the boundary.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(a) · Selection</h3><p>Use a Boolean condition to correct an out-of-range value.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 5 of 6</small><h2>Both axes</h2><p>Apply the same two conditions to Y. The vehicle can move diagonally, so both axes must be checked independently.</p><h3>Try it</h3><p>Hold two arrow keys. Drive into a corner. All four limits should now work.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(d) · Modularity</h3><p>A separate validation method makes the limits easier to test.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 6 of 6</small><h2>Expected and actual</h2><p>Good testing includes normal positions, exact boundaries, and values beyond a boundary.</p><table style=\"width:100%;text-align:center\"><tr><th>Proposed X</th><th>Expected X</th></tr><tr><td>24</td><td>25</td></tr><tr><td>25</td><td>25</td></tr><tr><td>1200</td><td>1200</td></tr><tr><td>2375</td><td>2375</td></tr><tr><td>2376</td><td>2375</td></tr></table><h3>Try it</h3><p>Increase the speed in create(), then drive into all four boundaries. Compare what happens with the expected outcome.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Testing algorithms</h3><p>Compare actual and expected outcomes, including edge cases.</p></section>"
+        },
+        {
+          "html": "<h2>Protect the track boundaries</h2><p>The lower X check is supplied. Run after each small change and watch the ticks appear.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(a), 2.2.1(a)</h3><p>Use selection to validate proposed coordinates against the permitted range.</p></div>"
+        },
+        {
+          "html": "<h2>Finish the boundary check</h2><p>Three boundaries are already protected. Complete one line in the final condition.</p><p>If the vehicle’s Y exceeds 1780, set it to the maximum permitted value. Run and test the boundary.</p><details><summary>Hint</summary>Follow the pattern of the upper X check.</details><div class=\"callout\"><b>Exam link:</b> Explain why a test plan should include values just inside, at and outside a boundary. (3 marks)</div><p><b>NEA link:</b> Where else might you validate a value against a permitted range?</p>"
+        }
+      ],
+      "guided": {
+        "titles": [
+          "Protect both X limits",
+          "Protect the upper edge",
+          "Protect the lower edge"
+        ],
+        "bodies": [
+          "<p>Add the missing maximum-X check to <code>keepOnTrack()</code>. Use the supplied minimum check as a pattern.</p><pre>if (this.car.x &gt; 2375) {\n  this.car.x = 2375;\n}</pre>",
+          "<p>Now protect the minimum Y coordinate, 20.</p><pre>if (this.car.y &lt; 20) {\n  this.car.y = …;\n}</pre><details><summary>Hint</summary>Assign the minimum permitted coordinate.</details>",
+          "<p>Finally protect the maximum Y coordinate, 1780.</p><details><summary>Hint</summary><pre>if (this.car.y &gt; 1780) {\n  this.car.y = …;\n}</pre></details>"
+        ]
+      }
+    },
+    {
+      "id": "three",
+      "stages": [
+        {
+          "html": "<small>I Do · Step 1 of 6</small><h2>Trace movement</h2><p>Trace the code from Lesson 072. Each right-arrow update adds the speed to X.</p><table style=\"width:100%;text-align:center;border-collapse:collapse\"><tr><th>Step</th><th>X before</th><th>Speed</th><th>X after</th></tr><tr><td>1</td><td>0</td><td>0.04</td><td>0.04</td></tr><tr><td>2</td><td>0.04</td><td>0.04</td><td>0.08</td></tr><tr><td>3</td><td>0.08</td><td>0.04</td><td>0.12</td></tr></table><h3>Try it</h3><p>Run and hold Right. The car moves each time update() runs. Without limits it can leave the track.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Algorithm design</h3><p>Trace the sequence of instructions and changes to variables.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 2 of 6</small><h2>Normal test data</h2><p>The allowed X range is -4.375 to 54.375. The allowed Z range is -2 to 42.</p><h3>Try it</h3><p>Drive within the track. Predict a normal movement before testing it. Notice that the empty keepOnTrack() method does not yet enforce the limits.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Testing algorithms</h3><p>Use typical valid data to check expected behaviour.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 3 of 6</small><h2>Lower boundary</h2><p>If X becomes smaller than -4.375, reset it to -4.375. This is a lower-bound check.</p><pre>if (this.car.position.x &lt; -4.375) {\n  this.car.position.x = -4.375;\n}</pre><h3>Try it</h3><p>Run and hold Left until the car stops. The supplied condition prevents it crossing the left boundary. Right is not protected yet.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Boundary testing</h3><p>Test values at and immediately outside a limit.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 4 of 6</small><h2>Upper boundary</h2><p>The upper limit is 54.375. A proposed coordinate greater than this must be corrected to 54.375.</p><pre>if (this.car.position.x &gt; 54.375) {\n  this.car.position.x = 54.375;\n}</pre><h3>Try it</h3><p>Run and hold Right until the car stops. Change the speed and try again: a large step must still stop at the boundary.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(a) · Selection</h3><p>Use a Boolean condition to correct an out-of-range value.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 5 of 6</small><h2>Both axes</h2><p>Apply the same two conditions to Z. The vehicle can move diagonally, so both axes must be checked independently.</p><h3>Try it</h3><p>Hold two arrow keys. Drive into a corner. All four limits should now work.</p><section class=\"theory-link\"><h3>H446 theory link · 2.2.1(d) · Modularity</h3><p>A separate validation method makes the limits easier to test.</p></section>"
+        },
+        {
+          "html": "<small>I Do · Step 6 of 6</small><h2>Expected and actual</h2><p>Good testing includes normal positions, exact boundaries, and values beyond a boundary.</p><table style=\"width:100%;text-align:center\"><tr><th>Proposed X</th><th>Expected X</th></tr><tr><td>-5.375</td><td>-4.375</td></tr><tr><td>-4.375</td><td>-4.375</td></tr><tr><td>25</td><td>25</td></tr><tr><td>54.375</td><td>54.375</td></tr><tr><td>55.375</td><td>54.375</td></tr></table><h3>Try it</h3><p>Increase the speed in create(), then drive into all four boundaries. Compare what happens with the expected outcome.</p><section class=\"theory-link\"><h3>H446 theory link · 2.3.1(a) · Testing algorithms</h3><p>Compare actual and expected outcomes, including edge cases.</p></section>"
+        },
+        {
+          "html": "<h2>Protect the track boundaries</h2><p>The lower X check is supplied. Run after each small change and watch the ticks appear.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(a), 2.2.1(a)</h3><p>Use selection to validate proposed coordinates against the permitted range.</p></div>"
+        },
+        {
+          "html": "<h2>Finish the boundary check</h2><p>Three boundaries are already protected. Complete one line in the final condition.</p><p>If the vehicle’s Z exceeds 42, set it to the maximum permitted value. Run and test the boundary.</p><details><summary>Hint</summary>Follow the pattern of the upper X check.</details><div class=\"callout\"><b>Exam link:</b> Explain why a test plan should include values just inside, at and outside a boundary. (3 marks)</div><p><b>NEA link:</b> Where else might you validate a value against a permitted range?</p>"
+        }
+      ],
+      "guided": {
+        "titles": [
+          "Protect both X limits",
+          "Protect the upper edge",
+          "Protect the lower edge"
+        ],
+        "bodies": [
+          "<p>Add the missing maximum-X check to <code>keepOnTrack()</code>. Use the supplied minimum check as a pattern.</p><pre>if (this.car.position.x &gt; 54.375) {\n  this.car.position.x = 54.375;\n}</pre>",
+          "<p>Now protect the minimum Z coordinate, -2.</p><pre>if (this.car.position.z &lt; -2) {\n  this.car.position.z = …;\n}</pre><details><summary>Hint</summary>Assign the minimum permitted coordinate.</details>",
+          "<p>Finally protect the maximum Z coordinate, 42.</p><details><summary>Hint</summary><pre>if (this.car.position.z &gt; 42) {\n  this.car.position.z = …;\n}</pre></details>"
+        ]
+      }
+    }
+  ],
+  "code_arrays": {
+    "intro2": [
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    // Add boundary checks here.\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    // Add boundary checks here.\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    if (this.car.x > 2375) {\n      this.car.x = 2375;\n    }\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    if (this.car.x > 2375) {\n      this.car.x = 2375;\n    }\n    if (this.car.y < 20) {\n      this.car.y = 20;\n    }\n    if (this.car.y > 1780) {\n      this.car.y = 1780;\n    }\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    if (this.car.x > 2375) {\n      this.car.x = 2375;\n    }\n    if (this.car.y < 20) {\n      this.car.y = 20;\n    }\n    if (this.car.y > 1780) {\n      this.car.y = 1780;\n    }\n  }\n}"
+    ],
+    "intro3": [
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    // Add boundary checks here.\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    // Add boundary checks here.\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    if (this.car.position.x > 54.375) {\n      this.car.position.x = 54.375;\n    }\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    if (this.car.position.x > 54.375) {\n      this.car.position.x = 54.375;\n    }\n    if (this.car.position.z < -2) {\n      this.car.position.z = -2;\n    }\n    if (this.car.position.z > 42) {\n      this.car.position.z = 42;\n    }\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    if (this.car.position.x > 54.375) {\n      this.car.position.x = 54.375;\n    }\n    if (this.car.position.z < -2) {\n      this.car.position.z = -2;\n    }\n    if (this.car.position.z > 42) {\n      this.car.position.z = 42;\n    }\n  }\n}"
+    ],
+    "code2": [
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    // Add boundary checks here.\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    // Add remaining boundary checks.\n  }\n}",
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    if (this.car.x > 2375) {\n      this.car.x = 2375;\n    }\n    if (this.car.y < 20) {\n      this.car.y = 20;\n    }\n    if (this.car.y > 1780) {\n      // TODO: set Y to the maximum permitted value.\n    }\n  }\n}"
+    ],
+    "code3": [
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    // Add boundary checks here.\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    // Add remaining boundary checks.\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    if (this.car.position.x > 54.375) {\n      this.car.position.x = 54.375;\n    }\n    if (this.car.position.z < -2) {\n      this.car.position.z = -2;\n    }\n    if (this.car.position.z > 42) {\n      // TODO: set Z to the maximum permitted value.\n    }\n  }\n}"
+    ],
+    "solutions": [
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    if (this.car.x > 2375) {\n      this.car.x = 2375;\n    }\n    if (this.car.y < 20) {\n      this.car.y = 20;\n    }\n    if (this.car.y > 1780) {\n      this.car.y = 1780;\n    }\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    if (this.car.position.x > 54.375) {\n      this.car.position.x = 54.375;\n    }\n    if (this.car.position.z < -2) {\n      this.car.position.z = -2;\n    }\n    if (this.car.position.z > 42) {\n      this.car.position.z = 42;\n    }\n  }\n}"
+    ],
+    "guidedSolutions": [
+      "class MazeRacer extends Phaser.Scene {\n  create() {\n    // Track limits (vehicle centre).\n    for (let x = 50; x < 400; x += 50) {\n      this.add.circle(x, 30, 3, 0xffd34e);\n      this.add.circle(x, 210, 3, 0xffd34e);\n    }\n    this.car = this.add.rectangle(200, 100, 40, 24, 0x141a20);\n    this.coin = this.add.circle(250, 150, 10, 0xffd34e);\n    this.keys = this.input.keyboard.createCursorKeys();\n    this.speed = 2;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.right.isDown) {\n      this.car.x += this.speed;\n    }\n    if (this.keys.left.isDown) {\n      this.car.x -= this.speed;\n    }\n    if (this.keys.up.isDown) {\n      this.car.y -= this.speed;\n    }\n    if (this.keys.down.isDown) {\n      this.car.y += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.x < 25) {\n      this.car.x = 25;\n    }\n    if (this.car.x > 2375) {\n      this.car.x = 2375;\n    }\n    if (this.car.y < 20) {\n      this.car.y = 20;\n    }\n    if (this.car.y > 1780) {\n      this.car.y = 1780;\n    }\n  }\n}",
+      "class MazeRacer extends GameScene {\n  create() {\n    this.car = new THREE.Mesh(\n      new THREE.BoxGeometry(1, 0.5, 1.8),\n      new THREE.MeshStandardMaterial({ color: 0x141a20 })\n    );\n    this.car.position.set(0, 0.25, 0);\n    this.scene.add(this.car);\n    this.coin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshStandardMaterial({color: 0xffd34e}));\n    this.coin.position.set(2, 0.5, 1);\n    this.scene.add(this.coin);\n    this.speed = 0.04;\n  }\n\n  update() {\n    this.moveVehicle();\n    this.keepOnTrack();\n  }\n\n  moveVehicle() {\n    if (this.keys.ArrowRight) {\n      this.car.position.x += this.speed;\n    }\n    if (this.keys.ArrowLeft) {\n      this.car.position.x -= this.speed;\n    }\n    if (this.keys.ArrowUp) {\n      this.car.position.z -= this.speed;\n    }\n    if (this.keys.ArrowDown) {\n      this.car.position.z += this.speed;\n    }\n  }\n\n  keepOnTrack() {\n    if (this.car.position.x < -4.375) {\n      this.car.position.x = -4.375;\n    }\n    if (this.car.position.x > 54.375) {\n      this.car.position.x = 54.375;\n    }\n    if (this.car.position.z < -2) {\n      this.car.position.z = -2;\n    }\n    if (this.car.position.z > 42) {\n      this.car.position.z = 42;\n    }\n  }\n}"
+    ]
+  },
+  "curriculum_title": "Trace Tables & Boundary Testing",
+  "hub_spec_ref": "2.3.1",
+  "year_group": 12,
+  "half_term": "Spring 1"
+}
