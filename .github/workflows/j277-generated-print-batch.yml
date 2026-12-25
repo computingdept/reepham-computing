@@ -46,7 +46,7 @@ jobs:
               if row['status']!='generated': continue
               try:
                   with fitz.open(root/('J277_'+row['id']+'.pdf')) as pdf:
-                      assert len(pdf)==row['pages'] and len(pdf) in (4,8)
+                      assert len(pdf)==row['pages']==4
                       for page in pdf:
                           assert abs(page.rect.width-595.28)<3 and abs(page.rect.height-841.89)<3
                           assert len(page.get_text().strip())>100
@@ -73,7 +73,7 @@ jobs:
           for row in records: print('PRINT_RESULT',json.dumps(row))
           good=[r for r in records if r['status']=='pdf_verified_review_pending']
           print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'four_pages':sum(r['pages']==4 for r in good),'eight_pages':sum(r['pages']==8 for r in good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
-          assert {'127','133','135','137','155'}.issubset({r['id'] for r in good}),'Existing pilot PDF verification regression'
+          assert len(good)==len(records)==30,'All 30 J277 booklets must pass four-page verification'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
