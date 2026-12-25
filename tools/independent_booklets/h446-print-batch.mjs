@@ -191,7 +191,8 @@ function measure(doc,group,size,compact=false){
  let y=0;const items=[];
  for(const item of group.items){
   if(item.type==="svg"){
-   const w=Math.min(compact===2?300:compact?410:WIDTH,item.width),h=w*item.height/item.width;
+   const limit=compact===2||compact===5?300:compact===4?360:compact?410:WIDTH;
+   const w=Math.min(limit,item.width),h=w*item.height/item.width;
    if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
    doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),WIDTH);
    items.push({...item,w,h,y,caption});y+=h+caption.length*11+6;continue;
@@ -226,6 +227,28 @@ function splitMeasured(groups){
  }
  return result;
 }
+// Compact fallback: allow natural paragraph/code continuation at line boundaries.
+// Preserve measured height, keep figures and captions together and attach short
+// headings to the first following content fragment instead of orphaning them.
+function splitFine(groups){
+ const out=[];let pending=[],height=0,label="";
+ function add(item,h,name){if(!pending.length)label=name;pending.push({...item,y:height});height+=h;}
+ function flush(){if(pending.length)out.push({label,items:pending,height});pending=[];height=0;label="";}
+ for(const g of groups){
+  for(const [i,item] of g.items.entries()){
+   const total=(g.items[i+1]?.y??g.height)-item.y;
+   if(item.type==="svg"){add(item,total,g.label);flush();continue;}
+   if(item.heading||(item.bold&&item.lines.length<=2)){add(item,total,g.label);continue;}
+   const limit=item.mono?8:4;
+   for(let at=0;at<item.lines.length;at+=limit){
+    const lines=item.lines.slice(at,at+limit),last=at+lines.length===item.lines.length;
+    const h=last?total-at*item.line:lines.length*item.line;
+    add({...item,lines},h,g.label);flush();
+   }
+  }
+ }
+ flush();return out;
+}
 // Four pages first, then eight; final page is the separate answer/review key.
 function partition(groups,pageCount){
  const n=groups.length,sums=[0];for(const g of groups)sums.push(sums.at(-1)+g.height);
@@ -245,14 +268,14 @@ export async function render(data,jsPDF){
  for(const pageCount of [4,8])for(let count=maxQuestions;count>=1;count--){
   const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
-  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true],...(pageCount===8?[[9.5,2]]:[])]){
+  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true],[9.5,3],[9.5,4],...(pageCount===8?[[9.5,2],[9.5,5]]:[])]){
    const doc=new jsPDF({unit:"pt",format:"a4",compress:true});
    const measured=content.map(g=>measure(doc,g,size,compact));
-   const groups=compact?splitMeasured(measured):measured;
+   const groups=compact>=3?splitFine(measured):compact?splitMeasured(measured):measured;
    const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size,compact));
    const answerHeight=answerGroups.reduce((sum,g)=>sum+g.height,0);
    const pages=partition(groups,pageCount-1);
-   diagnostics.push({pageCount,questionCount:count,font:size,answerPageHeight:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
+   diagnostics.push({pageCount,questionCount:count,font:size,compact,answerPageHeight:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
    if(!pages||answerHeight>ROOM)continue;
    pages.push(answerGroups);
    for(const [i,page] of pages.entries()){
