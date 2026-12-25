@@ -60,7 +60,7 @@ jobs:
                           alltext=' '.join(alltext.split())
                           positions=[alltext.index(' '.join(term.split())) for term in terms]
                           assert positions==sorted(positions),'Connected print phase order'
-                          assert 'even if it is already correct' in alltext
+                          assert ('even if it is already correct' in alltext or (row.get('plan',{}).get('selected',{}).get('reviewOnPaper') is True and 'Improve one answer, even if correct. Use additional paper if needed.' in alltext)), 'Review & Improve instruction must retain improvement of correct answers'
                       else:
                           for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
                               assert term in alltext,term
