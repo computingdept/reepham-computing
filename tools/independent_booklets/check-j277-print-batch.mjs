@@ -45,5 +45,5 @@ try{
   }
  }
  await fs.writeFile(out+"/generation.json",JSON.stringify(results,null,2)+"\n");
- if(results.length!==30||results.some(x=>x.status!=="generated"||x.pages!==4))throw Error("J277 requires four pages for every lesson; held lessons require content refinement");
+ if(results.length!==ids.length||results.some(x=>x.status!=="generated"||x.pages!==4))throw Error("J277 requires four pages for every lesson; held lessons require content refinement");
 }finally{if(browser)await browser.close();server.kill();}
