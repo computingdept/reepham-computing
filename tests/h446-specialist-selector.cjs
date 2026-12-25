@@ -16,9 +16,16 @@ const assert=require("node:assert/strict");
  await page.goto(base+"index.html");await page.locator("#lab").waitFor({state:"visible"});
  await page.selectOption("#language","maze-racer");await page.waitForURL("**/maze-racer.html?*");await page.waitForFunction(()=>document.documentElement.dataset.mazeSource==="registry");
  assert.equal(await page.locator("#lesson option").count(),17);
- await page.frameLocator("#game").locator("#m2").waitFor({state:"visible"});
+ await page.setViewportSize({width:1440,height:900});
+ const maze=page.frameLocator("#game");await maze.locator("#m2").waitFor({state:"visible"});
+ assert.equal(await maze.locator(".toolbar").count(),0);
+ assert.ok(await maze.locator(".file #run").isVisible());assert.ok(await maze.locator(".file #reset").isVisible());
+ await maze.locator("#teacherToggle").click();await maze.locator("#p1").click();
+ assert.ok(await maze.locator("#next").isVisible());assert.ok(await maze.locator("#runPreview").isVisible());
+ for(const mode of ["m2","m3"]){await maze.locator("#"+mode).click();let old=await maze.locator("#game").getAttribute("srcdoc");await maze.locator(".file #run").click();let fresh=await maze.locator("#game").getAttribute("srcdoc");assert.notEqual(fresh,old);await maze.locator("#runPreview").click();assert.notEqual(await maze.locator("#game").getAttribute("srcdoc"),fresh);}
+ await maze.locator("#teacherToggle").click();
  await page.selectOption("#lesson","087");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("H446 087")&&!document.querySelector("#game").hidden);
- await page.frameLocator("#game").locator("#m3").waitFor({state:"visible"});
+ await page.frameLocator("#game").locator("#m3").waitFor({state:"visible"});assert.equal(await page.frameLocator("#game").locator(".file #run").count(),1);
  await page.locator("#codingLabBack").click();await page.waitForURL("**/index.html");
  assert.deepEqual(errors,[]);
  console.log("Four-language selector, cross-language navigation and direct Web link passed");

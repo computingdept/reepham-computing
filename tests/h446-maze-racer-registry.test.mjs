@@ -13,3 +13,11 @@ test("Maze Racer registry rejects altered identity and missing lessons",async()=
  await assert.rejects(loadRegisteredCodingLab("h446-maze-racer",async p=>{const v=await read(p);if(p==="manifest.json")v.project_banks["h446-maze-racer"].path="../private.json";return v}),/invalid project registration/);
  await assert.rejects(loadRegisteredCodingLab("h446-maze-racer",async p=>{const v=await read(p);if(p==="maze-racer/index.json")v.lessons.pop();return v}),/lesson count/);
 });
+
+import {compactMazeLayout} from "../exercise/h446/coding-lab/maze-racer-layout.mjs";
+test("compact layout relocates existing controls and preserves engine scripts in all 17 templates",async()=>{
+ for(let i=71;i<=87;i++){
+  const id=String(i).padStart(3,"0"),t=await readFile(new URL("../exercise/h446/coding-lab/maze-racer-templates/lesson-"+id+".html",import.meta.url),"utf8"),s=compactMazeLayout(t);
+  assert.ok(!s.includes('<div class="toolbar"><b>JavaScript IDE</b>'),id);assert.match(s,/<div class="file"><span>game.js · editable<\/span><span class="grow"><\/span><button id="reset">Reset<\/button><button id="run"/);assert.equal(s.split('id="runPreview"').length,2);assert.equal(s.split("/*__MAZE_DATA__*/null").length,2);assert.equal(s.slice(s.indexOf("<script")),t.slice(t.indexOf("<script")),id+" engine scripts unchanged");
+ }
+});

@@ -1,3 +1,4 @@
+import {compactMazeLayout} from "./maze-racer-layout.mjs";
 import {loadRegisteredCodingLab} from "../../../data/database/coding_lab/loader.mjs";
 const $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
 const back=new URL("./index.html",location.href);
@@ -6,7 +7,7 @@ $("language").addEventListener("change",()=>{const lang=$("language").value;if(l
 let serial=0;
 async function openLesson(data,id){
  const run=++serial, record=data.byChallenge.get("h446-maze-racer-"+id), game=$("game");
- game.hidden=true;game.removeAttribute("srcdoc");$("status").textContent="Loading lesson "+id+"…";
+ document.documentElement.dataset.mazeSource="loading";game.hidden=true;game.removeAttribute("srcdoc");$("status").textContent="Loading lesson "+id+"…";
  try{
   if(!record)throw Error("Unknown Maze Racer lesson");
   const response=await fetch("./maze-racer-templates/lesson-"+id+".html");
@@ -15,7 +16,7 @@ async function openLesson(data,id){
   if(template.split(marker).length!==2)throw Error("Invalid lesson template");
   const json=JSON.stringify(record).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   if(run!==serial)return;
-  game.srcdoc=template.replace(marker,()=>json);game.hidden=false;
+  game.srcdoc=compactMazeLayout(template).replace(marker,()=>json);game.hidden=false;
   $("status").textContent="Database · H446 "+id+" · "+record.title;document.documentElement.dataset.mazeSource="registry";
   const url=new URL(location.href);url.searchParams.set("lesson",id);history.replaceState(null,"",url);
  }catch(e){if(run===serial){$("status").textContent="Unable to launch Maze Racer: "+e.message;document.documentElement.dataset.mazeSource="error";}}
