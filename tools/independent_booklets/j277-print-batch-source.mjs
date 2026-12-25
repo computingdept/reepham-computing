@@ -230,7 +230,12 @@ function projectTextHandout(s,id){
  require(retrieval.filter(r=>!r.printOmit).length>=2,"Insufficient printable recall pairs");
  const examples={};
  for(const k of ["i_do","we_do"]){
-  const primary=rows(k).filter(r=>r.example_order==="1"&&r.example_kind!=="protected").sort((a,b)=>+a.stage_order-+b.stage_order);
+  let primary=rows(k).filter(r=>r.example_order==="1"&&r.example_kind!=="protected").sort((a,b)=>+a.stage_order-+b.stage_order);
+  // Earlier lessons store the guided walkthrough as a Skills Builder.
+  // Include its authored first walkthrough, not the subsequent online task.
+  if(k==="we_do"&&!primary.length){
+   primary=rows(k,"interactive_extension").filter(r=>r.example_order==="1"&&r.example_kind==="skills_builder"&&r.prompt?.startsWith("Work it out together")).sort((a,b)=>+a.stage_order-+b.stage_order);
+  }
   require(primary.length&&primary.every(r=>r.prompt?.trim()&&r.stage_text?.trim()),"Incomplete first example: "+k);
   const m=k==="i_do"?owner.codeModelling?.ido:owner.codeModelling?.wedo?.[0];
   if(m?.question&&m.steps?.length&&m.steps.every(st=>typeof st.code==="string"&&st.explanation)){
