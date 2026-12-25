@@ -57,7 +57,7 @@ function geometry(svg,exam=false){
  if(fonts.some(x=>!x)||(!exam&&!fonts.length))throw Error("Unmeasured artwork font size");
  return {w:+m[1],h:+m[2],font:fonts.length?Math.min(...fonts):Infinity};
 }
-async function raster(svg,exam=false){
+async function raster(svg,exam=false,monochrome=false){
  const {w,h}=geometry(svg,exam);
  const xml=new DOMParser().parseFromString(svg,"image/svg+xml");
  if(xml.querySelector("parsererror,script,foreignObject,iframe,object,embed"))throw Error("Unsafe or invalid SVG artwork");
@@ -70,12 +70,14 @@ async function raster(svg,exam=false){
   const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error("Source artwork could not be decoded"));image.src=url;});
   const canvas=document.createElement("canvas");canvas.width=Math.ceil(w*3);canvas.height=Math.ceil(h*3);
   const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  if(monochrome){const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<pixels.data.length;i+=4){const v=Math.round(.2126*pixels.data[i]+.7152*pixels.data[i+1]+.0722*pixels.data[i+2]);pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;}ctx.putImageData(pixels,0,0);}
   return canvas.toDataURL("image/jpeg",0.96);
  }finally{URL.revokeObjectURL(url);}
 }
 function writer(doc,pages,data,images,measureOnly){
- let y=top,page=0,phase="",measured=[];
- const connected=data.lesson==="137"&&!!data.connected137;
+ let y=top,page=0,phase="",measured=[],left=42,width=511;
+ const connected=data.lesson==="137"&&!!data.connected137,standard=connected||!!data.batch;
+ const ink=standard?"#000000":"#1a3d45",muted=standard?"#000000":"#506267",rule=standard?"#444444":"#b8c9ca",blue=standard?"#ffffff":"#e6f1f7",green=standard?"#000000":"#21613f";
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
  const room=(height,label)=>{if(y+height>bottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-bottom)+" more points");};
  const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
@@ -163,6 +165,7 @@ function writer(doc,pages,data,images,measureOnly){
   row(table.columns,true);table.rows.forEach(cells=>row(cells));gap(4);
  };
  const workedDiagram=b=>{
+  if(width<511)throw new Overflow("Worked diagram requires full-width layout");
   const h=b.type==="hierarchy"?118:b.type==="star"?146:112;
   room(h+4,"worked diagram");
   doc.setDrawColor(ink);doc.setLineWidth(0.9);font(11);
@@ -177,7 +180,7 @@ function writer(doc,pages,data,images,measureOnly){
    if(b.branch){const x=xs[b.branch.parent],children=b.branch.children.map((_,i)=>x+(i-(b.branch.children.length-1)/2)*103);children.forEach(xx=>{doc.line(x,y+66,x,y+78);doc.line(x,y+78,xx,y+78);doc.line(xx,y+78,xx,y+88);});b.branch.children.forEach((v,i)=>node(v,children[i],y+88));}
   }else if(b.type==="star"){
    const positions=[[mid,y+4],[left+width*.15,y+62],[left+width*.85,y+62],[mid,y+120]],center=[mid,y+62];
-   if(b.connected)positions.forEach(([x,yy],i)=>{doc.setDrawColor(ink);if(b.failedCable===i+1)doc.setLineDashPattern([3,3],0);doc.line(center[0],center[1]+11,x,yy+11);doc.setLineDashPattern([],0);if(b.failedCable===i+1){const cx=(center[0]+x)/2,cy=(center[1]+yy)/2+11;doc.setDrawColor("#9b1c1c");doc.line(cx-5,cy-5,cx+5,cy+5);doc.line(cx+5,cy-5,cx-5,cy+5);}});
+   if(b.connected)positions.forEach(([x,yy],i)=>{doc.setDrawColor(ink);if(b.failedCable===i+1)doc.setLineDashPattern([3,3],0);doc.line(center[0],center[1]+11,x,yy+11);doc.setLineDashPattern([],0);if(b.failedCable===i+1){const cx=(center[0]+x)/2,cy=(center[1]+yy)/2+11;doc.setDrawColor(standard?"#000000":"#9b1c1c");doc.line(cx-5,cy-5,cx+5,cy+5);doc.line(cx+5,cy-5,cx-5,cy+5);}});
    doc.setDrawColor(ink);node(b.switchFailed?"Switch failed":"Switch",...center);positions.forEach(([x,yy],i)=>node("PC "+(i+1),x,yy,64));
   }else if(b.type==="circuit"){
    // Named logic blocks retain input/output connections and intermediate X.
@@ -191,9 +194,9 @@ function writer(doc,pages,data,images,measureOnly){
   y+=h+4;
  };
  const drawingSpace=h=>{room(h+4,"drawing space");doc.setDrawColor(rule);doc.setLineWidth(.5);doc.rect(left,y,width,h);y+=h+4;};
- const heading=(s)=>{if(connected){room(35,"section heading");gap(5);text(s,{size:16,bold:true,after:4});doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,y,left+width,y);gap(6);return;}room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
+ const heading=(s)=>{if(standard){room(35,"section heading");gap(5);text(s,{size:16,bold:true,after:4});doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,y,left+width,y);gap(6);return;}room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
  const gap=n=>{room(n,"spacing");y+=n;};
- const lines=n=>{if(connected){const step=72*10/25.4;room(n*step+3,"writing space");doc.setDrawColor("#000000");doc.setLineWidth(.45);doc.setLineDashPattern([1,2.4],0);for(let i=0;i<n;i++){y+=step;doc.line(left,y,left+width,y);}doc.setLineDashPattern([],0);y+=3;return;}room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
+ const lines=n=>{if(standard){const step=72*10/25.4;room(n*step+3,"writing space");doc.setDrawColor("#000000");doc.setLineWidth(.45);doc.setLineDashPattern([1,2.4],0);for(let i=0;i<n;i++){y+=step;doc.line(left,y,left+width,y);}doc.setLineDashPattern([],0);y+=3;return;}room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
  const picture=(v,w=width)=>{
   if(!v)throw Error("Missing artwork");
   const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),h=w*g.h/g.w;
@@ -206,9 +209,20 @@ function writer(doc,pages,data,images,measureOnly){
   y+=h+5;
  };
  const pageStart=(role,active)=>{
+  left=42;width=511;
   if(page){measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});doc.addPage("a4","portrait");}
   page++;phase=role;y=top;
-  if(connected){font(9,true);doc.text("COMPUTER SCIENCE / YEAR 11 / OCR J277",left,25);doc.text("137 NETWORK THREATS",left+width,25,{align:"right"});font(9,true);doc.text("BLACK PEN",left,44);font(9);doc.text("Complete sections 1-8.",left+60,44);font(9,true);doc.text("GREEN PEN",left+190,44);font(9);doc.text("Check, correct and improve using sections 9-10.",left+250,44);doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,51,left+width,51);font(8,true);doc.text("TEACHER REVIEW",left,65);font(8);doc.text("Reepham High School & College | Computing",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});return;}
+  if(standard){
+   font(9,true);doc.text("COMPUTER SCIENCE / YEAR "+(data.yearGroup||"11")+" / OCR J277",left,18);doc.text(clean(data.spec),left+width,18,{align:"right"});
+   font(14,true);const title=doc.splitTextToSize(clean(data.lesson+" "+data.title),page===1?315:width);
+   if(title.length>2)throw new Overflow("Lesson title exceeds compact header");
+   title.forEach((line,i)=>doc.text(line,left,34+i*15));
+   if(page===1){font(10);doc.text("Student name:",left+330,33);doc.line(left+330,48,left+width,48);}
+   font(9,true);doc.text("BLACK PEN",left,62);font(9);doc.text("Complete sections 1-8.",left+59,62);
+   font(9,true);doc.text("GREEN PEN",left+190,62);font(9);doc.text("Check, correct and improve.",left+250,62);
+   doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,68,left+width,68);
+   font(8);doc.text("Reepham High School & College | Computing | Teacher review",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});return;
+  }
   font(9,true);doc.text(clean("RHS COMPUTING / OCR J277 / "+data.spec),left,25);doc.text("LESSON "+data.lesson,left+width,25,{align:"right"});
   doc.setDrawColor(rule);doc.setLineWidth(.6);doc.line(left,31,left+width,31);
   font(9,true);doc.text("BLACK PEN",left,44);font(9);doc.text("Answer all questions first.",left+59,44);
@@ -219,20 +233,25 @@ function writer(doc,pages,data,images,measureOnly){
   const cw=width/5;for(let i=0;i<5;i++){const x=left+cw*i;doc.setFillColor(active.includes(i)?"#cbe2ef":blue);doc.roundedRect(x,777,cw-3,16,3,3,"F");font(8,true);doc.text(names[i],x+(cw-3)/2,788,{align:"center"});font(6.7);doc.text(purpose[i],x+(cw-3)/2,804,{align:"center"});}
   font(8);doc.text(page+" / "+pages,left+width,821,{align:"right"});
  };
+ const columns=(a,b,ratio=.5)=>{
+  const x=left,w=width,ys=y,gutter=16,lw=(w-gutter)*ratio;let endA=ys,endB=ys;
+  try{left=x;width=lw;a();endA=y;left=x+lw+gutter;width=w-lw-gutter;y=ys;b();endB=y;}
+  finally{left=x;width=w;y=Math.max(endA,endB);}
+ };
  const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,columns,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
- if(d.lesson==="137"&&d.connected137)return renderConnected137(doc,pages,d,measureOnly);
+ if(d.lesson==="137"&&d.connected137)return pages===4?renderCompact137(doc,d,measureOnly):renderConnected137(doc,pages,d,measureOnly);
  const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const originalPicture=(v,preferred=width)=>{
   if(!d.batch)return picture(v,preferred);
   if(!v)throw Error("Missing representative teaching artwork");
   if(v.table){nativeTable(v.table);return;}
-  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),w=Math.max(preferred,Math.ceil(artworkMin(exam,d.batch)*g.w/g.font));
-  if(w>width)throw new Overflow("Original diagram cannot remain legible on A4: "+v.id);
-  picture(v,w);
+  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),available=w.columnWidth(),size=Math.max(Math.min(preferred,available),Math.ceil(artworkMin(exam,d.batch)*g.w/g.font));
+  if(size>available)throw new Overflow("Original diagram cannot remain legible on A4: "+v.id);
+  picture(v,size);
  };
  const workedStep=(step)=>{
    if(step.title)text(step.title,{bold:true,size:11,after:2});
@@ -259,10 +278,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  };
  const workedAnswer=m=>{m.steps.forEach(workedStep);workedFinal(m);(m.execution||[]).forEach(workedFrame);};
  const recallHeader=()=>{
-  text(d.title,{size:17,bold:true,after:10});
-  text("Name ____________________   Class __________   Date __________",{size:11,after:2});
-  text("Time __________   Teacher __________________________",{size:11,after:8});
-  heading("Do Now - Recall");
+  if(!d.batch){text(d.title,{size:17,bold:true,after:10});text("Name ____________________   Class __________   Date __________",{size:11,after:2});text("Time __________   Teacher __________________________",{size:11,after:8});}
+  heading(d.batch?"1  Do Now":"Do Now - Recall");
  };
  const recallQuestion=(i)=>{const q=d.retrieval[i];
    text((i+1)+". "+q.question);
@@ -277,8 +294,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    else lines(compactFour?(i===3?4:2):(i===3?3:1));
    gap(3);
  };
- const recallObjectives=()=>{heading("Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});};
- const recallVocabulary=()=>{heading("Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});};
+ const recallObjectives=()=>{heading(d.batch?"2  Learning objectives":"Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});};
+ const recallVocabulary=()=>{heading(d.batch?"3  Key Vocabulary":"Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});};
  const recall=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();};
  const compact=d.lesson==="137",compactFour=compact&&pages===4;
  const compactLearn=()=>{
@@ -291,7 +308,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(i===3)text(v.detail,{size:11,after:3});
   }
  };
- const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];heading(title);text(body);originalPicture(img("new-learning",i+1),d.batch?300:width);gap(6);}};
+ const learn=(start,end)=>{for(let i=start;i<end;i++){const [title,body]=d.knowledge[i];if(d.batch){text(title,{bold:true,size:12,after:2});}else heading(title);text(body);originalPicture(img("new-learning",i+1),d.batch?300:width);gap(6);}};
  const model=(compactMode=false)=>{
   const i=d.examples.i_do,g=d.examples.we_do;
   heading("I Do - worked example");text(i.prompt,{bold:true});
@@ -301,13 +318,13 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!compactMode)originalPicture(img("we-do",1),420);lines(compactFour?4:3);
   if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
  };
- const coding=()=>{heading("You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);}};
- const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
+ const coding=()=>{heading(d.batch?"7  You Do - Code First":"You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);}};
+ const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];if(d.batch)text("Exam question "+(i+1)+" - "+q.marks+" marks",{bold:true,size:12});else heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
   if(q.questionFigure)originalPicture(q.questionFigure,400);
   if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
   else lines(compactFour?8:q.marks===8?15:d.batch?(q.questionFigure?.answerSpace?Math.max(2,q.marks):Math.max(3,q.marks+2)):q.marks===4?6:4);
   gap(4);}};
- const summary=()=>{heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
+ const summary=()=>{if(d.batch){heading("8  Exit Ticket");text(d.exitCheck.statement+" (True / False)");text("Explain your answer.",{size:11});lines(2);return;}heading(d.exit.learnedHeading);for(const s of d.exit.learned)text("- "+s,{after:2});if(d.exit.next){heading(d.exit.nextHeading);text(d.exit.next.title,{bold:true});if(d.exit.next.detail)text(d.exit.next.detail);}};
  const recallAnswers=()=>{
   heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});
   for(const [i,q] of d.retrieval.entries()){
@@ -347,6 +364,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   }
  };
  const reattempt=(extended)=>{
+  if(d.batch){heading("10  Review & Improve - GREEN PEN");text("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.",{size:11,after:2});text("Question number: __________",{size:11,bold:true,after:0});lines(2);return;}
   heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:compactFour?6:4);
  };
  if(d.batch){
@@ -383,15 +401,15 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    {role:"Learn and guided practice",active:[1,2],units:[
     ...d.knowledge.flatMap((_,i)=>{
      const m=d.learningCode?.[i+1];
-     if(!m)return [()=>learn(i,i+1)];
-     return [()=>{learn(i,i+1);},()=>{
+     if(!m)return [()=>{if(i===0)heading("4  New Learning");learn(i,i+1);}];
+     return [()=>{if(i===0)heading("4  New Learning");learn(i,i+1);},()=>{
       heading(d.knowledge[i][0]+" - code");
       text(m.code,{mono:true,size:11,after:4});
       for(const frame of m.execution)text(frame.description+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
      }];
     }),
     ()=>{
-     const i=d.examples.i_do;heading("I Do - worked example");text(i.prompt,{bold:true});
+     const i=d.examples.i_do;heading("5  I Do - worked example");text(i.prompt,{bold:true});
      if(i.coding){printCodeModel(i,true);return;}
      i.steps.forEach((step,n)=>text((n+1)+". "+step.text,{after:2}));
      const visual=img("i-do",i.steps.length);
@@ -401,7 +419,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      teachingExample(visual);
     },
     ()=>{
-     const g=d.examples.we_do;heading("We Do - guided practice");text(g.prompt,{bold:true});
+     const g=d.examples.we_do;heading("6  We Do - guided practice");text(g.prompt,{bold:true});
      if(g.coding){
       if(g.context)originalPicture(g.context,300);
       if(g.initialPrompt)text(g.initialPrompt.title+": "+g.initialPrompt.explanation,{after:2});
@@ -414,7 +432,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
    {role:"Review & Improve",active:[4],units:[
     ...d.retrieval.flatMap((q,i)=>{
-     const lead=()=>{if(i===0){heading("Do Now - check your answers");text("Tick each box when your answer is correct.",{size:11,after:4});}else heading("Do Now - answer "+(i+1));};
+     const lead=()=>{if(i===0){heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text("Tick each box when your answer is correct.",{size:11,after:4});}else heading("Do Now - answer "+(i+1));};
      if(q.format!=="worked_answer")return [()=>{lead();text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}];
      const m=d.worked[q.question_id];
      if(pages===4)return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});workedAnswer(m);}];
@@ -426,9 +444,20 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
     ()=>{heading("Code First - model");for(const t of d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code]){if(t.label)text(t.label,{bold:true,size:11});text(t.model,{mono:true,size:11});text("Output: "+t.expected,{after:2,check:true});}},
     ...d.assessment.questions.map((_,i)=>()=>examAnswers(i,i+1)),
+    ()=>{text("Exit Ticket: "+(d.exitCheck.answer?"True":"False")+". Check your explanation against the learning and model answers.",{bold:true,size:11});},
     ()=>reattempt(pages===8)
    ]}
   ];
+  if(pages===4&&plan?.grouped){
+   const learnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
+   const independent=groups[2].units,answers=groups[3].units;
+   const run=units=>()=>units.forEach(fn=>fn());
+   pageStart("Recall and New Learning",[0,1]);w.columns(run(groups[0].units),run(learnUnits));
+   pageStart("Worked and guided practice",[1,2]);w.columns(iDo,weDo);
+   pageStart("Independent practice",[3]);w.columns(independent[0],()=>{heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());});independent.at(-1)();
+   pageStart("Model Answers and Review",[4]);const split=Math.ceil((answers.length-1)/2);w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)));answers.at(-1)();w.fillLines();
+   const result=w.finish();result.plan=plan;return result;
+  }
   const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
   if(!plan?.ends){
    const heights=units.map(u=>measureUnit(u.fn)),capacity=bottom-top;
@@ -455,6 +484,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(end<=start||end>units.length||units.slice(start,end).some(u=>pages===4?u.gi!==units[start].gi:(u.gi===3)!==(units[start].gi===3)))throw Error("Invalid page allocation");
    const included=[...new Set(units.slice(start,end).map(u=>u.gi))].map(i=>groups[i]);pageStart(included.map(g=>g.role).join(" / "),[...new Set(included.flatMap(g=>g.active))]);
    for(const u of units.slice(start,end))u.fn();
+   if(end===units.length)w.fillLines();
    start=end;
   }
   if(start!==units.length)throw Error("Unallocated content");
@@ -490,6 +520,49 @@ function render(doc,pages,d,images,measureOnly,plan=null){
 
 // Lesson-specific approved content recipe, using the existing measured PDF writer.
 // No classroom Code First or assessment placement is replaced.
+
+// Four-page reference: same source-linked teaching, compact grouping and
+// explicit Print adaptations; the full-width eight-page version is fallback.
+function renderCompact137(doc,d,measureOnly){
+ const w=writer(doc,4,d,new Map(),measureOnly),{pageStart,text,heading,lines,columns,rich,finish,fillLines}=w;
+ const k=d.connected137,n=k.knowledge;
+ const p=(s,o={})=>text(s,{size:11.5,after:3,...o});
+ const sub=s=>p(s,{bold:true});
+ const label=(t,s)=>rich(t+": "+s,{boldUntil:t.length+1,size:11.5,after:5});
+ const code=s=>p(s,{mono:true,size:11,after:4});
+ const q=(s,count)=>{p(s);lines(count);};
+ const recall=()=>{heading("1  Do Now");d.retrieval.forEach((r,i)=>{p((i+1)+". "+r.question);if(i===0)p("True / False");else if(i===1)p(JSON.parse(r.options_json).join(" / "));else lines(i===2?2:3);});heading("2  Learning objectives");d.objectives.forEach(o=>p("- "+o));heading("3  Key Vocabulary");d.vocabulary.forEach(([t,s])=>label(t,s));};
+ const learning=()=>{heading("4  New Learning");label("Malware","Malicious software such as viruses, spyware and ransomware. "+n.ransomware.text+" Spyware secretly collects information.");[["Social engineering","phishing"],["Brute-force attack","bruteForce"],["Denial of service","dos"],["Data interception and theft","interception"],["SQL injection","sql"]].forEach(([t,key])=>label(t,n[key].text));p("Identify the attack, explain how it works, and link it to its effect.",{bold:true});};
+ pageStart("Recall and learning",[]);columns(recall,learning);
+ pageStart("Worked and guided practice",[]);columns(()=>{
+  heading("5  I Do - Worked examples");
+  sub("A. Phishing");p(d.examples.i_do.prompt);p(k.phishing.steps[0]+" "+k.phishing.steps[2]);p(d.examples.i_do.steps.slice(2).map(x=>x.text).join(" "));p(n.mfa.text);
+  sub("B. Ransomware");p("Library [3]: ransomware encrypts files [1]; staff cannot access borrowing records [1]; lending and returns are disrupted [1].");
+  sub("C. Denial of service");p(k.dos.steps.slice(1).join(" "));
+  sub("D. OCR ERL comparisons");p(n.assignment.text);p(n.selection.text);code('errors = 5\nif errors > 4 then\n    print("Warning")\nendif');p("5 > 4 is true: Warning prints. 4 > 4 is false. Use >= to include equality.");p(n.comparison.text);p(n.lockout.text);
+ },()=>{
+  heading("6  We Do - Guided practice");sub("A. Display Stop when failures reach 2.");code('failures = 2\nif failures ____ 2 then\n    print("Stop")\nendif');q("Complete the condition. What if failures is 1?",2);
+  sub("B. "+d.examples.we_do.prompt);q("a. Attack: ______ (service unavailable)",1);q("b. Server overwhelmed because ...",1);q("c. Genuine players ...",1);
+  q("C. Hospital ransomware: explain the effect on records and care. Start: encrypts ... staff cannot ... as a result ...",3);
+  q("D. Fake bank message asks for login details. Identify the threat and a safe response. Think: what does the sender want?",2);
+ });
+ pageStart("Independent practice",[]);heading("7  You Do - Independent practice");columns(()=>{
+  sub("Code First - OCR ERL");code(k.code);q("a. Predict the output and explain why.",3);q("b. Change attempts to 3. What is the output?",2);q("c. Rewrite the condition so the alert appears after three failed attempts, rather than four.",2);
+ },()=>{
+  sub("Exam practice");q("1. "+k.originalQuestions[0],2);q("2. "+k.originalQuestions[1],3);q("3. Name one precaution against social engineering and explain how it helps. [2 marks]",2);q("4. Explain one possible effect of data interception and one possible effect of SQL injection.",3);
+ });
+ heading("8  Exit Ticket");p("1. "+k.exitStatement+" (T / F)");p("2. A DoS attack can prevent genuine users connecting. (T / F)");p("3. Brute-force attacks rely on guessing just one password. (T / F)");q("Explain one answer.",1);
+ pageStart("Model Answers and Review",[]);heading("9  Model Answers - GREEN PEN");columns(()=>{
+  sub("1  Do Now");d.retrieval.forEach((r,i)=>p((i+1)+". "+r.answer+(r.explanation?" "+r.explanation:"")));
+  sub("6  We Do");p("A. failures >= 2. At 2, Stop prints; at 1, no output.");p("B. "+d.examples.we_do.steps.slice(1).map(x=>x.text).join(" "));p("C. Ransomware encrypts patient records, making them inaccessible and potentially delaying patient care.");p("D. Phishing attempts to obtain login details. Do not follow the link; verify through the bank's official channels.");
+ },()=>{
+  sub("7  Code First");p("a. Alert prints: 4 > 3 is true. b. No output: 3 > 3 is false.");code("c. if attempts >= 3 then");
+  sub("7  Exam practice");p("1. Deceptive communication [1] intended to trick someone into revealing information or acting unsafely [1].");p("2. Encrypts school files [1], making them inaccessible [1], disrupting lessons or services [1].");p("3. Staff training [1] helps users recognise phishing and avoid sharing credentials [1]. Accept other valid explained precautions.");p("4. Interception can expose confidential information; SQL injection can allow unauthorised viewing or alteration of database records.");
+  sub("8  Exit Ticket");p("1. True: phishing deceives people. 2. True: overload blocks genuine access. 3. False: brute force tries many passwords.");
+ });
+ heading("10  Review & Improve - GREEN PEN");p("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.");p("Question number: __________________");fillLines();return finish();
+}
+
 function renderConnected137(doc,pages,d,measureOnly){
  if(pages!==8)throw new Overflow("Approved complete teaching and answers require eight pages");
  const {pageStart,text,rich,heading,lines,gap,finish,fillLines}=writer(doc,pages,d,new Map(),measureOnly);
@@ -501,8 +574,6 @@ function renderConnected137(doc,pages,d,measureOnly){
  const code=s=>p(s,{mono:true,size:11,after:5});
  const start=title=>pageStart(title,[]);
  start("Recall");
- p("137 Network Threats",{size:24,bold:true});p("Specification "+d.spec);
- p("Student name: __________________________________________");
  heading("1  Do Now");
  d.retrieval.forEach((q,i)=>{
   p((i+1)+". "+q.question);
@@ -602,7 +673,7 @@ export function measureBooklet(jsPDF,data){
  const attempts=[];
  for(const requestedPages of [4,8]){
   let success=false,issues=[];
-  for(const plan of data.batch?[{compact:false},{compact:true}]:[null]){
+  for(const plan of data.batch?(requestedPages===4?[{compact:false,grouped:true},{compact:true,grouped:true},{compact:false},{compact:true}]:[{compact:false},{compact:true}]):[null]){
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
@@ -624,7 +695,7 @@ export async function generateBooklet(jsPDF,data){
  const selected=connected?[]:data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&!data.examples.i_do.coding&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&!data.examples.we_do.coding&&v.stage===1||v.id===data.examples.we_do.context?.id||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
  if(selected.length!==(connected?0:data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
  const rendered=selected.filter(v=>!v.table&&!(layout.plan?.compact&&["i-do","we-do"].includes(v.phase)&&v.id!==data.examples.we_do.context?.id));
- const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"))])));
+ const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),!!data.batch||connected)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false,layout.plan);
  if(JSON.stringify(measured)!==JSON.stringify(layout.measured))throw Error("Rendered layout differs from measured layout");
