@@ -66,7 +66,7 @@ export async function assemble(id){
  need(recall.length===4&&recall.every(r=>r.question&&r.answer),"Incomplete Do Now");
  need(objectives.every(r=>r.objective_text)&&objectives.length&&vocab.every(r=>r.term&&r.definition)&&vocab.length&&knowledge.every(r=>r.stage_title&&r.teaching_text)&&knowledge.length,"Incomplete central learning records");
  const content=[],answers=[],omissions=[];
- content.push(block("1  Do Now",[heading("1  Do Now"),text("Answer on paper in black pen.")]));
+ content.push(block("1  Do Now",[heading("1  Do Now"),text("Student name: ______________________________"),text("Answer on paper in black pen.")]));
  const selectedRecall=[];
  for(const r of recall){
   try{
@@ -106,6 +106,7 @@ export async function assemble(id){
   for(const r of rows){
    const codes=array(r.stage_code).filter(s=>!seen.has(s));codes.forEach(s=>seen.add(s));
    const pieces=[text(r.stage_text),...codes.map(code)];
+   for(const v of get("visual_assets").filter(v=>v.phase===key.replace("_","-")&&v.example_order==="1"&&Number(v.stage_order)===Number(r.stage_order)&&["static_svg","staged_svg","external_svg","animated_svg"].includes(v.asset_type))){if(!printed.has(v.fingerprint)){pieces.push(await artwork(doc,v));printed.add(v.fingerprint);}}
    // Retain source guidance and model steps, including the final worked state.
    content.push(block(label+" stage "+r.stage_order,pieces));
   }
@@ -148,7 +149,8 @@ function measure(doc,group,size){
   if(item.type==="svg"){
    const w=Math.min(WIDTH,item.width),h=w*item.height/item.width;
    if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
-   items.push({...item,w,h,y});y+=h+16;continue;
+   doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),WIDTH);
+   items.push({...item,w,h,y,caption});y+=h+caption.length*11+6;continue;
   }
   const s=clean(item.s);
   need(!/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(s),"Unsupported printable glyph in "+group.label+": "+[...new Set([...s].filter(c=>/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(c)))].join(""));
@@ -175,7 +177,8 @@ function partition(groups){
 }
 export async function render(data,jsPDF){
  const diagnostics=[];
- for(const count of [Math.min(4,data.answers.filter(x=>x.label.startsWith("You Do")).length),3,2,1].filter((v,i,a)=>v>0&&a.indexOf(v)===i)){
+ const maxQuestions=Math.min(4,data.answers.filter(x=>x.label.startsWith("You Do")).length);
+ for(let count=maxQuestions;count>=1;count--){
   const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   for(const size of [11,10.5,10,9.5]){
@@ -197,7 +200,7 @@ export async function render(data,jsPDF){
     for(const g of page){
      for(const item of g.items){
       const yy=y+item.y;
-      if(item.type==="svg"){const png=await raster(item);doc.addImage(png,"PNG",LEFT,yy,item.w,item.h);doc.setFontSize(9);doc.text(doc.splitTextToSize(clean(item.label),WIDTH),LEFT,yy+item.h+9);continue;}
+      if(item.type==="svg"){const png=await raster(item);doc.addImage(png,"PNG",LEFT,yy,item.w,item.h);doc.setFontSize(9);doc.text(item.caption,LEFT,yy+item.h+9);continue;}
       doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(item.font);doc.text(item.lines,LEFT,yy+item.font,{lineHeightFactor:1.23});
      }
      y+=g.height;
