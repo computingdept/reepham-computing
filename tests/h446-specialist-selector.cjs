@@ -21,6 +21,11 @@ const assert=require("node:assert/strict");
  assert.equal(await maze.locator(".toolbar").count(),0);
  assert.ok(await maze.locator("#snakeOpen").isVisible());assert.ok(await maze.locator(".file #run").isHidden());assert.ok(await maze.locator("#m3").isHidden());
  await maze.locator("#snakeOpen").click();await maze.locator("#snakeDemo").waitFor({state:"visible"});await maze.locator("#snakeClose").click();
+ await maze.locator("#carOpen").waitFor({state:"visible"});
+ await maze.locator("#carOpen").click();await maze.locator("#carDemo").waitFor({state:"visible"});
+ await page.waitForFunction(()=>{const f=document.querySelector("#game")?.contentDocument?.querySelector("#carFrame");return f?.getAttribute("srcdoc")?.includes("const mode=0, source=")});
+ await maze.locator("#car3").click();await page.waitForFunction(()=>{const f=document.querySelector("#game")?.contentDocument?.querySelector("#carFrame");return f?.getAttribute("srcdoc")?.includes("const mode=1, source=")});
+ await maze.locator("#carClose").click();await maze.locator("#next").click();
  await maze.locator(".file #run").waitFor({state:"visible"});assert.ok(await maze.locator(".file #reset").isVisible());
  assert.ok(await maze.locator("#micro").isHidden());assert.ok(await maze.locator("#p0").isDisabled());
  for(let step=1;step<=5;step++){await maze.locator("#next").click();assert.match(await maze.locator("#step").textContent(),new RegExp("Learn · "+(step+1)+" / 6"));if(step===2)assert.ok(await maze.locator("#code").isVisible());}
