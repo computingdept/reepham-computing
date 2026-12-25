@@ -15,6 +15,8 @@ async function records(){
 const array=s=>s?JSON.parse(s):[];
 const order=(r,k)=>r.slice().sort((a,b)=>Number(a[k])-Number(b[k]));
 const unique=a=>[...new Set(a.filter(Boolean))];
+const plain=n=>{if(!n)return "";const copy=n.cloneNode(true);for(const br of copy.querySelectorAll("br"))br.replaceWith("\n");return copy.textContent.trim();};
+const protectedLessons=new Set(["036","037","058","088","098","212","213","214","222","250","280","305","306","308"]);
 const text=(s,options={})=>({type:"text",s:String(s||""),...options});
 const code=s=>text(s,{mono:true});
 const heading=s=>text(s,{heading:true});
@@ -60,12 +62,14 @@ export async function assemble(id){
  need(ids.includes(id),"Unknown H446 lesson");
  const db=await records(),get=k=>db[k].filter(x=>x.lesson_id===id),meta=get("lessons")[0];
  need(meta?.route_status==="mapped"&&meta.source_path,"No mapped teaching lesson");
- need(!/\b(?:assessment|mock examination|synoptic test|test feedback|timed paper|target setting)\b/i.test(meta.hub_title),"Specialist assessment or feedback lesson");
+ need(!protectedLessons.has(id)&&!/\b(?:assessment|mock examination|synoptic test|test feedback|timed paper|target setting)\b/i.test(meta.hub_title),"Specialist assessment or feedback lesson");
  const src=await fetch("/"+meta.source_path,{cache:"no-store"});need(src.ok,"Lesson source unavailable");
  const doc=new DOMParser().parseFromString(await src.text(),"text/html");
  const recall=order(get("do_now"),"question_number"),objectives=order(get("objectives"),"objective_order"),vocab=order(get("vocabulary"),"term_order"),knowledge=order(get("new_learning"),"stage_order");
  need(recall.length===4&&recall.every(r=>r.question&&(r.answer||r.worked_answer_json)),"Incomplete Do Now");
- need(objectives.every(r=>r.objective_text)&&objectives.length&&vocab.every(r=>r.term&&r.definition)&&vocab.length&&knowledge.every(r=>r.stage_title&&(r.teaching_text||r.worked_text_example))&&knowledge.length,"Incomplete central learning records");
+ // Shared reference rows can be title-only; code-only stages may be untitled.
+ // Do not reject a complete lesson because one row is not a prose stage.
+ need(objectives.some(r=>r.objective_text)&&vocab.some(r=>r.term&&r.definition)&&knowledge.some(r=>r.teaching_text||r.worked_text_example),"Incomplete central learning records");
  const content=[],answers=[],omissions=[];
  content.push(block("1  Do Now",[heading("1  Do Now"),text("Student name: ______________________________"),text("Answer on paper in black pen.")]));
  const selectedRecall=[];
@@ -82,8 +86,8 @@ export async function assemble(id){
   content.push(block("Do Now Q"+r.question_number,[text(r.question_number+". "+r.question,{bold:true}),...(r.question_code?[code(r.question_code)]:[]),...options.map((o,i)=>text("ABCD"[i]+". "+o))]));
   answers.push(block("Do Now Q"+r.question_number,[text("Do Now "+r.question_number,{bold:true}),...model]));
  }
- content.push(block("2  Learning objectives",[heading("2  Learning objectives"),...objectives.map(r=>text("- "+r.objective_text))]));
- content.push(block("3  Key Vocabulary",[heading("3  Key Vocabulary"),...vocab.map(r=>text(r.term+": "+r.definition))]));
+ content.push(block("2  Learning objectives",[heading("2  Learning objectives"),...objectives.filter(r=>r.objective_text).map(r=>text("- "+r.objective_text))]));
+ content.push(block("3  Key Vocabulary",[heading("3  Key Vocabulary"),...vocab.filter(r=>r.term&&r.definition).map(r=>text(r.term+": "+r.definition))]));
  const figures=get("visual_assets").filter(r=>r.phase==="new-learning"&&["static_svg","staged_svg","external_svg","animated_svg"].includes(r.asset_type));
  const printed=new Set();
  for(const [i,r] of knowledge.entries()){
@@ -92,7 +96,7 @@ export async function assemble(id){
    if(printed.has(v.fingerprint))continue;
    items.push(await artwork(doc,v));printed.add(v.fingerprint);
   }
-  content.push(block("New Learning "+r.stage_order,items));
+  if(items.some(x=>x.s?.trim()||x.svg))content.push(block("New Learning "+r.stage_order,items));
  }
  // Every indexed teaching diagram must be reconciled; a missing source diagram is not silently omitted.
  for(const v of figures.filter(v=>!printed.has(v.fingerprint))){
@@ -100,6 +104,13 @@ export async function assemble(id){
  }
  for(const [key,label] of [["i_do","5  I Do"],["we_do","6  We Do"]]){
   const rows=order(get(key).filter(r=>r.example_order==="1"&&r.prompt&&r.stage_text),"stage_order");
+  if(!rows.length&&key==="we_do"){
+   // Use the existing self-contained Skills Builder class check, not the iframe.
+   const check=[...doc.querySelectorAll("#we-do .skill-wedo-example")].find(e=>e.querySelector(".skill-wedo-result")&&e.querySelector(".wedo-practice > p"));
+   if(check){const q=plain(check.querySelector(".wedo-practice > p")),a=plain(check.querySelector(".skill-wedo-result"));
+    if(q&&a){content.push(block(label,[heading(label),text(q),text("Think through the method before checking the model answer.")]));answers.push(block("We Do check",[text("We Do: "+a)]));omissions.push("Interactive board replaced by its authored class check");continue;}
+   }
+  }
   need(rows.length,"Missing authored "+label);
   const first=rows[0];
   content.push(block(label,[heading(label),text(first.prompt),...array(first.reference_code).map(code)]));
@@ -112,11 +123,13 @@ export async function assemble(id){
    content.push(block(label+" stage "+r.stage_order,pieces));
   }
  }
- const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&(r.mapping_status.startsWith("paired")||/^separate_(?:coding_)?solution_(?:title|content)_verified$/.test(r.mapping_status))&&["individual_question","task_may_contain_multiple_steps"].includes(r.granularity)),"question_stage");
+ const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&(r.mapping_status.startsWith("paired")||/^(?:corrected_)?separate_(?:coding_)?solution_(?:title|content)_verified$/.test(r.mapping_status))&&["individual_question","task_may_contain_multiple_steps"].includes(r.granularity)),"question_stage");
  const selected=[];
  for(const q of questions){
   const visuals=[...array(q.question_visuals),...array(q.answer_visuals)];
-  if(visuals.some(v=>v.type!=="table"||!v.text?.trim())){omissions.push(q.record_id+": dependent question figure");continue;}
+  // If the complete graph or diagram label already appears in the prompt, it is redundant on paper only for simple textual edge descriptions. Other figures must be preserved.
+  const redundant=v=>v.type==="table"&&v.text?.trim()||v.type==="svg"&&/^(?:Undirected edges:|Directed edges:|Vertex \d+ has neighbours)/i.test(v.label||"")&&q.question_text.includes(v.label);
+  if(visuals.some(v=>!redundant(v))){omissions.push(q.record_id+": dependent question figure");continue;}
   if(/teacher approval|teacher check|turn and talk/i.test(q.question_text)){omissions.push(q.record_id+": teacher-dependent task");continue;}
   selected.push(q);
  }
@@ -127,16 +140,23 @@ export async function assemble(id){
   answers.push(block("You Do Q"+(i+1),[text("You Do "+(i+1),{bold:true}),text(q.answer_text.replace(/^(?:WORKED ANSWER \/ MARKS\s*)?Completed answer\s*/i,"")),...answerCode(q)]));
  }
  const exit=doc.querySelector("#exit");
- const q=exit?.querySelector(".exit-check-question, .exit-stage:first-child p")?.textContent.trim();
+ const q=plain(exit?.querySelector(".exit-check-question, .exit-stage:first-child p"));
  const truth=exit?.dataset.exitCorrect,explanation=exit?.dataset.exitExplanation;
  let exitAnswer=["yes","no","true","false"].includes(truth)?(["yes","true"].includes(truth)?"True":"False")+(explanation?". "+explanation:""):"";
- if(!exitAnswer){const feedback=exit?.querySelector(".exit-feedback p");const stage=[...(exit?.querySelectorAll(".exit-stage")||[])].find(s=>/^model answer$/i.test(s.querySelector("h2")?.textContent.trim()||""));exitAnswer=feedback?.textContent.trim()||stage?.querySelector("p")?.textContent.trim()||"";}
- need(q&&exitAnswer,"Missing authored Exit Ticket");
- content.push(block("8  Exit Ticket",[heading("8  Exit Ticket"),text(q)]));
- answers.push(block("Exit Ticket",[text("Exit Ticket: "+exitAnswer)]));
+ if(!exitAnswer){const feedback=exit?.querySelector(".exit-feedback p");const stage=[...(exit?.querySelectorAll(".exit-stage")||[])].find(s=>/^model answers?$/i.test(s.querySelector("h2")?.textContent.trim()||""));exitAnswer=plain(feedback)||plain(stage?.querySelector("p"))||"";}
+ if(q&&exitAnswer){
+  content.push(block("8  Exit Ticket",[heading("8  Exit Ticket"),text(q)]));
+  answers.push(block("Exit Ticket",[text("Exit Ticket: "+exitAnswer)]));
+ }else{
+  // The existing classroom exit-summary module uses central objectives as its
+  // current final phase. Reuse that recap only where a matched original check
+  // is absent; never infer an answer to the old question.
+  content.push(block("8  Lesson Summary",[heading("8  Lesson Summary"),text("Today we learned:"),...objectives.filter(r=>r.objective_text).map(r=>text("- "+r.objective_text))]));
+  omissions.push("Original Exit Ticket has no matched answer; reused current central objectives recap");
+ }
  return {id,title:meta.hub_title,year:meta.year_group,spec:meta.hub_spec_ref,content,answers,omissions};
 }
-const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)/g,m=>"^"+[...m].map(x=>"0123456789n"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ".indexOf(x)]).join("")).replace(/ᵏ/g,"^k").replace(/ᴱ/g,"^E").replace(/⅛/g,"1/8").replace(/⁄/g,"/").replace(/─/g,"-").replace(/\u00a0/g," ").replace(/\t/g,"    ");
+const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵏᴱ]+)/g,m=>"^"+[...m].map(x=>"0123456789n-+kE"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵏᴱ".indexOf(x)]).join("")).replace(/ᵢₙ/g,"_in").replace(/ᵢ/g,"_i").replace(/ₙ/g,"_n").replace(/[⊕⊻]/g," XOR ").replace(/∧/g," AND ").replace(/∨/g," OR ").replace(/¬/g," NOT ").replace(/⇄/g," <-> ").replace(/↑/g," [up] ").replace(/↓/g," [down] ").replace(/↘/g," [down-right] ").replace(/↙/g," [down-left] ").replace(/↗/g," [up-right] ").replace(/↖/g," [up-left] ").replace(/⅛/g,"1/8").replace(/⁄/g,"/").replace(/─/g,"-").replace(/\u00a0/g," ").replace(/\t/g,"    ");
 async function raster(v){
  const url=URL.createObjectURL(new Blob([v.svg],{type:"image/svg+xml"}));
  try{
@@ -148,7 +168,7 @@ async function raster(v){
   ctx.putImageData(data,0,0);return canvas.toDataURL("image/png");
  }finally{URL.revokeObjectURL(url);}
 }
-const LEFT=34,WIDTH=527,TOP=65,BOTTOM=793,ROOM=BOTTOM-TOP;
+const LEFT=34,WIDTH=515,TOP=65,BOTTOM=793,ROOM=BOTTOM-TOP;
 function measure(doc,group,size){
  let y=0;const items=[];
  for(const item of group.items){
