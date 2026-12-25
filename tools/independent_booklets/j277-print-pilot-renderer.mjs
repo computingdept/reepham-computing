@@ -331,13 +331,24 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null){
   page++;phase=role;y=top;
   if(standard){
    font(9,true);doc.text("COMPUTER SCIENCE / YEAR "+(data.yearGroup||"11")+" / OCR J277",left,18);doc.text(clean(data.spec),left+width,18,{align:"right"});
-   font(14,true);const title=doc.splitTextToSize(clean(data.lesson+" "+data.title),page===1?315:width);
+   font(14,true);const title=doc.splitTextToSize(clean(data.lesson+" "+data.title),width);
    if(title.length>2)throw new Overflow("Lesson title exceeds compact header");
    title.forEach((line,i)=>doc.text(line,left,34+i*15));
-   if(page===1){font(10);doc.text("Student name:",left+330,33);doc.line(left+330,48,left+width,48);}
-   font(9,true);doc.text("BLACK PEN",left,62);font(9);doc.text("Complete sections 1-8.",left+59,62);
-   font(9,true);doc.text("GREEN PEN",left+190,62);font(9);doc.text("Check, correct and improve.",left+250,62);
-   doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,68,left+width,68);
+   let penY=62;
+   doc.setDrawColor("#000000");doc.setLineWidth(.5);
+   if(page===1){
+    // Dedicated handwriting row, independent of the length of the title.
+    const nameY=34+(title.length-1)*15+22;
+    font(11,true);doc.text("Student name:",left,nameY);
+    doc.line(left+78,nameY+2,left+354,nameY+2);
+    doc.text("Date:",left+369,nameY);
+    doc.line(left+400,nameY+2,left+width,nameY+2);
+    penY=nameY+22;
+    y=Math.max(top,penY+16);
+   }
+   font(9,true);doc.text("BLACK PEN",left,penY);font(9);doc.text("Complete sections 1-8.",left+59,penY);
+   font(9,true);doc.text("GREEN PEN",left+190,penY);font(9);doc.text("Check, correct and improve.",left+250,penY);
+   doc.line(left,penY+6,left+width,penY+6);
    font(8);if(!diagnostic||page!==diagnostic.page){doc.text("Reepham High School & College | Computing | Teacher review",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});}return;
   }
   font(9,true);doc.text(clean("RHS COMPUTING / OCR J277 / "+data.spec),left,25);doc.text("LESSON "+data.lesson,left+width,25,{align:"right"});
