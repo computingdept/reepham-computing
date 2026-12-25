@@ -7,7 +7,7 @@ import {buildDatabase,summaryData} from "../../assets/h446-lesson/exit-summary.j
 import {visualMarkingSvg} from "../../assets/rhs-youdo/visual-marking.mjs";
 import {derivePrintContent,printSources,selectPrintRecords} from "./derive-print-content.mjs";
 const require=(condition,message)=>{if(!condition)throw Error(message)};
-export const batchIds=Array.from({length:30},(_,i)=>String(126+i).padStart(3,"0"));
+export const batchIds=Array.from({length:69},(_,i)=>String(96+i).padStart(3,"0"));
 export const batchSources=printSources;
 import {supportsWorkedModel} from "./print-worked-representations.mjs";
 const entities=s=>String(s).replace(/&(?:amp|quot|lt|gt|#39|apos);/g,x=>({"&amp;":"&","&quot;":'"',"&lt;":"<","&gt;":">","&#39;":"'","&apos;":"'"}[x]));
