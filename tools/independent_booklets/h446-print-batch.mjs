@@ -89,9 +89,10 @@ export async function assemble(id){
  content.push(block("2  Learning objectives",[heading("2  Learning objectives"),...objectives.filter(r=>r.objective_text).map(r=>text("- "+r.objective_text))]));
  content.push(block("3  Key Vocabulary",[heading("3  Key Vocabulary"),...vocab.filter(r=>r.term&&r.definition).map(r=>text(r.term+": "+r.definition))]));
  const figures=get("visual_assets").filter(r=>r.phase==="new-learning"&&["static_svg","staged_svg","external_svg","animated_svg"].includes(r.asset_type));
- const printed=new Set();
+ const printed=new Set(),learningCodePrinted=new Set();
  for(const [i,r] of knowledge.entries()){
-  const items=[...(i===0?[heading("4  New Learning")]:[]),text(r.stage_title,{bold:true}),text(r.teaching_text),...(r.worked_text_example?[code(r.worked_text_example)]:[])];
+  const items=[...(i===0?[heading("4  New Learning")]:[]),text(r.stage_title,{bold:true}),text(r.teaching_text),...(r.worked_text_example&&!learningCodePrinted.has(r.worked_text_example)?[code(r.worked_text_example)]:[])];
+  if(r.worked_text_example)learningCodePrinted.add(r.worked_text_example);
   for(const v of figures.filter(v=>Number(v.stage_order)===Number(r.stage_order))){
    if(printed.has(v.fingerprint))continue;
    items.push(await artwork(doc,v));printed.add(v.fingerprint);
@@ -113,8 +114,8 @@ export async function assemble(id){
   }
   need(rows.length,"Missing authored "+label);
   const first=rows[0];
-  content.push(block(label,[heading(label),text(first.prompt),...array(first.reference_code).map(code)]));
-  const seen=new Set();
+  content.push(block(label,[heading(label),text(first.prompt),...unique(array(first.reference_code)).map(code)]));
+  const seen=new Set(unique(array(first.reference_code)));
   for(const r of rows){
    const codes=array(r.stage_code).filter(s=>!seen.has(s));codes.forEach(s=>seen.add(s));
    const pieces=[text(r.stage_text),...codes.map(code)];
@@ -190,7 +191,7 @@ function measure(doc,group,size,compact=false){
  let y=0;const items=[];
  for(const item of group.items){
   if(item.type==="svg"){
-   const w=Math.min(compact?410:WIDTH,item.width),h=w*item.height/item.width;
+   const w=Math.min(compact===2?300:compact?410:WIDTH,item.width),h=w*item.height/item.width;
    if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
    doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),WIDTH);
    items.push({...item,w,h,y,caption});y+=h+caption.length*11+6;continue;
@@ -244,7 +245,7 @@ export async function render(data,jsPDF){
  for(const pageCount of [4,8])for(let count=maxQuestions;count>=1;count--){
   const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
-  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true]]){
+  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true],...(pageCount===8?[[9.5,2]]:[])]){
    const doc=new jsPDF({unit:"pt",format:"a4",compress:true});
    const measured=content.map(g=>measure(doc,g,size,compact));
    const groups=compact?splitMeasured(measured):measured;
