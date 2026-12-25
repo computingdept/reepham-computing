@@ -7,6 +7,19 @@ has a classroom-ready independent booklet. It complements (and does not replace)
 the existing hand-reviewed J277 001–004 HTML booklets. It never changes the
 original Teach lessons, live hubs, revision guides or shared classroom assets.
 
+## Current Print standard (25 December 2026)
+
+This supersedes the historical draft-renderer rules below for the on-demand Print
+booklets. The final student booklet must have exactly four A4 pages for J277
+and exactly eight A4 pages for H446, including the model answers and review.
+Monochrome only, readable text and diagrams, 10 mm dotted writing lines.
+Use measured flexible columns and full-width areas as appropriate; adapt
+redundant classroom presentation for independent paper learning.
+Hold any booklet that cannot meet its course's fixed page count; never
+substitute a longer or shorter booklet. The new J277 browser review renderer
+enforces four pages. H446's on-demand eight-page implementation remains to
+be validated separately; this is the requirement, not a release claim.
+
 ## Run it
 
 From the repository root with Python 3.11:
