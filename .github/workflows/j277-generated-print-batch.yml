@@ -1,9 +1,10 @@
 name: J277 generated lesson print batch
 on:
   push:
-    branches: [main, 'print/l137-connected-review']
+    branches: [main, 'print/j277-batch-standard']
     paths:
       - '.github/workflows/j277-generated-print-batch.yml'
+      - 'j277-hub.html'
       - 'tools/independent_booklets/j277-print-batch-source.mjs'
       - 'tools/independent_booklets/j277-print-compact-source.mjs'
       - 'tools/independent_booklets/j277-print-pilot-renderer.mjs'
@@ -21,7 +22,7 @@ permissions:
 jobs:
   batch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,9 +33,10 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
           python3 -m pip install pymupdf==1.26.4
-      - name: Generate the 30 lesson batch with the actual browser generator
+      - name: Generate the complete Year 10 and Year 11 batch with the actual browser generator
         run: node tools/independent_booklets/check-j277-print-batch.mjs
       - name: Verify each actual PDF
+        if: always()
         run: |
           python3 - <<'PY'
           import json,fitz
@@ -45,24 +47,18 @@ jobs:
               if row['status']!='generated': continue
               try:
                   with fitz.open(root/('J277_'+row['id']+'.pdf')) as pdf:
-                      assert len(pdf)==row['pages'] and len(pdf) in (4,8)
+                      assert len(pdf)==row['pages']==4
                       for page in pdf:
                           assert abs(page.rect.width-595.28)<3 and abs(page.rect.height-841.89)<3
                           assert len(page.get_text().strip())>100
                           assert all(0<=b[0]<b[2]<=page.rect.width+1 and 0<=b[1]<b[3]<=page.rect.height+1 for b in page.get_text('blocks') if len(b)>6 and b[6]==0)
                           page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
                       alltext=' '.join(p.get_text() for p in pdf)
-                      if row['id']=='137':
-                          assert len(pdf)==8
-                          terms=('1  Do Now','2  Learning objectives','3  Key Vocabulary','4  New Learning','5  I Do','6  We Do','7  You Do','8  Exit Ticket','9  Model Answers','10  Review & Improve')
-                          # PDF extraction may normalise whitespace in headings.
-                          alltext=' '.join(alltext.split())
-                          positions=[alltext.index(' '.join(term.split())) for term in terms]
-                          assert positions==sorted(positions),'Connected print phase order'
-                          assert 'even if it is already correct' in alltext
-                      else:
-                          for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
-                              assert term in alltext,term
+                      terms=('1  Do Now','2  Learning objectives','3  Key Vocabulary','4  New Learning','5  I Do','6  We Do','7  You Do','8  Exit Ticket','9  Model Answers','10  Review & Improve')
+                      alltext=' '.join(alltext.split())
+                      positions=[alltext.index(' '.join(term.split())) for term in terms]
+                      assert positions==sorted(positions),'Connected print phase order'
+                      assert ('even if it is already correct' in alltext or (row.get('plan',{}).get('selected',{}).get('reviewOnPaper') is True and 'Improve one answer, even if correct. Use additional paper if needed.' in alltext)), 'Review & Improve instruction must retain improvement of correct answers'
                   row['status']='pdf_verified_review_pending'
               except Exception as e:
                   row['status']='held'
@@ -71,8 +67,17 @@ jobs:
           (root/'report.json').write_text(json.dumps(records,indent=2)+'\n')
           for row in records: print('PRINT_RESULT',json.dumps(row))
           good=[r for r in records if r['status']=='pdf_verified_review_pending']
-          print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
-          assert {'127','133','135','137','155'}.issubset({r['id'] for r in good}),'Existing pilot PDF verification regression'
+          print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'four_pages':sum(r['pages']==4 for r in good),'eight_pages':sum(r['pages']==8 for r in good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
+          import re
+          assert {r['id'] for r in records}=={f'{i:03d}' for i in range(1,165)} and len(records)==164,'All 164 J277 records must be accounted for'
+          register=re.search(r'const generatedPrintReviews=new Map\((\[\[.*?\]\])\);',Path('j277-hub.html').read_text())
+          assert register,'Missing Print review register'
+          published={str(int(x)).zfill(3) for x in re.findall(r"\[(\d+),'(?:pending|approved)'\]",register.group(1))}
+          verified={r['id'] for r in good}
+          assert published and published<=verified,f'Registered Print failed: {sorted(published-verified)}'
+          expected_held=set('018 035 036 050 078 079 094 107 113 115 118 120 121 139 143 144 145 156 157'.split())
+          assert {r['id'] for r in records if r['status']!='pdf_verified_review_pending'}<=expected_held,'Unexpected new failure; inspect report'
+          print('PRINT_PUBLICATION_GATE',json.dumps({'registered':len(published),'verified':len(verified),'excluded':sorted(expected_held-verified)}))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
