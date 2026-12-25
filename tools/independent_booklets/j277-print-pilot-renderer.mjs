@@ -47,7 +47,7 @@ const left=34,width=527,top=78,bottom=792;
 const artworkMin=(exam,batch)=>batch?9:exam?9.5:11.5;
 class Overflow extends Error {}
 function clean(v){
- const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/♪\s*/g,"").replace(/✓/g,"[tick]").replace(/•/g,"-");
+ const s=String(v??"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/\u00a0/g," ").replace(/→/g," -> ").replace(/↔/g," <-> ").replace(/ⁿ/g,"^n").replace(/⁰/g,"^0").replace(/¹/g,"^1").replace(/⁴/g,"^4").replace(/⁵/g,"^5").replace(/⁶/g,"^6").replace(/⁷/g,"^7").replace(/⁸/g,"^8").replace(/⁹/g,"^9").replace(/₂/g," (base 2)").replace(/₁₀/g," (base 10)").replace(/₁₆/g," (base 16)").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/♪\s*/g,"").replace(/✓/g,"[tick]").replace(/•/g,"-");
  if(/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(s))throw Error("Unsupported printable glyph; review required: "+[...new Set([...s].filter(c=>/[^\x0a\x20-\x7e\u00a0-\u00ff]/.test(c)))].map(c=>"U+"+c.codePointAt(0).toString(16)).join(","));
  return s;
 }
