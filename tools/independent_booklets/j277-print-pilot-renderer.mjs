@@ -57,8 +57,81 @@ function geometry(svg,exam=false){
  if(fonts.some(x=>!x)||(!exam&&!fonts.length))throw Error("Unmeasured artwork font size");
  return {w:+m[1],h:+m[2],font:fonts.length?Math.min(...fonts):Infinity};
 }
-async function raster(svg,exam=false,monochrome=false){
- const {w,h}=geometry(svg,exam);
+
+// Reflow existing SVG text at the actual paper width. Retain its graphic
+// geometry and all original wording; teaching-only callouts may relocate
+// long labels to a readable key. Assessment figures never use callouts.
+// Complex, overlapping or unmeasurable artwork is held, not shrunk blindly.
+const paperVariants=new WeakMap();
+function paperFigure(asset,target,exam){
+ if(typeof document==="undefined"||typeof DOMParser==="undefined")return null;
+ let variants=paperVariants.get(asset);
+ if(!variants){variants=new Map();paperVariants.set(asset,variants);}
+ const key=Math.floor(target*10)/10;
+ if(variants.has(key))return variants.get(key);
+ let root,result=null;
+ try{
+  const xml=new DOMParser().parseFromString(asset.svg,"image/svg+xml");
+  if(xml.querySelector("parsererror,script,foreignObject,iframe,object,embed,style,image"))return null;
+  for(const e of xml.querySelectorAll("*"))for(const at of e.attributes){
+   if(/^on/i.test(at.name)||(/(?:^|:)href$/i.test(at.name)&&!at.value.startsWith("#"))||(at.value.includes("url(")&&!/^url\(#[-\w]+\)$/.test(at.value)))return null;
+  }
+  const vb=xml.documentElement.getAttribute("viewBox")?.trim().split(/[ ,]+/).map(Number);
+  if(vb?.length!==4||vb[0]!==0||vb[1]!==0||vb[2]<=0||vb[3]<=0)return null;
+  const [,,sw,sh]=vb,min=exam?9.5:10;
+  root=document.importNode(xml.documentElement,true);
+  root.setAttribute("width",sw);root.setAttribute("height",sh);
+  const priorStyle=root.getAttribute("style");
+  root.style.position="fixed";root.style.left="-100000px";root.style.top="0";root.style.visibility="hidden";
+  document.body.appendChild(root);
+  const nodes=[...root.querySelectorAll("text")].filter(t=>t.textContent.trim());
+  if(!nodes.length||nodes.some(t=>t.children.length||!t.hasAttribute("x")||!t.hasAttribute("y")))return null;
+  const bounds=e=>{
+   const b=e.getBBox(),m=e.getCTM();
+   if(!m)throw Error("Missing artwork transform");
+   const points=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);
+   return {x1:Math.min(...points.map(p=>p[0])),y1:Math.min(...points.map(p=>p[1])),x2:Math.max(...points.map(p=>p[0])),y2:Math.max(...points.map(p=>p[1]))};
+  };
+  const contains=(a,b,pad=0)=>a.x1-pad<=b.x1&&a.y1-pad<=b.y1&&a.x2+pad>=b.x2&&a.y2+pad>=b.y2;
+  const intersects=(a,b)=>Math.max(0,Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1))*Math.max(0,Math.min(a.y2,b.y2)-Math.max(a.y1,b.y1));
+  const boxes=[...root.querySelectorAll("rect")].filter(e=>!e.closest("defs")).map(bounds);
+  const records=nodes.map(node=>{
+   const m=node.getCTM(),font=parseFloat(getComputedStyle(node).fontSize),scale=Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d));
+   if(!font||!scale)throw Error("Unmeasured text");
+   const b=bounds(node),box=boxes.filter(r=>contains(r,b)).sort((a,b)=>(a.x2-a.x1)*(a.y2-a.y1)-(b.x2-b.x1)*(b.y2-b.y1))[0];
+   return {node,original:node.textContent,font,scale,b,box,small:font*scale*key/sw<min};
+  });
+  const legend=[];
+  for(const item of records){
+   const {node,original,font,scale,b,box,small}=item;
+   if(!small)continue;
+   const adjusted=Math.max(font,(min+.15)*sw/(key*scale));
+   node.setAttribute("font-size",String(adjusted));node.style.fontSize=adjusted+"px";
+   let now=bounds(node);
+   const fits=bb=>contains({x1:0,y1:0,x2:sw,y2:sh},bb,.5)&&(!box||contains(box,bb,1))&&(bb.x2-bb.x1<=b.x2-b.x1+8);
+   if(!fits(now)&&!exam&&/[A-Za-z]{3}/.test(original)&&!/\b(?:0|1|[A-F])\b/.test(original)&&original.trim().length>5&&legend.length<12){
+    const label="["+String.fromCharCode(65+legend.length)+"]";
+    node.textContent=label;now=bounds(node);
+    if(fits(now))legend.push(label+" "+original.trim());
+    else return null;
+   }else if(!fits(now))return null;
+  }
+  const after=records.map(x=>bounds(x.node));
+  for(let i=0;i<after.length;i++)for(let j=i+1;j<after.length;j++){
+   if(intersects(after[i],after[j])>intersects(records[i].b,records[j].b)+2)return null;
+  }
+  // Explicit effective size after layout, including transforms.
+  const measured=Math.min(...records.map(({node,scale})=>parseFloat(getComputedStyle(node).fontSize)*scale));
+  if(measured*key/sw<min-.001)return null;
+  if(priorStyle===null)root.removeAttribute("style");else root.setAttribute("style",priorStyle);
+  const svg=new XMLSerializer().serializeToString(root);
+  result={...asset,id:asset.id+"-paper-"+key,svg,paperGeometry:{w:sw,h:sh,font:measured},paperWidth:key,legend};
+  return result;
+ }catch{return null;}finally{root?.remove();variants.set(key,result);}
+}
+
+async function raster(svg,exam=false,monochrome=false,verifiedGeometry=null){
+ const {w,h}=verifiedGeometry||geometry(svg,exam);
  const xml=new DOMParser().parseFromString(svg,"image/svg+xml");
  if(xml.querySelector("parsererror,script,foreignObject,iframe,object,embed"))throw Error("Unsafe or invalid SVG artwork");
  for(const e of xml.querySelectorAll("*"))for(const attr of e.attributes){
@@ -75,7 +148,7 @@ async function raster(svg,exam=false,monochrome=false){
  }finally{URL.revokeObjectURL(url);}
 }
 function writer(doc,pages,data,images,measureOnly){
- let y=top,page=0,phase="",measured=[],left=42,width=511;
+ let y=top,page=0,phase="",measured=[],left=42,width=511;const usedImages=new Map();
  const connected=data.lesson==="137"&&!!data.connected137,standard=connected||!!data.batch;
  const ink=standard?"#000000":"#1a3d45",muted=standard?"#000000":"#506267",rule=standard?"#444444":"#b8c9ca",blue=standard?"#ffffff":"#e6f1f7",green=standard?"#000000":"#21613f";
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
@@ -197,13 +270,55 @@ function writer(doc,pages,data,images,measureOnly){
  const heading=(s)=>{if(standard){room(35,"section heading");gap(5);text(s,{size:16,bold:true,after:4});doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,y,left+width,y);gap(6);return;}room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
  const gap=n=>{room(n,"spacing");y+=n;};
  const lines=n=>{if(standard){const step=72*10/25.4;room(n*step+3,"writing space");doc.setDrawColor("#000000");doc.setLineWidth(.45);doc.setLineDashPattern([1,2.4],0);for(let i=0;i<n;i++){y+=step;doc.line(left,y,left+width,y);}doc.setLineDashPattern([],0);y+=3;return;}room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
+
+ // These four compact vector drawings are the paper equivalents of the
+ // approved L127 teaching figures, keyed to their exact source identities.
+ // The original labels, values and direction of information flow are retained.
+ const cpuPaper=v=>{
+  const kind={
+   "0410a86250a2f1080c31a58f":["Two versus three complete clock cycles in the same illustrative time interval.","clock",["2 GHz","3 GHz","2 cycles","3 cycles"]],
+   "e28e308d7c1779815f6f23a3":["Two cores can execute two independent tasks concurrently; four cores can execute four, where software allows.","cores",["Task A","Task B","Task C","Task D"]],
+   "d6b910d3134b4bc93210e7a7":["Fast CPU cache stores frequently used information. A cache hit avoids slower RAM access.","cache",["Core","Cache","RAM"]],
+   "5703465a9b159cfc7b826e88":["A washing machine includes a dedicated controller that reads sensors and controls the motor and heater.","washer",["Controller","Motor","Heater"]]
+  }[v?.id];
+  if(data.lesson!=="127"||!kind||v.label!==kind[0]||!kind[2].every(s=>v.svg.toLowerCase().includes(s.toLowerCase())))return false;
+  const start=y,x=left,w=width;
+  const put=(s,xx,yy,align="left",bold=false)=>{font(10.5,bold);doc.text(s,xx,yy,{align});};
+  const line=(a,b,c,d)=>doc.line(a,b,c,d);
+  const arrow=(x1,yy,x2)=>{line(x1,yy,x2,yy);line(x2-4,yy-3,x2,yy);line(x2-4,yy+3,x2,yy);};
+  const node=(s,xx,yy,ww,hh=21)=>{doc.rect(xx,yy,ww,hh);put(s,xx+ww/2,yy+14,"center",true);};
+  doc.setDrawColor("#000000");doc.setLineWidth(.7);
+  if(kind[1]==="clock"){
+   room(68,"clock-cycle diagram");
+   const sx=x+50,ex=x+w-8,span=ex-sx;
+   [2,3].forEach((n,i)=>{const yy=start+20+i*23;put(n+" GHz",x,yy-3,"left",true);for(let k=0;k<n;k++){const a=sx+span*k/n,b=sx+span*(k+.5)/n,c=sx+span*(k+1)/n;line(a,yy,a,yy-12);line(a,yy-12,b,yy-12);line(b,yy-12,b,yy);line(b,yy,c,yy);}});
+   line(sx,start+48,ex,start+48);line(sx,start+45,sx,start+51);line(ex,start+45,ex,start+51);put("Same time interval",sx+span/2,start+62,"center");y+=68;
+  }else if(kind[1]==="cores"){
+   room(72,"core comparison diagram");
+   const sx=x+52,cw=Math.min(38,(w-64)/4);
+   [2,4].forEach((n,i)=>{const yy=start+3+i*25;put(n+" cores",x,yy+14,"left",true);for(let k=0;k<n;k++)node("Task "+String.fromCharCode(65+k),sx+k*(cw+2),yy,cw,20);});
+   put("Concurrent tasks, where software allows",x,start+68);y+=74;
+  }else if(kind[1]==="cache"){
+   room(55,"cache diagram");
+   const nw=(w-36)/3;["Core","Cache","RAM"].forEach((s,i)=>node(s,x+i*(nw+18),start+3,nw));
+   for(let i=0;i<2;i++){const a=x+nw+i*(nw+18),b=a+18;arrow(a+2,start+13,b-2);line(a+6,start+10,a+2,start+13);line(a+6,start+16,a+2,start+13);}
+   put("Fast cache hit: avoids slower RAM access",x,start+41);y+=55;
+  }else{
+   room(55,"embedded-system diagram");
+   const nw=(w-36)/3;["Sensors","Controller","Motor / heater"].forEach((s,i)=>node(s,x+i*(nw+18),start+3,nw));
+   for(let i=0;i<2;i++){const a=x+nw+i*(nw+18);arrow(a+2,start+13,a+16);}
+   put("Dedicated controller inside washing machine",x,start+41);y+=55;
+  }
+  return true;
+ };
+
  const picture=(v,w=width)=>{
   if(!v)throw Error("Missing artwork");
-  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),h=w*g.h/g.w;
+  const exam=v.phase?.startsWith("exam-")||false,g=v.paperGeometry||geometry(v.svg,exam),h=w*g.h/g.w;
   // Worksheet labels use at least 9.5pt; teaching diagrams retain 11.5pt.
   // The decorative source-identification footer is not question data.
   if(g.font*w/g.w<artworkMin(exam,data.batch))throw new Overflow("Artwork text would be too small: "+v.id);
-  room(h+5,"diagram");
+  room(h+5,"diagram");usedImages.set(v.id,v);
   if(measureOnly){doc.setDrawColor(rule);doc.rect(left+(width-w)/2,y,w,h);}
   else{const image=images.get(v.id);if(!image)throw Error("Missing rendered artwork "+v.id);doc.addImage(image,"JPEG",left+(width-w)/2,y,w,h,v.id,"FAST");}
   y+=h+5;
@@ -238,8 +353,8 @@ function writer(doc,pages,data,images,measureOnly){
   try{left=x;width=lw;a();endA=y;left=x+lw+gutter;width=w-lw-gutter;y=ys;b();endB=y;}
   finally{left=x;width=w;y=Math.max(endA,endB);}
  };
- const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,columns,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
+ const finish=()=>{measured.artwork=[...usedImages.values()];measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
  if(d.lesson==="137"&&d.connected137)return pages===4?renderCompact137(doc,d,measureOnly):renderConnected137(doc,pages,d,measureOnly);
@@ -249,9 +364,15 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!d.batch)return picture(v,preferred);
   if(!v)throw Error("Missing representative teaching artwork");
   if(v.table){nativeTable(v.table);return;}
-  const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),available=w.columnWidth(),size=Math.max(Math.min(preferred,available),Math.ceil(artworkMin(exam,d.batch)*g.w/g.font));
-  if(size>available)throw new Overflow("Original diagram cannot remain legible on A4: "+v.id);
-  picture(v,size);
+  if(pages===4&&plan?.grouped&&w.cpuPaper(v))return;
+  const exam=v.phase?.startsWith("exam-")||false,available=w.columnWidth();
+  let g=null;try{g=geometry(v.svg,exam);}catch(e){if(!(e.message||"").includes("Unmeasured"))throw e;}
+  const size=g?Math.max(Math.min(preferred,available),Math.ceil(artworkMin(exam,d.batch)*g.w/g.font)):Infinity;
+  if(size<=available){picture(v,size);return;}
+  const adapted=paperFigure(v,available,exam);
+  if(!adapted)throw new Overflow("Paper diagram requires a different representation: "+v.id);
+  picture(adapted,adapted.paperWidth);
+  if(adapted.legend.length)text("Diagram key: "+adapted.legend.join("  |  "),{size:11,after:3});
  };
  const workedStep=(step)=>{
    if(step.title)text(step.title,{bold:true,size:11,after:2});
@@ -331,7 +452,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!compactMode)originalPicture(img("we-do",1),420);lines(compactFour?4:3);
   if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
  };
- const coding=()=>{heading(d.batch?"7  You Do - Code First":"You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});lines(compactFour?6:4);}};
+ const coding=()=>{heading(d.batch?"7  You Do - Code First":"You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});const replacementOnly=pages===4&&plan?.grouped&&t.starter.split("\n").length===t.model.split("\n").length&&t.starter.split("\n").filter((s,i)=>s!==t.model.split("\n")[i]).length===1&&t.starter.includes("...");lines(replacementOnly?2:compactFour?6:Math.max(4,t.model.split("\n").length));}};
  const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];if(d.batch)text("Exam question "+(i+1)+" - "+q.marks+" marks",{bold:true,size:12});else heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
   if(q.questionFigure)originalPicture(q.questionFigure,400);
   if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
@@ -387,6 +508,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   // mixing the independent-question and answer sections.
   const compact=!!plan?.compact;
   const teachingExample=v=>{
+   if(pages===4&&plan?.grouped&&d.lesson==="127"&&v?.id==="32642f2662a7839dd2c4e0d0"&&v.svg.includes("2 GHz")&&v.svg.includes("3 GHz")&&v.svg.includes("2 cores")&&v.svg.includes("4 cores")){nativeTable({columns:["","CPU A","CPU B"],rows:[["Clock","2 GHz","3 GHz"],["Cores","2","4"]]});return;}
+   if(pages===4&&plan?.grouped&&d.lesson==="127"&&v?.id==="843145b23d2a55c95eae24e9"&&v.label==="Washing machine with a dedicated controller"){text("Use the washing-machine diagram on page 2. Think about the built-in controller, sensors and motor/heater.",{size:11.5,after:3});return;}
    if(!compact){originalPicture(v,300);return;}
    // Only non-assessment representative staged illustrations. Preserve the
    // actual authored accessible label and all visible source text; classroom
@@ -446,7 +569,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
    {role:"Review & Improve",active:[4],units:[
     ...d.retrieval.flatMap((q,i)=>{
-     const lead=()=>{if(i===0){heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text("Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
+     const lead=()=>{if(i===0){if(!(pages===4&&plan?.grouped))heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text("Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
      if(q.format!=="worked_answer")return [()=>{lead();text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}];
      const m=d.worked[q.question_id];
      if(pages===4)return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});const table=plan?.grouped?testTable(q):null;if(table){nativeTable({columns:table.columns,rows:table.rows});if(m.final.note)text(m.final.note,{size:11,after:2});}else workedAnswer(m);}];
@@ -469,7 +592,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    pageStart("Recall",[0]);recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();
    pageStart("New Learning and I Do",[1]);w.columns(run(learnUnits),iDo,plan.learningRatio||.5);
    pageStart("Guided and independent practice",[2,3]);w.columns(weDo,independent[0]);heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());independent.at(-1)();
-   pageStart("Model Answers and Review",[4]);const split=answers.length-d.assessment.questions.length-2;w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)));answers.at(-1)();w.fillLines();
+   pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");const split=answers.length-d.assessment.questions.length-2;w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)),plan.answersRatio||.5);answers.at(-1)();w.fillLines();
    const result=w.finish();result.plan=plan;return result;
   }
   const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
@@ -687,11 +810,11 @@ export function measureBooklet(jsPDF,data){
  const attempts=[];
  for(const requestedPages of [4,8]){
   let success=false,issues=[];
-  for(const plan of data.batch?(requestedPages===4?[{compact:false,grouped:true},{compact:false,grouped:true,learningRatio:.58},{compact:true,grouped:true},{compact:true,grouped:true,learningRatio:.58},{compact:false},{compact:true}]:[{compact:false},{compact:true}]):[null]){
+  for(const plan of data.batch?(requestedPages===4?[{compact:false,grouped:true},{compact:false,grouped:true,learningRatio:.58,answersRatio:.44},{compact:true,grouped:true},{compact:true,grouped:true,learningRatio:.58,answersRatio:.44},{compact:false},{compact:true}]:[{compact:false},{compact:true}]):[null]){
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
-    attempts.push({requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured,plan:measured.plan||null});success=true;break;
+    attempts.push({requestedPages,actualPages:doc.getNumberOfPages(),complete:true,legible:true,writingSpace:true,issues:[],measured,artwork:measured.artwork||[],plan:measured.plan||null});success=true;break;
    }catch(e){if(!(e instanceof Overflow))throw e;issues.push(e.message);}
   }
   if(success)break;
@@ -708,8 +831,8 @@ export async function generateBooklet(jsPDF,data){
  const connected=data.lesson==="137"&&!!data.connected137;
  const selected=connected?[]:data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&!data.examples.i_do.coding&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&!data.examples.we_do.coding&&v.stage===1||v.id===data.examples.we_do.context?.id||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
  if(selected.length!==(connected?0:data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
- const rendered=selected.filter(v=>!v.table&&!(layout.plan?.compact&&["i-do","we-do"].includes(v.phase)&&v.id!==data.examples.we_do.context?.id));
- const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),!!data.batch||connected)])));
+ const rendered=layout.artwork;
+ const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),!!data.batch||connected,v.paperGeometry||null)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false,layout.plan);
  if(JSON.stringify(measured)!==JSON.stringify(layout.measured))throw Error("Rendered layout differs from measured layout");
