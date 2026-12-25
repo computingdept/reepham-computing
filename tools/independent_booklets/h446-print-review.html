@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H446 Print batch review</title><link rel="stylesheet" href="../../assets/independent-lesson-base.css"></head>
+<body><main style="max-width:800px;margin:3rem auto;padding:1rem"><h1>H446 Print review</h1><p>Teacher review only. Eight A4 pages, monochrome, generated from the current curriculum records.</p><button id="generate" type="button">Print</button><p id="status" role="status" aria-live="polite"></p></main>
+<script src="./vendor/jspdf-4.2.0.umd.min.js"></script>
+<script type="module">
+import {assemble,render,ids} from "./h446-print-batch.mjs";
+const query=new URLSearchParams(location.search),id=query.get("lesson")||"001";
+const status=document.getElementById("status"),button=document.getElementById("generate");
+document.querySelector("h1").textContent="H446 Lesson "+id;
+window.H446PrintReview={ids,assemble,render:data=>render(data,window.jspdf.jsPDF),build:async id=>render(await assemble(id),window.jspdf.jsPDF)};
+async function open(){button.disabled=true;status.textContent="Generating PDF...";
+try{const result=await window.H446PrintReview.build(id);location.replace(URL.createObjectURL(result.pdf));}
+catch(e){status.textContent="Print unavailable: "+e.message;}
+finally{button.disabled=false;}}
+button.addEventListener("click",open);
+if(query.get("auto")==="1")open();
+</script></body></html>
