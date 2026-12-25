@@ -1,10 +1,11 @@
 name: J277 generated lesson print batch
 on:
   push:
-    branches: [main]
+    branches: [main, 'print/l137-connected-review']
     paths:
       - '.github/workflows/j277-generated-print-batch.yml'
       - 'tools/independent_booklets/j277-print-batch-source.mjs'
+      - 'tools/independent_booklets/j277-print-compact-source.mjs'
       - 'tools/independent_booklets/j277-print-pilot-renderer.mjs'
       - 'tools/independent_booklets/j277-print-pilot.html'
       - 'tools/independent_booklets/check-j277-print-batch.mjs'
@@ -51,8 +52,17 @@ jobs:
                           assert all(0<=b[0]<b[2]<=page.rect.width+1 and 0<=b[1]<b[3]<=page.rect.height+1 for b in page.get_text('blocks') if len(b)>6 and b[6]==0)
                           page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
                       alltext=' '.join(p.get_text() for p in pdf)
-                      for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
-                          assert term in alltext,term
+                      if row['id']=='137':
+                          assert len(pdf)==8
+                          terms=('1  Do Now','2  Learning objectives','3  Key Vocabulary','4  New Learning','5  I Do','6  We Do','7  You Do','8  Exit Ticket','9  Model Answers','10  Review & Improve')
+                          # PDF extraction may normalise whitespace in headings.
+                          alltext=' '.join(alltext.split())
+                          positions=[alltext.index(' '.join(term.split())) for term in terms]
+                          assert positions==sorted(positions),'Connected print phase order'
+                          assert 'even if it is already correct' in alltext
+                      else:
+                          for term in ('Do Now','Learning objectives','Key vocabulary','I Do','We Do','Code First','Today we learned','Review & Improve','Try the question again'):
+                              assert term in alltext,term
                   row['status']='pdf_verified_review_pending'
               except Exception as e:
                   row['status']='held'

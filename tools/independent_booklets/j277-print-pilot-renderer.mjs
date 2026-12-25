@@ -75,7 +75,8 @@ async function raster(svg,exam=false){
 }
 function writer(doc,pages,data,images,measureOnly){
  let y=top,page=0,phase="",measured=[];
- const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(ink);};
+ const connected=data.lesson==="137"&&!!data.connected137;
+ const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
  const room=(height,label)=>{if(y+height>bottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-bottom)+" more points");};
  const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
  const text=(value,{size=12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
@@ -190,9 +191,9 @@ function writer(doc,pages,data,images,measureOnly){
   y+=h+4;
  };
  const drawingSpace=h=>{room(h+4,"drawing space");doc.setDrawColor(rule);doc.setLineWidth(.5);doc.rect(left,y,width,h);y+=h+4;};
- const heading=(s)=>{room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
+ const heading=(s)=>{if(connected){room(35,"section heading");gap(5);text(s,{size:16,bold:true,after:4});doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,y,left+width,y);gap(6);return;}room(24,"section heading");doc.setFillColor("#4c92ba");doc.rect(left,y+2,2.5,16,"F");text(s,{size:13,bold:true,indent:9,after:5});};
  const gap=n=>{room(n,"spacing");y+=n;};
- const lines=n=>{room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
+ const lines=n=>{if(connected){const step=72*10/25.4;room(n*step+3,"writing space");doc.setDrawColor("#000000");doc.setLineWidth(.45);doc.setLineDashPattern([1,2.4],0);for(let i=0;i<n;i++){y+=step;doc.line(left,y,left+width,y);}doc.setLineDashPattern([],0);y+=3;return;}room(n*17+3,"writing space");doc.setDrawColor(rule);doc.setLineWidth(.45);for(let i=0;i<n;i++){y+=17;doc.line(left,y,left+width,y);}y+=3;};
  const picture=(v,w=width)=>{
   if(!v)throw Error("Missing artwork");
   const exam=v.phase?.startsWith("exam-")||false,g=geometry(v.svg,exam),h=w*g.h/g.w;
@@ -207,6 +208,7 @@ function writer(doc,pages,data,images,measureOnly){
  const pageStart=(role,active)=>{
   if(page){measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});doc.addPage("a4","portrait");}
   page++;phase=role;y=top;
+  if(connected){font(9,true);doc.text("COMPUTER SCIENCE / YEAR 11 / OCR J277",left,25);doc.text("137 NETWORK THREATS",left+width,25,{align:"right"});font(9,true);doc.text("BLACK PEN",left,44);font(9);doc.text("Complete sections 1-8.",left+60,44);font(9,true);doc.text("GREEN PEN",left+190,44);font(9);doc.text("Check, correct and improve using sections 9-10.",left+250,44);doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,51,left+width,51);font(8,true);doc.text("TEACHER REVIEW",left,65);font(8);doc.text("Reepham High School & College | Computing",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});return;}
   font(9,true);doc.text(clean("RHS COMPUTING / OCR J277 / "+data.spec),left,25);doc.text("LESSON "+data.lesson,left+width,25,{align:"right"});
   doc.setDrawColor(rule);doc.setLineWidth(.6);doc.line(left,31,left+width,31);
   font(9,true);doc.text("BLACK PEN",left,44);font(9);doc.text("Answer all questions first.",left+59,44);
@@ -218,9 +220,10 @@ function writer(doc,pages,data,images,measureOnly){
   font(8);doc.text(page+" / "+pages,left+width,821,{align:"right"});
  };
  const finish=()=>{measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
+ if(d.lesson==="137"&&d.connected137)return renderConnected137(doc,pages,d,measureOnly);
  const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const originalPicture=(v,preferred=width)=>{
@@ -484,6 +487,116 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  }else throw Error("Unsupported booklet size");
  return w.finish();
 }
+
+// Lesson-specific approved content recipe, using the existing measured PDF writer.
+// No classroom Code First or assessment placement is replaced.
+function renderConnected137(doc,pages,d,measureOnly){
+ if(pages!==8)throw new Overflow("Approved complete teaching and answers require eight pages");
+ const {pageStart,text,rich,heading,lines,gap,finish,fillLines}=writer(doc,pages,d,new Map(),measureOnly);
+ const p=(s,opts={})=>text(s,{size:11.5,after:4,...opts});
+ const sub=s=>p(s,{bold:true});
+ const k=d.connected137,knowledge=k.knowledge;
+ const explain=(title,key)=>rich(title+": "+knowledge[key].text,{boldUntil:title.length+1,size:11.5,after:7});
+ const chain=items=>p(items.join("  ->  "),{bold:true,size:11.5,after:7});
+ const code=s=>p(s,{mono:true,size:11,after:5});
+ const start=title=>pageStart(title,[]);
+ start("Recall");
+ p("137 Network Threats",{size:24,bold:true});p("Specification "+d.spec);
+ p("Student name: __________________________________________");
+ heading("1  Do Now");
+ d.retrieval.forEach((q,i)=>{
+  p((i+1)+". "+q.question);
+  if(i===0)p("Circle one: True / False");
+  else if(i===1)p("Circle one: "+JSON.parse(q.options_json).join(" / "));
+  else lines(i===2?2:3);
+ });
+ heading("2  Learning objectives");d.objectives.forEach(o=>p("- "+o,{after:2}));
+ heading("3  Key Vocabulary");d.vocabulary.forEach(([t,v])=>rich(t+": "+v,{boldUntil:t.length+1,size:11.5,after:2}));
+ start("New Learning");
+ heading("4  New Learning");
+ p(d.knowledge[0][0]+": "+d.knowledge[0][1]+" "+knowledge.ransomware.text+" Spyware secretly collects information.");
+ [["Social engineering and phishing","phishing"],["Brute-force attack","bruteForce"],["Denial of service","dos"],["Data interception and theft","interception"],["SQL injection","sql"]].forEach(([t,key])=>explain(t,key));
+ heading("5  I Do - Learn from worked examples");
+ sub("A. Phishing and precautions");p(d.examples.i_do.prompt);
+ p(k.phishing.steps[0]+" Here the suspicious message may be phishing.");
+ chain(["Fake message","Credentials captured","Account at risk"]);
+ p(k.phishing.steps[2]+" Do not enter details; verify independently and report to IT.");
+ p("Staff training helps identify suspicious messages. "+knowledge.mfa.text);
+ start("Worked examples");
+ heading("5  I Do - Continued");
+ sub("B. Explain the impact of ransomware");
+ p("Explain how ransomware could affect a library. [3 marks]");
+ chain(["Files encrypted","Records inaccessible","Service disrupted"]);
+ p("Model answer: Ransomware encrypts the library's files [1]. Staff cannot access borrowing records [1], so lending and returns are disrupted [1].");
+ p("Link the attack to its technical effect, then to an organisational consequence.");
+ gap(6);sub("C. Denial of service");p(k.dos.prompt.replace(/^Unavailable online resource/,""));
+ chain(["Unwanted requests","Server overloaded","Users blocked"]);
+ p("Model answer: "+k.dos.steps.slice(1).join(" "));
+ gap(6);sub("D. Comparison operators in OCR ERL");
+ p(knowledge.assignment.text);p(knowledge.selection.text);
+ code('errors = 5\nif errors > 4 then\n    print("Warning")\nendif');
+ p(knowledge.comparison.text);
+ p("Trace: 5 > 4 is true, so Warning is printed. 4 > 4 is false. > means greater than; >= means greater than or equal to. To include 4, use errors >= 4.");
+ p("Security link: "+knowledge.lockout.text);
+ start("Supported practice");
+ heading("6  We Do - Supported practice");
+ sub("A. A system must display Stop when the number of failures reaches 2.");
+ code('failures = 2\nif failures _____ 2 then\n    print("Stop")\nendif');
+ p("Complete the condition (include 2). What happens if failures is 1?");lines(2);
+ sub("B. "+d.examples.we_do.prompt);
+ p("a. This is a __________ attack. Hint: Choose the attack that makes a service unavailable.");lines(1);
+ p("b. The server is overwhelmed because ... Hint: What is being sent to the server?");lines(1);
+ p("c. As a result, genuine players ...");lines(1);
+ sub("C. A hospital is infected with ransomware. Explain the effect on its records and patient care.");
+ p("Start: Ransomware can encrypt ... This means staff cannot ... As a result ...");lines(3);
+ sub("D. A fake bank message asks for login details. Identify the threat and suggest a safe response.");
+ p("Think: what is the message trying to make the recipient do?");lines(2);
+ start("Independent practice");
+ heading("7  You Do - Code First");p("Read the OCR ERL code.");code(k.code);
+ p("a. Predict the output and explain why.");lines(3);
+ p("b. Change attempts to 3. What is the output?");lines(2);
+ p("c. Rewrite the condition so the alert appears after three failed attempts, rather than four.");lines(2);
+ heading("7  You Do - Exam practice");p("1. "+k.originalQuestions[0]);lines(3);p("2. "+k.originalQuestions[1]);lines(4);
+ start("Independent practice and Exit Ticket");
+ heading("7  You Do - Exam practice (continued)");
+ p("3. Name one precaution against social engineering and explain how it helps. [2 marks]");lines(4);
+ p("4. Explain one possible effect of data interception and one possible effect of SQL injection.");lines(6);
+ heading("8  Exit Ticket");p("Circle True or False for each statement.");
+ [k.exitStatement,"A denial-of-service attack can prevent genuine users connecting.","Brute-force attacks rely on guessing just one password."].forEach((s,i)=>p((i+1)+". "+s+" (T / F)"));
+ p("Explain one of your answers.");lines(3);
+ p("Finished? Now turn the page and use your green pen to check your work.",{bold:true});
+ start("Model Answers");
+ heading("9  Model Answers - GREEN PEN");
+ p("Use these answers only after completing sections 1-8. Tick correct answers and correct or extend others. Accept equivalent wording that communicates the same meaning.");
+ sub("1  Do Now");
+ d.retrieval.forEach((q,i)=>{
+  let a=q.answer;
+  if(q.worked_answer_json){const m=JSON.parse(q.worked_answer_json);a=m.steps.flatMap(s=>s.blocks.filter(b=>b.type==="text").map(b=>b.text)).join(" ");if(!a)throw Error("Missing worked recall answer");}
+  p((i+1)+". "+a+(q.explanation?" "+q.explanation:""),{after:8});
+ });
+ sub("6  We Do - Supported practice");
+ p("A. Use failures >= 2. At 2 the condition is true and Stop is printed. At 1 it is false, so there is no output.");
+ p("B. "+d.examples.we_do.steps.map(s=>s.text).join(" "));
+ p("C. Ransomware can encrypt patient records. Staff cannot access the information they need, which could delay or disrupt patient care.");
+ p("D. This is phishing, a form of social engineering. It attempts to trick the recipient into revealing login details. Do not enter details or follow the link; verify through the bank's official channels.");
+ p("Check your reasoning: A good explanation links the cause to its effect. Naming the attack alone is not the same as explaining its impact.");
+ start("Model Answers and Review");
+ heading("9  Model Answers - Continued");sub("7  You Do - Code First");
+ p("a. Alert is printed because 4 is greater than 3, so the IF condition is true.");
+ p("b. No output: 3 is not greater than 3.");p("c. if attempts >= 3 then",{mono:true});
+ sub("7  You Do - Exam practice");
+ p("1. [2 marks] A deceptive message or communication [1] designed to trick a person into revealing information or taking an unsafe action [1].");
+ p("2. [3 marks] Ransomware may encrypt school files [1]. Staff cannot access resources or records [1], so lessons or school services are disrupted [1].");
+ p("3. [2 marks] Staff training helps users recognise phishing and avoid sharing credentials. Award [1] for a valid precaution and [1] for explaining why it helps. Independent verification or multi-factor authentication are other valid examples.");
+ p("4. Data interception can expose confidential information during transmission. SQL injection can allow unauthorised viewing or alteration of database records.");
+ sub("8  Exit Ticket");
+ p("1. True: phishing tricks people into unsafe actions. 2. True: overload can prevent genuine access. 3. False: brute force tries many possible passwords. Any one accurate explanation is acceptable.");
+ heading("10  Review & Improve - GREEN PEN");
+ p("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.");
+ p("Question number: __________________");fillLines();
+ return finish();
+}
+
 export function measureBooklet(jsPDF,data){
  if(data.course!=="J277"||data.status!=="review_only"||data.retrieval.length!==4||!data.exit.fullyCentral||(!data.batch&&(!["137","155"].includes(data.lesson)||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12)))throw Error("Unreconciled pilot content");
  const attempts=[];
@@ -507,8 +620,9 @@ export function measureBooklet(jsPDF,data){
 export async function generateBooklet(jsPDF,data){
  const {layout,attempts}=measureBooklet(jsPDF,data);
  const compactFour=data.lesson==="137"&&layout.actualPages===4;
- const selected=data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&!data.examples.i_do.coding&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&!data.examples.we_do.coding&&v.stage===1||v.id===data.examples.we_do.context?.id||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==(data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
+ const connected=data.lesson==="137"&&!!data.connected137;
+ const selected=connected?[]:data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&!data.examples.i_do.coding&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&!data.examples.we_do.coding&&v.stage===1||v.id===data.examples.we_do.context?.id||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
+ if(selected.length!==(connected?0:data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
  const rendered=selected.filter(v=>!v.table&&!(layout.plan?.compact&&["i-do","we-do"].includes(v.phase)&&v.id!==data.examples.we_do.context?.id));
  const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"))])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});

@@ -12,6 +12,33 @@ export const compactSources={
  bank:"data/exam-questions/j277-rhs-practice-drafts.csv",placement:"data/exam-questions/j277-youdo-lesson-map.json",
  points:"data/exam-questions/exam-feedback-pilot.json",code:"lessons/j277/code-first-master-20261021.json"
 };
+// Lesson 137 only: approved independent-print adaptation, not a classroom override.
+export function retrieveConnected137(s){
+ const earlier=r=>r.course==="J277"&&Number(r.lesson_id)<137;
+ const knowledge=parseCurriculumCsv(s.knowledge,["course","lesson_id","stage_order","stage_title","teaching_text"]).filter(earlier);
+ const requirements={
+  ransomware:["stage_title",/Trojan, worm and ransomware/i],phishing:["teaching_text",/A phishing message impersonates/i],
+  bruteForce:["stage_title",/^Brute-force guessing$/i],dos:["stage_title",/^Denial of Service$/i],
+  interception:["stage_title",/^Data interception$/i],sql:["stage_title",/^SQL injection$/i],
+  mfa:["stage_title",/^Strong passwords and authentication$/i],lockout:["stage_title",/^Account lockout$/i],
+  assignment:["teaching_text",/The equals sign stores the new value/i],comparison:["teaching_text",/Symbols such as ==, < and >=/i],
+  selection:["teaching_text",/An IF block executes its instructions only when the condition is true/i]
+ };
+ const order=(a,b)=>Number(a.lesson_id)-Number(b.lesson_id)||Number(a.stage_order)-Number(b.stage_order);
+ const selected=Object.fromEntries(Object.entries(requirements).map(([key,[field,re]])=>{
+  const row=knowledge.filter(r=>re.test(r[field])).sort(order)[0];require(row?.teaching_text,"Unresolved Print prerequisite: "+key);
+  return [key,{lesson:row.lesson_id,stage:row.stage_order,text:row.teaching_text}];
+ }));
+ const examples=parseCurriculumCsv(s.i_do,["course","lesson_id","example_order","stage_order","prompt","stage_text"]).filter(earlier);
+ function findExample(re,headings){
+  const first=examples.filter(r=>re.test(r.prompt)).sort(order)[0];require(first,"Unresolved prerequisite worked example");
+  const stages=examples.filter(r=>r.lesson_id===first.lesson_id&&r.example_order===first.example_order).sort(order);
+  require(stages.length===headings.length&&stages.every((r,i)=>Number(r.stage_order)===i+1&&r.stage_text.startsWith(headings[i])),"Worked example changed: "+first.lesson_id);
+  return {lesson:first.lesson_id,example:first.example_order,prompt:first.prompt,steps:stages.map((r,i)=>r.stage_text.slice(headings[i].length).trim())};
+ }
+ return {knowledge:selected,phishing:findExample(/pretending to be school IT/i,["Identify the deception","Explain phishing","Explain credential risk","Check four points"]),
+  dos:findExample(/web service receives overwhelming requests/i,["Recognise the symptom","Name the attack","Explain overload","Explain impact"])};
+}
 export function projectCompactPrint(s){
  const rows=(k,required=[])=>parseCurriculumCsv(s[k],["course","lesson_id",...required]).filter(r=>r.course==="J277"&&r.lesson_id===id);
  const ordered=(k,key,required,count)=>{
@@ -80,10 +107,16 @@ export function projectCompactPrint(s){
  const annotation=JSON.parse(s.points)[record.rhs_question_id];groupModel(record,annotation);
  const questions=[{id:record.rhs_question_id,prompt:record.rhs_question_text,marks:3,model:record.model_student_answer,rule:record.rhs_verified_marking_rule,scheme:"point",annotation}];
  const code=JSON.parse(s.code).lessons[id];require(code?.lesson===id&&code.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Invalid Code First");
+ // These approved print-only activities deliberately adapt the original lesson,
+ // not the separate candidate bank placement or classroom Code First master.
+ // Fail closed when their source wording changes; teacher review is required.
+ require(owner.k?.q==="Predict when an alert appears."&&owner.k.code==='attempts = 4\nif attempts > 3 then\n    print("Alert")\nendif'&&owner.e?.length===3&&owner.e[0][0]==="Give the meaning of phishing. [2 marks]"&&owner.e[1][0]==="Explain how ransomware can harm a school. [3 marks]"&&owner.e[2][0]==="Name one precaution against social engineering. [2 marks]","Approved Print activity source changed");
+ require(owner.x?.[0]==="Phishing is a form of social engineering."&&owner.x[1]===true,"Exit source changed");
+ const connected137={...retrieveConnected137(s),code:owner.k.code,originalQuestions:owner.e.map(pair=>pair[0]),exitStatement:owner.x[0]};
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
  require(summary?.objectives.length&&summary.preview,"Unreconciled Lesson Summary");
  return {course:"J277",lesson:id,title:l[0].hub_title,spec:l[0].hub_spec_ref,status:"review_only",canPublish:false,
-  objectives,vocabulary,knowledge,retrieval,examples,visual:{artwork,flows:visualFlows,runtime:{worked}},
+  objectives,vocabulary,knowledge,retrieval,examples,connected137,visual:{artwork,flows:visualFlows,runtime:{worked}},
   assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true},
   blockers:["Assessment and compact print adaptation remain review-only."]};
 }
