@@ -701,6 +701,14 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     teaching.push({id:"learning-pair-"+n+"-"+r,draw:()=>{w.columns(run(learnUnits.slice(0,n)),run(learnUnits.slice(n)),r);iDo();}});
    }
    if(spillGuided){for(const candidate of teaching){const draw=candidate.draw;candidate.draw=()=>{draw();weDo();};}
+    // Try guided work alongside the worked example, before moving to page 3.
+    for(const r of ratios){
+     teaching.push({id:"learning-then-guided-pair-"+r,draw:()=>{run(learnUnits)();w.columns(iDo,weDo,r);}});
+     teaching.push({id:"learning-beside-model-and-guided-"+r,draw:()=>w.columns(run(learnUnits),()=>{iDo();weDo();},r)});
+     for(let n=1;n<learnUnits.length;n++){
+      teaching.push({id:"mixed-with-guided-"+n+"-"+r,draw:()=>{run(learnUnits.slice(0,n))();w.columns(run(learnUnits.slice(n)),()=>{iDo();weDo();},r);}});
+     }
+    }
     for(let n=1;n<learnUnits.length;n++)for(const r of [.5,.6,.4]){
      teaching.push({id:"paired-learning-and-practice-"+n+"-"+r,draw:()=>{w.columns(run(learnUnits.slice(0,n)),run(learnUnits.slice(n)),r);w.columns(iDo,weDo,r);}});
     }
@@ -717,6 +725,13 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     }
    }
    practice.push({id:"full",draw:()=>{if(!spillGuided)weDo();independent[0]();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
+   // Balance consecutive complete practice units in reading order.
+   // This lets unused space below a shorter activity absorb the next one
+   // without separating a question from its handwriting space.
+   const flowingPractice=[...(!spillGuided?[weDo]:[]),independent[0],...examUnits.map((fn,i)=>()=>{if(i===0)heading("Exam practice");fn();}),independent.at(-1)];
+   for(let n=1;n<flowingPractice.length;n++)for(const r of ratios){
+    practice.push({id:"flowing-practice-"+n+"-"+r,draw:()=>w.columns(run(flowingPractice.slice(0,n)),run(flowingPractice.slice(n)),r)});
+   }
    choose("page3",practice);
    if(plan.diagnostic?.page===3){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
    pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");
@@ -987,9 +1002,9 @@ export async function generateFailurePreview(jsPDF,data,failedPage=3){
  if(!data.batch)throw Error("Only batch diagnostic previews are supported");
  let count=0;const boundaries=[0];for(let i=0;i<data.knowledge.length;i++){count+=data.learningCode?.[i+1]?2:1;boundaries.push(count);}
  const candidates=[];
- for(const spillLearning of boundaries)for(const compact of [true,false]){
+ for(const spillLearning of boundaries)for(const compact of [true,false])for(const spillGuided of [false,true]){
   try{
-   const plan={compact,grouped:true,spillLearning,diagnostic:{page:failedPage}};
+   const plan={compact,grouped:true,spillLearning,spillGuided,diagnostic:{page:failedPage}};
    const m=render(new jsPDF({orientation:"portrait",unit:"pt",format:"a4"}),4,data,new Map(),true,plan);
    if(m.length===failedPage&&m[failedPage-1].remaining<0)candidates.push(m);
   }catch(e){if(!(e instanceof Overflow)&&!String(e.message).startsWith("No drawable diagnostic candidate"))throw e;}
