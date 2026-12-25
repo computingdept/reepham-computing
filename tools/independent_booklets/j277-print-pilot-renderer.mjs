@@ -213,29 +213,52 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null){
   y+=after;
  };
  const codeLine=(line,ticks=0,check=false)=>{
+  check=check&&!handout;
   font(11,false,true);const value=clean(line),reserve=ticks*13+(check?17:0);
-  if(doc.getTextWidth(value)>width-reserve+.01)throw new Overflow("Code line too wide for verified marks");
+  if(doc.getTextWidth(value)>width-reserve-(handout&&ticks?5:0)+.01)throw new Overflow("Code line too wide for verified marks");
   room(13.42,"code line");doc.text(value,left,y+11);
   if(check)boxCheck(y);
   doc.setDrawColor(green);doc.setLineWidth(1.25);
-  for(let i=0;i<ticks;i++){const x=left+width-(check?17:0)-13*(i+1);doc.line(x+1,y+7,x+4,y+10);doc.line(x+4,y+10,x+10,y+3);}
+  for(let i=0;i<ticks;i++){const x=handout?left+doc.getTextWidth(value)+5+13*i:left+width-(check?17:0)-13*(i+1);doc.line(x+1,y+7,x+4,y+10);doc.line(x+4,y+10,x+10,y+3);}
   y+=13.42;
  };
  const measureUnit=fn=>{const old=y;y=top;try{fn();return y-top;}finally{y=old;}};
  const nativeTable=(table)=>{
   if(table.title)text(table.title,{size:12,bold:true,after:2});
   if(table.note)text(table.note,{size:11,after:3});
+  // Size columns from actual cell content, rather than stretching small
+  // tables across the available page. Wrap long prose at normal font size.
+  const contentWidths=()=>{
+   const rows=[table.columns,...table.rows],n=table.columns.length;
+   const pad=12;
+   const preferred=Array(n).fill(0),minimum=Array(n).fill(0);
+   for(const [ri,cells] of rows.entries()){
+    if(cells.length!==n)throw Error("Inconsistent worksheet table columns");
+    font(11,ri===0);
+    cells.forEach((cell,i)=>{
+     const s=/^_{5,}$/.test(cell)?"":clean(cell);
+     preferred[i]=Math.max(preferred[i],...s.split("\n").map(t=>doc.getTextWidth(t)+pad),pad+14);
+     minimum[i]=Math.max(minimum[i],...s.split(/\s+/).map(t=>doc.getTextWidth(t)+pad),pad+10);
+    });
+   }
+   const sum=a=>a.reduce((x,y)=>x+y,0);
+   if(sum(preferred)<=width)return preferred;
+   if(sum(minimum)>width+.01)throw new Overflow("Table requires wider readable columns");
+   const excess=sum(preferred)-sum(minimum),remaining=width-sum(minimum);
+   return minimum.map((v,i)=>v+(preferred[i]-v)*remaining/excess);
+  };
+  const fitted=handout?contentWidths():null;
   const row=(cells,header=false)=>{
-   const widths=table.traceWidths?.length===cells.length?table.traceWidths.map(f=>width*f):table.compactTrace&&cells.length===4?[width*.14,width*.17,width*.36,width*.33]:cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
+   const widths=fitted||(table.traceWidths?.length===cells.length?table.traceWidths.map(f=>width*f):table.compactTrace&&cells.length===4?[width*.14,width*.17,width*.36,width*.33]:cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length));font(11,header);
    const wrapped=cells.map((cell,i)=>doc.splitTextToSize(/^_{5,}$/.test(cell)?"":clean(cell),widths[i]-12));
    const blank=cells.some(cell=>/^_{5,}$/.test(cell));
-   const h=Math.max(blank&&!handout?72*10/25.4:table.compactTrace?18:22,Math.max(...wrapped.map(v=>v.length))*13.42+(table.compactTrace?4:10));
+   const h=Math.max(blank&&!handout?72*10/25.4:(handout||table.compactTrace)?18:22,Math.max(...wrapped.map(v=>v.length))*13.42+((handout||table.compactTrace)?4:10));
    room(h,"worksheet table row");
    let x=left;
    for(let i=0;i<cells.length;i++){
     doc.setDrawColor(rule);if(header){doc.setFillColor(blue);doc.rect(x,y,widths[i],h,"FD");}else doc.rect(x,y,widths[i],h);
     font(11,header);
-    wrapped[i].forEach((line,j)=>{if(line)doc.text(line,x+6,y+(table.compactTrace?11:13)+j*13.42);});
+    wrapped[i].forEach((line,j)=>{if(line)doc.text(line,x+6,y+((handout||table.compactTrace)?11:13)+j*13.42);});
     if(!handout&&/^_{5,}$/.test(cells[i])){if(standard)doc.setLineDashPattern([1,2.4],0);doc.line(x+6,y+h-6,x+widths[i]-6,y+h-6);doc.setLineDashPattern([],0);}
     x+=widths[i];
    }
@@ -497,6 +520,21 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    else lines(compactFour?(i===3?4:2):(i===3?3:1));
    gap(3);
  };
+ const gridRows=items=>{
+  // A grid is measured as an indivisible full-width activity. Wide code or
+  // diagrams get their own row; no reduction in font or label size.
+  if(w.columnWidth()<510)throw new Overflow("Recall grid needs full page width");
+  for(let i=0;i<items.length;i+=2){
+   if(i+1===items.length){items[i]();continue;}
+   // The measurement pass chooses which rows can safely use two columns.
+   const key=items[i].gridKey;
+   const choices=plan.gridRows||(plan.gridRows={});
+   if(measureOnly){const probe=w.probe(()=>w.columns(items[i],items[i+1],.5),true);choices[key]=typeof probe==="number";}
+   if(choices[key])w.columns(items[i],items[i+1],.5);else {items[i]();items[i+1]();}
+   gap(3);
+  }
+ };
+ const recallGrid=()=>{recallHeader();gridRows(d.retrieval.map((_,i)=>Object.assign(()=>recallQuestion(i),{gridKey:"q"+i})));};
  const recallObjectives=()=>{heading(d.batch?"2  Learning objectives":"Learning objectives");for(const o of d.objectives)text("- "+o,{after:2});};
  const recallVocabulary=()=>{heading(d.batch?"3  Key Vocabulary":"Key vocabulary");for(const [term,definition] of d.vocabulary)rich(term+": "+definition,{boldUntil:term.length+1,after:3});};
  const recall=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();};
@@ -661,7 +699,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    for(const step of example.steps)if(step.output)text(step.output.label,{size:11,after:2});
   };
   const groups=[
-   {role:"Recall",active:[0],units:pages===4&&!plan?.continuous?[recall]:[()=>{recallHeader();recallQuestion(0);},...d.retrieval.slice(1).map((_,i)=>()=>{heading("Do Now - question "+(i+2));recallQuestion(i+1);}),recallObjectives,recallVocabulary]},
+   {role:"Recall",active:[0],units:plan?.continuous?[recallGrid,recallObjectives,recallVocabulary]:pages===4?[recall]:[()=>{recallHeader();recallQuestion(0);},...d.retrieval.slice(1).map((_,i)=>()=>{heading("Do Now - question "+(i+2));recallQuestion(i+1);}),recallObjectives,recallVocabulary]},
    {role:"Learn and guided practice",active:[1,2],units:[
     ...d.knowledge.flatMap((_,i)=>{
      const m=d.learningCode?.[i+1];
@@ -701,6 +739,18 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    ]},
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
    {role:"Review & Improve",active:[4],units:[
+    ...(plan?.continuous?[()=>{
+     heading("9  Model Answers - GREEN PEN");
+     text("Do Now - check your answers",{bold:true,size:12});
+     text("Tick correct answers on your paper.",{size:11,after:4});
+     gridRows(d.retrieval.map((q,i)=>Object.assign(()=>{
+      if(q.format!=="worked_answer"){text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""));return;}
+      text((i+1)+". Worked answer",{bold:true,after:2});
+      const m=d.worked[q.question_id],table=testTable(q);
+      if(table){nativeTable({columns:table.columns,rows:table.rows});if(m.final.note)text(m.final.note,{size:11,after:2});}
+      else workedAnswer(m);
+     },{gridKey:"a"+i})));
+    }]:[
     ...d.retrieval.flatMap((q,i)=>{
      const lead=()=>{if(i===0){if(plan?.continuous||!(pages===4&&plan?.grouped))heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text(d.batch?"Tick correct answers on your paper.":"Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
      if(q.format!=="worked_answer")return [()=>{lead();text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}];
@@ -710,7 +760,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      const frames=m.execution||[];
      for(let j=0;j<frames.length;j+=5){const start=j;units.push(()=>{heading("Do Now "+(i+1)+" - execution trace");frames.slice(start,start+5).forEach(workedFrame);});}
      return units;
-    }),
+    })
+    ]),
     ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
     ()=>{heading("Code First - model");for(const t of d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code]){if(t.label)text(t.label,{bold:true,size:11});text(t.model,{mono:true,size:11});text("Output: "+t.expected,{after:2,check:true});}},
     ...d.assessment.questions.map((_,i)=>()=>examAnswers(i,i+1)),
