@@ -354,8 +354,17 @@ function writer(doc,pages,data,images,measureOnly){
   try{left=x;width=lw;a();endA=y;left=x+lw+gutter;width=w-lw-gutter;y=ys;b();endB=y;}
   finally{left=x;width=w;y=Math.max(endA,endB);}
  };
+ // Candidate layouts are measured only on the throwaway measurement PDF.
+ // Restore the cursor and used artwork after every candidate.
+ const probe=fn=>{
+  if(!measureOnly)throw Error("Layout probes must not draw on the final PDF");
+  const old={y,left,width,artwork:[...usedImages]};
+  try{fn();return y-old.y;}
+  catch(e){if(e instanceof Overflow)return {issue:e.message};throw e;}
+  finally{y=old.y;left=old.left;width=old.width;usedImages.clear();for(const [k,v] of old.artwork)usedImages.set(k,v);}
+ };
  const finish=()=>{measured.artwork=[...usedImages.values()];measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
  if(d.lesson==="137"&&d.connected137)return pages===4?renderCompact137(doc,d,measureOnly):renderConnected137(doc,pages,d,measureOnly);
@@ -589,12 +598,54 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(pages===4&&plan?.grouped){
    const learnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
    const independent=groups[2].units,answers=groups[3].units;
+   const examUnits=independent.slice(1,-1);
+   const answerUnits=answers.slice(0,-1);
    const run=units=>()=>units.forEach(fn=>fn());
-   pageStart("Recall",[0]);if(plan.recallColumns){w.columns(()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));},()=>{recallObjectives();recallVocabulary();},plan.recallRatio||.60);}else{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));recallObjectives();recallVocabulary();}
-   pageStart("New Learning and I Do",[1]);w.columns(run(learnUnits),iDo,plan.learningRatio||.5);
-   pageStart("Guided and independent practice",[2,3]);w.columns(weDo,independent[0],plan.practiceRatio||.5);heading("Exam practice");independent.slice(1,-1).forEach(fn=>fn());independent.at(-1)();
-   pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");const split=answers.length-d.assessment.questions.length-2;w.columns(run(answers.slice(0,split)),run(answers.slice(split,-1)),plan.answersRatio||.5);answers.at(-1)();w.fillLines();
-   const result=w.finish();result.plan=plan;return result;
+   const ratios=[.5,.55,.6,.65,.45,.4,.35];
+   const selected={};
+   const choose=(key,candidates)=>{
+    let candidate;
+    if(measureOnly){
+     const tested=candidates.map(x=>({x,h:w.probe(x.draw)}));
+     const valid=tested.filter(x=>typeof x.h==="number").sort((a,b)=>a.h-b.h);
+     if(!valid.length)throw new Overflow("No fitting "+key+" layout: "+[...new Set(tested.map(t=>t.h.issue))].slice(0,8).join(" | "));
+     candidate=valid[0].x;selected[key]=candidate.id;
+    }else{
+     candidate=candidates.find(x=>x.id===plan.selected?.[key]);
+     if(!candidate)throw Error("Missing measured layout for "+key);
+    }
+    candidate.draw();
+   };
+   const doNow=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));};
+   const objectivesVocab=()=>{recallObjectives();recallVocabulary();};
+   pageStart("Recall",[0]);
+   choose("page1",[{id:"full",draw:()=>{doNow();objectivesVocab();}},...ratios.map(r=>({id:"columns-"+r,draw:()=>w.columns(doNow,objectivesVocab,r)})),...ratios.map(r=>({id:"mixed-"+r,draw:()=>{doNow();w.columns(recallObjectives,recallVocabulary,r);}}))]);
+   pageStart("New Learning and I Do",[1,2]);
+   const teaching=[{id:"full",draw:()=>{run(learnUnits)();iDo();}},...ratios.map(r=>({id:"columns-"+r,draw:()=>w.columns(run(learnUnits),iDo,r)}))];
+   // If a diagram needs full width, teach that section first, then put
+   // the remaining learning beside the worked example. Keep source order.
+   for(let n=1;n<learnUnits.length;n++)for(const r of [.5,.6,.4]){
+    teaching.push({id:"mixed-"+n+"-"+r,draw:()=>{run(learnUnits.slice(0,n))();w.columns(run(learnUnits.slice(n)),iDo,r);}});
+   }
+   choose("page2",teaching);
+   pageStart("Guided and independent practice",[2,3]);
+   const practice=[];
+   for(const r of ratios){
+    const guided=()=>w.columns(weDo,independent[0],r);
+    practice.push({id:"full-exam-"+r,draw:()=>{guided();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
+    for(let n=1;n<examUnits.length;n++)for(const er of [.5,.6,.4]){
+     practice.push({id:"column-exam-"+r+"-"+n+"-"+er,draw:()=>{guided();heading("Exam practice");w.columns(run(examUnits.slice(0,n)),run(examUnits.slice(n)),er);independent.at(-1)();}});
+    }
+   }
+   practice.push({id:"full",draw:()=>{weDo();independent[0]();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
+   choose("page3",practice);
+   pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");
+   const review=[{id:"full",draw:()=>{run(answerUnits)();answers.at(-1)();}}];
+   for(let n=1;n<answerUnits.length;n++)for(const r of ratios){
+    review.push({id:"columns-"+n+"-"+r,draw:()=>{w.columns(run(answerUnits.slice(0,n)),run(answerUnits.slice(n)),r);answers.at(-1)();}});
+   }
+   choose("page4",review);w.fillLines();
+   const result=w.finish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;
   }
   const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
   if(!plan?.ends){
@@ -809,9 +860,9 @@ function renderConnected137(doc,pages,d,measureOnly){
 export function measureBooklet(jsPDF,data){
  if(data.course!=="J277"||data.status!=="review_only"||data.retrieval.length!==4||!data.exit.fullyCentral||(!data.batch&&(!["137","155"].includes(data.lesson)||data.knowledge.length!==4||data.assessment.questions.length!==(data.lesson==="137"?1:3)||data.visual.artwork.length!==12)))throw Error("Unreconciled pilot content");
  const attempts=[];
- for(const requestedPages of [4,8]){
+ for(const requestedPages of [4]){
   let success=false,issues=[];
-  for(const plan of data.batch?(requestedPages===4?[{compact:true,grouped:true,recallColumns:true,recallRatio:.60,learningRatio:.50,practiceRatio:.55,answersRatio:.44},{compact:true,grouped:true,recallColumns:true,recallRatio:.55,learningRatio:.60,practiceRatio:.45,answersRatio:.40},{compact:true,grouped:true,learningRatio:.60,answersRatio:.45},{compact:false,grouped:true,learningRatio:.60,answersRatio:.45},{compact:true},{compact:false}]:[{compact:false},{compact:true}]):[null]){
+  for(const plan of data.batch?([{compact:true,grouped:true},{compact:false,grouped:true}]):[null]){
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
@@ -823,7 +874,7 @@ export function measureBooklet(jsPDF,data){
  }
  let layout;
  try{layout=chooseBookletLayout(attempts);}
- catch(e){throw Error(e.message+": "+attempts.flatMap(a=>a.issues.map(s=>a.requestedPages+" pages: "+s)).join("; "));}
+ catch(e){throw Error("J277 requires exactly four A4 pages; teacher review required: "+attempts.flatMap(a=>a.issues.map(s=>a.requestedPages+" pages: "+s)).join("; "));}
  return {layout,attempts};
 }
 export async function generateBooklet(jsPDF,data){
