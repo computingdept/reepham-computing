@@ -147,13 +147,14 @@ async function raster(svg,exam=false,monochrome=false,verifiedGeometry=null){
   return canvas.toDataURL("image/jpeg",0.96);
  }finally{URL.revokeObjectURL(url);}
 }
-function writer(doc,pages,data,images,measureOnly){
+function writer(doc,pages,data,images,measureOnly,diagnostic=null){
  let y=top,page=0,phase="",measured=[],left=34,width=527;const usedImages=new Map();
  const connected=data.lesson==="137"&&!!data.connected137,standard=connected||!!data.batch;
  const ink=standard?"#000000":"#1a3d45",muted=standard?"#000000":"#506267",rule=standard?"#444444":"#b8c9ca",blue=standard?"#ffffff":"#e6f1f7",green=standard?"#000000":"#21613f";
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
  const pageBottom=standard?bottom:762;
- const room=(height,label)=>{if(y+height>pageBottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-pageBottom)+" more points");};
+ let allowOverflow=false;
+ const room=(height,label)=>{if(!allowOverflow&&y+height>pageBottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-pageBottom)+" more points");};
  const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
  const text=(value,{size=data.batch&&pages===4?10.5:12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
   const s=clean(value),w=width-indent-(check?17:0);
@@ -326,7 +327,7 @@ function writer(doc,pages,data,images,measureOnly){
  };
  const pageStart=(role,active)=>{
   left=34;width=527;
-  if(page){measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});doc.addPage("a4","portrait");}
+  if(page){measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(diagnostic&&page+1===diagnostic.page)doc.addPage([595.28,diagnostic.height||2000],"portrait");else doc.addPage("a4","portrait");}
   page++;phase=role;y=top;
   if(standard){
    font(9,true);doc.text("COMPUTER SCIENCE / YEAR "+(data.yearGroup||"11")+" / OCR J277",left,18);doc.text(clean(data.spec),left+width,18,{align:"right"});
@@ -337,7 +338,7 @@ function writer(doc,pages,data,images,measureOnly){
    font(9,true);doc.text("BLACK PEN",left,62);font(9);doc.text("Complete sections 1-8.",left+59,62);
    font(9,true);doc.text("GREEN PEN",left+190,62);font(9);doc.text("Check, correct and improve.",left+250,62);
    doc.setDrawColor("#000000");doc.setLineWidth(.5);doc.line(left,68,left+width,68);
-   font(8);doc.text("Reepham High School & College | Computing | Teacher review",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});return;
+   font(8);if(!diagnostic||page!==diagnostic.page){doc.text("Reepham High School & College | Computing | Teacher review",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});}return;
   }
   font(9,true);doc.text(clean("RHS COMPUTING / OCR J277 / "+data.spec),left,25);doc.text("LESSON "+data.lesson,left+width,25,{align:"right"});
   doc.setDrawColor(rule);doc.setLineWidth(.6);doc.line(left,31,left+width,31);
@@ -356,19 +357,38 @@ function writer(doc,pages,data,images,measureOnly){
  };
  // Candidate layouts are measured only on the throwaway measurement PDF.
  // Restore the cursor and used artwork after every candidate.
- const probe=fn=>{
+ const probe=(fn,overflow=false)=>{
   if(!measureOnly)throw Error("Layout probes must not draw on the final PDF");
-  const old={y,left,width,artwork:[...usedImages]};
+  const old={y,left,width,artwork:[...usedImages],allowOverflow};
+  allowOverflow=overflow;
   try{fn();return y-old.y;}
   catch(e){if(e instanceof Overflow)return {issue:e.message};throw e;}
-  finally{y=old.y;left=old.left;width=old.width;usedImages.clear();for(const [k,v] of old.artwork)usedImages.set(k,v);}
+  finally{y=old.y;left=old.left;width=old.width;allowOverflow=old.allowOverflow;usedImages.clear();for(const [k,v] of old.artwork)usedImages.set(k,v);}
  };
+ const diagnosticFinish=()=>{
+  measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});
+  measured.artwork=[...usedImages.values()];
+  if(!measureOnly){
+   for(const m of measured){
+    doc.setPage(m.page);
+    doc.setDrawColor("#b00020");doc.setTextColor("#b00020");doc.setLineWidth(.65);
+    doc.setLineDashPattern([4,3],0);doc.line(20,bottom,575,bottom);doc.setLineDashPattern([],0);
+    doc.setFont("helvetica","bold");doc.setFontSize(9);
+    const msg=m.remaining<0?"A4 content limit - overflow "+(-m.remaining)+" pt ("+((-m.remaining)*25.4/72).toFixed(1)+" mm)":"A4 content limit - "+m.remaining+" pt unused";
+    // The marker sits in the side margin so it never covers lesson text.
+    doc.text("DIAGNOSTIC ONLY - NOT FOR STUDENTS",34,10);
+    doc.text(msg,20,bottom-5,{angle:90});
+   }
+  }
+  return measured;
+ };
+ const setOverflow=v=>{allowOverflow=!!v;};
  const finish=()=>{measured.artwork=[...usedImages.values()];measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,setOverflow,diagnosticFinish,columnWidth:()=>width,fillLines:()=>lines(Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4))))};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
  if(d.lesson==="137"&&d.connected137)return pages===4?renderCompact137(doc,d,measureOnly):renderConnected137(doc,pages,d,measureOnly);
- const w=writer(doc,pages,d,images,measureOnly),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram}=w;
+ const w=writer(doc,pages,d,images,measureOnly,plan?.diagnostic||null),{pageStart,text,rich,heading,gap,lines,picture,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram}=w;
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const originalPicture=(v,preferred=width)=>{
   if(!d.batch)return picture(v,preferred);
@@ -608,13 +628,20 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     if(measureOnly){
      const tested=candidates.map(x=>({x,h:w.probe(x.draw)}));
      const valid=tested.filter(x=>typeof x.h==="number").sort((a,b)=>a.h-b.h);
-     if(!valid.length)throw new Overflow("No fitting "+key+" layout: "+[...new Set(tested.map(t=>t.h.issue))].slice(0,8).join(" | "));
-     candidate=valid[0].x;selected[key]=candidate.id;
+     if(!valid.length){
+      if(!plan.diagnostic||key!=="page"+plan.diagnostic.page)throw new Overflow("No fitting "+key+" layout: "+[...new Set(tested.map(t=>t.h.issue))].slice(0,8).join(" | "));
+      // Diagnostic only: find the shortest fully drawable rejected layout.
+      const extended=candidates.map(x=>({x,h:w.probe(x.draw,true)})).filter(x=>typeof x.h==="number").sort((a,b)=>a.h-b.h);
+      if(!extended.length)throw Error("No drawable diagnostic candidate for "+key);
+      candidate=extended[0].x;w.setOverflow(true);
+     }else candidate=valid[0].x;
+     selected[key]=candidate.id;
     }else{
      candidate=candidates.find(x=>x.id===plan.selected?.[key]);
      if(!candidate)throw Error("Missing measured layout for "+key);
+     if(plan.diagnostic&&key==="page"+plan.diagnostic.page)w.setOverflow(true);
     }
-    candidate.draw();
+    candidate.draw();w.setOverflow(false);
    };
    const doNow=()=>{recallHeader();d.retrieval.forEach((_,i)=>recallQuestion(i));};
    const objectivesVocab=()=>{recallObjectives();recallVocabulary();};
@@ -628,6 +655,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     teaching.push({id:"mixed-"+n+"-"+r,draw:()=>{run(learnUnits.slice(0,n))();w.columns(run(learnUnits.slice(n)),iDo,r);}});
    }
    choose("page2",teaching);
+   if(plan.diagnostic?.page===2){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
    pageStart("Guided and independent practice",[2,3]);
    const practice=[];
    for(const r of ratios){
@@ -891,4 +919,18 @@ export async function generateBooklet(jsPDF,data){
  doc.setProperties({title:"J277 Lesson "+data.lesson+" - "+data.title,subject:"Teacher review - generated from current central records",author:"RHS Computing"});
  const pdf=doc.output("blob");if(!pdf||pdf.size<1000||doc.getNumberOfPages()!==layout.actualPages)throw Error("Invalid PDF output");
  return {pdf,pages:doc.getNumberOfPages(),attempts,measured};
+}
+
+// Separate teacher-only PDF. The original render still rejects overflow.
+export async function generateFailurePreview(jsPDF,data){
+ if(!data.batch)throw Error("Only batch diagnostic previews are supported");
+ const plan={compact:true,grouped:true,diagnostic:{page:2}};
+ const measurement=render(new jsPDF({orientation:"portrait",unit:"pt",format:"a4"}),4,data,new Map(),true,plan);
+ if(measurement.length!==2||measurement[1].remaining>=0)throw Error("Expected a page 2 overflow for diagnostic");
+ const images=new Map(await Promise.all(measurement.artwork.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),true,v.paperGeometry||null)])));
+ const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
+ const finalPlan={...measurement.plan,diagnostic:{page:2,height:Math.max(841.89,top+measurement[1].used+45)}};
+ const result=render(doc,4,data,images,false,finalPlan);
+ doc.setProperties({title:"Lesson "+data.lesson+" - FAILED layout diagnostic - NOT FOR STUDENTS"});
+ return {pdf:doc.output("blob"),measured:result.map(m=>({page:m.page,phase:m.phase,used:m.used,remaining:m.remaining})),plan:result.plan};
 }
