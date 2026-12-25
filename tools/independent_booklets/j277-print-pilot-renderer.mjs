@@ -563,7 +563,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   for(let i=start;i<end;i++){
    const q=d.assessment.questions[i],a=d.annotations?.[q.id];
    if(!a)throw Error("Missing verified print annotation: "+q.id);
-   if(d.batch&&pages===4&&plan?.grouped)text("Exam question "+(i+1)+" - model answer",{bold:true,size:11.5,after:3});else heading("Exam question "+(i+1)+" - model answer");
+   if(d.batch&&pages===4&&plan?.grouped)text("Exam question "+(i+1)+" - model answer",{bold:true,size:11.5,after:2});else heading("Exam question "+(i+1)+" - model answer");
    if(a.kind==="banded"&&a.markers.length)text("Writing scaffold: [P] Point   [Ex] Example   [E] Explain (not marks)",{size:10,after:4});
    if(a.codeLines){
     let offset=0;
@@ -584,7 +584,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  };
  let paperReview=false;
  const reattempt=(extended)=>{
-  if(d.batch){heading("10  Review & Improve - GREEN PEN");if(paperReview){text("Choose one question to improve, even if correct. Use additional paper if needed. Add detail, specialist vocabulary, reasoning or an example.",{size:11,after:2});return;}text("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.",{size:11,after:2});text("Question number: __________",{size:11,bold:true,after:0});lines(2);return;}
+  if(d.batch){heading("10  Review & Improve - GREEN PEN");if(paperReview){text("Improve one answer, even if correct. Use additional paper if needed. Add detail, specialist vocabulary, reasoning or an example.",{size:11,after:0});return;}text("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.",{size:11,after:2});text("Question number: __________",{size:11,bold:true,after:0});lines(2);return;}
   heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:compactFour?6:4);
  };
  if(d.batch){
