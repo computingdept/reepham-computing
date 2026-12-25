@@ -222,16 +222,16 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null){
   if(table.title)text(table.title,{size:12,bold:true,after:2});
   if(table.note)text(table.note,{size:11,after:3});
   const row=(cells,header=false)=>{
-   const widths=cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
+   const widths=table.compactTrace&&cells.length===4?[width*.14,width*.17,width*.36,width*.33]:cells.length===2?[width*.55,width*.45]:cells.length===9?[width*.28,...Array(8).fill(width*.09)]:cells.map(()=>width/cells.length);font(11,header);
    const wrapped=cells.map((cell,i)=>doc.splitTextToSize(/^_{5,}$/.test(cell)?"":clean(cell),widths[i]-12));
    const blank=cells.some(cell=>/^_{5,}$/.test(cell));
-   const h=Math.max(blank?72*10/25.4:22,Math.max(...wrapped.map(v=>v.length))*13.42+10);
+   const h=Math.max(blank?72*10/25.4:table.compactTrace?18:22,Math.max(...wrapped.map(v=>v.length))*13.42+(table.compactTrace?4:10));
    room(h,"worksheet table row");
    let x=left;
    for(let i=0;i<cells.length;i++){
     doc.setDrawColor(rule);if(header){doc.setFillColor(blue);doc.rect(x,y,widths[i],h,"FD");}else doc.rect(x,y,widths[i],h);
     font(11,header);
-    wrapped[i].forEach((line,j)=>{if(line)doc.text(line,x+6,y+13+j*13.42);});
+    wrapped[i].forEach((line,j)=>{if(line)doc.text(line,x+6,y+(table.compactTrace?11:13)+j*13.42);});
     if(/^_{5,}$/.test(cells[i])){if(standard)doc.setLineDashPattern([1,2.4],0);doc.line(x+6,y+h-6,x+widths[i]-6,y+h-6);doc.setLineDashPattern([],0);}
     x+=widths[i];
    }
@@ -438,7 +438,34 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     if(!frame.values||typeof frame.values!=="object")throw Error("Unsupported execution frame");
     text((frame.description||"Step")+": "+Object.entries(frame.values).map(([k,v])=>k+"="+v).join(", "),{size:11,after:1});
  };
- const workedAnswer=m=>{m.steps.forEach(workedStep);workedFinal(m);(m.execution||[]).forEach(workedFrame);};
+ // Collapse input/check/output frames only for a recognized validation
+ // loop. Preserve all distinct inputs, run boundaries, outcomes and output.
+ // Other trace formats fall back to the original full execution.
+ const validationTrace=m=>{
+  const frames=m.execution||[],rows=[];
+  if(!frames.length||frames.length>60||frames.some(f=>!Number.isInteger(f.run)||!f.values||Object.keys(f.values).length!==2||!("rating" in f.values)||!("output" in f.values)))return null;
+  const groups=[];
+  for(const f of frames){if(groups.at(-1)?.[0].run===f.run)groups.at(-1).push(f);else groups.push([f]);}
+  if(new Set(groups.map(g=>g[0].run)).size!==groups.length)return null;
+  for(const group of groups){
+   let i=0;
+   while(i<group.length){
+    const input=group[i++],check=group[i++];
+    if(!check||input.description!==(i===2?"Read the first rating.":"Read the next rating.")||input.values.rating!==check.values.rating||input.values.output!==""||check.values.output!=="")return null;
+    const valid=check.description==="Rating is within the range.";
+    if(!valid&&check.description!=="Rating is outside the range.")return null;
+    let output="";
+    if(valid){
+     const end=group[i++];
+     if(!end||end.description!=="Display Accepted."||end.values.rating!==input.values.rating||end.values.output!=="Accepted"||i!==group.length)return null;
+     output=end.values.output;
+    }else if(i===group.length)return null;
+    rows.push([String(input.run),String(input.values.rating),valid?"Valid":"Invalid",output]);
+   }
+  }
+  return {columns:["Run","Input","Validation","Output"],rows,compactTrace:true};
+ };
+ const workedAnswer=m=>{m.steps.forEach(workedStep);workedFinal(m);const trace=d.batch&&pages===4?validationTrace(m):null;if(trace)nativeTable(trace);else (m.execution||[]).forEach(workedFrame);};
  // Compact test-data worksheets are derived from the actual worked-answer
  // tables. Only the input column is shown to students; the remaining cells
  // are blank. Restrict this to known test classification questions.
@@ -555,8 +582,9 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    if(tip){for(const t of tip.text)text("Exam tip: "+t,{size:11,after:2});if(tip.mistake)text("Watch out: "+tip.mistake,{size:11,after:3});}
   }
  };
+ let paperReview=false;
  const reattempt=(extended)=>{
-  if(d.batch){heading("10  Review & Improve - GREEN PEN");text("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.",{size:11,after:2});text("Question number: __________",{size:11,bold:true,after:0});lines(2);return;}
+  if(d.batch){heading("10  Review & Improve - GREEN PEN");if(paperReview){text("Choose one question to improve, even if correct. Use additional paper if needed. Add detail, specialist vocabulary, reasoning or an example.",{size:11,after:2});return;}text("Choose a question where you could improve your answer, even if it is already correct. Add detail, use specialist vocabulary, explain your reasoning or give an example.",{size:11,after:2});text("Question number: __________",{size:11,bold:true,after:0});lines(2);return;}
   heading("Try the question again");text("Choose a question you got wrong (or the hardest). Copy the full question, then write a fresh answer in green pen.",{size:11,after:2});text("Question:",{size:11,bold:true,after:0});lines(extended?3:2);text("New answer:",{size:11,bold:true,after:0});lines(extended?7:compactFour?6:4);
  };
  if(d.batch){
@@ -763,6 +791,12 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }else if(plan.selected?.page4?.startsWith("bands:")){
     review.push({id:plan.selected.page4,draw:drawBands(JSON.parse(plan.selected.page4.slice(6)))});
    }
+   // First retain the full in-booklet writing space whenever it fits.
+   // Only the optional improvement activity may move to additional paper.
+   if(measureOnly){
+    paperReview=!review.some(candidate=>typeof w.probe(candidate.draw)==="number");
+    selected.reviewOnPaper=paperReview;
+   }else paperReview=!!plan.selected?.reviewOnPaper;
    choose("page4",review);
    // Diagnostic must finish before optional handwriting-space padding.
    // Otherwise the normal overflow guard rejects the intentionally tall page.
