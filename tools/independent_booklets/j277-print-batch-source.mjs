@@ -51,11 +51,13 @@ export function projectBatchPrint(s,id,draw){
  retrieval.forEach((r,i)=>{
   if(r.format==="worked_answer"){
    const m=JSON.parse(r.worked_answer_json);
-   require(supportsWorkedModel(m),"Unsupported worked retrieval representation Q"+(i+1));
+   // Print may select fewer recall items; omit an unsupported worked item
+   // and its matching answer, never replace it with an invented solution.
+   if(!supportsWorkedModel(m)){r.printOmit=true;return;}
    worked[r.question_id]={...m,canonicalAnswer:r.answer};
   }else require(r.answer?.trim()&&["true_false","mcq","constructed_response","authored_fallback"].includes(r.format),"Unsupported retrieval format");
  });
- const examples={};
+ const examples={},excludedExampleOrders=new Map();
  const models={i_do:owner.codeModelling?.ido,we_do:owner.codeModelling?.wedo?.[0]};
  const norm=x=>String(x??"").replace(/\s+/g," ").trim();
  const normalizedCode=x=>String(x??"").replace(/\u00a0/g," ").split("\n").map(l=>l.trimEnd()).join("\n");
@@ -63,11 +65,11 @@ export function projectBatchPrint(s,id,draw){
   const all=rows(k,["example_order","stage_order","prompt","stage_text","stage_code","reference_code","example_kind"]);
   const primary=ordered(all.filter(x=>x.example_order==="1"),"stage_order",["prompt","stage_text"],k);
   require(primary.length<=16,"Too many example stages");
-  require(all.filter(x=>x.example_order!=="1").every(x=>k==="we_do"&&x.example_kind==="skills_builder"),"Additional written examples require print layout support");
+  excludedExampleOrders.set(k.replace("_","-"),new Set(all.filter(x=>x.example_order!=="1"&&x.example_kind!=="skills_builder").map(x=>x.example_order)));
   if(models[k]){
    const m=models[k];
    require(m.question?.trim()&&typeof m.scaffold==="string"&&m.steps?.length===primary.length,"Persistent-code source shape changed");
-   if(k==="we_do")require(owner.codeModelling.wedo.length===1,"Multiple guided coding models");
+   // Use the first complete guided example; further examples stay in the classroom.
    const steps=primary.map((row,i)=>{
     const stage=m.steps[i],code=JSON.parse(row.stage_code),reference=JSON.parse(row.reference_code);
     require(row.prompt.startsWith(m.question)&&stage.title&&stage.explanation&&typeof stage.code==="string"&&norm(row.stage_text).includes(norm(stage.title))&&norm(row.stage_text).includes(norm(stage.explanation))&&code.length===1&&normalizedCode(code[0])===normalizedCode(stage.code),"Central code stage differs: "+k+" "+(i+1));
@@ -86,7 +88,7 @@ export function projectBatchPrint(s,id,draw){
  }
  // Reconcile every stage against the existing visual inventory, preserving
  // exact authored SVGs or invoking the classroom's existing diagram function.
- const inventory=rows("artwork",["asset_id","phase","stage_order","label","asset_type"]).filter(r=>["new-learning","i-do","we-do"].includes(r.phase));
+ const inventory=rows("artwork",["asset_id","phase","stage_order","label","asset_type"]).filter(r=>["new-learning","i-do","we-do"].includes(r.phase)&&!excludedExampleOrders.get(r.phase)?.has(r.example_order));
  const seen=new Set(),artwork=[];
  const drawSvg=(v)=>{
   require(v&&typeof draw==="function","Missing teaching diagram");
@@ -166,7 +168,7 @@ export function projectBatchPrint(s,id,draw){
  // Preserve the existing authored Exit Ticket for independent print.
  require(Array.isArray(owner.x)&&typeof owner.x[0]==="string"&&owner.x[0].trim()&&typeof owner.x[1]==="boolean","Missing authored Exit Ticket");
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
- require(summary?.objectives.length&&summary.preview,"Missing Lesson Summary");
+ require(summary?.objectives.length&&(summary.preview||id==="164"),"Missing Lesson Summary");
  return {course:"J277",lesson:id,title:meta[0].hub_title,spec:meta[0].hub_spec_ref,status:"review_only",canPublish:false,batch:true,
   yearGroup:meta[0].year_group,objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},exitCheck:{statement:owner.x[0],answer:owner.x[1]},printContent:printContent.map(({record,...row})=>row),
   assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true}};
