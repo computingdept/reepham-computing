@@ -26,7 +26,7 @@ function worked(r){
  const m=JSON.parse(r.worked_answer_json),out=[];
  for(const step of m.steps||[]){
   if(step.title)out.push(text(step.title,{bold:true}));
-  for(const b of (step.blocks||[]).flatMap(representWorkedBlock)){
+  for(const b of (step.blocks||[]).flatMap(b=>b.type==="code"&&typeof b.text==="string"?[b]:representWorkedBlock(b))){
    if(b.type==="text"||b.type==="code")out.push(b.type==="code"?code(b.text):text(b.text));
    else if(["table","comparison-table"].includes(b.type)){out.push(code(b.columns.join(" | ")));for(const row of b.rows)out.push(code(row.join(" | ")));}
    else throw Error("Unsupported recall worked diagram");
@@ -34,6 +34,7 @@ function worked(r){
  }
  if(m.final?.value)out.push(text(m.final.value));
  if(m.final?.note)out.push(text(m.final.note));
+ if(m.final?.tests?.columns&&m.final.tests.rows){out.push(code(m.final.tests.columns.join(" | ")));for(const row of m.final.tests.rows)out.push(code(row.join(" | ")));}
  if(!out.length)out.push(text(r.answer));
  return out;
 }
@@ -63,8 +64,8 @@ export async function assemble(id){
  const src=await fetch("/"+meta.source_path,{cache:"no-store"});need(src.ok,"Lesson source unavailable");
  const doc=new DOMParser().parseFromString(await src.text(),"text/html");
  const recall=order(get("do_now"),"question_number"),objectives=order(get("objectives"),"objective_order"),vocab=order(get("vocabulary"),"term_order"),knowledge=order(get("new_learning"),"stage_order");
- need(recall.length===4&&recall.every(r=>r.question&&r.answer),"Incomplete Do Now");
- need(objectives.every(r=>r.objective_text)&&objectives.length&&vocab.every(r=>r.term&&r.definition)&&vocab.length&&knowledge.every(r=>r.stage_title&&r.teaching_text)&&knowledge.length,"Incomplete central learning records");
+ need(recall.length===4&&recall.every(r=>r.question&&(r.answer||r.worked_answer_json)),"Incomplete Do Now");
+ need(objectives.every(r=>r.objective_text)&&objectives.length&&vocab.every(r=>r.term&&r.definition)&&vocab.length&&knowledge.every(r=>r.stage_title&&(r.teaching_text||r.worked_text_example))&&knowledge.length,"Incomplete central learning records");
  const content=[],answers=[],omissions=[];
  content.push(block("1  Do Now",[heading("1  Do Now"),text("Student name: ______________________________"),text("Answer on paper in black pen.")]));
  const selectedRecall=[];
@@ -111,10 +112,11 @@ export async function assemble(id){
    content.push(block(label+" stage "+r.stage_order,pieces));
   }
  }
- const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&r.mapping_status.startsWith("paired")&&r.granularity==="individual_question"),"question_stage");
+ const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&(r.mapping_status.startsWith("paired")||/^separate_(?:coding_)?solution_(?:title|content)_verified$/.test(r.mapping_status))&&["individual_question","task_may_contain_multiple_steps"].includes(r.granularity)),"question_stage");
  const selected=[];
  for(const q of questions){
-  if(array(q.question_visuals).length||array(q.answer_visuals).length){omissions.push(q.record_id+": dependent question figure");continue;}
+  const visuals=[...array(q.question_visuals),...array(q.answer_visuals)];
+  if(visuals.some(v=>v.type!=="table"||!v.text?.trim())){omissions.push(q.record_id+": dependent question figure");continue;}
   if(/teacher approval|teacher check|turn and talk/i.test(q.question_text)){omissions.push(q.record_id+": teacher-dependent task");continue;}
   selected.push(q);
  }
@@ -124,13 +126,17 @@ export async function assemble(id){
   content.push(block("You Do Q"+(i+1),[...(i===0?[heading("7  You Do")]:[]),text("Question "+(i+1)+(q.marks_label?" - "+q.marks_label:""),{bold:true}),text(q.question_text),...questionCode(q)]));
   answers.push(block("You Do Q"+(i+1),[text("You Do "+(i+1),{bold:true}),text(q.answer_text.replace(/^(?:WORKED ANSWER \/ MARKS\s*)?Completed answer\s*/i,"")),...answerCode(q)]));
  }
- const exit=doc.querySelector("#exit"),q=exit?.querySelector(".exit-check-question")?.textContent.trim(),truth=exit?.dataset.exitCorrect,explanation=exit?.dataset.exitExplanation;
- need(q&&["yes","no","true","false"].includes(truth),"Missing authored Exit Ticket");
+ const exit=doc.querySelector("#exit");
+ const q=exit?.querySelector(".exit-check-question, .exit-stage:first-child p")?.textContent.trim();
+ const truth=exit?.dataset.exitCorrect,explanation=exit?.dataset.exitExplanation;
+ let exitAnswer=["yes","no","true","false"].includes(truth)?(["yes","true"].includes(truth)?"True":"False")+(explanation?". "+explanation:""):"";
+ if(!exitAnswer){const feedback=exit?.querySelector(".exit-feedback p");const stage=[...(exit?.querySelectorAll(".exit-stage")||[])].find(s=>/^model answer$/i.test(s.querySelector("h2")?.textContent.trim()||""));exitAnswer=feedback?.textContent.trim()||stage?.querySelector("p")?.textContent.trim()||"";}
+ need(q&&exitAnswer,"Missing authored Exit Ticket");
  content.push(block("8  Exit Ticket",[heading("8  Exit Ticket"),text(q)]));
- answers.push(block("Exit Ticket",[text("Exit Ticket: "+(["yes","true"].includes(truth)?"True":"False")+(explanation?". "+explanation:""))]));
+ answers.push(block("Exit Ticket",[text("Exit Ticket: "+exitAnswer)]));
  return {id,title:meta.hub_title,year:meta.year_group,spec:meta.hub_spec_ref,content,answers,omissions};
 }
-const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)/g,m=>"^"+[...m].map(x=>"0123456789n"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ".indexOf(x)]).join("")).replace(/\u00a0/g," ").replace(/\t/g,"    ");
+const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)/g,m=>"^"+[...m].map(x=>"0123456789n"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ".indexOf(x)]).join("")).replace(/ᵏ/g,"^k").replace(/ᴱ/g,"^E").replace(/⅛/g,"1/8").replace(/⁄/g,"/").replace(/─/g,"-").replace(/\u00a0/g," ").replace(/\t/g,"    ");
 async function raster(v){
  const url=URL.createObjectURL(new Blob([v.svg],{type:"image/svg+xml"}));
  try{
@@ -161,24 +167,23 @@ function measure(doc,group,size){
  }
  return {...group,items,height:y+4};
 }
-// Balanced continuous flow over seven teaching pages; each original question
-// and its answer remain atomic. Page eight is the separate answer/review key.
-function partition(groups){
+// Four pages first, then eight; final page is the separate answer/review key.
+function partition(groups,pageCount){
  const n=groups.length,sums=[0];for(const g of groups)sums.push(sums.at(-1)+g.height);
- const goal=sums.at(-1)/7,dp=Array.from({length:8},()=>Array(n+1).fill(Infinity)),prev=Array.from({length:8},()=>Array(n+1).fill(-1));dp[0][0]=0;
- for(let p=1;p<=7;p++)for(let j=p;j<=n;j++)for(let i=p-1;i<j;i++){
+ const goal=sums.at(-1)/pageCount,dp=Array.from({length:pageCount+1},()=>Array(n+1).fill(Infinity)),prev=Array.from({length:pageCount+1},()=>Array(n+1).fill(-1));dp[0][0]=0;
+ for(let p=1;p<=pageCount;p++)for(let j=p;j<=n;j++)for(let i=p-1;i<j;i++){
   const h=sums[j]-sums[i];if(h>ROOM)continue;
   const cost=dp[p-1][i]+(h-goal)**2;
   if(cost<dp[p][j]){dp[p][j]=cost;prev[p][j]=i;}
  }
- if(!Number.isFinite(dp[7][n]))return null;
- let j=n,pages=[];for(let p=7;p>0;p--){const i=prev[p][j];pages.unshift(groups.slice(i,j));j=i;}
+ if(!Number.isFinite(dp[pageCount][n]))return null;
+ let j=n,pages=[];for(let p=pageCount;p>0;p--){const i=prev[p][j];pages.unshift(groups.slice(i,j));j=i;}
  return pages;
 }
 export async function render(data,jsPDF){
  const diagnostics=[];
  const maxQuestions=Math.min(4,data.answers.filter(x=>x.label.startsWith("You Do")).length);
- for(let count=maxQuestions;count>=1;count--){
+ for(const pageCount of [4,8])for(let count=maxQuestions;count>=1;count--){
   const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   for(const size of [11,10.5,10,9.5]){
@@ -186,8 +191,8 @@ export async function render(data,jsPDF){
    const groups=content.map(g=>measure(doc,g,size));
    const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size));
    const answerHeight=answerGroups.reduce((sum,g)=>sum+g.height,0);
-   const pages=partition(groups);
-   diagnostics.push({questionCount:count,font:size,page8Height:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
+   const pages=partition(groups,pageCount-1);
+   diagnostics.push({pageCount,questionCount:count,font:size,answerPageHeight:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
    if(!pages||answerHeight>ROOM)continue;
    pages.push(answerGroups);
    for(const [i,page] of pages.entries()){
@@ -195,7 +200,7 @@ export async function render(data,jsPDF){
     doc.setTextColor(0);doc.setDrawColor(0);doc.setFont("helvetica","bold");doc.setFontSize(12);
     doc.text("OCR H446  |  Lesson "+data.id+"  |  Year "+data.year,LEFT,25);
     doc.setFontSize(10);doc.setFont("helvetica","normal");doc.text(doc.splitTextToSize(clean(data.title),WIDTH),LEFT,40);
-    doc.setDrawColor(120);doc.line(LEFT,53,LEFT+WIDTH,53);doc.line(LEFT,805,LEFT+WIDTH,805);doc.text("RHS Computing  |  "+(i===7?"Green pen":"Black pen")+"  |  "+(i+1)+" / 8",LEFT,820);
+    doc.setDrawColor(120);doc.line(LEFT,53,LEFT+WIDTH,53);doc.line(LEFT,805,LEFT+WIDTH,805);doc.text("RHS Computing  |  "+(i===pageCount-1?"Green pen":"Black pen")+"  |  "+(i+1)+" / "+pageCount,LEFT,820);
     let y=TOP;
     for(const g of page){
      for(const item of g.items){
@@ -207,11 +212,11 @@ export async function render(data,jsPDF){
     }
     need(y<=BOTTOM,"Page "+(i+1)+" overflow");
    }
-   need(doc.getNumberOfPages()===8,"Physical page count is not eight");
+   need(doc.getNumberOfPages()===pageCount,"Physical page count differs from selected layout");
    doc.setProperties({title:"H446 Lesson "+data.id+" - "+data.title,subject:"Teacher review - current central lesson records"});
-   return {pdf:doc.output("blob"),pages:8,diagnostics,selectedQuestions:count,omissions:data.omissions,pageGroups:pages.map(p=>p.map(g=>g.label))};
+   return {pdf:doc.output("blob"),pages:pageCount,diagnostics,selectedQuestions:count,omissions:data.omissions,pageGroups:pages.map(p=>p.map(g=>g.label))};
   }
  }
  const last=diagnostics.at(-1);
- throw Error("Eight-page layout failed: "+JSON.stringify(last)+"; page 8 capacity "+ROOM+"pt; pages 1-7 total capacity "+(7*ROOM)+"pt");
+ throw Error("Four/eight-page layout failed: "+JSON.stringify(last)+"; page capacity "+ROOM+"pt");
 }
