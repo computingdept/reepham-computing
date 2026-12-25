@@ -23,10 +23,10 @@ try{
      // Serialize before rendering to verify the actual lesson-record boundary.
      const payload=JSON.stringify(data);
      const r=await window.J277PrintReview.render(JSON.parse(payload));
-     if(![4,8].includes(r.pages))throw Error("Invalid page count");
+     if(r.pages!==4)throw Error("Invalid page count");
      const bytes=new Uint8Array(await r.pdf.arrayBuffer());
      let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
-     return {id,status:"generated",pages:r.pages,bytes:btoa(binary),measured:r.measured,payload};
+     return {id,status:"generated",pages:r.pages,bytes:btoa(binary),measured:r.measured,plan:r.attempts.find(x=>x.complete)?.plan,payload};
     }catch(e){return {id,status:"held",reason:String(e.message||e)};}
    },id);
    if(result.status==="generated"){await fs.writeFile(out+"/J277_"+id+".pdf",Buffer.from(result.bytes,"base64"));delete result.bytes;await fs.writeFile(out+"/assembled/"+id+".json",result.payload+"\n");delete result.payload;}
@@ -34,5 +34,5 @@ try{
   results.push(result);console.log("BOOKLET",JSON.stringify(result));
  }
  await fs.writeFile(out+"/generation.json",JSON.stringify(results,null,2)+"\n");
- if(results.length!==30||!["127","133","135","137","155"].every(id=>results.some(x=>x.id===id&&x.status==="generated")))throw Error("Existing pilot regression or missing batch results");
+ if(results.length!==30||results.some(x=>x.status!=="generated"||x.pages!==4))throw Error("J277 requires four pages for every lesson; held lessons require content refinement");
 }finally{if(browser)await browser.close();server.kill();}
