@@ -123,9 +123,26 @@ export async function assemble(id){
    content.push(block(label+" stage "+r.stage_order,pieces));
   }
  }
- const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&(r.mapping_status.startsWith("paired")||/^(?:corrected_)?separate_(?:coding_)?solution_(?:title|content)_verified$/.test(r.mapping_status))&&["individual_question","task_may_contain_multiple_steps"].includes(r.granularity)),"question_stage");
+ const questions=order(get("you_do").filter(r=>r.question_text&&r.answer_text&&(r.mapping_status.startsWith("paired")||/^(?:corrected_)?separate_(?:coding_)?solution_(?:title|content)_verified$/.test(r.mapping_status)||["embedded_details_source_verified","teacher_guide_reference_verified"].includes(r.mapping_status))&&["individual_question","task_may_contain_multiple_steps"].includes(r.granularity)),"question_stage");
  const selected=[];
+ const cards=[...doc.querySelectorAll("#you-do .youdo-question")];
  for(const q of questions){
+  if(q.mapping_status==="teacher_guide_reference_verified"){
+   const card=cards[Number(q.question_stage)-1],prompt=card?.querySelector(".question-text");
+   if(!prompt||!q.answer_text||!/write (?:a|the complete) (?:C# )?function/i.test(plain(prompt)))continue;
+   const ps=[...prompt.querySelectorAll(":scope > p")].map(plain).filter(s=>!/(?:mini-whiteboard|teacher|\.NET Fiddle yet)/i.test(s));
+   const sourceCode=[...prompt.querySelectorAll("pre")].map(n=>n.textContent.trim());
+   if(!ps.length)continue;
+   selected.push({...q,question_text:ps.join("\n"),question_code:JSON.stringify(sourceCode)});continue;
+  }
+  if(q.mapping_status==="embedded_details_source_verified"){
+   const card=cards[Number(q.question_stage)-1],details=card?.querySelector("details"),qv=array(q.question_visuals),av=array(q.answer_visuals);
+   if(!card||!details||!qv.length||qv.some(v=>v.type!=="svg")||av.some(v=>v.type!=="svg"))continue;
+   const qs=[...card.querySelectorAll("svg")].filter(s=>!s.closest("details")),as=[...details.querySelectorAll("svg")];
+   if(qs.length!==qv.length||as.length!==av.length||qs.some((s,i)=>s.getAttribute("aria-label")!==qv[i].label)||as.some((s,i)=>s.getAttribute("aria-label")!==av[i].label))continue;
+   const build=async(s,v)=>{const temp=s.cloneNode(true);temp.setAttribute("id","print-local-figure");const local=new DOMParser().parseFromString(new XMLSerializer().serializeToString(temp),"image/svg+xml");return artwork(local,{locator:"#print-local-figure",label:v.label});};
+   selected.push({...q,printQuestionFigures:await Promise.all(qs.map((s,i)=>build(s,qv[i]))),printAnswerFigures:await Promise.all(as.map((s,i)=>build(s,av[i])))});continue;
+  }
   const visuals=[...array(q.question_visuals),...array(q.answer_visuals)];
   // If the complete graph or diagram label already appears in the prompt, it is redundant on paper only for simple textual edge descriptions. Other figures must be preserved.
   const redundant=v=>v.type==="table"&&v.text?.trim()||v.type==="svg"&&/^(?:Undirected edges:|Directed edges:|Vertex \d+ has neighbours)/i.test(v.label||"")&&q.question_text.includes(v.label);
@@ -136,8 +153,8 @@ export async function assemble(id){
  need(selected.length,"No self-contained matched You Do question and answer");
  // Keep at most four paired questions. Additional classroom questions stay in their source.
  for(const [i,q] of selected.slice(0,4).entries()){
-  content.push(block("You Do Q"+(i+1),[...(i===0?[heading("7  You Do")]:[]),text("Question "+(i+1)+(q.marks_label?" - "+q.marks_label:""),{bold:true}),text(q.question_text),...questionCode(q)]));
-  answers.push(block("You Do Q"+(i+1),[text("You Do "+(i+1),{bold:true}),text(q.answer_text.replace(/^(?:WORKED ANSWER \/ MARKS\s*)?Completed answer\s*/i,"")),...answerCode(q)]));
+  content.push(block("You Do Q"+(i+1),[...(i===0?[heading("7  You Do")]:[]),text("Question "+(i+1)+(q.marks_label?" - "+q.marks_label:""),{bold:true}),text(q.question_text),...questionCode(q),...(q.printQuestionFigures||[])]));
+  answers.push(block("You Do Q"+(i+1),[text("You Do "+(i+1),{bold:true}),text(q.answer_text.replace(/^(?:WORKED ANSWER \/ MARKS\s*)?Completed answer\s*/i,"")),...answerCode(q),...(q.printAnswerFigures||[])]));
  }
  const exit=doc.querySelector("#exit");
  const q=plain(exit?.querySelector(".exit-check-question, .exit-stage:first-child p"));
@@ -156,7 +173,7 @@ export async function assemble(id){
  }
  return {id,title:meta.hub_title,year:meta.year_group,spec:meta.hub_spec_ref,content,answers,omissions};
 }
-const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵏᴱ]+)/g,m=>"^"+[...m].map(x=>"0123456789n-+kE"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵏᴱ".indexOf(x)]).join("")).replace(/ᵢₙ/g,"_in").replace(/ᵢ/g,"_i").replace(/ₙ/g,"_n").replace(/[⊕⊻]/g," XOR ").replace(/∧/g," AND ").replace(/∨/g," OR ").replace(/¬/g," NOT ").replace(/⇄/g," <-> ").replace(/↑/g," [up] ").replace(/↓/g," [down] ").replace(/↘/g," [down-right] ").replace(/↙/g," [down-left] ").replace(/↗/g," [up-right] ").replace(/↖/g," [up-left] ").replace(/⅛/g,"1/8").replace(/⁄/g,"/").replace(/─/g,"-").replace(/\u00a0/g," ").replace(/\t/g,"    ");
+const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/→/g," -> ").replace(/←/g," <- ").replace(/↔/g," <-> ").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≠/g,"!=").replace(/≈/g," approximately ").replace(/✓/g,"[tick]").replace(/•/g,"-").replace(/…/g,"...").replace(/∑/g,"sum").replace(/∞/g,"infinity").replace(/([₀₁₂₃₄₅₆₇₈₉]+)/g,m=>"_"+[...m].map(x=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(x)]).join("")).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵏᴱ]+)/g,m=>"^"+[...m].map(x=>"0123456789n-+kE"["⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵏᴱ".indexOf(x)]).join("")).replace(/ᵢₙ/g,"_in").replace(/ᵢ/g,"_i").replace(/ₙ/g,"_n").replace(/[⊕⊻]/g," XOR ").replace(/∧/g," AND ").replace(/∨/g," OR ").replace(/¬/g," NOT ").replace(/⇄/g," <-> ").replace(/↑/g," [up] ").replace(/↓/g," [down] ").replace(/↘/g," [down-right] ").replace(/↙/g," [down-left] ").replace(/↗/g," [up-right] ").replace(/↖/g," [up-left] ").replace(/⅛/g,"1/8").replace(/⁄/g,"/").replace(/─/g,"-").replace(/\u00a0/g," ").replace(/\t/g,"    ");
 async function raster(v){
  const url=URL.createObjectURL(new Blob([v.svg],{type:"image/svg+xml"}));
  try{
@@ -169,11 +186,11 @@ async function raster(v){
  }finally{URL.revokeObjectURL(url);}
 }
 const LEFT=34,WIDTH=515,TOP=65,BOTTOM=793,ROOM=BOTTOM-TOP;
-function measure(doc,group,size){
+function measure(doc,group,size,compact=false){
  let y=0;const items=[];
  for(const item of group.items){
   if(item.type==="svg"){
-   const w=Math.min(WIDTH,item.width),h=w*item.height/item.width;
+   const w=Math.min(compact?410:WIDTH,item.width),h=w*item.height/item.width;
    if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
    doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),WIDTH);
    items.push({...item,w,h,y,caption});y+=h+caption.length*11+6;continue;
@@ -182,10 +199,31 @@ function measure(doc,group,size){
   need(!/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(s),"Unsupported printable glyph in "+group.label+": "+[...new Set([...s].filter(c=>/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff]/.test(c)))].join(""));
   const font=item.heading?size+4:item.mono?size-.5:size;
   doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(font);
-  const lines=doc.splitTextToSize(s,WIDTH),line=font*1.23;
-  items.push({...item,lines,font,line,y});y+=lines.length*line+(item.heading?7:4);
+  const lines=doc.splitTextToSize(s,WIDTH-6).flatMap(line=>{if(doc.getTextWidth(line)<=WIDTH-3)return [line];const out=[];let piece="";for(const ch of line){if(piece&&doc.getTextWidth(piece+ch)>WIDTH-3){out.push(piece);piece="";}piece+=ch;}if(piece)out.push(piece);return out;}),line=font*(compact?1.14:1.23);
+  items.push({...item,lines,font,line,y});y+=lines.length*line+(compact?2:item.heading?7:4);
  }
- return {...group,items,height:y+4};
+ return {...group,items,height:y+(compact?2:4)};
+}
+// A long section may flow across pages, without deleting authored teaching.
+function splitMeasured(groups){
+ const result=[];
+ for(const g of groups){
+  if(g.height<ROOM*.65){result.push(g);continue;}
+  let pack=[],height=0;
+  const flush=()=>{if(pack.length)result.push({...g,items:pack,height:height+3});pack=[];height=0;};
+  for(const [i,item] of g.items.entries()){
+   const h=(g.items[i+1]?.y??g.height)-item.y;
+   if(item.type==="svg"){if(height+h>ROOM*.65)flush();pack.push({...item,y:height});height+=h;continue;}
+   const max=Math.max(1,Math.floor((ROOM*.6-5)/item.line));
+   for(let at=0;at<item.lines.length;at+=max){
+    const lines=item.lines.slice(at,at+max),part=lines.length*item.line+3;
+    if(height+part>ROOM*.65)flush();
+    pack.push({...item,lines,y:height});height+=part;
+   }
+  }
+  flush();
+ }
+ return result;
 }
 // Four pages first, then eight; final page is the separate answer/review key.
 function partition(groups,pageCount){
@@ -206,10 +244,11 @@ export async function render(data,jsPDF){
  for(const pageCount of [4,8])for(let count=maxQuestions;count>=1;count--){
   const content=data.content.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
   const answer=data.answers.filter(g=>!g.label.startsWith("You Do Q")||Number(g.label.slice(8))<=count);
-  for(const size of [11,10.5,10,9.5]){
+  for(const [size,compact] of [[11,false],[10.5,false],[10,false],[9.5,false],[9.5,true]]){
    const doc=new jsPDF({unit:"pt",format:"a4",compress:true});
-   const groups=content.map(g=>measure(doc,g,size));
-   const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size));
+   const measured=content.map(g=>measure(doc,g,size,compact));
+   const groups=compact?splitMeasured(measured):measured;
+   const answerGroups=[block("9  Model Answers",[heading("9  Model Answers"),text("Check in green pen.")]),...answer,block("10  Review & Improve",[heading("10  Review & Improve"),text("Improve one answer, even if correct. Use additional paper if needed.")])].map(g=>measure(doc,g,size,compact));
    const answerHeight=answerGroups.reduce((sum,g)=>sum+g.height,0);
    const pages=partition(groups,pageCount-1);
    diagnostics.push({pageCount,questionCount:count,font:size,answerPageHeight:Math.round(answerHeight),teachingHeight:Math.round(groups.reduce((s,g)=>s+g.height,0)),overflowGroups:groups.filter(g=>g.height>ROOM).map(g=>g.label),teachingFits:!!pages});
@@ -226,7 +265,7 @@ export async function render(data,jsPDF){
      for(const item of g.items){
       const yy=y+item.y;
       if(item.type==="svg"){const png=await raster(item);doc.addImage(png,"PNG",LEFT,yy,item.w,item.h);doc.setFontSize(9);doc.text(item.caption,LEFT,yy+item.h+9);continue;}
-      doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(item.font);doc.text(item.lines,LEFT,yy+item.font,{lineHeightFactor:1.23});
+      doc.setFont(item.mono?"courier":"helvetica",item.heading||item.bold?"bold":"normal");doc.setFontSize(item.font);doc.text(item.lines,LEFT,yy+item.font,{lineHeightFactor:compact?1.14:1.23});
      }
      y+=g.height;
     }
