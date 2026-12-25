@@ -491,7 +491,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!compactMode)originalPicture(img("i-do",d.batch?i.steps.length:4),420);
   heading("We Do - guided practice");text(g.prompt,{bold:true});text("Start here: "+g.steps[0].text,{after:2});
   if(!compactMode)originalPicture(img("we-do",1),420);lines(compactFour?4:3);
-  if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
+  
  };
  const coding=()=>{heading(d.batch?"7  You Do - Code First":"You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});const replacementOnly=pages===4&&plan?.grouped&&t.starter.split("\n").length===t.model.split("\n").length&&t.starter.split("\n").filter((s,i)=>s!==t.model.split("\n")[i]).length===1&&t.starter.includes("...");const prediction=d.batch&&pages===4&&t.starter===t.model&&/^Predict (?:the )?(?:final value|output)/i.test(t.task)&&!t.expected.includes("\n");lines(prediction?1:replacementOnly?2:compactFour?6:Math.max(4,t.model.split("\n").length));}};
  // Reviewed CPU worksheets: the central prompt/model already includes
@@ -620,7 +620,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
       if(g.showStarter&&g.starter)text(g.starter,{mono:true,size:11,after:3});
       lines(Math.max(4,g.steps.at(-1).code.split("\n").length));
      }else{text("Start here: "+g.steps[0].text,{after:2});teachingExample(img("we-do",1));lines(4);}
-     if(g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
+     
     }
    ]},
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
