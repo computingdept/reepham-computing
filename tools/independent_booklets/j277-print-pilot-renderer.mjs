@@ -482,9 +482,25 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(!compactMode)originalPicture(img("we-do",1),420);lines(compactFour?4:3);
   if(d.batch&&g.onlineSkill)text("Additional interactive Skills Lab practice is available online.",{size:11,after:2});
  };
- const coding=()=>{heading(d.batch?"7  You Do - Code First":"You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});const replacementOnly=pages===4&&plan?.grouped&&t.starter.split("\n").length===t.model.split("\n").length&&t.starter.split("\n").filter((s,i)=>s!==t.model.split("\n")[i]).length===1&&t.starter.includes("...");lines(replacementOnly?2:compactFour?6:Math.max(4,t.model.split("\n").length));}};
+ const coding=()=>{heading(d.batch?"7  You Do - Code First":"You Do - Code First");const tasks=d.batch&&d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code];for(const t of tasks){if(t.label)text(t.label,{bold:true,size:11});text(t.task,{bold:true});text(t.starter,{mono:true,size:11,after:6});const replacementOnly=pages===4&&plan?.grouped&&t.starter.split("\n").length===t.model.split("\n").length&&t.starter.split("\n").filter((s,i)=>s!==t.model.split("\n")[i]).length===1&&t.starter.includes("...");const prediction=d.batch&&pages===4&&t.starter===t.model&&/^Predict (?:the )?(?:final value|output)/i.test(t.task)&&!t.expected.includes("\n");lines(prediction?1:replacementOnly?2:compactFour?6:Math.max(4,t.model.split("\n").length));}};
+ // Reviewed CPU worksheets: the central prompt/model already includes
+ // every assessed entry. Never duplicate them as screenshots in paper.
+ const redundantCPUFigure=(q,kind)=>{
+  if(!d.batch||pages!==4||!plan?.grouped)return false;
+  const rules={
+   "RHS-J277-007":{prompt:"Complete four missing entries in this table: (a) ___ stores the address of the next instruction; (b) the role of the Control Unit is ___; (c) ___ stores the address of a location in main memory; (d) ___ performs arithmetic and logical operations. [4]",model:"(a) Program Counter (PC)\n(b) Controls the CPU's operations and decodes instructions.\n(c) Memory Address Register (MAR)\n(d) Arithmetic Logic Unit (ALU)",question:["(a) Address of the next instruction","(b) Role of the Control Unit","(c) Address of a main-memory location","(d) Arithmetic and logic operations"],answer:["PC","Coordinates or decodes instructions","MAR","ALU"]},
+   "RHS-J277-138":{prompt:"Name two registers used in the fetch-execute cycle and describe the purpose of each. [4]",model:"Program Counter (PC): stores the address of the next instruction to fetch.\nMemory Address Register (MAR): stores the address of the memory location being accessed.",question:["Register 1 and purpose","Register 2 and purpose"],answer:["PC — stores the next instruction address","MAR — stores the memory address"]},
+   "RHS-J277-196":{prompt:"Name two different registers and state what each does. [2]",model:"Program Counter (PC): stores the address of the next instruction to fetch.\nMemory Data Register (MDR): stores data being transferred to or from memory.",question:["Register 1 + role","Register 2 + role"],answer:["PC — next instruction address","MDR — data being transferred"]}
+  };
+  const rule=rules[q.id],asset=q[kind+"Figure"];
+  if(!rule||!asset||!q.prompt.trim().endsWith(rule.prompt)||q.model.trim()!==rule.model)return false;
+  const labels=[...new DOMParser().parseFromString(asset.svg,"image/svg+xml").querySelectorAll("text")].map(n=>[...n.childNodes].map(x=>x.textContent).join(" ").replace(/\s+/g," ").trim());
+  if(!rule.question.every(x=>labels.includes(x)))return false;
+  if(kind==="answer")return rule.answer.every(x=>labels.includes(x));
+  return labels.every(x=>!rule.answer.includes(x));
+ };
  const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];if(d.batch)text("Exam question "+(i+1)+" - "+q.marks+" marks",{bold:true,size:12});else heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
-  if(q.questionFigure)originalPicture(q.questionFigure,400);
+  if(q.questionFigure&&!redundantCPUFigure(q,"question"))originalPicture(q.questionFigure,400);
   if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
   else lines(compactFour?8:q.marks===8?15:d.batch?(pages===4&&plan?.grouped?Math.max(2,q.marks):q.questionFigure?.answerSpace?Math.max(2,q.marks):Math.max(3,q.marks+2)):q.marks===4?6:4);
   gap(4);}};
@@ -521,7 +537,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     }
     gap(4);
    }else rich(q.model,{markers:a.markers,check:true,after:4});
-   if(q.answerFigure)originalPicture(q.answerFigure,400);
+   if(q.answerFigure&&!redundantCPUFigure(q,"answer"))originalPicture(q.answerFigure,400);
    // Retain verified marking rules; omit only exact duplicate model text.
    if(q.rule.trim()!==q.model.trim())text("Mark scheme: "+q.rule,{size:11,after:5});
    const tip=studentPrintTip(d.tips?.[q.id]);
@@ -617,7 +633,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   ];
   if(pages===4&&plan?.grouped){
    const allLearnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
-   const spill=plan.spillLearning||0,learnUnits=allLearnUnits.slice(spill);
+   const spill=plan.spillLearning||0,learnUnits=allLearnUnits.slice(spill),spillGuided=!!plan.spillGuided;
    const independent=groups[2].units,answers=groups[3].units;
    const examUnits=independent.slice(1,-1);
    const answerUnits=answers.slice(0,-1);
@@ -667,18 +683,29 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    for(let n=1;n<learnUnits.length;n++)for(const r of [.5,.6,.4]){
     teaching.push({id:"mixed-"+n+"-"+r,draw:()=>{run(learnUnits.slice(0,n))();w.columns(run(learnUnits.slice(n)),iDo,r);}});
    }
+   // Let adjacent teaching stages share a row where both remain readable.
+   // Probe complete page arrangements, rather than reserve a column for
+   // I Do regardless of its actual length.
+   for(let n=1;n<learnUnits.length;n++)for(const r of [.5,.6,.4]){
+    teaching.push({id:"learning-pair-"+n+"-"+r,draw:()=>{w.columns(run(learnUnits.slice(0,n)),run(learnUnits.slice(n)),r);iDo();}});
+   }
+   if(spillGuided){for(const candidate of teaching){const draw=candidate.draw;candidate.draw=()=>{draw();weDo();};}
+    for(let n=1;n<learnUnits.length;n++)for(const r of [.5,.6,.4]){
+     teaching.push({id:"paired-learning-and-practice-"+n+"-"+r,draw:()=>{w.columns(run(learnUnits.slice(0,n)),run(learnUnits.slice(n)),r);w.columns(iDo,weDo,r);}});
+    }
+   }
    choose("page2",teaching);
    if(plan.diagnostic?.page===2){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
    pageStart("Guided and independent practice",[2,3]);
    const practice=[];
    for(const r of ratios){
-    const guided=()=>w.columns(weDo,independent[0],r);
+    const guided=()=>spillGuided?independent[0]():w.columns(weDo,independent[0],r);
     practice.push({id:"full-exam-"+r,draw:()=>{guided();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
     for(let n=1;n<examUnits.length;n++)for(const er of [.5,.6,.4]){
      practice.push({id:"column-exam-"+r+"-"+n+"-"+er,draw:()=>{guided();heading("Exam practice");w.columns(run(examUnits.slice(0,n)),run(examUnits.slice(n)),er);independent.at(-1)();}});
     }
    }
-   practice.push({id:"full",draw:()=>{weDo();independent[0]();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
+   practice.push({id:"full",draw:()=>{if(!spillGuided)weDo();independent[0]();heading("Exam practice");run(examUnits)();independent.at(-1)();}});
    choose("page3",practice);
    if(plan.diagnostic?.page===3){const result=w.diagnosticFinish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;}
    pageStart("Model Answers and Review",[4]);heading("9  Model Answers - GREEN PEN");
@@ -910,7 +937,7 @@ export function measureBooklet(jsPDF,data){
   units+=data.learningCode?.[i+1]?2:1;
   boundaries.push(units);
  }
- const plans=data.batch?[...([0,...boundaries].flatMap(spillLearning=>[true,false].map(compact=>({compact,grouped:true,spillLearning}))))]:[null];
+ const plans=data.batch?[...([0,...boundaries].flatMap(spillLearning=>[true,false].flatMap(compact=>[false,true].map(spillGuided=>({compact,grouped:true,spillLearning,spillGuided})))))]:[null];
  for(const requestedPages of [4]){
   let success=false,issues=[];
   for(const plan of plans){
