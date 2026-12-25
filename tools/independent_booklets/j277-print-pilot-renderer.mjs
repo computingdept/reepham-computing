@@ -12,6 +12,7 @@ import {selectBandedResponse,teachingAnnotationMarkup} from "../../assets/rhs-yo
 export function preparePrintAnnotations(data,rows){
  const annotations={};
  for(const q of data.assessment.questions){
+  if(data.paperSnapshot&&q.scheme==="classroom"){annotations[q.id]={kind:"plain",format:"prose",codeLines:0,markers:[]};continue;}
   const r=rows.find(r=>r.rhs_question_id===q.id);
   if(!r||r.model_student_answer!==q.model||Number(r.marks)!==q.marks||r.rhs_verified_marking_rule!==q.rule)throw Error("Assessment identity changed: "+q.id);
   if(q.scheme==="point"){
@@ -430,6 +431,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
  const img=(phase,stage)=>d.visual.artwork.find(v=>v.phase===phase&&v.stage===stage);
  const originalPicture=(v,preferred=width)=>{
   if(!d.batch)return picture(v,preferred);
+  if(!v&&d.paperSnapshot)return;
   if(!v)throw Error("Missing representative teaching artwork");
   if(v.table){nativeTable(v.table);return;}
   if(pages===4&&plan?.grouped&&w.cpuPaper(v))return;
@@ -579,7 +581,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   if(kind==="answer")return rule.answer.every(x=>labels.includes(x));
   return labels.every(x=>!rule.answer.includes(x));
  };
- const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];if(d.batch)text("Exam question "+(i+1)+" - "+q.marks+" marks",{bold:true,size:12});else heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
+ const questions=(start,end)=>{for(let i=start;i<end;i++){const q=d.assessment.questions[i];if(d.batch)text("Exam question "+(i+1)+(q.marks?" - "+q.marks+" marks":""),{bold:true,size:12});else heading("Exam question "+(i+1)+" - "+q.marks+" marks");text(q.prompt);
   if(q.questionFigure&&!redundantCPUFigure(q,"question"))originalPicture(q.questionFigure,400);
   if(d.batch&&q.answerFigure&&!q.questionFigure&&/\bdraw\b/i.test(q.prompt))drawingSpace(150);
   else lines(compactFour?8:q.marks===8?15:d.batch?(pages===4&&plan?.grouped?Math.max(2,q.marks):q.questionFigure?.answerSpace?Math.max(2,q.marks):Math.max(3,q.marks+2)):q.marks===4?6:4);
@@ -619,7 +621,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }else rich(q.model,{markers:a.markers,check:true,after:4});
    if(q.answerFigure&&!redundantCPUFigure(q,"answer"))originalPicture(q.answerFigure,400);
    // Retain verified marking rules; omit only exact duplicate model text.
-   if(q.rule.trim()!==q.model.trim())rich("Mark scheme: "+q.rule,{boldUntil:"Mark scheme:".length,size:11,after:5});
+   if(q.rule.trim()&&q.rule.trim()!==q.model.trim())rich("Mark scheme: "+q.rule,{boldUntil:"Mark scheme:".length,size:11,after:5});
    const tip=plan?.omitTips?null:studentPrintTip(d.tips?.[q.id]);
    if(tip){for(const t of tip.text)rich("Exam tip: "+t,{boldUntil:"Exam tip:".length,size:11,after:2});if(tip.mistake)rich("Watch out: "+tip.mistake,{boldUntil:"Watch out:".length,size:11,after:3});}
    if(plan?.continuous&&!plan?.dense)gap(3);
@@ -636,6 +638,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
   // mixing the independent-question and answer sections.
   const compact=!!plan?.compact;
   const teachingExample=v=>{
+   if(d.paperSnapshot&&!v)return;
    if(pages===4&&plan?.grouped&&d.lesson==="127"&&v?.id==="32642f2662a7839dd2c4e0d0"&&v.svg.includes("2 GHz")&&v.svg.includes("3 GHz")&&v.svg.includes("2 cores")&&v.svg.includes("4 cores")){nativeTable({columns:["","CPU A","CPU B"],rows:[["Clock","2 GHz","3 GHz"],["Cores","2","4"]]});return;}
    if(pages===4&&plan?.grouped&&d.lesson==="127"&&v?.id==="843145b23d2a55c95eae24e9"&&v.label==="Washing machine with a dedicated controller"){text("Use the washing-machine diagram on page 2. Think about the built-in controller, sensors and motor/heater.",{size:11.5,after:3});return;}
    if(!compact){originalPicture(v,300);return;}
@@ -1304,7 +1307,7 @@ export async function generateBooklet(jsPDF,data){
  const compactFour=data.lesson==="137"&&layout.actualPages===4;
  const connected=data.lesson==="137"&&!!data.connected137;
  const selected=connected?[]:data.batch?data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&!data.examples.i_do.coding&&v.stage===data.examples.i_do.steps.length||v.phase==="we-do"&&!data.examples.we_do.coding&&v.stage===1||v.id===data.examples.we_do.context?.id||v.phase?.startsWith("exam-")):compactFour?data.visual.artwork.filter(v=>v.phase==="new-learning"&&v.stage===2):data.visual.artwork.filter(v=>v.phase==="new-learning"||v.phase==="i-do"&&v.stage===4||v.phase==="we-do"&&[1,4].includes(v.stage));
- if(selected.length!==(connected?0:data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
+ if(!data.paperSnapshot&&selected.length!==(connected?0:data.batch?data.knowledge.length+Number(!data.examples.i_do.coding)+Number(!data.examples.we_do.coding)+Number(!!data.examples.we_do.context)+data.assessment.questions.reduce((n,q)=>n+Number(Boolean(q.questionFigure))+Number(Boolean(q.answerFigure)),0):compactFour?1:7))throw Error("Unreconciled static print artwork");
  const rendered=layout.artwork;
  const images=new Map(await Promise.all(rendered.map(async v=>[v.id,await raster(v.svg,v.phase?.startsWith("exam-"),!!data.batch||connected,v.paperGeometry||null)])));
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
