@@ -396,7 +396,7 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null){
  };
  const setOverflow=v=>{allowOverflow=!!v;};
  const finish=()=>{measured.artwork=[...usedImages.values()];measured.push({page,phase,used:Math.ceil(y-top),remaining:Math.floor(bottom-y)});if(page!==pages||doc.getNumberOfPages()!==pages)throw Error("Physical PDF page count mismatch");return measured;};
- return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,setOverflow,diagnosticFinish,columnWidth:()=>width,fillLines:()=>{if(handout)return;const n=Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4)));if(n>0)lines(n);}};
+ return {pageStart,text,rich,heading,gap,lines,picture,finish,codeLine,measureUnit,drawingSpace,nativeTable,workedDiagram,cpuPaper,columns,probe,setOverflow,diagnosticFinish,columnWidth:()=>width,remaining:()=>bottom-y,fillLines:()=>{if(handout)return;const n=Math.max(0,Math.floor((bottom-y-3)/(72*10/25.4)));if(n>0)lines(n);}};
 }
 function render(doc,pages,d,images,measureOnly,plan=null){
  if(d.lesson==="137"&&d.connected137)return pages===4?renderCompact137(doc,d,measureOnly):renderConnected137(doc,pages,d,measureOnly);
@@ -660,7 +660,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    for(const step of example.steps)if(step.output)text(step.output.label,{size:11,after:2});
   };
   const groups=[
-   {role:"Recall",active:[0],units:pages===4?[recall]:[()=>{recallHeader();recallQuestion(0);},...d.retrieval.slice(1).map((_,i)=>()=>{heading("Do Now - question "+(i+2));recallQuestion(i+1);}),recallObjectives,recallVocabulary]},
+   {role:"Recall",active:[0],units:pages===4&&!plan?.continuous?[recall]:[()=>{recallHeader();recallQuestion(0);},...d.retrieval.slice(1).map((_,i)=>()=>{heading("Do Now - question "+(i+2));recallQuestion(i+1);}),recallObjectives,recallVocabulary]},
    {role:"Learn and guided practice",active:[1,2],units:[
     ...d.knowledge.flatMap((_,i)=>{
      const m=d.learningCode?.[i+1];
@@ -701,10 +701,10 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    {role:"Independent practice",active:[3],units:[coding,...d.assessment.questions.map((_,i)=>()=>questions(i,i+1)),summary]},
    {role:"Review & Improve",active:[4],units:[
     ...d.retrieval.flatMap((q,i)=>{
-     const lead=()=>{if(i===0){if(!(pages===4&&plan?.grouped))heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text(d.batch?"Tick correct answers on your paper.":"Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
+     const lead=()=>{if(i===0){if(plan?.continuous||!(pages===4&&plan?.grouped))heading("9  Model Answers - GREEN PEN");text("Do Now - check your answers",{bold:true,size:12});text(d.batch?"Tick correct answers on your paper.":"Tick each box when your answer is correct.",{size:11,after:4});}else if(!(pages===4&&plan?.grouped))heading("Do Now - answer "+(i+1));};
      if(q.format!=="worked_answer")return [()=>{lead();text((i+1)+". "+q.answer+(q.explanation&&q.explanation!==q.answer?" - "+q.explanation:""),{check:true});}];
      const m=d.worked[q.question_id];
-     if(pages===4)return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});const table=plan?.grouped?testTable(q):null;if(table){nativeTable({columns:table.columns,rows:table.rows});if(m.final.note)text(m.final.note,{size:11,after:2});}else workedAnswer(m);}];
+     if(pages===4&&(!plan?.continuous||testTable(q)||validationTrace(m)))return [()=>{lead();text((i+1)+". Worked answer",{bold:true,check:true});const table=plan?.grouped?testTable(q):null;if(table){nativeTable({columns:table.columns,rows:table.rows});if(m.final.note)text(m.final.note,{size:11,after:2});}else workedAnswer(m);}];
      const units=m.steps.map((step,j)=>()=>{if(j===0){lead();text((i+1)+". Worked answer",{bold:true,check:true});}else text("Do Now "+(i+1)+" - continued",{bold:true,size:10,after:2});workedStep(step);if(j===m.steps.length-1)workedFinal(m);});
      const frames=m.execution||[];
      for(let j=0;j<frames.length;j+=5){const start=j;units.push(()=>{heading("Do Now "+(i+1)+" - execution trace");frames.slice(start,start+5).forEach(workedFrame);});}
@@ -717,6 +717,75 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     ()=>reattempt(pages===8)
    ]}
   ];
+  if(pages===4&&plan?.continuous){
+   // Handout flow: no fixed phase-to-page mapping. Compute the best ordered
+   // partition of the complete activity stream into exactly four pages.
+   // Measure each unit once per width; a band is either full-width or two
+   // consecutive columns. Never put questions and answers in the same band.
+   const units=groups.flatMap((g,gi)=>g.units.map(fn=>({gi,fn})));
+   const n=units.length,run=(start,end)=>()=>{for(let i=start;i<end;i++)units[i].fn();};
+   const drawBand=([start,mid,end,ratio])=>mid===end?run(start,end)():w.columns(run(start,mid),run(mid,end),ratio);
+   const ratios=[.35,.4,.45,.5,.55,.6,.65];
+   const role=(start,end)=>[...new Set(units.slice(start,end).map(u=>groups[u.gi].role))].join(" / ");
+   const active=(start,end)=>[...new Set(units.slice(start,end).flatMap(u=>groups[u.gi].active))];
+   let layout=plan.flowPages;
+   if(measureOnly){
+    pageStart("Independent Learning Handout",[0]);
+    const capacities=[w.remaining(),...Array(pages-1).fill(bottom-top)];
+    const full=units.map(u=>w.probe(u.fn,true));
+    const side=Object.fromEntries(ratios.map(r=>[r,units.map(u=>w.probe(()=>w.columns(u.fn,()=>{},r),true))]));
+    const sum=(values,start,end)=>{let h=0;for(let i=start;i<end;i++){if(typeof values[i]!=="number")return Infinity;h+=values[i];}return h;};
+    const band=Array.from({length:n},()=>Array(n+1).fill(null));
+    for(let start=0;start<n;start++)for(let end=start+1;end<=n;end++){
+     // A distinct full-width heading separates model answers from practice.
+     if(units[start].gi!==3&&units[end-1].gi===3)break;
+     let best={height:sum(full,start,end),band:[start,end,end,1]};
+     for(let mid=start+1;mid<end;mid++)for(const r of ratios){
+      const h=Math.max(sum(side[r],start,mid),sum(side[Number((1-r).toFixed(2))],mid,end));
+      if(h<best.height)best={height:h,band:[start,mid,end,r]};
+     }
+     if(Number.isFinite(best.height))band[start][end]=best;
+    }
+    // Shortest layout for each contiguous range of units.
+    const ranges=Array.from({length:n},()=>Array(n+1).fill(null));
+    for(let start=0;start<n;start++){
+     ranges[start][start]={height:0,bands:[]};
+     for(let end=start+1;end<=n;end++)for(let mid=start;mid<end;mid++){
+      const a=ranges[start][mid],b=band[mid][end];
+      if(!a||!b)continue;
+      const height=a.height+b.height;
+      if(!ranges[start][end]||height<ranges[start][end].height)ranges[start][end]={height,bands:[...a.bands,b.band]};
+     }
+    }
+    const memo=new Map();
+    const solve=(start,p)=>{
+     if(p===pages)return start===n?{cost:0,layout:[]}:null;
+     const key=start+":"+p;if(memo.has(key))return memo.get(key);
+     let best=null;
+     for(let end=start+1;end<=n-(pages-p-1);end++){
+      const range=ranges[start][end];if(!range||range.height>capacities[p]+.001)continue;
+      const tail=solve(end,p+1);if(!tail)continue;
+      const cost=(capacities[p]-range.height)**2+tail.cost;
+      if(!best||cost<best.cost)best={cost,layout:[{start,end,bands:range.bands},...tail.layout]};
+     }
+     memo.set(key,best);return best;
+    };
+    const result=solve(0,0);
+    if(!result)throw new Overflow("Continuous four-page handout cannot fit all "+n+" units; shortest measured content "+Math.ceil(ranges[0][n]?.height??Infinity)+" points");
+    layout=result.layout;
+   }
+   if(!layout||layout.length!==pages)throw Error("Missing continuous handout allocation");
+   let end=0;
+   for(let p=0;p<pages;p++){
+    const page=layout[p];
+    if(page.start!==end||page.end<=end||page.end>n)throw Error("Invalid continuous handout allocation");
+    if(p!==0||!measureOnly)pageStart(p===0?"Independent Learning Handout":role(page.start,page.end),active(page.start,page.end));
+    for(const b of page.bands)drawBand(b);
+    end=page.end;
+   }
+   if(end!==n)throw Error("Unallocated handout content");
+   const result=w.finish();result.plan={...plan,flowPages:layout};return result;
+  }
   if(pages===4&&plan?.grouped){
    const allLearnUnits=groups[1].units.slice(0,-2),[iDo,weDo]=groups[1].units.slice(-2);
    const spill=plan.spillLearning||0,learnUnits=allLearnUnits.slice(spill),spillGuided=!!plan.spillGuided;
@@ -1105,7 +1174,7 @@ export function measureBooklet(jsPDF,data){
  // Test the original allocation first, then move consecutive whole stages
  // to page 1 only when needed. Every candidate is measured end-to-end.
  const boundaries=learningFlowBoundaries(data);
- const plans=data.batch?boundaries.flatMap(boundary=>[true,false].flatMap(compact=>[false,true].map(spillGuided=>({compact,grouped:true,...boundary,spillGuided})))):[null];
+ const plans=data.batch?[false,true].flatMap(compact=>[{compact,grouped:true,continuous:true},...boundaries.filter(b=>b.splitStage).map(b=>({compact,grouped:true,continuous:true,splitStage:b.splitStage}))]):[null];
  for(const requestedPages of [4]){
   let success=false,issues=[];
   for(const plan of plans){
