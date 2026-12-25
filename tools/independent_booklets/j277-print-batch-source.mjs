@@ -155,10 +155,12 @@ export function projectBatchPrint(s,id,draw){
  const code=selectPrintRecords(printContent,"code",{scope:"current_source"})[0];
  require(code?.lesson===id&&["OCR ERL","SQL"].includes(code.language)&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Missing current Code First");
  if(code.paired_tasks)require(code.paired_tasks.every(task=>["task","starter","model","expected"].every(k=>typeof task[k]==="string"&&task[k].trim())),"Unsupported paired Code First");
+ // Preserve the existing authored Exit Ticket for independent print.
+ require(Array.isArray(owner.x)&&typeof owner.x[0]==="string"&&owner.x[0].trim()&&typeof owner.x[1]==="boolean","Missing authored Exit Ticket");
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
  require(summary?.objectives.length&&summary.preview,"Missing Lesson Summary");
  return {course:"J277",lesson:id,title:meta[0].hub_title,spec:meta[0].hub_spec_ref,status:"review_only",canPublish:false,batch:true,
-  objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},printContent:printContent.map(({record,...row})=>row),
+  yearGroup:meta[0].year_group,objectives,vocabulary,knowledge,learningCode,retrieval,worked,examples,visual:{artwork},exitCheck:{statement:owner.x[0],answer:owner.x[1]},printContent:printContent.map(({record,...row})=>row),
   assessment:{code,questions},exit:{learnedHeading:"Today we learned…",learned:summary.objectives,nextHeading:"Next lesson…",next:summary.preview,fullyCentral:true}};
 }
 // Project only the known two-column worksheet format into a print-native
