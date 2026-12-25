@@ -739,6 +739,30 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    for(let n=1;n<answerUnits.length;n++)for(const r of ratios){
     review.push({id:"columns-"+n+"-"+r,draw:()=>{w.columns(run(answerUnits.slice(0,n)),run(answerUnits.slice(n)),r);answers.at(-1)();}});
    }
+   // Each row can independently be full width or a balanced column pair.
+   // Measure whole, consecutive answer units once, then choose the shortest
+   // ordered combination; keep Review & Improve intact at the bottom.
+   const drawBand=([start,mid,end,ratio])=>mid===end?run(answerUnits.slice(start,end))():w.columns(run(answerUnits.slice(start,mid)),run(answerUnits.slice(mid,end)),ratio);
+   const drawBands=bands=>()=>{for(const band of bands)drawBand(band);answers.at(-1)();};
+   if(measureOnly){
+    const n=answerUnits.length,best=Array(n+1).fill(null);best[n]={height:0,bands:[]};
+    for(let start=n-1;start>=0;start--){
+     for(let end=start+1;end<=n;end++){
+      if(!best[end])continue;
+      const variants=[[start,end,end,1]];
+      for(let mid=start+1;mid<end;mid++)for(const ratio of ratios)variants.push([start,mid,end,ratio]);
+      for(const band of variants){
+       const h=w.probe(()=>drawBand(band),true);
+       if(typeof h!=="number")continue;
+       const total=h+best[end].height;
+       if(!best[start]||total<best[start].height)best[start]={height:total,bands:[band,...best[end].bands]};
+      }
+     }
+    }
+    if(best[0])review.push({id:"bands:"+JSON.stringify(best[0].bands),draw:drawBands(best[0].bands)});
+   }else if(plan.selected?.page4?.startsWith("bands:")){
+    review.push({id:plan.selected.page4,draw:drawBands(JSON.parse(plan.selected.page4.slice(6)))});
+   }
    choose("page4",review);w.fillLines();
    const result=w.finish();result.plan={...plan,selected:measureOnly?selected:plan.selected};return result;
   }
