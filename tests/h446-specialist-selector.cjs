@@ -17,9 +17,20 @@ const assert=require("node:assert/strict");
  await page.selectOption("#language","maze-racer");await page.waitForURL("**/maze-racer.html?*");await page.waitForFunction(()=>document.documentElement.dataset.mazeSource==="registry");
  assert.equal(await page.locator("#lesson option").count(),17);
  await page.setViewportSize({width:1440,height:900});
- const maze=page.frameLocator("#game");await maze.locator("#m2").waitFor({state:"visible"});
+ const maze=page.frameLocator("#game");await maze.locator("#snakeOpen").waitFor({state:"visible"});
  assert.equal(await maze.locator(".toolbar").count(),0);
- assert.ok(await maze.locator(".file #run").isVisible());assert.ok(await maze.locator(".file #reset").isVisible());
+ assert.ok(await maze.locator("#snakeOpen").isVisible());assert.ok(await maze.locator(".file #run").isHidden());assert.ok(await maze.locator("#m3").isHidden());
+ await maze.locator("#snakeOpen").click();await maze.locator("#snakeDemo").waitFor({state:"visible"});await maze.locator("#snakeClose").click();
+ await maze.locator("#carOpen").waitFor({state:"visible"});
+ await maze.locator("#carOpen").click();await maze.locator("#carDemo").waitFor({state:"visible"});
+ await page.waitForFunction(()=>{const f=document.querySelector("#game")?.contentDocument?.querySelector("#carFrame");return f?.getAttribute("srcdoc")?.includes("const mode=0, source=")});
+ await maze.locator("#car3").click();await page.waitForFunction(()=>{const f=document.querySelector("#game")?.contentDocument?.querySelector("#carFrame");return f?.getAttribute("srcdoc")?.includes("const mode=1, source=")});
+ await maze.locator("#carClose").click();await maze.locator("#next").click();
+ await maze.locator(".file #run").waitFor({state:"visible"});assert.ok(await maze.locator(".file #reset").isVisible());
+ assert.ok(await maze.locator("#micro").isHidden());assert.ok(await maze.locator("#p0").isDisabled());
+ for(let step=1;step<=5;step++){await maze.locator("#next").click();assert.match(await maze.locator("#step").textContent(),new RegExp("Learn · "+(step+1)+" / 6"));if(step===2)assert.ok(await maze.locator("#code").isVisible());}
+ await maze.locator("#next").click();await maze.locator("#mcq").waitFor({state:"visible"});assert.ok(await maze.locator(".file #run").isHidden());assert.ok(await maze.locator("#next").isDisabled());
+ await maze.locator("#prev").click();assert.ok(await maze.locator(".file #run").isVisible());
  await maze.locator("#teacherToggle").click();await maze.locator("#p1").click();
  assert.ok(await maze.locator("#next").isVisible());assert.ok(await maze.locator("#runPreview").isVisible());
  for(const mode of ["m2","m3"]){await maze.locator("#"+mode).click();let old=await maze.locator("#game").getAttribute("srcdoc");await maze.locator(".file #run").click();let fresh=await maze.locator("#game").getAttribute("srcdoc");assert.notEqual(fresh,old);await maze.locator("#runPreview").click();assert.notEqual(await maze.locator("#game").getAttribute("srcdoc"),fresh);}
