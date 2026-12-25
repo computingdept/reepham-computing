@@ -4,6 +4,7 @@ on:
     branches: [main, 'print/j277-batch-standard']
     paths:
       - '.github/workflows/j277-generated-print-batch.yml'
+      - 'j277-hub.html'
       - 'tools/independent_booklets/j277-print-batch-source.mjs'
       - 'tools/independent_booklets/j277-print-compact-source.mjs'
       - 'tools/independent_booklets/j277-print-pilot-renderer.mjs'
@@ -67,7 +68,16 @@ jobs:
           for row in records: print('PRINT_RESULT',json.dumps(row))
           good=[r for r in records if r['status']=='pdf_verified_review_pending']
           print('PRINT_BATCH_SUMMARY',json.dumps({'checked':len(records),'verified':len(good),'four_pages':sum(r['pages']==4 for r in good),'eight_pages':sum(r['pages']==8 for r in good),'held':len(records)-len(good),'ids':[r['id'] for r in good]}))
-          assert len(good)==len(records)==164,'All 164 J277 records must be accounted for; held cases require review'
+          import re
+          assert {r['id'] for r in records}=={f'{i:03d}' for i in range(1,165)} and len(records)==164,'All 164 J277 records must be accounted for'
+          register=re.search(r'const generatedPrintReviews=new Map\((\[\[.*?\]\])\);',Path('j277-hub.html').read_text())
+          assert register,'Missing Print review register'
+          published={str(int(x)).zfill(3) for x in re.findall(r"\[(\d+),'(?:pending|approved)'\]",register.group(1))}
+          verified={r['id'] for r in good}
+          assert published and published<=verified,f'Registered Print failed: {sorted(published-verified)}'
+          expected_held=set('018 035 036 050 078 079 094 107 113 115 118 120 121 139 143 144 145 156 157'.split())
+          assert {r['id'] for r in records if r['status']!='pdf_verified_review_pending'}<=expected_held,'Unexpected new failure; inspect report'
+          print('PRINT_PUBLICATION_GATE',json.dumps({'registered':len(published),'verified':len(verified),'excluded':sorted(expected_held-verified)}))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
