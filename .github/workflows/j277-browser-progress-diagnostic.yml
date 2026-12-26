@@ -1,4 +1,4 @@
-name: J277 bounded browser progress pilot
+name: J277 15-activity browser sample
 on:
   push:
     branches: ['diagnostics/j277-browser-progress']
@@ -49,7 +49,7 @@ jobs:
             await context.route("**/*",async route=>{
               const url=route.request().url();
               if(url.startsWith(api+"/")){
-                if(++calls>30)return route.abort();
+                if(++calls>60)return route.abort();
                 return route.continue();
               }
               if(url.startsWith(origin+"/"))return route.continue();
@@ -93,74 +93,129 @@ jobs:
               }
               throw Error("No multiple-choice item");
             }
-            stage="real recall";
+            stage="five automatic Revision items";
             await openRecall(true);
-            let old=events.length;
-            await page.locator("#options input[type=radio]").first().check();
-            await page.waitForFunction(()=>[...document.querySelectorAll('[role=status]')].some(x=>x.textContent==="Marks recorded."));
-            assert.equal(events.length,old+1);
-            const recall=events.at(-1);
-            assert.equal(recall.status,200);assert.equal(recall.body.status,"marked");
-            assert.ok([0,1].includes(recall.body.mark));assert.ok(Number.isInteger(recall.body.attemptSeconds));
-            passed("Recall browser sends mark and seconds");
-            stage="non-pilot recall";
-            await openRecall(false);
-            old=events.length;
-            await page.locator("#options input[type=radio]").first().check();
-            await page.waitForFunction(()=>[...document.querySelectorAll('[role=status]')].some(x=>x.textContent.includes("progress tracking is not enabled")));
-            assert.equal(events.length,old);
-            passed("Normal non-pilot Recall does not submit");
-            async function openSql(id){
+            const expected=[];
+            const waitMessage=message=>page.waitForFunction(m=>[...document.querySelectorAll('[role=status]')].some(x=>x.textContent===m),message);
+            const sourceId=async()=> (await page.locator("#source").textContent()).split(" · ")[0].trim();
+            for(let scanned=0;expected.length<5&&scanned<80;scanned++){
+              const options=page.locator("#options input[type=radio]");
+              if(await options.count()>=2){
+                const id=await sourceId(),old=events.length;
+                await options.nth(expected.length%2).check();
+                await waitMessage("Marks recorded.");
+                assert.equal(events.length,old+1);
+                const e=events.at(-1);
+                assert.equal(e.status,200);assert.equal(e.body.questionId,id);
+                assert.equal(e.body.status,"marked");
+                assert.equal(e.body.mark,(await page.locator("#answer").getAttribute("data-result"))==="correct"?1:0);
+                assert.ok(Number.isInteger(e.body.attemptSeconds));
+                expected.push(e.body);passed("Auto "+expected.length+"/5 "+id+" mark="+e.body.mark);
+              }
+              if(expected.length===5||!await page.locator("#next").isEnabled())break;
+              await page.locator("#next").click();
+            }
+            assert.equal(expected.length,5);
+            stage="five self-marked Revision questions";
+            await page.locator("#exam").click();
+            let self=0;
+            for(let scanned=0;self<5&&scanned<80;scanned++){
+              const id=await sourceId();
+              if(/^RHS-J277-/.test(id)){
+                let old=events.length;
+                await page.locator("#response").fill("Synthetic test response — not student work.");
+                await page.locator("#reveal").click();
+                await waitMessage("Attempt recorded.");
+                assert.equal(events.length,old+1);
+                const draft=events.at(-1);
+                assert.equal(draft.body.status,"attempted");assert.equal(draft.body.questionId,id);
+                await page.locator("#reveal").click();
+                const marks=page.getByLabel("Marks awarded");
+                await marks.waitFor();
+                const max=(await marks.locator("option").count())-2;
+                const mark=self===0?0:self===1?max:Math.min(self,max);
+                await marks.selectOption(String(mark));
+                await page.getByRole("button",{name:"Record my marks",exact:true}).click();
+                await waitMessage("Marks recorded.");
+                assert.equal(events.length,old+2);
+                const e=events.at(-1);
+                assert.equal(e.status,200);assert.equal(e.body.questionId,id);assert.equal(e.body.mark,mark);
+                assert.equal(e.body.attemptId,draft.body.attemptId);
+                assert.equal(e.body.attemptSeconds,draft.body.attemptSeconds);
+                expected.push(e.body);self++;passed("Self-mark "+self+"/5 "+id+" mark="+mark+"/"+max);
+              }
+              if(self===5||!await page.locator("#next").isEnabled())break;
+              await page.locator("#next").click();
+            }
+            assert.equal(self,5);
+            for(const id of ["30","32","34"]){
+              stage="core CodeLab "+id;
+              await page.goto(origin+"/exercise/coding-lab/?workspace=1&id="+id+"&capture=0&progressPilot=1",{waitUntil:"domcontentloaded"});
+              await page.waitForFunction(()=>document.documentElement.dataset.codingLabSource==="database"&&!document.body.inert&&!!document.querySelector("#journeyYouDo")&&!!journeyAnswer);
+              const old=events.length;
+              assert.ok(await page.locator("#journeyEvidence").isDisabled());
+              for(const panel of ["planSolution","labWrite","journeyYouDo","labTerminal","labTrace"]){
+                const summary=page.locator("#"+panel+">summary");
+                if(!await page.locator("#"+panel).evaluate(e=>e.open))await summary.click();
+              }
+              const blocks=page.locator("#workspaceTestList .evidence-test");
+              for(let n=0;n<await blocks.count();n++){
+                const block=blocks.nth(n);
+                const fields=block.locator("textarea");
+                for(let k=0;k<await fields.count();k++)await fields.nth(k).fill("Synthetic test evidence");
+                await block.getByRole("button",{name:"Pass",exact:true}).click();
+              }
+              const trace=await page.evaluate(()=>journeyAnswer);
+              const inputs=page.locator(".trace-entry[data-row]");
+              for(let k=0;k<await inputs.count();k++){
+                const cell=inputs.nth(k);
+                const [i,j]=await cell.evaluate(e=>[Number(e.dataset.row),Number(e.dataset.col)]);
+                await cell.fill(trace[i][j]);
+              }
+              await page.locator("#journeyCheck").click();
+              assert.ok(await page.locator("#journeyEvidence").isEnabled());
+              assert.equal(events.length,old);
+              await page.locator("#copyNotebookEntry").click();
+              await page.waitForFunction(()=>document.querySelector("#notebookStatus").textContent.includes("Completion recorded."));
+              assert.equal(events.length,old+1);
+              const e=events.at(-1);assert.equal(e.status,200);
+              assert.equal(e.body.questionId,"j277-"+id);assert.equal(e.body.mark,null);
+              assert.ok(["self_checked","trace_checked"].includes(e.body.status));
+              expected.push(e.body);passed("Core CodeLab "+id+" "+e.body.status);
+            }
+            for(const id of ["j277-sql-003","j277-sql-004"]){
+              stage="SQL "+id;
               const task=bank.tasks.find(t=>t.id===id);assert.ok(task);
               await page.goto(origin+"/exercise/coding-lab/sql-pilot.html?id="+id+"&progressPilot=1",{waitUntil:"domcontentloaded"});
               await page.locator("#run:enabled").waitFor();
-              assert.equal(await page.locator("#title").textContent(),task.title);
-              return task;
-            }
-            async function correctSql(task){
+              const old=events.length;
               await page.locator("#query").fill(task.answer+";");
               await page.locator("#run").click();
               await page.waitForFunction(()=>/^1\/1/.test(document.querySelector("#status").textContent));
-              assert.ok(await page.locator("#copyFormatted").isVisible());
+              assert.equal(events.length,old);
+              await page.locator("#copyFormatted").click();
+              await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
+              assert.equal(events.length,old+1);
+              const e=events.at(-1);
+              assert.equal(e.status,200);assert.equal(e.body.questionId,id);assert.equal(e.body.status,"verified");
+              expected.push(e.body);passed("SQL "+id+" verified");
             }
-            stage="guided SQL";
-            const guided=bank.tasks.find(t=>["I Do","We Do"].includes(t.stage));
-            assert.ok(guided);
-            const guide=await openSql(guided.id);
-            old=events.length;await correctSql(guide);
-            await page.locator("#copyFormatted").click();
-            await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.toLowerCase().includes("copied"));
-            assert.equal(events.length,old);
-            passed("Guided SQL does not record independent completion");
-            stage="incorrect independent SQL";
-            const sql=await openSql("j277-sql-003");
-            old=events.length;
-            await page.locator("#query").fill("SELECT FROM");
-            await page.locator("#run").click();
-            await page.waitForFunction(()=>/^0\/1/.test(document.querySelector("#status").textContent));
-            assert.ok(await page.locator("#copy").isDisabled());assert.equal(events.length,old);
-            passed("Invalid SQL cannot copy or record completion");
-            stage="correct SQL and clipboard";
-            await correctSql(sql);
-            assert.equal(events.length,old);
-            await page.locator("#copyFormatted").click();
-            await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
-            assert.equal(events.length,old+1);
-            const completion=events.at(-1);
-            assert.equal(completion.status,200);assert.equal(completion.body.questionId,sql.id);
-            assert.equal(completion.body.status,"verified");assert.equal(completion.body.mark,null);
-            assert.ok(Number.isInteger(completion.body.attemptSeconds));
-            passed("Successful SQL and actual clipboard copy record verified completion");
-            stage="repeat SQL and persistence";
-            await page.locator("#copyFormatted").click();
-            await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
-            const after=await read(),record=after.progress.find(p=>p.questionId===sql.id);
-            assert.equal(record.status,"verified");assert.equal(record.attempts,1);assert.equal(record.completions,1);
-            const prior=before.progress.find(p=>p.questionId===recall.body.questionId);
-            const recalled=after.progress.find(p=>p.questionId===recall.body.questionId);
-            assert.equal(recalled.attempts,(prior?.attempts||0)+1);
-            assert.equal(recalled.latestMark,recall.body.mark);
-            passed("Repeated SQL remains unique and Recall persists");
+            stage="database reconciliation";
+            assert.equal(expected.length,15);
+            assert.equal(new Set(expected.map(e=>e.questionId)).size,15);
+            const after=await read();
+            for(const e of expected){
+              const row=after.progress.find(p=>p.questionId===e.questionId);
+              assert.ok(row);
+              const prior=before.progress.find(p=>p.questionId===e.questionId);
+              if(e.mark!==null){
+                assert.equal(row.attempts,(prior?.attempts||0)+1);
+                assert.equal(row.latestMark,e.mark);
+              }else{
+                assert.equal(row.attempts,1);assert.equal(row.completions,1);
+              }
+            }
+            passed("All 15 distinct activities reconciled against live database");
           }
           main().catch(e=>{console.log("FAIL stage: "+stage+" ("+e.name+")");process.exitCode=1;}).finally(async()=>{
             if(page&&sessionVerified){
@@ -173,7 +228,7 @@ jobs:
                 if(status!==200)process.exitCode=1;
               }catch{console.log("Cleanup logout not confirmed");process.exitCode=1;}
             }
-            console.log("API requests intercepted: "+calls+"/30.");
+            console.log("API requests intercepted: "+calls+"/60.");
             if(browser)await browser.close();
           });
           JS
