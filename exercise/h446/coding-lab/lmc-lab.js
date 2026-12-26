@@ -2,11 +2,23 @@ const $=id=>document.getElementById(id);
 const levels=["","Level 1 – Starter","Level 2 – Developer","Level 3 – Advanced","Level 4 – Expert"];
 const descriptions=["","Instruction recognition, short traces and missing lines","Short arithmetic and selection programs","Trace, complete and modify branching and iteration","Multi-part examination problems and logical errors"];
 const p=new URLSearchParams(location.search);
+let progressModule=null,capturedProgress=null;
+const pilot=p.get("progressPilot")==="1";
+function progressLink(u){if(pilot)u.searchParams.set("progressPilot","1");return u;}
+function prepareLmcProgress(t){
+ if(!progressModule||!attempt?.checked)return null;
+ const score=responseScore(t,attempt);
+ if(!score.fields||score.answered!==score.fields)return null;
+ const signature=JSON.stringify(attempt);
+ const current=()=>attempt?.checked&&JSON.stringify(attempt)===signature;
+ return {current,save:()=>progressModule.prepareCodeLabCopy({challengeId:t.id,statusElement:$("copyStatus"),isCurrent:current})()};
+}
+function recordLmcProgress(record){if(record?.current())void record.save();}
 function el(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;}
 function option(value,label){const n=el("option",label);n.value=value;return n;}
 function format(values,empty){return values.length?values.join(", "):empty;}
-function labReturnUrl(){const home=new URL("./index.html",location.href);try{const u=new URL(p.get("return")||home.href,location.href);if(u.origin===home.origin&&u.pathname===home.pathname){u.searchParams.delete("lang");return u;}}catch{}return home;}
-function taskUrl(t,file="lmc-pilot.html"){const u=new URL(file,location.href);u.searchParams.set("id",t.id);u.searchParams.set("level",String(t.level));if(p.has("return"))u.searchParams.set("return",labReturnUrl().href);return u.href;}
+function labReturnUrl(){const home=new URL("./index.html",location.href);try{const u=new URL(p.get("return")||home.href,location.href);if(u.origin===home.origin&&u.pathname===home.pathname){u.searchParams.delete("lang");return progressLink(u);}}catch{}return progressLink(home);}
+function taskUrl(t,file="lmc-pilot.html"){const u=new URL(file,location.href);u.searchParams.set("id",t.id);u.searchParams.set("level",String(t.level));if(p.has("return"))u.searchParams.set("return",labReturnUrl().href);return progressLink(u).href;}
 async function loadBank(){const {loadSpecialistCodingLab}=await import("../../../data/database/coding_lab/loader.mjs");const b=await loadSpecialistCodingLab("h446-lmc");if(b.language!=="lmc"||b.curriculum!=="h446"||!Array.isArray(b.tasks)||!b.tasks.length||new Set(b.tasks.map(t=>t.id)).size!==b.tasks.length||b.tasks.some(t=>!t.id||!levels[t.level]||!t.title||!t.prompt||!t.answer||!Array.isArray(t.tests)||!t.tests.length||!Array.isArray(t.scaffold)||!Array.isArray(t.exam?.parts)||!Array.isArray(t.iDo?.commands)||!t.iDo.commands.length||!t.iDo.commands.every(c=>b.instructionSet.includes(c)&&typeof b.instructionReference?.[c]==="string")||typeof t.iDo.concept!=="string"))throw Error("Invalid LMC database");return b;}
 // Question definitions and marking modes live in the LMC bank; student attempts stay in this tab session.
 let attempt=null,createLmcEvidence,renderProgrammingPortfolio,createH446LmcPortfolio;
@@ -76,7 +88,7 @@ function renderExam(t,withAnswers=false){
  $("checkResponses").onclick=()=>{attempt.checked=true;saveAttempt(t);refresh();};refresh();
 }
 function testTable(t){const table=el("table",undefined,"test-table"),head=el("thead"),tr=el("tr");["Input","Expected output"].forEach(s=>{const c=el("th",s);c.scope="col";tr.append(c)});head.append(tr);table.append(head);const body=el("tbody");for(const x of t.tests){const row=el("tr");row.append(el("td",format(x.input,"No input")),el("td",format(x.output,"No output")));body.append(row);}table.append(body);return table;}
-async function selector(){const back=labReturnUrl();$("codingLabBack").href=back.href;$("language").addEventListener("change",()=>{const value=$("language").value;if(value==="lmc")return;const u=value==="sql"?new URL("./sql-select.html",location.href):value==="web"?new URL("./web-pilot.html",location.href):value==="maze-racer"?new URL("./maze-racer.html",location.href):new URL(back.href);if(value==="sql"||value==="web"||value==="maze-racer")u.searchParams.set("return",back.href);location.assign(u.href);});const bank=await loadBank(),seen=new Set();let current=null;const pool=()=>bank.tasks.filter(t=>t.level===Number($("level").value));$("level").replaceChildren(...levels.slice(1).map((l,i)=>option(i+1,l)));
+async function selector(){const back=labReturnUrl();$("codingLabBack").href=back.href;$("language").addEventListener("change",()=>{const value=$("language").value;if(value==="lmc")return;const u=value==="sql"?new URL("./sql-select.html",location.href):value==="web"?new URL("./web-pilot.html",location.href):value==="maze-racer"?new URL("./maze-racer.html",location.href):new URL(back.href);if(value==="sql"||value==="web"||value==="maze-racer")u.searchParams.set("return",back.href);location.assign(progressLink(u).href);});const bank=await loadBank(),seen=new Set();let current=null;const pool=()=>bank.tasks.filter(t=>t.level===Number($("level").value));$("level").replaceChildren(...levels.slice(1).map((l,i)=>option(i+1,l)));
 function show(t){current=t;seen.add(t.id);$("challenge").value=t.id;$("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;$("skill").textContent=t.skill+" · "+t.topic;$("prompt").textContent=t.prompt;$("starterWrap").hidden=!t.exam.givenCode;$("starter").textContent=t.exam.givenCode||"";renderExam(t);$("startChallenge").href=taskUrl(t);$("startChallenge").removeAttribute("aria-disabled");}
 function generate(){let eligible=pool().filter(t=>!seen.has(t.id));if(!eligible.length){pool().forEach(t=>seen.delete(t.id));eligible=pool().filter(t=>t.id!==current?.id);if(!eligible.length)eligible=pool()}show(eligible[Math.floor(Math.random()*eligible.length)]);}
 function chooseLevel(id){const tasks=pool();$("levelDescription").textContent=descriptions[Number($("level").value)]+" · "+tasks.length+" challenges";$("challenge").replaceChildren(...tasks.map(t=>option(t.id,t.id.split("-").pop()+" — "+t.title)));const chosen=tasks.find(t=>t.id===id);if(chosen)show(chosen);else generate();}
@@ -99,7 +111,7 @@ let evidenceBusy=false,evidenceImage=null,evidenceUrl=null;
 const captureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
 function clearEvidenceImage(){
  if(evidenceUrl)URL.revokeObjectURL(evidenceUrl);
- evidenceUrl=null;evidenceImage=null;$("capturePreview").removeAttribute("src");$("capturePreview").hidden=true;$("copyCapturedImage").hidden=true;$("saveCapturedImage").hidden=true;$("captureFallback").hidden=true;
+ evidenceUrl=null;evidenceImage=null;capturedProgress=null;$("capturePreview").removeAttribute("src");$("capturePreview").hidden=true;$("copyCapturedImage").hidden=true;$("saveCapturedImage").hidden=true;$("captureFallback").hidden=true;
 }
 function evidenceFallback(message,blob=null){
  $("captureFallback").hidden=false;$("captureNote").textContent=message;
@@ -186,6 +198,7 @@ function makeEvidencePng(video,rect,cropped,t){
 async function captureEvidence(t){
  if(evidenceBusy)return;
  clearEvidenceImage();$("manualEvidence").hidden=true;
+ const progress=prepareLmcProgress(t);
  if(!navigator.mediaDevices?.getDisplayMedia){$("copyStatus").textContent="Screen capture unavailable.";evidenceFallback("Use the question sheet or manually capture the simulator.");return;}
  evidenceBusy=true;$("notebook").disabled=true;$("copyEvidenceText").disabled=true;$("copyStatus").textContent="Choose this Coding Lab tab when Chrome asks what to share.";
  let stream=null,video=null,blob=null,reason="";
@@ -214,7 +227,8 @@ async function captureEvidence(t){
   document.body.classList.remove("evidence-capture");evidenceBusy=false;$("notebook").disabled=false;$("copyEvidenceText").disabled=false;
  }
  if(!blob){$("copyStatus").textContent=reason;evidenceFallback("No image was copied. Try again, or manually capture your editor and copy the text template.");return;}
- try{await writeEvidenceImage(blob);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";}
+ capturedProgress=progress?.current()?progress:null;
+ try{await writeEvidenceImage(blob);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";recordLmcProgress(capturedProgress);}
  catch{$("copyStatus").textContent="Image captured. Use Copy image to copy it.";}
  evidenceFallback("Only Program, Input and Output are captured. Check all three panels before pasting. Scroll and repeat if more output is needed.",blob);
 }
@@ -236,7 +250,7 @@ function bindPortfolio(t){
 }
 function bindEvidence(t){
  try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:captureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}
- $("copyCapturedImage").onclick=async()=>{if(!evidenceImage)return;try{await writeEvidenceImage(evidenceImage);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";}catch{$("copyStatus").textContent="Image copying blocked. Save the image and insert it in OneNote.";}};
+ $("copyCapturedImage").onclick=async()=>{if(!evidenceImage)return;const blob=evidenceImage,record=capturedProgress;try{await writeEvidenceImage(blob);$("copyStatus").textContent="LMC evidence copied. Paste into OneNote.";if(evidenceImage===blob)recordLmcProgress(record);}catch{$("copyStatus").textContent="Image copying blocked. Save the image and insert it in OneNote.";}};
  $("saveCapturedImage").onclick=()=>{if(!evidenceUrl)return;const a=el("a");a.href=evidenceUrl;a.download="H446-LMC-"+t.id.split("-").pop()+"-evidence.png";a.click();};
 
  const button=$("notebook"),status=$("copyStatus"),manual=$("manualEvidence");
@@ -271,5 +285,5 @@ async function workspace(){({createLmcEvidence}=await import("../../../data/data
 $("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;$("prompt").textContent=t.prompt;$("starterWrap").hidden=!t.exam.givenCode;$("starter").textContent=t.exam.givenCode||"";renderExam(t,true);for(const command of t.iDo.commands){$("iDoCommands").append(el("dt",command),el("dd",bank.instructionReference[command]));}$("iDoConcept").textContent=t.iDo.concept;
 for(const s of t.scaffold){const step=el("div",undefined,"step");step.append(el("h3",s.step),el("p",s.prompt));$("scaffold").append(step)}
 $("tests").append(testTable(t));for(const op of bank.instructionSet){$("instructions").append(el("dt",op),el("dd",meanings[op]||""))}$("solution").textContent=t.answer;$("solution").addEventListener("copy",e=>e.preventDefault());$("solution").addEventListener("dragstart",e=>e.preventDefault());
-$("challenge").replaceChildren(...group.map(x=>option(x.id,x.id.split("-").pop()+" — "+x.title)));$("challenge").value=t.id;$("challenge").onchange=()=>location.assign(taskUrl(group.find(x=>x.id===$("challenge").value)));$("back").href=taskUrl(t,"lmc-select.html");$("previous").href=taskUrl(group[(i+group.length-1)%group.length]);$("next").href=taskUrl(group[(i+1)%group.length]);bindEvidence(t);bindPortfolio(t);$("content").hidden=false;}
+$("challenge").replaceChildren(...group.map(x=>option(x.id,x.id.split("-").pop()+" — "+x.title)));$("challenge").value=t.id;$("challenge").onchange=()=>location.assign(taskUrl(group.find(x=>x.id===$("challenge").value)));$("back").href=taskUrl(t,"lmc-select.html");$("previous").href=taskUrl(group[(i+group.length-1)%group.length]);$("next").href=taskUrl(group[(i+1)%group.length]);bindEvidence(t);bindPortfolio(t);$("content").hidden=false;if(pilot){try{progressModule=await import("/assets/codelab-progress-pilot.mjs");progressModule.startCodeLabTiming(t.id);}catch{progressModule=null;}}}
 const isWorkspace=document.body.classList.contains("workspace");(isWorkspace?workspace():selector()).catch(e=>{$("title").textContent=isWorkspace?"Unable to load LMC challenge":"Unable to load LMC challenges";$("prompt").textContent=e.message;$("prompt").className="error";});

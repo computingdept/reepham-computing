@@ -47,8 +47,9 @@ test('duration accepts bounded whole seconds and is optional for older clients',
 import {specialistProgressPending} from '../src/specialist-progress-pending.mjs';
 import {codeLabProgressCatalogue} from '../src/codelab-progress-catalogue.mjs';
 import {sqlProgressCatalogue} from '../src/sql-progress-catalogue.mjs';
+import {lmcProgressCatalogue} from '../src/lmc-progress-catalogue.mjs';
 
-test('only connected independent SQL IDs can submit specialist completions',()=>{
+test('only connected SQL and LMC IDs can submit their permitted specialist status',()=>{
  assert.equal(Object.keys(specialistProgressPending).length,143);
  assert.equal(Object.keys(codeLabProgressCatalogue).length,635);
  let guided=0;
@@ -57,11 +58,11 @@ test('only connected independent SQL IDs can submit specialist completions',()=>
   assert.equal(Object.hasOwn(codeLabProgressCatalogue,questionId),false);
   assert.equal(Object.hasOwn(revisionProgressCatalogue,questionId),false);
   const student=row.course==='J277'?j:h;
-  const connected=Object.hasOwn(sqlProgressCatalogue,questionId);
-  assert.equal(connected,row.independentCandidate&&row.bank.endsWith('-sql'));
+  const sql=Object.hasOwn(sqlProgressCatalogue,questionId),lmc=Object.hasOwn(lmcProgressCatalogue,questionId),connected=sql||lmc;
+  assert.equal(connected,row.independentCandidate&&(row.bank.endsWith('-sql')||row.bank==='h446-lmc'));
   for(const status of ['self_checked','trace_checked','verified']){
    const result=validateRevisionAttempt(student,{questionId,attemptId,status,mark:null,attemptSeconds:120});
-   assert.equal(Boolean(result),connected&&status==='verified');
+   assert.equal(Boolean(result),(sql&&status==='verified')||(lmc&&status==='self_checked'));
    assert.equal(validateRevisionAttempt(student===j?h:j,{questionId,attemptId,status,mark:null,attemptSeconds:120}),null);
   }
   if(connected)assert.equal(validateRevisionAttempt(student,{questionId,attemptId,status:'verified',mark:1,attemptSeconds:120}),null);
@@ -69,4 +70,5 @@ test('only connected independent SQL IDs can submit specialist completions',()=>
  }
  assert.equal(guided,4);
  assert.equal(Object.keys(sqlProgressCatalogue).length,66);
+ assert.equal(Object.keys(lmcProgressCatalogue).length,40);
 });
