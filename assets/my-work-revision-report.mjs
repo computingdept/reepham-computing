@@ -23,7 +23,7 @@ export function summariseReport(report){
 }
 export function challengeStats(reports){
  const grouped=new Map();
- for(const report of reports){for(const r of report.records){if(r.kind!=='codelab'||!['self_checked','trace_checked'].includes(r.status))continue;
+ for(const report of reports){for(const r of report.records){if(r.kind!=='codelab'||!['self_checked','trace_checked','verified'].includes(r.status))continue;
   const key=report.course+'|'+r.questionId;
   if(!grouped.has(key))grouped.set(key,{course:report.course,id:r.questionId,spec:r.specificationRefs||[],students:new Map()});
   const g=grouped.get(key);if(!g.students.has(report.username))g.students.set(report.username,r.attemptSeconds);

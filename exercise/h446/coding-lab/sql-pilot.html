@@ -94,6 +94,7 @@ WHERE TableB.Field3 = 'value';</pre><p class="note">Text values use single quota
 </div></main><article id="portfolioPrint" aria-label="A4 programming portfolio evidence"></article>
 <script type="module">
 "use strict";
+import {prepareCodeLabCopy,startCodeLabTiming} from "/assets/codelab-progress-pilot.mjs";
 import {createSqlEvidenceExport} from "../../../data/database/coding_lab/sql/evidence-adapter.mjs";
 import {renderProgrammingPortfolio,createH446SqlPortfolio} from "../../../data/database/coding_lab/portfolio.mjs";
 let bank;
@@ -110,7 +111,7 @@ const filtered=tasks.map((t,i)=>({t,i})).filter(({t})=>(!selection.has("level")|
 const pool=filtered.length?filtered:tasks.map((_,i)=>i);
 const requested=tasks.findIndex(t=>t.id===selection.get("id"));
 let evidence=null,pendingRun=null;let index=pool.includes(requested)?requested:pool[0],completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
-const back=new URL("./sql-select.html",location.href);for(const key of ["level","skill","topic","return"])if(selection.has(key))back.searchParams.set(key,selection.get(key));$("backToSelection").href=back.href;
+const back=new URL("./sql-select.html",location.href);for(const key of ["level","skill","topic","return","progressPilot"])if(selection.has(key))back.searchParams.set(key,selection.get(key));$("backToSelection").href=back.href;
 function position(){return pool.indexOf(index)}
 function stepBy(n){const target=pool[position()+n];if(target!==undefined)show(target)}
 function navState(){ $("prev").disabled=busy||position()===0;$("next").disabled=busy||position()===pool.length-1; }
@@ -154,7 +155,7 @@ function renderScaffold(t,d){
  const fields=document.createElement("p");fields.className="note";fields.textContent="Available fields: "+d.tables.map(x=>x.table+" ("+x.columns.join(", ")+")").join(" · ");target.append(fields);
  for(const [title,hint,pattern] of t.scaffold){const sec=document.createElement("div");sec.className="journey-scaffold-step";const h=document.createElement("h3"),p=document.createElement("p"),pre=document.createElement("pre");h.textContent=title;p.textContent=hint;pre.textContent=pattern;sec.append(h,p,pre);target.append(sec)}
 }
-function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];activeDataset=bank.datasets[t.dataset];$("scenario").textContent=activeDataset.story;$("tableName").textContent="";$("tableCount").textContent=activeDataset.tables.length+" table(s)";$("tableNote").textContent=activeDataset.note;$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);for(const id of ["plan","guided","independent"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));renderScaffold(t,activeDataset);$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("editorHelp").textContent="Use "+t.operation+" as required. Ctrl/⌘ + Enter runs your SQL.";$("syntaxReference").textContent=t.scaffold.map(x=>x[2]).join("\n");$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";renderSources(activeDataset);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
+function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];startCodeLabTiming(["I Do","We Do"].includes(t.stage)?null:t.id);activeDataset=bank.datasets[t.dataset];$("scenario").textContent=activeDataset.story;$("tableName").textContent="";$("tableCount").textContent=activeDataset.tables.length+" table(s)";$("tableNote").textContent=activeDataset.note;$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);for(const id of ["plan","guided","independent"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));renderScaffold(t,activeDataset);$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("editorHelp").textContent="Use "+t.operation+" as required. Ctrl/⌘ + Enter runs your SQL.";$("syntaxReference").textContent=t.scaffold.map(x=>x[2]).join("\n");$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";renderSources(activeDataset);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
 function workerMain(){
   const base="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/";
   let SQL;
@@ -294,24 +295,29 @@ function manualExport(x){
  $("manualCopy").hidden=false;$("manualCopy").value=x.plain;$("manualCopy").focus();$("manualCopy").select();
  $("copyStatus").textContent="Evidence selected. Press Ctrl+C or Cmd+C, then paste into OneNote.";
 }
-async function formattedExport(x){
+async function formattedExport(x,recordProgress){
  try{
   if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
   await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([x.rich],{type:"text/html"}),"text/plain":new Blob([x.plain],{type:"text/plain"})})]);
   if(evidence===x.snapshot)$("copyStatus").textContent="Formatted evidence copied. Click inside OneNote and paste with Ctrl+V or Cmd+V.";
+  void recordProgress();
  }catch{
-  try{await navigator.clipboard.writeText(x.plain);if(evidence===x.snapshot)$("copyStatus").textContent="Text evidence copied. Paste into OneNote.";}
+  try{await navigator.clipboard.writeText(x.plain);if(evidence===x.snapshot)$("copyStatus").textContent="Text evidence copied. Paste into OneNote.";void recordProgress();}
   catch{manualExport(x)}
  }
 }
 async function copyEvidence(format){
  const x=currentExport();if(!x||copyInProgress)return;
+ const t=tasks[index],id=t.id;
+ // currentExport checks both datasets, required technique, and matching query snapshot.
+ const recordProgress=!["I Do","We Do"].includes(t.stage)?prepareCodeLabCopy({challengeId:id,verified:true,statusElement:$("copyStatus"),isCurrent:()=>tasks[index]?.id===id&&evidence===x.snapshot}):()=>{};
  copyInProgress=true;refreshCopy();$("copyStatus").textContent="Preparing OneNote evidence…";
  try{
-  if(format==="formatted"){await formattedExport(x);return;}
+  if(format==="formatted"){await formattedExport(x,recordProgress);return;}
   if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");
   await navigator.clipboard.write([new ClipboardItem({"image/png":evidenceImage(x.doc)})]);
   if(evidence===x.snapshot)$("copyStatus").textContent="Evidence image copied. Click inside OneNote and paste with Ctrl+V or Cmd+V. If it does not paste, use Copy formatted evidence below.";
+  void recordProgress();
  }catch{if(evidence===x.snapshot){$("copyAlternatives").open=true;$("copyStatus").textContent="Image copy blocked. Use Copy formatted evidence, Save evidence image, or select evidence manually.";}}
  finally{copyInProgress=false;refreshCopy();}
 }
@@ -345,7 +351,7 @@ $("language").addEventListener("change",()=>{
  let destination;
  try{destination=new URL(params.get("return")||"./index.html",location.href);if(destination.origin!==location.origin||destination.pathname!==new URL("./index.html",location.href).pathname)throw Error();}
  catch{destination=new URL("./index.html",location.href);}
- destination.searchParams.set("lang",$("language").value);destination.searchParams.delete("python-pilot");location.assign(destination.href);
+ if(selection.get("progressPilot")==="1")destination.searchParams.set("progressPilot","1");destination.searchParams.set("lang",$("language").value);destination.searchParams.delete("python-pilot");location.assign(destination.href);
 });
 $("query").value=tasks[index].starter;show(index);startWorker();
 </script></body></html>

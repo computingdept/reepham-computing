@@ -1,6 +1,7 @@
 import {revisionProgressCatalogue} from './revision-progress-catalogue.mjs';
 import {codeLabProgressCatalogue} from './codelab-progress-catalogue.mjs';
-const activityCatalogue=Object.freeze({...revisionProgressCatalogue,...codeLabProgressCatalogue});
+import {sqlProgressCatalogue} from './sql-progress-catalogue.mjs';
+const activityCatalogue=Object.freeze({...revisionProgressCatalogue,...codeLabProgressCatalogue,...sqlProgressCatalogue});
 
 // This pilot is disabled unless exactly two existing practice codes are configured
 // privately as a Cloudflare secret. Cohort and identity come from the session.
@@ -23,7 +24,7 @@ export function validateRevisionAttempt(student, body) {
      !Object.hasOwn(activityCatalogue,questionId))return null;
   const [course,kind,maxMark]=activityCatalogue[questionId];
   if(course!==courseFor(student?.cohort))return null;
-  if(kind==='codelab')return mark===null&&['self_checked','trace_checked'].includes(status)?{questionId,attemptId,course,kind,maxMark,mark,status,attemptSeconds}:null;
+  if(kind==='codelab')return mark===null&&(Object.hasOwn(sqlProgressCatalogue,questionId)?status==='verified':['self_checked','trace_checked'].includes(status))?{questionId,attemptId,course,kind,maxMark,mark,status,attemptSeconds}:null;
   if(kind==='auto' && !(status==='marked' && (mark===0||mark===1)))return null;
   if(kind!=='auto' && ['attempted','reviewed'].includes(status)) {
     if(mark!==null)return null;
@@ -43,7 +44,8 @@ export async function saveRevisionAttempt(db,student,attempt) {
         WHERE code=? AND attempt_id=? AND
         (course<>? OR question_id<>? OR marking_kind<>'codelab'))
       ON CONFLICT(code,course,question_id) WHERE marking_kind='codelab'
-      DO UPDATE SET status=CASE WHEN excluded.status='trace_checked' THEN 'trace_checked'
+      DO UPDATE SET status=CASE WHEN excluded.status='verified' THEN 'verified'
+        WHEN excluded.status='trace_checked' AND revision_progress_attempts.status<>'verified' THEN 'trace_checked'
         ELSE revision_progress_attempts.status END`).bind(student.code,attempt.attemptId,attempt.course,
           attempt.questionId,attempt.kind,attempt.status,attempt.attemptSeconds,
           student.code,attempt.attemptId,attempt.course,attempt.questionId).run();
@@ -94,7 +96,7 @@ export async function revisionProgress(db,student,{teacherView=false}={}) {
       ROW_NUMBER() OVER(PARTITION BY question_id ORDER BY rowid DESC) AS recency,
       SUM(CASE WHEN status<>'reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS attempts,
       SUM(CASE WHEN status='reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS reviews,
-      SUM(CASE WHEN status IN ('marked','self_checked','trace_checked') THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS completions,
+      SUM(CASE WHEN status IN ('marked','self_checked','trace_checked','verified') THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS completions,
       MAX(mark) OVER(PARTITION BY question_id) AS best_mark,
       FIRST_VALUE(mark) OVER(PARTITION BY question_id ORDER BY CASE WHEN status='marked' THEN 0 ELSE 1 END,rowid DESC) AS latest_mark,
       MAX(CASE WHEN status<>'reviewed' THEN created_at END) OVER(PARTITION BY question_id) AS last_attempt

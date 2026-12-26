@@ -861,7 +861,7 @@
        ['Quick Recall attempted',fraction(s.autoAttempted,totals.auto)],['Quick Recall latest correct',fraction(s.autoCorrect,s.autoAttempted)],
        ['Exam attempted',fraction(s.examAttempted,totals.self_marks)],['Exam self-marked',fraction(s.examMarked,totals.self_marks)],
        ['Latest self-awarded marks',achievement(s)],['Written self-checked',fraction(s.writtenCompleted,totals.self_check)],
-       ['Core CodeLab completed',fraction(s.codeCompleted,totals.codelab)],['Answer reviews (events)',s.reviews]
+       ['CodeLab completed (connected banks)',fraction(s.codeCompleted,totals.codelab)],['Answer reviews (events)',s.reviews]
       ]){const card=progressNode('span',label);card.append(progressNode('strong',value));cards.append(card);}
       section.append(cards,progressNode('p','Counts are unique activities; marks use the latest marked attempt per question. Reviews do not erase earlier marks. Multi-mapped questions count once overall.','sub'));
       section.append(progressNode('h3','Specification coverage'));
@@ -872,7 +872,7 @@
       const detail=progressNode('details',undefined,'roster-entry');
       detail.append(progressNode('summary','Individual activity records (marks and seconds)'));
       const label={auto:'Quick Recall',self_marks:'Exam',self_check:'Written',codelab:'CodeLab'};
-      const state={marked:'Marked',attempted:'Attempted',reviewed:'Reviewed only',self_checked:'Self-checked',trace_checked:'Trace checked'};
+      const state={marked:'Marked',attempted:'Attempted',reviewed:'Reviewed only',self_checked:'Self-checked',trace_checked:'Trace checked',verified:'Automatic checks passed'};
       detail.append(progressTable(['Activity ID','Spec point','Type','Result','Marks','Seconds','Recorded (UTC)'],[...report.records].reverse().map(row=>[row.questionId,row.specificationRefs?.join(', ')||'Unmapped',label[row.kind]||row.kind,state[row.status]||row.status,Number.isInteger(row.mark)?row.mark+'/'+row.maxMark:'—',Number.isInteger(row.attemptSeconds)?row.attemptSeconds:'—',row.recordedAt])));
       section.append(detail);container.append(section);
     }

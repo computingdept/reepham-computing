@@ -46,8 +46,9 @@ test('duration accepts bounded whole seconds and is optional for older clients',
 
 import {specialistProgressPending} from '../src/specialist-progress-pending.mjs';
 import {codeLabProgressCatalogue} from '../src/codelab-progress-catalogue.mjs';
+import {sqlProgressCatalogue} from '../src/sql-progress-catalogue.mjs';
 
-test('specialist mapping is complete but pending IDs cannot write progress',()=>{
+test('only connected independent SQL IDs can submit specialist completions',()=>{
  assert.equal(Object.keys(specialistProgressPending).length,143);
  assert.equal(Object.keys(codeLabProgressCatalogue).length,635);
  let guided=0;
@@ -56,8 +57,16 @@ test('specialist mapping is complete but pending IDs cannot write progress',()=>
   assert.equal(Object.hasOwn(codeLabProgressCatalogue,questionId),false);
   assert.equal(Object.hasOwn(revisionProgressCatalogue,questionId),false);
   const student=row.course==='J277'?j:h;
-  for(const status of ['self_checked','trace_checked','verified'])assert.equal(validateRevisionAttempt(student,{questionId,attemptId,status,mark:null,attemptSeconds:120}),null);
+  const connected=Object.hasOwn(sqlProgressCatalogue,questionId);
+  assert.equal(connected,row.independentCandidate&&row.bank.endsWith('-sql'));
+  for(const status of ['self_checked','trace_checked','verified']){
+   const result=validateRevisionAttempt(student,{questionId,attemptId,status,mark:null,attemptSeconds:120});
+   assert.equal(Boolean(result),connected&&status==='verified');
+   assert.equal(validateRevisionAttempt(student===j?h:j,{questionId,attemptId,status,mark:null,attemptSeconds:120}),null);
+  }
+  if(connected)assert.equal(validateRevisionAttempt(student,{questionId,attemptId,status:'verified',mark:1,attemptSeconds:120}),null);
   if(!row.independentCandidate)guided++;
  }
  assert.equal(guided,4);
+ assert.equal(Object.keys(sqlProgressCatalogue).length,66);
 });
