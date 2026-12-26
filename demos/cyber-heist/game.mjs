@@ -3,23 +3,25 @@ export function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.le
 export function makeGame(pool,count=12,duration=300,rng=Math.random,now=0){
  if(!Number.isInteger(count)||count<1||count>100||!Number.isInteger(duration)||duration<1||duration>900||!pool.length||new Set(pool.map(q=>q.id)).size!==pool.length)throw Error("Invalid game");
  const players=Array.from({length:count},(_,i)=>({id:i,name:i===0?"You":"Agent "+String(i).padStart(2,"0"),credits:100,shield:0,protectedUntil:0,correct:0,attempted:0,deck:shuffle(pool,rng),pos:0,reward:false,nextAt:now+4+Math.floor(rng()*6)}));
- const end=now+duration;
+ const end=now+duration;const challenges=new Map();const gameWords=["ROUTER","PACKET","SWITCH","PROTOCOL","BINARY","FIREWALL","ALGORITHM","CACHE"];
  const active=t=>t<end;
  const question=id=>players[id]?.deck[players[id].pos]||null;
  function submit(id,qid,correct,t){const p=players[id];if(!active(t)||!p||p.reward||question(id)?.id!==qid||typeof correct!=="boolean")return false;p.pos++;p.attempted++;if(correct){p.correct++;p.credits+=100;p.reward=true;}return true;}
  function targets(id,t){return players.filter(p=>p.id!==id&&p.credits>0&&p.protectedUntil<=t);}
- function claim(id,action,t){const p=players[id];if(!active(t)||!p?.reward||!["hack","firewall","mystery"].includes(action))return null;p.reward=false;
+ function claim(id,action,t,targetId=null){const p=players[id];if(!active(t)||!p?.reward||!["hack","firewall","mystery"].includes(action))return null;p.reward=false;
  if(action==="firewall"){p.shield=1;return "Firewall active: blocks the next hack.";}
  if(action==="mystery"){const n=[50,100,200][Math.floor(rng()*3)];p.credits+=n;return "Mystery reward: +"+n+" credits.";}
  const eligible=targets(id,t);if(!eligible.length){p.credits+=50;return "No eligible target: +50 credits.";}
- const victim=eligible[Math.floor(rng()*eligible.length)];victim.protectedUntil=t+25;
+ const victim=targetId===null?eligible[Math.floor(rng()*eligible.length)]:eligible.find(x=>x.id===targetId);if(!victim){p.credits+=50;return "Target now protected: +50 credits.";}victim.protectedUntil=t+25;
  if(victim.shield){victim.shield=0;return victim.name+" blocked the hack. Target protected for 25 seconds.";}
  const n=Math.min(100,Math.floor(victim.credits*.2));victim.credits-=n;p.credits+=n;return "Hacked "+victim.name+": +"+n+" credits.";
  }
+ function beginHack(id,t){const p=players[id];if(!active(t)||!p?.reward||challenges.has(id))return null;const eligible=targets(id,t);if(!eligible.length)return {message:claim(id,"hack",t)};const victim=eligible[Math.floor(rng()*eligible.length)],options=shuffle(gameWords,rng).slice(0,4),secret=options[Math.floor(rng()*options.length)];challenges.set(id,{target:victim.id,secret});return {target:victim.name,options};}
+ function resolveHack(id,guess,t){const c=challenges.get(id);if(!c||!active(t))return null;challenges.delete(id);if(guess!==c.secret){players[id].reward=false;return "Access denied — fictional password did not match.";}return claim(id,"hack",t,c.target);}
  function tick(t){if(!active(t))return [];const events=[];for(const p of players.slice(1)){if(t<p.nextAt)continue;p.nextAt=t+5+Math.floor(rng()*12);const q=question(p.id);if(!q)continue;if(submit(p.id,q.id,rng()<.67,t)&&p.reward){const before=players[0].credits,shield=players[0].shield;claim(p.id,["hack","firewall","mystery"][Math.floor(rng()*3)],t);if(players[0].credits<before)events.push(p.name+" stole "+(before-players[0].credits)+" credits from you.");else if(shield&&!players[0].shield)events.push("Your firewall blocked "+p.name+".");}}return events;}
  function standings(){return [...players].sort((a,b)=>b.credits-a.credits||a.id-b.id);}
  function percentage(id){const p=players[id];return p.attempted?Math.round(100*p.correct/p.attempted):null;}
- return {players,end,active,question,submit,claim,tick,standings,percentage,targets};
+ return {players,end,active,question,submit,claim,tick,standings,percentage,targets,beginHack,resolveHack};
 }
 
 export function checkGame(){

@@ -10,7 +10,7 @@ try{
   assert.equal(await page.locator("#course").inputValue(),course);assert.equal(await page.locator("#lesson").inputValue(),id);
   assert.ok(await page.locator("#course").isDisabled());assert.ok(await page.locator("#lesson").isDisabled());
   assert.ok(await page.locator("#mascot").evaluate(img=>img.complete&&img.naturalWidth>0));
-  await page.locator("#count").fill("100");await page.locator("#start").click();
+  assert.equal(await page.locator("#join-code").textContent(),id);await page.locator("#count").fill("100");await page.locator("#start").click();
   await page.waitForFunction(()=>document.querySelectorAll("#board li").length===100);
   assert.ok(await page.locator("#game").isVisible());
   await page.locator("#stop").click();
