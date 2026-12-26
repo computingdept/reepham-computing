@@ -39,7 +39,48 @@ jobs:
           passwords = iter((pin, ""))
           builtins.input = lambda prompt: next(inputs)
           pilot.getpass.getpass = lambda prompt: next(passwords)
-          original = pilot.req
+          # Use the curl HTTP client that independently passed the Worker CORS check.
+          # Credentials and bearer tokens travel via stdin config, never argv or logs.
+          import json, subprocess
+          def curl_req(path, method="GET", body=None, auth="", origin=pilot.ORIGIN, extra=None):
+              from email.message import Message
+              headers = {"Origin": origin, "Accept": "application/json"}
+              if auth:
+                  headers["Authorization"] = "Bearer " + auth
+              if body is not None:
+                  headers["Content-Type"] = "application/json"
+              headers.update(extra or {})
+              cfg = ['url = ' + json.dumps(pilot.API + path), 'request = ' + json.dumps(method),
+                     'max-time = 10', 'silent', 'show-error', 'include']
+              for name, value in headers.items():
+                  cfg.append('header = ' + json.dumps(name + ': ' + value))
+              if body is not None:
+                  cfg.append('data-binary = ' + json.dumps(json.dumps(body)))
+              try:
+                  proc = subprocess.run(["curl","--disable","--config","-"],input="\n".join(cfg)+"\n",
+                                        capture_output=True,text=True,timeout=12)
+              except subprocess.TimeoutExpired:
+                  raise RuntimeError("HTTP timeout") from None
+              if proc.returncode:
+                  raise RuntimeError("HTTP transport failed")
+              raw = proc.stdout.replace("\r\n","\n")
+              head, sep, payload = raw.partition("\n\n")
+              code = int(head.splitlines()[0].split()[1])
+              # HTTPS proxies may prepend a CONNECT response.
+              while payload.startswith("HTTP/"):
+                  head, sep, payload = payload.partition("\n\n")
+                  code = int(head.splitlines()[0].split()[1])
+              parsed = Message()
+              for line in head.splitlines()[1:]:
+                  if ":" in line:
+                      key,value = line.split(":",1)
+                      parsed[key] = value.strip()
+              try:
+                  data = json.loads(payload) if payload.strip() else {}
+              except ValueError:
+                  data = {}
+              return code, data, parsed
+          original = curl_req
           calls = 0
           def bounded(path, method="GET", body=None, auth="", origin=pilot.ORIGIN, extra=None):
               global calls
