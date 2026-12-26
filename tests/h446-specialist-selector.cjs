@@ -38,6 +38,24 @@ const assert=require("node:assert/strict");
  await page.selectOption("#lesson","072");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("H446 072")&&!document.querySelector("#game").hidden);
  const movement=page.frameLocator("#game");await movement.getByText("Prepare the keyboard",{exact:true}).waitFor();
  await movement.locator("#next").click();await movement.getByText("Worked example:",{exact:true}).waitFor();
+ // Complete the real student mastery sequence, then exercise actual movement checks.
+ for(let i=1;i<5;i++)await movement.locator("#next").click();
+ await movement.locator("#next").click();await movement.locator("#mcq").waitFor({state:"visible"});
+ for(const answer of ["A pressed key","Selection","To improve modularity"]){await movement.locator("#mcq button").filter({hasText:new RegExp("^"+answer+"$")}).click();await movement.locator("#next").click();}
+ await movement.locator("#focusCode").waitFor({state:"visible"});
+ assert.ok(await movement.locator("#runPreview").isHidden());assert.match(await movement.locator("#run").textContent(),/Run & check/);
+ assert.ok(await movement.locator("#next").isDisabled());
+ const original=await movement.locator("#focusCode").inputValue();
+ const add=(s,block)=>s.replace("// Add left, up and down movement here.",block+"\n    // Add left, up and down movement here.");
+ const left="if (this.keys.left.isDown) { this.car.x -= this.speed; }";
+ const bad=original.replace("this.keys.right.isDown","this.keys.left.isDown").replace("this.car.x += this.speed","this.car.x -= this.speed");
+ const waitFeedback=async re=>{await page.waitForFunction(pattern=>{const d=document.querySelector("#game")?.contentDocument;return new RegExp(pattern).test(d?.querySelector("#guidedFeedback")?.textContent||"")},re.source);};
+ await movement.locator("#focusCode").fill(bad);await movement.locator("#run").click();await waitFeedback(/Restore the supplied right-arrow block/);assert.ok(await movement.locator("#next").isDisabled());
+ const both=add(original,left);await movement.locator("#focusCode").fill(both);await movement.locator("#run").click();await waitFeedback(/Task 1 complete/);
+ assert.ok(await movement.locator("#next").isDisabled());
+ const up=add(both,"if (this.keys.up.isDown) { this.car.y -= this.speed; }");await movement.locator("#focusCode").fill(up);await movement.locator("#run").click();await waitFeedback(/Task 2 complete/);
+ const all=add(up,"if (this.keys.down.isDown) { this.car.y += this.speed; }");await movement.locator("#focusCode").fill(all);await movement.locator("#run").click();await waitFeedback(/All 3 tasks complete/);assert.ok(await movement.locator("#next").isEnabled());
+ await movement.locator("#next").click();assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);
  await movement.locator("#teacherToggle").click();await movement.locator("#p1").click();
  assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);assert.match(await movement.locator("#focusCode").inputValue(),/moveVehicle\(\)/);
  await movement.locator("#p2").click();assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);
