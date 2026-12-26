@@ -1,0 +1,73 @@
+name: Outstanding Print booklet verification
+on:
+  push:
+    branches: ['print/outstanding-eleven']
+    paths:
+      - '.github/workflows/outstanding-print-verification.yml'
+      - 'tools/independent_booklets/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exceptions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [j277, h446]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF verification dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m pip install pymupdf==1.26.4
+      - name: Check J277 exceptions only
+        if: matrix.group == 'j277'
+        run: |
+          node tools/independent_booklets/check-j277-print-batch.mjs 078 107 113 115 118 139 145
+          python3 - <<'PY'
+          import json,fitz
+          from pathlib import Path
+          root=Path('qa-output/j277-print-batch')
+          records=json.loads((root/'generation.json').read_text())
+          assert {r['id'] for r in records}==set('078 107 113 115 118 139 145'.split())
+          for row in records:
+              if row['status']=='generated':
+                  try:
+                      with fitz.open(root/('J277_'+row['id']+'.pdf')) as pdf:
+                          assert len(pdf)==row['pages'] and len(pdf) in (4,8)
+                          for page in pdf:
+                              assert abs(page.rect.width-595.28)<3 and abs(page.rect.height-841.89)<3
+                              assert len(page.get_text().strip())>100
+                              assert all(0<=b[0]<b[2]<=page.rect.width+1 and 0<=b[1]<b[3]<=page.rect.height+1 for b in page.get_text('blocks') if len(b)>6 and b[6]==0)
+                              page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
+                          alltext=' '.join(' '.join(p.get_text().split()) for p in pdf)
+                          terms=('1 Do Now','2 Learning objectives','3 Key Vocabulary','4 New Learning','5 I Do','6 We Do','7 You Do','8 Exit Ticket','9 Model Answers','10 Review & Improve')
+                          positions=[alltext.index(term) for term in terms]
+                          assert positions==sorted(positions),'Incorrect phase order'
+                          assert '9 Model Answers' in ' '.join(pdf[-1].get_text().split()),'Model answers must start on final page'
+                      row['status']='pdf_verified_review_pending'
+                  except Exception as e:
+                      row['status']='held'
+                      row['reason']='PDF verification: '+str(e)
+              row.pop('measured',None)
+              print('PRINT_RESULT',json.dumps(row))
+          (root/'report.json').write_text(json.dumps(records,indent=2))
+          PY
+      - name: Check H446 exceptions only
+        if: matrix.group == 'h446'
+        run: |
+          for id in 35 56 63 243; do
+            node tools/independent_booklets/check-h446-print-batch.mjs "$id" "$id"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outstanding-print-${{ matrix.group }}
+          path: qa-output/
+          if-no-files-found: warn
