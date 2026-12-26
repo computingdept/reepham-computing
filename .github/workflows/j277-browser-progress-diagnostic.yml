@@ -1,0 +1,179 @@
+name: J277 bounded browser progress pilot
+on:
+  push:
+    branches: ['diagnostics/j277-browser-progress']
+    paths: ['.github/workflows/j277-browser-progress-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: j277-browser-disposable-pilot
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 sql.js@1.13.0
+          npx playwright install chromium
+      - name: Browser checks on disposable account
+        env:
+          J277_TEST_USERNAME: ${{ secrets.J277_TEST_USERNAME }}
+          J277_TEST_PIN: ${{ secrets.J277_TEST_PIN }}
+        shell: bash
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/j277-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node <<'JS'
+          const {chromium}=require("playwright"),assert=require("node:assert/strict");
+          const bank=require("./data/database/coding_lab/sql/pilot.json");
+          const origin="http://localhost:8000",api="https://rhsccs-my-work-api.jeromedthompson.workers.dev";
+          const endpoint=api+"/v1/learner/revision-progress",key="rhs-my-work-learner-session-v1";
+          const username=process.env.J277_TEST_USERNAME,pin=process.env.J277_TEST_PIN;
+          delete process.env.J277_TEST_USERNAME;delete process.env.J277_TEST_PIN;
+          let calls=0,stage="setup",browser,context,page,sessionVerified=false;
+          const events=[];
+          const passed=x=>console.log("PASS "+x);
+          async function main(){
+            assert.ok(username&&/^[0-9]{4}$/.test(pin));
+            browser=await chromium.launch({headless:true});
+            context=await browser.newContext({permissions:["clipboard-read","clipboard-write"]});
+            context.setDefaultTimeout(12000);
+            await context.route("**/*",async route=>{
+              const url=route.request().url();
+              if(url.startsWith(api+"/")){
+                if(++calls>30)return route.abort();
+                return route.continue();
+              }
+              if(url.startsWith(origin+"/"))return route.continue();
+              if(url.startsWith("https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/")){
+                const name=url.split("/").at(-1);
+                if(["sql-wasm.js","sql-wasm.wasm"].includes(name))
+                  return route.fulfill({path:"node_modules/sql.js/dist/"+name,contentType:name.endsWith(".wasm")?"application/wasm":"application/javascript"});
+              }
+              return route.abort();
+            });
+            page=await context.newPage();
+            page.on("response",r=>{
+              if(r.url().startsWith(api+"/")){
+                console.log("API "+r.request().method()+" "+new URL(r.url()).pathname+" "+r.status());
+                if(r.url()===endpoint&&r.request().method()==="POST")events.push({body:r.request().postDataJSON(),status:r.status()});
+              }
+            });
+            stage="entrance login";
+            await page.goto(origin+"/synergy-computing-entrance.html",{waitUntil:"domcontentloaded"});
+            await page.locator("#openLogin").click();
+            await page.locator("#username").fill(username);
+            await page.locator("#pin").fill(pin);
+            await page.locator("#submit").click();
+            await page.waitForURL(/j277-hub\.html/,{timeout:20000});
+            sessionVerified=true;
+            passed("Entrance login redirects to J277");
+            const read=async()=>page.evaluate(async ({endpoint,key})=>{
+              const r=await fetch(endpoint,{headers:{authorization:"Bearer "+sessionStorage.getItem(key)}});
+              if(!r.ok)throw Error("Progress read failed");
+              return await r.json();
+            },{endpoint,key});
+            stage="initial progress read";
+            const before=await read();assert.equal(before.course,"J277");
+            async function openRecall(pilot){
+              await page.goto(origin+"/tools/revision/j277-practice-preview.html"+(pilot?"?progressPilot=1":""),{waitUntil:"domcontentloaded"});
+              await page.locator("#app").waitFor();
+              for(let i=0;i<12;i++){
+                if(await page.locator("#options input[type=radio]").count()>=2)return;
+                if(!await page.locator("#next").isEnabled())break;
+                await page.locator("#next").click();
+              }
+              throw Error("No multiple-choice item");
+            }
+            stage="real recall";
+            await openRecall(true);
+            let old=events.length;
+            await page.locator("#options input[type=radio]").first().check();
+            await page.waitForFunction(()=>[...document.querySelectorAll('[role=status]')].some(x=>x.textContent==="Marks recorded."));
+            assert.equal(events.length,old+1);
+            const recall=events.at(-1);
+            assert.equal(recall.status,200);assert.equal(recall.body.status,"marked");
+            assert.ok([0,1].includes(recall.body.mark));assert.ok(Number.isInteger(recall.body.attemptSeconds));
+            passed("Recall browser sends mark and seconds");
+            stage="non-pilot recall";
+            await openRecall(false);
+            old=events.length;
+            await page.locator("#options input[type=radio]").first().check();
+            await page.waitForFunction(()=>[...document.querySelectorAll('[role=status]')].some(x=>x.textContent.includes("progress tracking is not enabled")));
+            assert.equal(events.length,old);
+            passed("Normal non-pilot Recall does not submit");
+            async function openSql(id){
+              const task=bank.tasks.find(t=>t.id===id);assert.ok(task);
+              await page.goto(origin+"/exercise/coding-lab/sql-pilot.html?id="+id+"&progressPilot=1",{waitUntil:"domcontentloaded"});
+              await page.locator("#run:enabled").waitFor();
+              assert.equal(await page.locator("#title").textContent(),task.title);
+              return task;
+            }
+            async function correctSql(task){
+              await page.locator("#query").fill(task.answer+";");
+              await page.locator("#run").click();
+              await page.waitForFunction(()=>/^1\/1/.test(document.querySelector("#status").textContent));
+              assert.ok(await page.locator("#copyFormatted").isVisible());
+            }
+            stage="guided SQL";
+            const guided=bank.tasks.find(t=>["I Do","We Do"].includes(t.stage));
+            assert.ok(guided);
+            const guide=await openSql(guided.id);
+            old=events.length;await correctSql(guide);
+            await page.locator("#copyFormatted").click();
+            await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.toLowerCase().includes("copied"));
+            assert.equal(events.length,old);
+            passed("Guided SQL does not record independent completion");
+            stage="incorrect independent SQL";
+            const sql=await openSql("j277-sql-003");
+            old=events.length;
+            await page.locator("#query").fill("SELECT FROM");
+            await page.locator("#run").click();
+            await page.waitForFunction(()=>/^0\/1/.test(document.querySelector("#status").textContent));
+            assert.ok(await page.locator("#copy").isDisabled());assert.equal(events.length,old);
+            passed("Invalid SQL cannot copy or record completion");
+            stage="correct SQL and clipboard";
+            await correctSql(sql);
+            assert.equal(events.length,old);
+            await page.locator("#copyFormatted").click();
+            await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
+            assert.equal(events.length,old+1);
+            const completion=events.at(-1);
+            assert.equal(completion.status,200);assert.equal(completion.body.questionId,sql.id);
+            assert.equal(completion.body.status,"verified");assert.equal(completion.body.mark,null);
+            assert.ok(Number.isInteger(completion.body.attemptSeconds));
+            passed("Successful SQL and actual clipboard copy record verified completion");
+            stage="repeat SQL and persistence";
+            await page.locator("#copyFormatted").click();
+            await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
+            const after=await read(),record=after.progress.find(p=>p.questionId===sql.id);
+            assert.equal(record.status,"verified");assert.equal(record.attempts,1);assert.equal(record.completions,1);
+            const prior=before.progress.find(p=>p.questionId===recall.body.questionId);
+            const recalled=after.progress.find(p=>p.questionId===recall.body.questionId);
+            assert.equal(recalled.attempts,(prior?.attempts||0)+1);
+            assert.equal(recalled.latestMark,recall.body.mark);
+            passed("Repeated SQL remains unique and Recall persists");
+          }
+          main().catch(e=>{console.log("FAIL stage: "+stage+" ("+e.name+")");process.exitCode=1;}).finally(async()=>{
+            if(page&&sessionVerified){
+              try{
+                const status=await page.evaluate(async ({api,key})=>{
+                  const token=sessionStorage.getItem(key);if(!token)return 0;
+                  const r=await fetch(api+"/v1/logout",{method:"POST",headers:{authorization:"Bearer "+token}});return r.status;
+                },{api,key});
+                console.log("Cleanup logout HTTP "+status);
+                if(status!==200)process.exitCode=1;
+              }catch{console.log("Cleanup logout not confirmed");process.exitCode=1;}
+            }
+            console.log("API requests intercepted: "+calls+"/30.");
+            if(browser)await browser.close();
+          });
+          JS
