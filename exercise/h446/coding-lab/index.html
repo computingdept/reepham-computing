@@ -101,6 +101,7 @@
 <div class="actions"><button type="button" id="portfolioCancel">Cancel</button><button type="button" class="primary" id="portfolioConfirm">Print / save PDF</button></div>
 </dialog>
 <script type="module">
+import {prepareCodeLabCopy} from "/assets/codelab-progress-pilot.mjs";
 import {loadRegisteredCodingLab} from "/data/database/coding_lab/loader.mjs";
 import {createCsharpTraceEvidence} from "/data/database/coding_lab/csharp-evidence-adapter.mjs";
 import {renderProgrammingPortfolio,createH446CsharpPortfolio} from "/data/database/coding_lab/portfolio.mjs";
@@ -110,7 +111,7 @@ const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Cou
 let bank=[],current,fields,traceVisible=false;
  const erlMode=params.get("lang")==="ocr-erl",languageLabel=erlMode?"OCR ERL – A Level":"C#";
  const erlEditor="https://www.examreferencelanguage.co.uk/?"+new URLSearchParams({code:JSON.stringify([{name:"code",content:""}]),"a-level":""});
- function challengeURL(c,lang,openWorkspace=false){const u=new URL(location.href);u.search="";if(openWorkspace)u.searchParams.set("workspace","1");if(c)u.searchParams.set("id",c.challenge_id);if(lang==="ocr-erl")u.searchParams.set("lang",lang);if(params.get("journey")==="review")u.searchParams.set("journey","review");return u.href;}
+ function challengeURL(c,lang,openWorkspace=false){const u=new URL(location.href);u.search="";if(openWorkspace)u.searchParams.set("workspace","1");if(c)u.searchParams.set("id",c.challenge_id);if(lang==="ocr-erl")u.searchParams.set("lang",lang);if(params.get("journey")==="review")u.searchParams.set("journey","review");if(params.get("progressPilot")==="1")u.searchParams.set("progressPilot","1");return u.href;}
  function configureERL(){ $("language").value="ocr-erl";$("languageNote").textContent="OCR ERL – A Level · Teacher pilot";{const supported=new Set(bank.map(c=>String(c.source_fields.level)));for(const option of [...$("level").options])if(!supported.has(option.value))option.remove();}$("reference").querySelector("summary").textContent="OCR ERL – A Level reference";$("starter").querySelector(".note").textContent="Copy into the A Level interpreter and complete the program.";$("tests").querySelector(".note").textContent="Run your program and compare results. For method tests, write the relevant object and method calls. Results are self-checked.";$("solution").querySelector(".note").textContent="Attempt the challenge first; adapt the test calls for other cases.";$("pilotNote").textContent="Existing challenges in OCR ERL A Level mode. Program execution is self-checked.";$("editorPane").setAttribute("aria-label","OCR ERL A Level editor");$("editorPane").querySelector("strong").textContent=languageLabel;$("editorPane").querySelector("a").href=erlEditor;$("fiddle").title="OCR ERL A Level interpreter";$("fiddle").hidden=true;$("erlExternal").hidden=false;$("erlLaunch").href=erlEditor;}
 const levelDescriptions=["","Practise one concept.","Combine programming concepts.","Solve a more complex problem.","Design and implement independently."];
 function algorithmPseudocode(a){
@@ -187,12 +188,13 @@ function render(c){
  $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));
  $("traceTitle").textContent=isOop?"Object state trace":"Trace table";traceVisible=false;$("traceTable").replaceChildren(table(f.trace.headers,f.trace.rows.map(row=>row.map((v,i)=>i===0?v:""))));$("revealTrace").textContent="Reveal worked trace";
  document.querySelectorAll(".support details").forEach(d=>d.open=false);
- clearEvidenceImage();$("copyStatus").textContent="";$("start").href=erlMode?challengeURL(c,"ocr-erl",true):"?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"");
+ clearEvidenceImage();$("copyStatus").textContent="";$("start").href=erlMode?challengeURL(c,"ocr-erl",true):"?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"")+(params.get("progressPilot")==="1"?"&progressPilot=1":"");
  if(workspace){$("heading").textContent="1. Write and test";$("notebook").hidden=false;$("tests").open=true;if(review)setupReview(c);}
 }
 function choose(){const items=selected().filter(c=>c.source_fields.topics.includes($("topic").value));if(items.length){const i=items.findIndex(c=>c===current);render(items[(i+1)%items.length]);}}
 async function copy(text,label,source){
- try{await navigator.clipboard.writeText(text);$("copyStatus").textContent=label+" copied.";return;}
+ const id=current?.challenge_id,progress=label==="OneNote evidence"&&review&&reviewReady()&&id?prepareCodeLabCopy({challengeId:id,traceChecked:true,statusElement:$("copyStatus"),isCurrent:()=>current?.challenge_id===id}):()=>{};
+ try{await navigator.clipboard.writeText(text);$("copyStatus").textContent=label+" copied.";void progress();return;}
  catch(e){if(source){source.closest("details").open=true;const range=document.createRange();range.selectNodeContents(source);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$("copyStatus").textContent="Selected. Press Ctrl+C or Cmd+C.";return;}const area=el("textarea");area.value=text;area.setAttribute("aria-label","OneNote text to copy");area.style.width="100%";$("copyStatus").replaceChildren(el("p","Automatic copy unavailable. Select and copy the text below."),area);area.select();}
 }
 

@@ -29,3 +29,10 @@ test('review and independent attempt have no marks; zero is a valid self-mark',(
  assert.ok(validateRevisionAttempt(h,{questionId,attemptId,status:'marked',mark:0}));
  assert.equal(validateRevisionAttempt(j,{questionId:id('J277','auto'),attemptId,status:'reviewed',mark:null}),null);
 });
+
+test('CodeLab uses registered challenge IDs, not implementation IDs or invented marks',()=>{
+ const b={questionId:'j277-01',attemptId,status:'self_checked',mark:null};
+ assert.equal(validateRevisionAttempt(j,b).kind,'codelab');assert.ok(validateRevisionAttempt(j,{...b,status:'trace_checked'}));
+ for(const bad of [{questionId:'j277-01-ocr-erl'},{mark:1},{status:'verified'},{status:'attempted'}])assert.equal(validateRevisionAttempt(j,{...b,...bad}),null);
+ assert.equal(validateRevisionAttempt(h,b),null);
+});
