@@ -21,11 +21,27 @@ export function validateRevisionAttempt(student, body) {
   const [course,kind,maxMark]=revisionProgressCatalogue[questionId];
   if(course!==courseFor(student?.cohort))return null;
   if(kind==='auto' && !(status==='marked' && (mark===0||mark===1)))return null;
-  if(kind==='self_marks' && !(status==='marked' && Number.isInteger(mark)&&mark>=0&&mark<=maxMark))return null;
-  if(kind==='self_check' && !(status==='self_checked' && mark===null))return null;
+  if(kind!=='auto' && ['attempted','reviewed'].includes(status)) {
+    if(mark!==null)return null;
+  } else {
+    if(kind==='self_marks' && !(status==='marked' && Number.isInteger(mark)&&mark>=0&&mark<=maxMark))return null;
+    if(kind==='self_check' && !(status==='self_checked' && mark===null))return null;
+  }
   return {questionId,attemptId,course,kind,maxMark,mark,status};
 }
 export async function saveRevisionAttempt(db,student,attempt) {
+  // Self-marking must finish a previously declared attempt.
+  if(attempt.kind!=='auto' && ['marked','self_checked'].includes(attempt.status)){
+    const changed=await db.prepare(`UPDATE revision_progress_attempts SET mark=?,status=?
+      WHERE code=? AND attempt_id=? AND course=? AND question_id=? AND marking_kind=?
+      AND status='attempted' AND max_mark IS ?`).bind(attempt.mark,attempt.status,student.code,
+        attempt.attemptId,attempt.course,attempt.questionId,attempt.kind,attempt.maxMark).run();
+    if(changed.meta?.changes===1)return {saved:true,duplicate:false};
+    const existing=await db.prepare(`SELECT course,question_id AS questionId,marking_kind AS kind,
+      mark,max_mark AS maxMark,status FROM revision_progress_attempts WHERE code=? AND attempt_id=?`)
+      .bind(student.code,attempt.attemptId).first();
+    return existing&&['course','questionId','kind','mark','maxMark','status'].every(k=>existing[k]===attempt[k])?{saved:true,duplicate:true}:null;
+  }
   const result=await db.prepare(`INSERT OR IGNORE INTO revision_progress_attempts
     (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status)
     VALUES (?,?,?,?,?,?,?,?)`).bind(student.code,attempt.attemptId,attempt.course,attempt.questionId,
@@ -34,6 +50,8 @@ export async function saveRevisionAttempt(db,student,attempt) {
   const existing=await db.prepare(`SELECT course,question_id AS questionId,marking_kind AS kind,
     mark,max_mark AS maxMark,status FROM revision_progress_attempts WHERE code=? AND attempt_id=?`)
     .bind(student.code,attempt.attemptId).first();
+  if(existing && attempt.status==='attempted' && ['marked','self_checked'].includes(existing.status)
+      && ['course','questionId','kind','maxMark'].every(k=>existing[k]===attempt[k]))return {saved:true,duplicate:true};
   if(!existing || ['course','questionId','kind','mark','maxMark','status'].some(k=>existing[k]!==attempt[k]))
     return null;
   return {saved:true,duplicate:true};
@@ -43,12 +61,14 @@ export async function revisionProgress(db,student) {
   const result=await db.prepare(`WITH ranked AS (
     SELECT question_id,marking_kind,mark,max_mark,status,created_at,
       ROW_NUMBER() OVER(PARTITION BY question_id ORDER BY rowid DESC) AS recency,
-      COUNT(*) OVER(PARTITION BY question_id) AS attempts,
+      SUM(CASE WHEN status<>'reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS attempts,
+      SUM(CASE WHEN status='reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS reviews,
+      SUM(CASE WHEN status IN ('marked','self_checked') THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS completions,
       MAX(mark) OVER(PARTITION BY question_id) AS best_mark
     FROM revision_progress_attempts WHERE code=? AND course=?
   )
   SELECT question_id AS questionId,marking_kind AS kind,mark AS latestMark,
-    max_mark AS maxMark,status,attempts,best_mark AS bestMark,created_at AS lastAttempt
+    max_mark AS maxMark,status,attempts,reviews,completions,best_mark AS bestMark,created_at AS lastAttempt
     FROM ranked WHERE recency=1 ORDER BY question_id`).bind(student.code,course).all();
   // The server catalogue, rather than a browser-supplied spec point, defines the mapping.
   const progress=result.results.filter(row=>Object.hasOwn(revisionProgressCatalogue,row.questionId)&&

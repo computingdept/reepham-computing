@@ -22,3 +22,10 @@ test('validates catalogue identity, course, result and mark tariff',()=>{
  assert.equal(validateRevisionAttempt(j,{questionId:c,attemptId,status:'marked',mark:1}),null);
 });
 test('catalogue contains exactly the eligible frozen baseline',()=>assert.equal(Object.keys(revisionProgressCatalogue).length,2451));
+
+test('review and independent attempt have no marks; zero is a valid self-mark',()=>{
+ const questionId=id('H446','self_marks');
+ for(const status of ['attempted','reviewed']){assert.ok(validateRevisionAttempt(h,{questionId,attemptId,status,mark:null}));assert.equal(validateRevisionAttempt(h,{questionId,attemptId,status,mark:0}),null);}
+ assert.ok(validateRevisionAttempt(h,{questionId,attemptId,status:'marked',mark:0}));
+ assert.equal(validateRevisionAttempt(j,{questionId:id('J277','auto'),attemptId,status:'reviewed',mark:null}),null);
+});
