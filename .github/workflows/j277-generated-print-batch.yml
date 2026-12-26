@@ -10,6 +10,7 @@ on:
       - 'tools/independent_booklets/j277-print-pilot-renderer.mjs'
       - 'tools/independent_booklets/j277-print-pilot.html'
       - 'tools/independent_booklets/j277-print-exceptions.mjs'
+      - 'tools/independent_booklets/j277-print-synoptic-113.mjs'
       - 'tools/independent_booklets/h446-print-batch.mjs'
       - 'tools/independent_booklets/check-j277-print-batch.mjs'
       - 'tools/independent_booklets/derive-print-content.mjs'
@@ -49,8 +50,8 @@ jobs:
               if row['status']!='generated': continue
               try:
                   with fitz.open(root/('J277_'+row['id']+'.pdf')) as pdf:
-                      assert len(pdf)==row['pages'] and (len(pdf)==4 or (len(pdf)==8 and row['id'] in ('107','115','118','139','145')))
-                      if row['id'] in ('107','115','118','139','145'):
+                      assert len(pdf)==row['pages'] and (len(pdf)==4 or (len(pdf)==8 and row['id'] in ('107','113','115','118','139','145')))
+                      if row['id'] in ('107','113','115','118','139','145'):
                           assert '9 Model Answers' in ' '.join(pdf[-1].get_text().split()),'Model answers must start on the final page'
                       for page in pdf:
                           assert abs(page.rect.width-595.28)<3 and abs(page.rect.height-841.89)<3
