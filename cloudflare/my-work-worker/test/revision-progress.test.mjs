@@ -48,8 +48,9 @@ import {specialistProgressPending} from '../src/specialist-progress-pending.mjs'
 import {codeLabProgressCatalogue} from '../src/codelab-progress-catalogue.mjs';
 import {sqlProgressCatalogue} from '../src/sql-progress-catalogue.mjs';
 import {lmcProgressCatalogue} from '../src/lmc-progress-catalogue.mjs';
+import {webProgressCatalogue} from '../src/web-progress-catalogue.mjs';
 
-test('only connected SQL and LMC IDs can submit their permitted specialist status',()=>{
+test('only connected SQL, LMC and web IDs can submit their permitted specialist status',()=>{
  assert.equal(Object.keys(specialistProgressPending).length,143);
  assert.equal(Object.keys(codeLabProgressCatalogue).length,635);
  let guided=0;
@@ -58,11 +59,11 @@ test('only connected SQL and LMC IDs can submit their permitted specialist statu
   assert.equal(Object.hasOwn(codeLabProgressCatalogue,questionId),false);
   assert.equal(Object.hasOwn(revisionProgressCatalogue,questionId),false);
   const student=row.course==='J277'?j:h;
-  const sql=Object.hasOwn(sqlProgressCatalogue,questionId),lmc=Object.hasOwn(lmcProgressCatalogue,questionId),connected=sql||lmc;
-  assert.equal(connected,row.independentCandidate&&(row.bank.endsWith('-sql')||row.bank==='h446-lmc'));
+  const sql=Object.hasOwn(sqlProgressCatalogue,questionId),lmc=Object.hasOwn(lmcProgressCatalogue,questionId),web=Object.hasOwn(webProgressCatalogue,questionId),connected=sql||lmc||web;
+  assert.equal(connected,row.independentCandidate&&(row.bank.endsWith('-sql')||row.bank==='h446-lmc'||row.bank==='h446-web'));
   for(const status of ['self_checked','trace_checked','verified']){
    const result=validateRevisionAttempt(student,{questionId,attemptId,status,mark:null,attemptSeconds:120});
-   assert.equal(Boolean(result),(sql&&status==='verified')||(lmc&&status==='self_checked'));
+   assert.equal(Boolean(result),((sql||web)&&status==='verified')||(lmc&&status==='self_checked'));
    assert.equal(validateRevisionAttempt(student===j?h:j,{questionId,attemptId,status,mark:null,attemptSeconds:120}),null);
   }
   if(connected)assert.equal(validateRevisionAttempt(student,{questionId,attemptId,status:'verified',mark:1,attemptSeconds:120}),null);
@@ -71,4 +72,5 @@ test('only connected SQL and LMC IDs can submit their permitted specialist statu
  assert.equal(guided,4);
  assert.equal(Object.keys(sqlProgressCatalogue).length,66);
  assert.equal(Object.keys(lmcProgressCatalogue).length,40);
+ assert.equal(Object.keys(webProgressCatalogue).length,16);
 });
