@@ -14,7 +14,7 @@ try{
  await page.waitForFunction(()=>!document.getElementById("start").disabled);
  await page.waitForTimeout(1500);
  await page.locator("#student-tab").click();await page.waitForTimeout(1000);
- const term=page.locator(".rain-token.term").first();const key=await term.getAttribute("data-pair");await term.click();await page.waitForTimeout(600);
+ const term=page.locator(".rain-token.term").first();const key=await term.getAttribute("data-pair");await term.click({force:true});await page.waitForTimeout(600);
  await page.locator(".rain-token.definition").evaluateAll((els,k)=>els.find(e=>e.dataset.pair===k).click(),key);await page.waitForTimeout(850);
  await page.locator("#teacher-tab").click();await page.waitForTimeout(1000);await page.locator("#start").click();await page.waitForTimeout(900);
  for(let i=0;i<5;i++){
