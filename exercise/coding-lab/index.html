@@ -1560,7 +1560,7 @@ function journeyReadyToExport(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current);
  return j.plan&&j.step===current.req.length&&n.testsDone===current.tests.length&&n.ownDone===n.ownTotal&&journeyTraceAttempted()&&j.checked;
 }
-function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;saveLabEvidence(current);refreshJourney();}
+function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;saveLabEvidence(current);refreshJourney();if(new URLSearchParams(location.search).get('progressPilot')==='1'&&current.id==='01')import('/assets/activity-progress-pilot.mjs').then(m=>m.record('j277','codelab','j277-01','self-checked',undefined,$('journeyCopyStatus'))).catch(()=>{});}
 function refreshJourney(){
  if(!journeyPilot||!current||!$("journeyEvidence"))return;
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
