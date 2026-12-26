@@ -278,10 +278,10 @@ function projectTextHandout(s,id){
   const prompt=q.question_text.replace(/^\d+\s*MARKS?\s*/i,"");
   questions.push({id:q.record_id,prompt,marks:mark?Number(mark[1]):null,model,rule:"",scheme:"classroom",figurePaths:{question:null,answer:null}});
  }
- if(!questions.length&&id==="095"&&Array.isArray(owner.e))for(const [i,pair] of owner.e.entries()){
+ if(!questions.length&&["078","095"].includes(id)&&Array.isArray(owner.e))for(const [i,pair] of owner.e.entries()){
   if(!Array.isArray(pair)||pair.length!==2||!pair.every(x=>typeof x==="string"&&x.trim()))continue;
   const mark=/\[(\d+)\s*marks?\]/i.exec(pair[0]);if(!mark)continue;
-  questions.push({id:"J277-095-authored-"+(i+1),prompt:pair[0],marks:Number(mark[1]),model:pair[1],rule:"",scheme:"classroom",figurePaths:{question:null,answer:null}});
+  questions.push({id:"J277-"+id+"-authored-"+(i+1),prompt:pair[0],marks:Number(mark[1]),model:pair[1],rule:"",scheme:"classroom",figurePaths:{question:null,answer:null}});
  }
  require(questions.length,"No self-contained matched practice question");
  const summary=summaryData(buildDatabase(s.lessons,s.objectives,s.vocabulary),"J277",id);
