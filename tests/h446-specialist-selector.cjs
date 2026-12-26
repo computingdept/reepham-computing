@@ -71,10 +71,18 @@ const assert=require("node:assert/strict");
  const all=add(up,"if (this.keys.down.isDown) { this.car.y += this.speed; }");await movement.locator("#focusCode").fill(all);await movement.locator("#run").click();await waitFeedback(/All 3 tasks complete/);assert.ok(await movement.locator("#next").isEnabled());
  await movement.locator("#next").click();assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);
  const independent=await movement.locator("#focusCode").inputValue();assert.match(independent,/Write your complete movement algorithm here/);assert.ok(!independent.includes("this.keys."));assert.ok(await movement.locator("#independentFeedback").isHidden());assert.ok(await movement.locator("#evidence").isHidden());assert.ok(await movement.locator("#runPreview").isHidden());
+ const blocked=async locator=>locator.evaluate(el=>['paste','drop','beforeinput'].map(type=>{const e=type==='beforeinput'?new InputEvent(type,{bubbles:true,cancelable:true,inputType:'insertFromPaste',data:'solution'}):new Event(type,{bubbles:true,cancelable:true});return !el.dispatchEvent(e)}));
+ assert.deepEqual(await blocked(movement.locator("#focusCode")),[true,true,true]);assert.equal(await movement.locator("#focusCode").inputValue(),independent);
+ assert.match(await movement.locator("#pasteNotice").textContent(),/Paste is disabled/);
+ await movement.locator("#focusToggle").count().then(async n=>{if(n)await movement.locator("#focusToggle").click();else await movement.getByRole("button",{name:"Show full game code",exact:true}).click()});
+ assert.deepEqual(await blocked(movement.locator("#code")),[true,true,true]);
+ await movement.getByRole("button",{name:"Show current method",exact:true}).click();
+
  await movement.locator("#run").click();await movement.locator("#independentFeedback").filter({hasText:"Not all checks passed"}).waitFor();assert.ok(await movement.locator("#evidence").isHidden());
  await movement.locator("#focusCode").fill(all.replaceAll("this.speed","2"));await movement.locator("#run").click();await movement.locator("#independentFeedback").filter({hasText:"Not all checks passed"}).waitFor();assert.match(await movement.locator("#independentFeedback").textContent(),/TRY AGAIN · Configurable speed/);assert.ok(await movement.locator("#evidence").isHidden());
  await movement.locator("#focusCode").fill(all);await movement.locator("#run").click();await movement.locator("#independentFeedback").filter({hasText:"All four checks passed"}).waitFor();assert.ok(await movement.locator("#evidence").isVisible());
  await movement.locator("#teacherToggle").click();await movement.locator("#p1").click();
+ assert.deepEqual(await blocked(movement.locator("#focusCode")),[false,false,false]);
  assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);assert.match(await movement.locator("#focusCode").inputValue(),/moveVehicle\(\)/);
  await movement.locator("#p2").click();assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);
  await movement.locator("#teacherToggle").click();
