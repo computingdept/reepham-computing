@@ -15,7 +15,7 @@ try{
  const all=(await page.evaluate(()=>window.J277PrintReview.ids)).slice().sort((a,b)=>Number(a)-Number(b));
  const ids=process.argv.length>2?process.argv.slice(2):all,results=[];
  if(ids.some(id=>!all.includes(id))||new Set(ids).size!==ids.length)throw Error("Invalid targeted lesson IDs");
- const allowed=(id,pages)=>pages===4||pages===8&&["107","115","118","139","145"].includes(id);
+ const allowed=(id,pages)=>pages===4||pages===8&&["107","113","115","118","139","145"].includes(id);
  await fs.mkdir(out+"/assembled",{recursive:true});
  for(const id of ids){
   let result;
@@ -27,7 +27,7 @@ try{
      // Serialize before rendering to verify the actual lesson-record boundary.
      payload=JSON.stringify(data);
      const r=await window.J277PrintReview.render(JSON.parse(payload));
-     if(r.pages!==4&&!(r.pages===8&&["107","115","118","139","145"].includes(id)))throw Error("Invalid page count");
+     if(r.pages!==4&&!(r.pages===8&&["107","113","115","118","139","145"].includes(id)))throw Error("Invalid page count");
      const bytes=new Uint8Array(await r.pdf.arrayBuffer());
      let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
      return {id,status:"generated",pages:r.pages,bytes:btoa(binary),measured:r.measured,plan:r.attempts.find(x=>x.complete)?.plan,payload};
