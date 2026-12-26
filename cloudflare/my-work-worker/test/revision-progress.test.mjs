@@ -43,3 +43,21 @@ test('duration accepts bounded whole seconds and is optional for older clients',
  for(const seconds of [-1,1.5,28801,'10',true])assert.equal(validateRevisionAttempt(j,{...b,attemptSeconds:seconds}),null);
  assert.equal(validateRevisionAttempt(j,b).attemptSeconds,null);
 });
+
+import {specialistProgressPending} from '../src/specialist-progress-pending.mjs';
+import {codeLabProgressCatalogue} from '../src/codelab-progress-catalogue.mjs';
+
+test('specialist mapping is complete but pending IDs cannot write progress',()=>{
+ assert.equal(Object.keys(specialistProgressPending).length,143);
+ assert.equal(Object.keys(codeLabProgressCatalogue).length,635);
+ let guided=0;
+ for(const [questionId,row] of Object.entries(specialistProgressPending)){
+  assert.equal(row.recording,'pending'); assert.ok(row.refs.length);
+  assert.equal(Object.hasOwn(codeLabProgressCatalogue,questionId),false);
+  assert.equal(Object.hasOwn(revisionProgressCatalogue,questionId),false);
+  const student=row.course==='J277'?j:h;
+  for(const status of ['self_checked','trace_checked','verified'])assert.equal(validateRevisionAttempt(student,{questionId,attemptId,status,mark:null,attemptSeconds:120}),null);
+  if(!row.independentCandidate)guided++;
+ }
+ assert.equal(guided,4);
+});
