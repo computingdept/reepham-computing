@@ -52,3 +52,17 @@ CREATE TABLE IF NOT EXISTS work_set_items (
 );
 
 CREATE INDEX IF NOT EXISTS work_sets_by_year ON work_sets(cohort, active, target_code);
+
+-- Optional, isolated Revision / CodeLab pilot; no existing tables are changed.
+CREATE TABLE IF NOT EXISTS student_activity_progress (
+  code TEXT NOT NULL REFERENCES practice_codes(code),
+  course TEXT NOT NULL CHECK (course IN ('j277','h446')),
+  area TEXT NOT NULL CHECK (area IN ('revision','codelab')),
+  activity_id TEXT NOT NULL,
+  status TEXT NOT NULL,
+  score INTEGER,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (code, course, area, activity_id),
+  CHECK ((area = 'revision' AND status = 'completed' AND score IS NOT NULL AND score BETWEEN 0 AND 100)
+    OR (area = 'codelab' AND status = 'self-checked' AND score IS NULL))
+);
