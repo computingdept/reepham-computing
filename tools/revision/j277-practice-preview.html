@@ -74,9 +74,19 @@ const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
 function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(r.answer)?["True","False"]:null;if(r.format!=="mcq")return null;try{const a=JSON.parse(r.options_json);return Array.isArray(a)&&a.length>=2&&a.every(x=>typeof x==="string")&&a.some(x=>x===r.answer)?a:null;}catch{return null;}}
 function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"");}
+// Revision-only projection of existing reviewed OCR ERL worked answers.
+const codePracticeIds=new Set(["J277-L019-Q4","J277-L021-Q4","J277-L038-Q4","J277-L051-Q4","J277-L054-Q4","J277-L061-Q4","J277-L067-Q4","J277-L081-Q4","J277-L084-Q4","J277-L088-Q4","J277-L096-Q4","J277-L099-Q3","J277-L117-Q4","J277-L125-Q4","J277-L132-Q4","J277-L139-Q4","J277-L160-Q4"]);
 function workedModel(r){
  try{
   const replacement={question:r.question,worked:JSON.parse(r.worked_answer_json)};
+  if(r.question_code){
+   if(!codePracticeIds.has(r.question_id))return null;
+   replacement.questionCode=r.question_code;
+   // Classroom step controls are not present in Revision; show all worked steps.
+   delete replacement.worked.presentation;
+   const trace=replacement.worked.execution;
+   if(trace!==undefined&&(!Array.isArray(trace)||!trace.length||!trace.every(step=>step&&Number.isInteger(step.line)&&step.line>0&&step.values&&typeof step.values==="object"&&!Array.isArray(step.values)&&Object.values(step.values).every(v=>typeof v==="string")&&(step.run===undefined||Number.isInteger(step.run)))))return null;
+  }
   return validWorked(replacement)?replacement:null;
  }catch{return null;}
 }
@@ -92,8 +102,9 @@ function eligible(item){
   try{if(point)groupModel(r,point);else if(band)bandedResponseMarkup(r,band);}catch{return false;}
   return true;
  }
- if(hasData(r.question_resources_json)||r.question_code)return false;
+ if(hasData(r.question_resources_json))return false;
  if(r.format==="worked_answer")return !!workedModel(r);
+ if(r.question_code)return false;
  if(hasData(r.worked_answer_json))return false;
  if(["true_false","mcq"].includes(r.format))return !!optionsFor(r);
  return ["constructed_response","authored_fallback"].includes(r.format);
@@ -112,6 +123,27 @@ function renderWorked(parent,replacement){
  const answerPanel=document.createElement("div");answerPanel.className="donow-review-answer";
  if(!replaceWorkedDoNow(card,review,answerPanel,replacement,"CHALLENGE"))throw Error("Central worked-answer rendering failed");
  parent.append(answerPanel);
+ if(replacement.questionCode&&replacement.worked.execution){
+  const trace=replacement.worked.execution;
+  const keys=[...new Set(trace.flatMap(step=>Object.keys(step.values)))];
+  const runs=trace.some(step=>step.run!==undefined);
+  const table=document.createElement("table");table.className="worked-table";
+  const caption=document.createElement("caption");caption.textContent="Worked trace table";table.append(caption);
+  const head=document.createElement("thead"),header=document.createElement("tr");
+  for(const label of [...(runs?["Test"]:[]),"Line",...keys.map(key=>key==="output"?"Output":key)]){
+   const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);
+  }
+  head.append(header);table.append(head);
+  const body=document.createElement("tbody");
+  for(const step of trace){
+   const tr=document.createElement("tr");
+   for(const value of [...(runs?[step.run??""]:[]),step.line,...keys.map(key=>step.values[key]??"")]){
+    const td=document.createElement("td");td.textContent=String(value);tr.append(td);
+   }
+   body.append(tr);
+  }
+  table.append(body);parent.append(table);
+ }
 }
 function guide(){
  if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current specification-led guide unit unavailable");
@@ -121,7 +153,7 @@ function guide(){
 function automaticRecall(item){
  if(item.kind!=="recall")return false;
  const r=item.record;
- return !!(optionsFor(r)||typedRecallRule(r)||orderRecallRule(r)||matchRecallRule(r));
+ return !r.question_code&&!!(optionsFor(r)||typedRecallRule(r)||orderRecallRule(r)||matchRecallRule(r));
 }
 function show(){
  const unit=state.model.byUnit[state.unit];
@@ -129,7 +161,7 @@ function show(){
  state.items=modes[state.mode];
  state.position=Math.min(state.position,Math.max(0,state.items.length-1));
  const item=state.items[state.position],r=item?.record;
- $("answer").hidden=true;$("answer").removeAttribute("data-result");$("answer").replaceChildren();$("response").value="";$("typedResponse").value="";$("typedResponse").disabled=false;$("typedResponse").required=false;$("typed").hidden=true;state.orderActivity=null;state.matchActivity=null;state.examActivity=null;$("options").replaceChildren();$("code").hidden=true;$("questionFigure").replaceChildren();$("questionFigure").hidden=true;
+ $("answer").hidden=true;$("answer").removeAttribute("data-result");$("answer").replaceChildren();$("response").value="";$("typedResponse").value="";$("typedResponse").disabled=false;$("typedResponse").required=false;$("typed").hidden=true;state.orderActivity=null;state.matchActivity=null;state.examActivity=null;$("options").replaceChildren();$("code").hidden=true;$("code").textContent="";$("questionFigure").replaceChildren();$("questionFigure").hidden=true;
  $("attempt").hidden=!item;$("previous").disabled=state.position===0;$("next").disabled=state.position>=state.items.length-1;
  setText("position",item?"Question "+(state.position+1)+" of "+state.items.length:"No supported questions");
  setText("marks",item&&item.kind==="exam"?r.marks+" marks":item&&state.mode==="exam"?"Written practice":"");
@@ -137,6 +169,7 @@ function show(){
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
  setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
  if(!item)return;
+ if(item.kind==="recall"&&r.question_code){setText("code",r.question_code);$("code").hidden=false;}
  if(item.kind==="exam"&&r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}
  const options=state.mode==="recall"&&item.kind==="recall"?optionsFor(r):null;
  const typed=state.mode==="recall"&&item.kind==="recall"&&!options?typedRecallRule(r):null;
