@@ -1,6 +1,8 @@
 // Cloudflare Workers + D1 backend for RHS Computing's code-only practice pilot.
 // No pupil names, email addresses, or school identifiers are accepted or stored.
 
+import {pilotAllowed,validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './revision-progress.mjs';
+
 const CODE_PATTERN = /^P-[A-HJ-NP-Z2-9]{10}$/;
 const ITEM_PATTERN = /^(j277|h446)-(?:skill|practice)-[a-z0-9-]{1,80}$/;
 const ASSIGNMENT_PATTERN = /^(10|11|12|13)\|(j277|h446)-(?:skill|practice)-[a-z0-9-]{1,80}\|(both)?$/;
@@ -749,6 +751,17 @@ async function handle(request, env) {
     return respond({ signedOut: true });
   }
 
+  if (path === '/v1/learner/revision-progress' && (request.method === 'GET' || request.method === 'POST')) {
+    const student = await sessionLearner(request, env);
+    if (!student) return respond({ error: 'Please sign in to My Work.' }, 401);
+    if (!pilotAllowed(student, env.REVISION_PROGRESS_PILOT_CODES)) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
+    if (request.method === 'GET') return respond(await revisionProgress(env.DB, student));
+    const attempt = validateRevisionAttempt(student, await jsonBody(request));
+    if (!attempt) return respond({ error: 'Invalid Revision result for your course.' }, 400);
+    const result = await saveRevisionAttempt(env.DB, student, attempt);
+    return result ? respond(result) : respond({ error: 'Attempt identifier already used for a different result.' }, 409);
+  }
+
   if (path === '/v1/learner/overview' && request.method === 'POST') {
     const student = await sessionLearner(request, env);
     if (!student) return respond({ error: 'Please sign in to My Work.' }, 401);
@@ -878,6 +891,16 @@ async function handle(request, env) {
 
   if (path.startsWith('/v1/teacher/')) {
     if (!teacherIsValid(request, env)) return respond({ error: 'Teacher access required' }, 401);
+    if (path === '/v1/teacher/revision-progress' && request.method === 'POST') {
+      const { username: rawUsername } = await jsonBody(request);
+      const username = normalizeUsername(rawUsername);
+      if (!username) return respond({ error: 'Enter an anonymous username' }, 400);
+      const student = await env.DB.prepare(`SELECT p.code, p.cohort FROM login_profiles l
+        JOIN practice_codes p ON p.code = l.code WHERE l.username_key = ? AND p.enabled = 1`)
+        .bind(await usernameKey(username)).first();
+      if (!pilotAllowed(student, env.REVISION_PROGRESS_PILOT_CODES)) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
+      return respond({ username, cohort: student.cohort, ...await revisionProgress(env.DB, student) });
+    }
     if (path === '/v1/teacher/synoptic/used' && request.method === 'GET') {
       const cohort = url.searchParams.get('cohort');
       if (!['Y11', 'Y13'].includes(cohort)) return respond({ error: 'Choose Year 11 or Year 13' }, 400);

@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {pilotAllowed,validateRevisionAttempt} from '../src/revision-progress.mjs';
+import {revisionProgressCatalogue} from '../src/revision-progress-catalogue.mjs';
+const j={code:'P-AAAAAAAAAA',cohort:'Y11'},h={code:'P-BBBBBBBBBB',cohort:'Y12'};
+const secret=j.code+','+h.code;
+const attemptId='12345678-abcd-4abc-8abc-123456789abc';
+const id=(course,kind)=>Object.keys(revisionProgressCatalogue).find(k=>revisionProgressCatalogue[k][0]===course&&revisionProgressCatalogue[k][1]===kind);
+test('pilot fails closed except exactly two authorised codes',()=>{
+ assert.equal(pilotAllowed(j,secret),true); assert.equal(pilotAllowed(h,secret),true);
+ for(const s of [undefined,'',j.code,j.code+','+j.code,secret+',P-CCCCCCCCCC'])assert.equal(pilotAllowed(j,s),false);
+ assert.equal(pilotAllowed({code:'P-CCCCCCCCCC',cohort:'Y11'},secret),false);
+});
+test('validates catalogue identity, course, result and mark tariff',()=>{
+ const questionId=id('J277','auto');const b={questionId,attemptId,status:'marked',mark:1};
+ assert.ok(validateRevisionAttempt(j,b));assert.equal(validateRevisionAttempt(h,b),null);
+ for(const bad of [{mark:2},{mark:null},{status:'self_checked'},{questionId:'unknown'},{attemptId:'bad'},{answer:'text'}])assert.equal(validateRevisionAttempt(j,{...b,...bad}),null);
+ const q=id('H446','self_marks'),max=revisionProgressCatalogue[q][2];
+ assert.ok(validateRevisionAttempt(h,{questionId:q,attemptId,status:'marked',mark:max}));
+ assert.equal(validateRevisionAttempt(h,{questionId:q,attemptId,status:'marked',mark:max+1}),null);
+ const c=id('J277','self_check');assert.ok(validateRevisionAttempt(j,{questionId:c,attemptId,status:'self_checked',mark:null}));
+ assert.equal(validateRevisionAttempt(j,{questionId:c,attemptId,status:'marked',mark:1}),null);
+});
+test('catalogue contains exactly the eligible frozen baseline',()=>assert.equal(Object.keys(revisionProgressCatalogue).length,2451));
