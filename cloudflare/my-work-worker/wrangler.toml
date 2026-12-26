@@ -5,7 +5,8 @@ workers_dev = true
 keep_vars = true
 
 [vars]
-ALLOWED_ORIGINS = "https://rhsccs.org"
+# Temporary local development access during two-account pilot; remove after testing.
+ALLOWED_ORIGINS = "https://rhsccs.org,http://localhost:8000"
 
 [[d1_databases]]
 binding = "DB"
