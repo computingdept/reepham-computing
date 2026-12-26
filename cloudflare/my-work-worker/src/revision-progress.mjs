@@ -91,11 +91,13 @@ export async function revisionProgress(db,student,{teacherView=false}={}) {
       SUM(CASE WHEN status<>'reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS attempts,
       SUM(CASE WHEN status='reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS reviews,
       SUM(CASE WHEN status IN ('marked','self_checked','trace_checked') THEN 1 ELSE 0 END) OVER(PARTITION BY question_id) AS completions,
-      MAX(mark) OVER(PARTITION BY question_id) AS best_mark
+      MAX(mark) OVER(PARTITION BY question_id) AS best_mark,
+      FIRST_VALUE(mark) OVER(PARTITION BY question_id ORDER BY CASE WHEN status='marked' THEN 0 ELSE 1 END,rowid DESC) AS latest_mark,
+      MAX(CASE WHEN status<>'reviewed' THEN created_at END) OVER(PARTITION BY question_id) AS last_attempt
     FROM revision_progress_attempts WHERE code=? AND course=?
   )
-  SELECT question_id AS questionId,marking_kind AS kind,mark AS latestMark,
-    max_mark AS maxMark,status,attempts,reviews,completions,best_mark AS bestMark,created_at AS lastAttempt
+  SELECT question_id AS questionId,marking_kind AS kind,latest_mark AS latestMark,
+    max_mark AS maxMark,status,attempts,reviews,completions,best_mark AS bestMark,last_attempt AS lastAttempt,created_at AS lastActivity
     FROM ranked WHERE recency=1 ORDER BY question_id`).bind(student.code,course).all();
   // The server catalogue, rather than a browser-supplied spec point, defines the mapping.
   const progress=result.results.filter(row=>Object.hasOwn(activityCatalogue,row.questionId)&&
