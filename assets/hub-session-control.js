@@ -44,5 +44,12 @@
     render();verify();
     window.addEventListener('pageshow',function(event){if(event.persisted)verify();});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  // A deferred script can run at readyState "interactive" BEFORE the
+  // shared hub's DOMContentLoaded handler creates the controls.
+  // Try immediately for an already-built header, then after that event.
+  if(document.readyState!=='complete'){
+    document.addEventListener('DOMContentLoaded',init,{once:true});
+    window.addEventListener('load',init,{once:true});
+  }
+  init();
 })();
