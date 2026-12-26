@@ -201,7 +201,7 @@
           "html": "<h2>Compare solutions</h2><p>The pair scan and grid scan return the same count for the same cell IDs. The grid needs extra occupancy storage. The route experiment illustrates exponential growth on a different task.</p><p><b>Try it:</b> Change the sample size, compare counts, then drive and measure actual track objects. Operation counts are not frame rates.</p><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(b) · Suitability; 2.2.2(e) · Abstraction</h3><p>Compare algorithms for the same defined task. Grid occupancy is a model, not full geometric collision detection.</p></div>"
         },
         {
-          "html": "<h2>Improve the game model</h2><p>The pair scan and recursive demonstration are already written. Find countVehicles(cells) at the bottom of the editor. Change one line at a time, then press Run.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(c–d)</h3><p>Measure and compare quadratic, linear and exponential growth.</p></div>"
+          "html": "<h2>Improve the game model</h2><p>The editor is already showing <code>countVehicles(cells)</code>. Follow one task at a time. The first and last tasks involve testing, not typing. Use <b>Run &amp; check</b> after each task to unlock the next.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(c–d)</h3><p>Measure and compare quadratic, linear and exponential growth.</p></div>"
         },
         {
           "html": "<h2>Independent performance challenge</h2><p><b>10 minutes · two short methods</b></p><p>The track, movement and pair scan are supplied. Both assessed methods start empty. Type your own code; pasting and dropping are disabled.</p><p id=\"pasteNotice\" role=\"status\" aria-live=\"polite\"></p><h3>Task 1 — countVehicles(cells)</h3><p>Return an array of 16 counters, initially zero. Count each supplied cell ID (0–15) once. For [0, 2, 2, 3, 0], the first four counters are [2, 0, 2, 1]. All other counters remain zero.</p><h3>Task 2 — countRoutes(junctions)</h3><p>Independently implement a recursive algorithm that enumerates routes with two choices at each junction. Input is a non-negative integer from 0 to 12. Zero junctions has one possible route; 1 has 2, 2 has 4 and 4 has 16. Use a terminating base case and two recursive branches with a smaller problem. Do not replace enumeration with a power calculation.</p><h3>Success criteria</h3><ul><li>Empty, single and repeated cell IDs are counted correctly.</li><li>Grid and pair scans agree on the number of candidate pairs.</li><li>Recursion terminates and returns correct route counts.</li><li>The implementation actually explores both recursive branches.</li></ul><p>Use <b>Run &amp; check</b>. Complete Task 1 first, then Task 2. Copy your evidence when all checks pass.</p><p id=\"independentFeedback\" role=\"status\" aria-live=\"polite\"></p><div class=\"callout\"><b>Exam link:</b> Explain why enumerating all routes with two choices at each junction has exponential time complexity. (3 marks)</div><p><b>NEA link:</b> Where could you replace repeated comparisons with a counting array?</p>"
@@ -209,14 +209,14 @@
       ],
       "guided": {
         "titles": [
-          "Prepare the counting array",
-          "Count a vehicle",
-          "Check repeated cell IDs"
+          "Test the empty counting array",
+          "Count each vehicle",
+          "Verify repeated cell IDs"
         ],
         "bodies": [
-          "<p>The supplied <code>Array(16).fill(0)</code> creates sixteen counters. Each starts at zero. This first check confirms the empty grid.</p>",
-          "<p>For each cell ID, increase its counter by one. The loop is already written.</p><pre>counts[cell]++;</pre>",
-          "<p>Run and check [0, 2, 2, 3, 0]. The first four counters should be [2, 0, 2, 1]; the remaining counters stay zero.</p>"
+          "<p>The following initialisation is already in your editor:</p><pre>let counts = Array(16).fill(0);</pre><p><b>Your action:</b> Do not type or change anything. Select <b>Run &amp; check</b> to confirm that all 16 counters are zero for an empty array.</p>",
+          "<p><b>Your action:</b> Find this comment inside the supplied <code>for</code> loop:</p><pre>// STEP: increase the count for this cell.</pre><p>Replace just that comment with:</p><pre>counts[cell]++;</pre><p>Keep the rest of the method unchanged. Select <b>Run &amp; check</b>.</p>",
+          "<p><b>Your action:</b> Do not add any more code. Predict the first four counters for <code>[0, 2, 2, 3, 0]</code>: <code>[2, 0, 2, 1]</code>. The remaining twelve should be zero.</p><p>Select <b>Run &amp; check</b> again and compare the expected and actual results. When the checks pass, select <b>Next</b> for You Do.</p>"
         ]
       }
     },
@@ -242,7 +242,7 @@
           "html": "<h2>Compare solutions</h2><p>The pair scan and grid scan return the same count for the same cell IDs. The grid needs extra occupancy storage. The route experiment illustrates exponential growth on a different task.</p><p><b>Try it:</b> Change the sample size, compare counts, then drive and measure actual track objects. Operation counts are not frame rates.</p><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(b) · Suitability; 2.2.2(e) · Abstraction</h3><p>Compare algorithms for the same defined task. Grid occupancy is a model, not full geometric collision detection.</p></div>"
         },
         {
-          "html": "<h2>Improve the game model</h2><p>The pair scan and recursive demonstration are already written. Find countVehicles(cells) at the bottom of the editor. Change one line at a time, then press Run.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(c–d)</h3><p>Measure and compare quadratic, linear and exponential growth.</p></div>"
+          "html": "<h2>Improve the game model</h2><p>The editor is already showing <code>countVehicles(cells)</code>. Follow one task at a time. The first and last tasks involve testing, not typing. Use <b>Run &amp; check</b> after each task to unlock the next.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(c–d)</h3><p>Measure and compare quadratic, linear and exponential growth.</p></div>"
         },
         {
           "html": "<h2>Independent performance challenge</h2><p><b>10 minutes · two short methods</b></p><p>The track, movement and pair scan are supplied. Both assessed methods start empty. Type your own code; pasting and dropping are disabled.</p><p id=\"pasteNotice\" role=\"status\" aria-live=\"polite\"></p><h3>Task 1 — countVehicles(cells)</h3><p>Return an array of 16 counters, initially zero. Count each supplied cell ID (0–15) once. For [0, 2, 2, 3, 0], the first four counters are [2, 0, 2, 1]. All other counters remain zero.</p><h3>Task 2 — countRoutes(junctions)</h3><p>Independently implement a recursive algorithm that enumerates routes with two choices at each junction. Input is a non-negative integer from 0 to 12. Zero junctions has one possible route; 1 has 2, 2 has 4 and 4 has 16. Use a terminating base case and two recursive branches with a smaller problem. Do not replace enumeration with a power calculation.</p><h3>Success criteria</h3><ul><li>Empty, single and repeated cell IDs are counted correctly.</li><li>Grid and pair scans agree on the number of candidate pairs.</li><li>Recursion terminates and returns correct route counts.</li><li>The implementation actually explores both recursive branches.</li></ul><p>Use <b>Run &amp; check</b>. Compare the operation counts for sample sizes 8, 16 and 32, and routes with 4, 8 and 12 junctions. Explain the patterns.</p><p id=\"independentFeedback\" role=\"status\" aria-live=\"polite\"></p><div class=\"callout\"><b>Exam link:</b> Explain why enumerating all routes with two choices at each junction has exponential time complexity. (3 marks)</div><p><b>NEA link:</b> Where could you replace repeated comparisons with a counting array?</p>"
@@ -250,14 +250,14 @@
       ],
       "guided": {
         "titles": [
-          "Prepare the counting array",
-          "Count a vehicle",
-          "Check repeated cell IDs"
+          "Test the empty counting array",
+          "Count each vehicle",
+          "Verify repeated cell IDs"
         ],
         "bodies": [
-          "<p>The supplied <code>Array(16).fill(0)</code> creates sixteen counters. Each starts at zero. This first check confirms the empty grid.</p>",
-          "<p>For each cell ID, increase its counter by one. The loop is already written.</p><pre>counts[cell]++;</pre>",
-          "<p>Run and check [0, 2, 2, 3, 0]. The first four counters should be [2, 0, 2, 1]; the remaining counters stay zero.</p>"
+          "<p>The following initialisation is already in your editor:</p><pre>let counts = Array(16).fill(0);</pre><p><b>Your action:</b> Do not type or change anything. Select <b>Run &amp; check</b> to confirm that all 16 counters are zero for an empty array.</p>",
+          "<p><b>Your action:</b> Find this comment inside the supplied <code>for</code> loop:</p><pre>// STEP: increase the count for this cell.</pre><p>Replace just that comment with:</p><pre>counts[cell]++;</pre><p>Keep the rest of the method unchanged. Select <b>Run &amp; check</b>.</p>",
+          "<p><b>Your action:</b> Do not add any more code. Predict the first four counters for <code>[0, 2, 2, 3, 0]</code>: <code>[2, 0, 2, 1]</code>. The remaining twelve should be zero.</p><p>Select <b>Run &amp; check</b> again and compare the expected and actual results. When the checks pass, select <b>Next</b> for You Do.</p>"
         ]
       }
     }
