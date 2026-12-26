@@ -58,7 +58,7 @@ import {revisionExamIndex,revisionExamStages,mountRevisionExam} from "./revision
 import {createRevisionPracticeIndex} from "./j277-practice-read-model.mjs";
 import {j277RevisionConfig} from "./j277-revision-config.mjs";
 import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
-import {groupModel,feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {groupModel,feedbackMarkup,fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
 import {validWorked,replaceWorkedDoNow} from "../../assets/h446-lesson/h446-do-now-q34.js";
 const $=id=>document.getElementById(id);
@@ -182,10 +182,10 @@ function eligible(item){
  if(["true_false","mcq"].includes(r.format))return !!optionsFor(r);
  return ["constructed_response","authored_fallback"].includes(r.format);
 }
-function addFigure(parent,asset,alt){
+function addFigure(parent,asset,alt,onError){
  if(!figurePath(asset))throw Error("Invalid central exam figure");
  const img=document.createElement("img");img.className="practice-figure";img.src=path(asset.slice(1));img.alt=alt;
- img.addEventListener("error",()=>{const msg=document.createElement("p");msg.textContent="Central figure unavailable; review required.";img.replaceWith(msg);});
+ img.addEventListener("error",()=>{if(img.parentNode!==parent)return;const msg=document.createElement("p");msg.textContent="Central figure unavailable; review required.";img.replaceWith(msg);onError?.();});
  parent.append(img);
 }
 function appendText(parent,tag,content){const node=document.createElement(tag);node.textContent=content;parent.append(node);return node;}
@@ -228,6 +228,341 @@ function automaticRecall(item){
  const r=item.record;
  return !r.question_code&&!!(optionsFor(r)||typedRecallRule(r)||orderRecallRule(r)||matchRecallRule(r));
 }
+// Presentation-only projections of reviewed central exam prompts. A changed record
+// or asset reference falls back to the full central prompt, never a stale shortened one.
+const reviewedExamPresentation={
+  "RHS-J277-001": [
+    "f8584020",
+    "/assets/j277/exam-figures/rhs-001-question.svg",
+    "figure",
+    "A cinema is reviewing the storage units used for its video files.\n\nFor each capacity in the table, select its equivalent from: 2 megabytes, 2 petabytes, 2 kilobytes, 2 bytes, 2 gigabytes. [4]"
+  ],
+  "RHS-J277-007": [
+    "c268882c",
+    "/assets/j277/exam-figures/rhs-007-question.svg",
+    "figure",
+    "A computer in a design office uses several CPU components and registers.\n\nComplete the four missing entries in the table. [4]"
+  ],
+  "RHS-J277-010": [
+    "1f40583e",
+    "/assets/j277/exam-figures/rhs-010-question.svg",
+    "text"
+  ],
+  "RHS-J277-018": [
+    "7782bd18",
+    "/assets/j277/exam-figures/rhs-018-question.svg",
+    "text"
+  ],
+  "RHS-J277-020": [
+    "51ad1b35",
+    "/assets/j277/exam-figures/rhs-020-question.svg",
+    "figure",
+    "A radio station changes a recording.\n\nFor each change in the table, select every effect that applies: file size increases, file size decreases, accuracy increases, accuracy decreases. [3]"
+  ],
+  "RHS-J277-021": [
+    "7a242d71",
+    "/assets/j277/exam-figures/rhs-021-question.svg",
+    "figure",
+    "A museum archives exhibit labels with ASCII characters.\n\nUse the consecutive codes in the table to work out which letter is represented by decimal ASCII code 84. [1]"
+  ],
+  "RHS-J277-030": [
+    "d51a39aa",
+    "/assets/j277/exam-figures/rhs-030-question.svg",
+    "text"
+  ],
+  "RHS-J277-039": [
+    "359d6c4a",
+    "/assets/j277/exam-figures/rhs-039-question.svg",
+    "code",
+    "An events venue creates unique employee IDs using the algorithm below.\n\nTrace the algorithm when surname is Kofi and startYear is 2021. Record employeeCode after each change and the final output. [4]",
+    "01 surname = input('Enter surname')\n02 startYear = input('Enter starting year')\n03 employeeCode = surname + str(startYear)\n04 while employeeCode.length < 10\n05     employeeCode = employeeCode + 'x'\n06 endwhile\n07 print('ID ' + employeeCode)"
+  ],
+  "RHS-J277-040": [
+    "362e196f",
+    "/assets/j277/exam-figures/rhs-040-question.svg",
+    "text"
+  ],
+  "RHS-J277-044": [
+    "858559fc",
+    "/assets/j277/exam-figures/rhs-044-question.svg",
+    "text"
+  ],
+  "RHS-J277-047": [
+    "27f61ec3",
+    "/assets/j277/exam-figures/rhs-047-question.svg",
+    "text"
+  ],
+  "RHS-J277-048": [
+    "1a1ed10a",
+    "/assets/j277/exam-figures/rhs-048-question.svg",
+    "text"
+  ],
+  "RHS-J277-049": [
+    "3e746361",
+    "/assets/j277/exam-figures/rhs-049-question.svg",
+    "code",
+    "A guesthouse keeps booking records in TblBookings. The fields include FirstName, Surname, Nights, Room and StayComplete.\n\nRewrite the faulty SQL below so ALL booking fields are returned for stays longer than one night. [4]",
+    "SELECT ALL\nFROM TblBookings\nIF Nights < 1"
+  ],
+  "RHS-J277-051": [
+    "029a5252",
+    "/assets/j277/exam-figures/rhs-051-question.svg",
+    "figure",
+    "A guesthouse accepts bookings of 1–5 nights inclusive.\n\nSupply a suitable input value for each of the three tests in the table. [3]"
+  ],
+  "RHS-J277-054": [
+    "8126d596",
+    "/assets/j277/exam-figures/rhs-054-question.svg",
+    "code",
+    "A guesthouse stores the number of guests in room[0..8]: 2, 1, 3, 2, 1, 0, 0, 4, 1.\n\nThe algorithm below is intended to add the occupants of all rooms but contains two logic errors. Describe two precise changes that correct the calculation. [2]",
+    "for count = 1 to 8\n    total = 0\n    total = total + room[count]\nnext count\nprint(total)"
+  ],
+  "RHS-J277-057": [
+    "3d3f65c8",
+    "/assets/j277/exam-figures/rhs-057-question.svg",
+    "figure",
+    "A gallery is converting image reference numbers.\n\nComplete the four missing entries in the conversion grid. Give eight digits for binary entries. [4]"
+  ],
+  "RHS-J277-060": [
+    "b0adc808",
+    "/assets/j277/exam-figures/rhs-060-question.svg",
+    "figure",
+    "A digital camera adds two binary counters.\n\nCalculate the 8-bit binary sum shown below. Show your working. [2]"
+  ],
+  "RHS-J277-062": [
+    "85b3f712",
+    "/assets/j277/exam-figures/rhs-062-question.svg",
+    "text"
+  ],
+  "RHS-J277-068": [
+    "7c2ba379",
+    "/assets/j277/exam-figures/rhs-068-question.svg",
+    "text"
+  ],
+  "RHS-J277-074": [
+    "a671aeea",
+    "/assets/j277/exam-figures/rhs-074-question.svg",
+    "text"
+  ],
+  "RHS-J277-078": [
+    "0a471530",
+    "/assets/j277/exam-figures/rhs-078-question.svg",
+    "text"
+  ],
+  "RHS-J277-086": [
+    "607f05ce",
+    "/assets/j277/exam-figures/rhs-086-question.svg",
+    "text"
+  ],
+  "RHS-J277-091": [
+    "27e388b8",
+    "/assets/j277/exam-figures/rhs-091-question.svg",
+    "code",
+    "A warehouse runs the countdown below.\n\nComplete a trace table showing executed line number, start value after any change and printed output in order. [3]",
+    "01 start = 3\n02 repeat\n03     print(start)\n04     start = start - 1\n05 until start == -1\n06 print('Finished')"
+  ],
+  "RHS-J277-099": [
+    "0317628e",
+    "/assets/j277/exam-figures/rhs-099-question.svg",
+    "figure",
+    "An aquarium control system uses two different two-input gates.\n\nUse the output sequences in the table to identify each gate. [2]"
+  ],
+  "RHS-J277-101": [
+    "9868d4d8",
+    "/assets/j277/exam-figures/rhs-101-question.svg",
+    "text"
+  ],
+  "RHS-J277-102": [
+    "06961936",
+    "/assets/j277/exam-figures/rhs-102-question.svg",
+    "text"
+  ],
+  "RHS-J277-105": [
+    "71961ac7",
+    "/assets/j277/exam-figures/rhs-105-question.svg",
+    "figure",
+    "A theatre uses an alarm system.\n\nSelect the most appropriate data type for each of the four values shown: Boolean, Character, String, Integer or Real. [4]"
+  ],
+  "RHS-J277-107": [
+    "b06cee9b",
+    "/assets/j277/exam-figures/rhs-107-question.svg",
+    "code",
+    "A theatre alarm system runs the reset algorithm below.\n\nGive the line number where concatenation takes place. [1]",
+    "01 sensorType = input('Sensor type?')\n02 if CheckSensorCode(sensorType) then\n03     sensorNumber = input('Sensor number?')\n04     sensorID = sensorType + sensorNumber\n05     ResetSensor(sensorID)\n06 endif"
+  ],
+  "RHS-J277-112": [
+    "96761e30",
+    "/assets/j277/exam-figures/rhs-112-question.svg",
+    "text"
+  ],
+  "RHS-J277-115": [
+    "614d3730",
+    "/assets/j277/exam-figures/rhs-115-question.svg",
+    "text"
+  ],
+  "RHS-J277-116": [
+    "06b52a6c",
+    "/assets/j277/exam-figures/rhs-116-question.svg",
+    "text"
+  ],
+  "RHS-J277-117": [
+    "06cd45f1",
+    "/assets/j277/exam-figures/rhs-117-question.svg",
+    "text"
+  ],
+  "RHS-J277-120": [
+    "f726a582",
+    "/assets/j277/exam-figures/rhs-120-question.svg",
+    "figure",
+    "A ticket scanner adds two binary counters.\n\nCalculate the 8-bit binary sum shown below. Show your working. [2]"
+  ],
+  "RHS-J277-128": [
+    "a0c4773a",
+    "/assets/j277/exam-figures/rhs-128-question.svg",
+    "figure",
+    "A theatre's computer runs an operating system.\n\nComplete the grid: name the operating system function for (a) and (b), and describe a task for each of the functions in (c) and (d). [4]"
+  ],
+  "RHS-J277-138": [
+    "25ce231f",
+    "/assets/j277/exam-figures/rhs-138-question.svg",
+    "text"
+  ],
+  "RHS-J277-144": [
+    "a0cc3bf4",
+    "/assets/j277/exam-figures/rhs-144-question.svg",
+    "text"
+  ],
+  "RHS-J277-153": [
+    "da99c639",
+    "/assets/j277/exam-figures/rhs-153-question.svg",
+    "figure",
+    "A building-access controller uses P = (A AND B) OR C.\n\nComplete the eight-row truth table. [4]"
+  ],
+  "RHS-J277-155": [
+    "2ccf0d6c",
+    "/assets/j277/exam-figures/rhs-155-question.svg",
+    "text"
+  ],
+  "RHS-J277-161": [
+    "a452c007",
+    "/assets/j277/exam-figures/rhs-161-question.svg",
+    "text"
+  ],
+  "RHS-J277-162": [
+    "74b14d29",
+    "/assets/j277/exam-figures/rhs-162-question.svg",
+    "code",
+    "A school sports festival stores six names in theTeam, indexed 0–5.\n\nComplete the FOUR missing expressions in the linear-search function. [4]",
+    "function linearSearch(studentName)\n    for count = 0 to ____\n        if theTeam[____] == ____ then\n            return ____\n        endif\n    next count\n    return False\nendfunction"
+  ],
+  "RHS-J277-163": [
+    "be1f93fb",
+    "/assets/j277/exam-figures/rhs-163-question.svg",
+    "code",
+    "A sports festival awards 3 points for javelin throws of at least 20.0m, 2 points for at least 10.0m, and 1 point otherwise. Year groups other than 11 have their scores doubled.\n\nComplete a trace table with line numbers, javelinThrow, yearGroup, score and output for a student in Year 10 who throws 14.3m. [4]",
+    "01 javelinThrow = input('Throw in metres')\n02 yearGroup = input('Year group')\n03 if javelinThrow >= 20.0 then\n04     score = 3\n05 elseif javelinThrow >= 10.0 then\n06     score = 2\n07 else\n08     score = 1\n09 endif\n10 if yearGroup != 11 then\n11     score = score * 2\n12 endif\n13 print('The score is', score)"
+  ],
+  "RHS-J277-165": [
+    "de7cd9e3",
+    "/assets/j277/exam-figures/rhs-165-question.svg",
+    "figure",
+    "A sports centre accepts high-jump measurements from 40.0 to 180.0 cm inclusive.\n\nComplete the test plan with a suitable value and expected result for each category. [3]"
+  ],
+  "RHS-J277-166": [
+    "2f08ad35",
+    "/assets/j277/exam-figures/rhs-166-question.svg",
+    "code",
+    "A school athletics department stores results in TblResult, fields StudentID, YearGroup, TeamName and Time.\n\nComplete the four missing SQL parts so StudentID and TeamName are returned for YearGroup 11. [4]",
+    "SELECT StudentID, ____\nFROM ____\n____ ____"
+  ],
+  "RHS-J277-175": [
+    "31aabd0e",
+    "/assets/j277/exam-figures/rhs-175-question.svg",
+    "figure",
+    "A school laptop runs an operating system.\n\nClassify each task in the table under memory, peripheral, user or file management. [5]"
+  ],
+  "RHS-J277-183": [
+    "ece2a316",
+    "/assets/j277/exam-figures/rhs-183-question.svg",
+    "text"
+  ],
+  "RHS-J277-186": [
+    "ae769783",
+    "/assets/j277/exam-figures/rhs-186-question.svg",
+    "text"
+  ],
+  "RHS-J277-190": [
+    "dd8a6d9a",
+    "/assets/j277/exam-figures/rhs-190-question.svg",
+    "figure",
+    "A science museum stores four reference numbers.\n\nComplete the four missing values in the denary, 8-bit binary and two-digit hexadecimal table. [4]"
+  ],
+  "RHS-J277-194": [
+    "822a4bcc",
+    "/assets/j277/exam-figures/rhs-194-question.svg",
+    "text"
+  ],
+  "RHS-J277-196": [
+    "8a635ce6",
+    "/assets/j277/exam-figures/rhs-196-question.svg",
+    "text"
+  ],
+  "RHS-J277-197": [
+    "702d3da5",
+    "/assets/j277/exam-figures/rhs-197-question.svg",
+    "figure",
+    "A gym app accepts whole-number inputs from 1 to 100 inclusive.\n\nClassify each test input shown as normal, boundary and/or erroneous. [4]"
+  ],
+  "RHS-J277-201": [
+    "55bc3dea",
+    "/assets/j277/exam-figures/loop-flowchart-question.svg",
+    "figure",
+    "A factory checks a countdown using the flowchart below.\n\nState how many times OK is displayed for each starting value: (a) 3 and (b) 10. [2]"
+  ],
+  "RHS-J277-206": [
+    "9502f58a",
+    "/assets/j277/exam-figures/rhs-206-question.svg",
+    "text"
+  ],
+  "RHS-J277-213": [
+    "1dbd75f0",
+    "/assets/j277/exam-figures/rhs-213-question.svg",
+    "text"
+  ],
+  "RHS-J277-217": [
+    "c9683404",
+    "/assets/j277/exam-figures/rhs-217-question.svg",
+    "code",
+    "A theatre stores performance details in a database table TblMusic, with fields ActID, Stage, Day and SetLength. The intended query should show ActID and Stage for Saturday performances.\n\nCorrect the faulty SQL below. [4]",
+    "SELECT ActID AND Stage\nFROM TblActs\nIF Day = Saturday"
+  ],
+  "RHS-J277-218": [
+    "8bb82b6a",
+    "/assets/j277/exam-figures/rhs-218-question.svg",
+    "text"
+  ],
+  "RHS-J277-219": [
+    "8421c695",
+    "/assets/j277/exam-figures/rhs-219-question.svg",
+    "text"
+  ],
+  "RHS-J277-222": [
+    "3ab1a1f4",
+    "/assets/j277/exam-figures/rhs-222-question.svg",
+    "code",
+    "A theatre records the number of acts on three stages in actNumbers = [10, 14, 6], indexed 0, 1 and 2.\n\nTrace the five-line algorithm below. Include count, x and output. [4]",
+    "01 count = 0\n02 for x = 0 to 2\n03     count = count + actNumbers[x]\n04 next x\n05 print(count)"
+  ]
+};
+function examQuestionPresentation(r){
+ const fallback={prompt:r.rhs_question_text,figure:r.rhs_visual_question_svg,code:""};
+ const entry=reviewedExamPresentation[r.rhs_question_id];
+ if(!entry||entry[0]!==fingerprint(r)||entry[1]!==r.rhs_visual_question_svg)return fallback;
+ if(entry[2]==="text")return {...fallback,figure:""};
+ if(entry[2]==="code")return {prompt:entry[3],figure:"",code:entry[4]};
+ if(entry[2]==="figure")return {...fallback,prompt:entry[3]};
+ return fallback;
+}
 function show(){
  const unit=state.model.byUnit[state.unit];
  const modes=partitionRevisionPractice(unit,eligible,automaticRecall);
@@ -240,10 +575,12 @@ function show(){
  setText("marks",item&&item.kind==="exam"?r.marks+" marks":item&&state.mode==="exam"?"Written practice":"");
  setText("held",([ ...unit.recall, ...unit.exam ].length-modes.recall.length-modes.exam.length)+" candidates withheld here (resource/renderer, review hold or incomplete source). All remain in the central bank.");
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
- setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
+ const presentation=item?.kind==="exam"?examQuestionPresentation(r):null;
+ setText("question",item?(presentation?presentation.prompt:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
  if(!item)return;
  if(item.kind==="recall"&&r.question_code){setText("code",r.question_code);$("code").hidden=false;}
- if(item.kind==="exam"&&r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}
+ if(presentation?.code){setText("code",presentation.code);$("code").hidden=false;}
+ if(presentation?.figure){addFigure($("questionFigure"),presentation.figure,"Question figure for "+item.id,()=>{if(state.items[state.position]===item)setText("question",r.rhs_question_text);});$("questionFigure").hidden=false;}
  const options=state.mode==="recall"&&item.kind==="recall"?optionsFor(r):null;
  const typed=state.mode==="recall"&&item.kind==="recall"&&!options?typedRecallRule(r):null;
  const order=state.mode==="recall"&&item.kind==="recall"&&!options&&!typed?orderRecallRule(r):null;
