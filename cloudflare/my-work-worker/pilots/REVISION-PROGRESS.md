@@ -22,3 +22,6 @@ Hold student progress indicators and live recording until the database contract 
 
 ## Core H446 topic alignment
 All 120 core H446 activities now carry broad practice references derived from the registered `h446-pilot.json` implementation topic tags and the current specification-led guides for 2.2.1, 1.4.2, 2.3.1 and 2.2.2. Multiple refs indicate overlapping practice; never infer mastery of the clause, or use counts as marks. These are proposed broad reporting alignments, not individually verified objective or exam-equivalence links. Extension topics remain labelled as such in the source bank. No classroom content or language variants changed. Source commit: d4d18702acaa818dd5011ae228f0741f4191cfa7.
+
+## Core J277 topic alignment
+All 515 registered core J277 challenge IDs now have broad specification practice references, projected from the existing implementation topic tags across all 17 implementation files and the specification-led guides for 2.1–2.3. The ten pre-existing explicit matched objective links are retained. These are broad practice links, not individual mastery assessments. H446 entries unchanged; no change to lesson content, language variants or live data. Together 635/635 core challenges are mapped. Specialist and mastery integration remain outstanding.
