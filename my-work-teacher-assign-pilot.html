@@ -213,6 +213,7 @@
       <nav class="teacher-tabs" aria-label="My Work teacher sections">
         <button type="button" id="set-work-tab" class="teacher-tab" aria-selected="true">Set Work</button>
         <button type="button" id="review-work-tab" class="teacher-tab" aria-selected="false">Review Work</button>
+        <button type="button" id="revision-progress-tab" class="teacher-tab" aria-selected="false">Progress</button>
       </nav>
       <div id="set-work-view">
       <div class="work-grid" id="bundle-workflow">
@@ -443,6 +444,16 @@
           <div id="bundle-existing">The existing assignments are unchanged.</div>
         </details>
         </details>
+      </section>
+      <section class="panel" id="revision-progress-view" aria-labelledby="revision-progress-title" hidden>
+        <h2 id="revision-progress-title">Revision &amp; CodeLab progress</h2>
+        <p class="sub">Private, read-only two-account pilot. Use anonymous usernames only. No names, PINs or practice codes. Durations are foreground seconds, not evidence of continuous effort.</p>
+        <form id="revision-progress-form" class="connection">
+          <div class="field"><label for="revision-progress-names">Anonymous usernames (one or two, one per line)</label><textarea id="revision-progress-names" rows="2" autocomplete="off" spellcheck="false" required></textarea></div>
+          <button type="submit" id="revision-progress-load" class="button">Load progress</button>
+        </form>
+        <p class="state" id="revision-progress-status" role="status" aria-live="polite">Enter your two test accounts.</p>
+        <div id="revision-progress-results" aria-live="polite"></div>
       </section>
     </div>
   </main>
@@ -816,12 +827,96 @@
       }
     }
 
+
+    // No progress data or teacher token is persisted to browser storage.
+    let revisionReportGeneration=0;
+    function clearRevisionProgress(){
+      revisionReportGeneration++;
+      $('revision-progress-names').value='';
+      $('revision-progress-results').replaceChildren();
+      $('revision-progress-load').disabled=false;
+      status('revision-progress-status','Enter your two test accounts.');
+    }
+    function progressNode(tag,text,className){
+      const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(className)n.className=className;return n;
+    }
+    function progressTable(headers,rows){
+      const wrap=progressNode('div',undefined,'results-scroll'),table=progressNode('table',undefined,'results-table');
+      const head=progressNode('thead'),tr=progressNode('tr');
+      for(const label of headers){const th=progressNode('th',label);th.scope='col';tr.append(th);}
+      head.append(tr);table.append(head);
+      const body=progressNode('tbody');
+      for(const row of rows){const line=progressNode('tr');for(const cell of row)line.append(progressNode('td',cell));body.append(line);}
+      if(!rows.length){const line=progressNode('tr'),td=progressNode('td','No recorded results.');td.colSpan=headers.length;line.append(td);body.append(line);}
+      table.append(body);wrap.append(table);return wrap;
+    }
+    const fraction=(a,b)=>b>0?a+'/'+b:'—';
+    const achievement=s=>s.examMaximum?s.examEarned+'/'+s.examMaximum+' ('+Math.round(100*s.examEarned/s.examMaximum)+'%)':'—';
+    function renderRevisionReport(container,report,model){
+      const summary=model.summariseReport(report),s=summary.total,totals=report.inventory.totals;
+      const section=progressNode('section',undefined,'pupil-progress');
+      section.append(progressNode('h3',report.username+' · Year '+report.cohort.slice(1)+' · '+report.course));
+      const cards=progressNode('div',undefined,'score-line');
+      for(const [label,value] of [
+       ['Quick Recall attempted',fraction(s.autoAttempted,totals.auto)],['Quick Recall latest correct',fraction(s.autoCorrect,s.autoAttempted)],
+       ['Exam attempted',fraction(s.examAttempted,totals.self_marks)],['Exam self-marked',fraction(s.examMarked,totals.self_marks)],
+       ['Latest self-awarded marks',achievement(s)],['Written self-checked',fraction(s.writtenCompleted,totals.self_check)],
+       ['Core CodeLab completed',fraction(s.codeCompleted,totals.codelab)],['Answer reviews (events)',s.reviews]
+      ]){const card=progressNode('span',label);card.append(progressNode('strong',value));cards.append(card);}
+      section.append(cards,progressNode('p','Counts are unique activities; marks use the latest marked attempt per question. Reviews do not erase earlier marks. Multi-mapped questions count once overall.','sub'));
+      section.append(progressNode('h3','Specification coverage'));
+      const rows=Object.entries(report.inventory.bySpec).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true})).map(([spec,d])=>{
+        const v=summary.bySpec[spec];return [spec,fraction(v.autoAttempted,d.auto),fraction(v.autoCorrect,v.autoAttempted),fraction(v.examAttempted,d.self_marks),fraction(v.examMarked,d.self_marks),achievement(v),fraction(v.writtenCompleted,d.self_check),fraction(v.codeCompleted,d.codelab)];
+      });
+      section.append(progressTable(['Spec point','Recall attempted','Recall correct','Exam attempted','Exam self-marked','Exam marks','Written checked','CodeLab'],rows));
+      const detail=progressNode('details',undefined,'roster-entry');
+      detail.append(progressNode('summary','Individual activity records (marks and seconds)'));
+      const label={auto:'Quick Recall',self_marks:'Exam',self_check:'Written',codelab:'CodeLab'};
+      const state={marked:'Marked',attempted:'Attempted',reviewed:'Reviewed only',self_checked:'Self-checked',trace_checked:'Trace checked'};
+      detail.append(progressTable(['Activity ID','Spec point','Type','Result','Marks','Seconds','Recorded (UTC)'],[...report.records].reverse().map(row=>[row.questionId,row.specificationRefs?.join(', ')||'Unmapped',label[row.kind]||row.kind,state[row.status]||row.status,Number.isInteger(row.mark)?row.mark+'/'+row.maxMark:'—',Number.isInteger(row.attemptSeconds)?row.attemptSeconds:'—',row.recordedAt])));
+      section.append(detail);container.append(section);
+    }
+    async function loadRevisionProgress(event){
+      event.preventDefault();
+      if(!teacherToken)return;
+      const names=[...new Set($('revision-progress-names').value.split(/\\r?\\n/).map(x=>x.trim().toLowerCase()).filter(Boolean))];
+      const generation=++revisionReportGeneration,button=$('revision-progress-load'),container=$('revision-progress-results');
+      container.replaceChildren();
+      if(!names.length||names.length>2||names.some(x=>!validUsername(x)))return status('revision-progress-status','Enter one or two valid anonymous usernames, one per line.','error');
+      button.disabled=true;status('revision-progress-status','Loading private pilot records…');
+      try{
+       const model=await import('/assets/my-work-revision-report.mjs');
+       const results=await Promise.all(names.map(async username=>{
+        try{return {data:await request('/v1/teacher/revision-progress',{method:'POST',body:{username}})};}
+        catch(error){return {username,error};}
+       }));
+       if(generation!==revisionReportGeneration||!teacherToken)return;
+       if(results.some(r=>r.error?.status===401)){disconnect('Teacher access expired. Connect again.');return;}
+       const reports=[];
+       for(const result of results){
+        if(result.error){container.append(progressNode('p',result.username+': '+result.error.message,'state error'));continue;}
+        try{renderRevisionReport(container,result.data,model);reports.push(result.data);}
+        catch(error){container.append(progressNode('p','Unable to render progress: '+error.message,'state error'));}
+       }
+       if(reports.length){
+        const group=progressNode('section',undefined,'pupil-progress');
+        group.append(progressNode('h3','CodeLab difficulty evidence — median completion seconds'),progressNode('p','Only loaded pilot accounts, grouped by course. One completion per student/challenge; n is the number with recorded seconds. A small sample is not a class-level difficulty estimate.','sub'));
+        group.append(progressTable(['Course','Challenge','Spec point','Completed','Timed n','Median seconds'],model.challengeStats(reports).map(r=>[r.course,r.id,r.spec.join(', ')||'Unmapped',r.completed,r.n,r.median??'—'])));
+        container.append(group);
+       }
+       status('revision-progress-status',reports.length+'/'+names.length+' accounts loaded. '+(reports.length?'Private results.':'Pilot not available or no connection.'),reports.length===names.length?'good':'error');
+      }catch(error){if(generation===revisionReportGeneration)status('revision-progress-status','Unable to load progress: '+error.message,'error');}
+      finally{if(generation===revisionReportGeneration)button.disabled=false;}
+    }
+
     function selectTeacherTab(tab) {
-      const review = tab === 'review';
-      $('set-work-view').hidden = review;
+      const review = tab === 'review', progress = tab === 'progress';
+      $('set-work-view').hidden = review || progress;
       $('review-work-view').hidden = !review;
-      $('set-work-tab').setAttribute('aria-selected', String(!review));
+      $('revision-progress-view').hidden = !progress;
+      $('set-work-tab').setAttribute('aria-selected', String(!review && !progress));
       $('review-work-tab').setAttribute('aria-selected', String(review));
+      $('revision-progress-tab').setAttribute('aria-selected', String(progress));
       if (review) {
         showRosterCount();
         if (teacherToken) refreshClassResults();
@@ -1023,6 +1118,7 @@
 
     function disconnect(message = 'Not connected.') {
       teacherToken = '';
+      clearRevisionProgress();
       $('token').value = '';
       $('username').value = '';
       $('pupil-progress').textContent = 'Connect again to check pupil progress.';
@@ -1573,6 +1669,8 @@
     $('disconnect').addEventListener('click', () => disconnect());
     $('set-work-tab').addEventListener('click', () => selectTeacherTab('set'));
     $('review-work-tab').addEventListener('click', () => selectTeacherTab('review'));
+    $('revision-progress-tab').addEventListener('click', () => selectTeacherTab('progress'));
+    $('revision-progress-form').addEventListener('submit',loadRevisionProgress);
     $('review-cohort').addEventListener('change', () => {
       loadBundleHistory().catch(error => { $('bundle-existing').textContent = error.message; });
     });

@@ -71,6 +71,18 @@ export async function saveRevisionAttempt(db,student,attempt) {
     return null;
   return {saved:true,duplicate:true};
 }
+export function progressInventory(course) {
+  const totals={auto:0,self_marks:0,self_check:0,codelab:0},bySpec={};
+  for(const [activityCourse,kind,,refs] of Object.values(activityCatalogue)){
+    if(activityCourse!==course)continue;
+    totals[kind]++;
+    for(const spec of new Set(refs.length?refs:['Unmapped'])){
+      const row=bySpec[spec]??={auto:0,self_marks:0,self_check:0,codelab:0};
+      row[kind]++;
+    }
+  }
+  return {totals,bySpec};
+}
 export async function revisionProgress(db,student,{teacherView=false}={}) {
   const course=courseFor(student.cohort);
   const result=await db.prepare(`WITH ranked AS (
@@ -92,9 +104,9 @@ export async function revisionProgress(db,student,{teacherView=false}={}) {
   // Raw durations are queried only for authenticated teacher requests.
   const timed=await db.prepare(`SELECT question_id AS questionId,marking_kind AS kind,status,
     mark,max_mark AS maxMark,attempt_seconds AS attemptSeconds,created_at AS recordedAt
-    FROM revision_progress_attempts WHERE code=? AND course=? AND attempt_seconds IS NOT NULL
+    FROM revision_progress_attempts WHERE code=? AND course=?
     ORDER BY rowid`).bind(student.code,course).all();
-  const timings=timed.results.filter(row=>Object.hasOwn(activityCatalogue,row.questionId)&&
+  const records=timed.results.filter(row=>Object.hasOwn(activityCatalogue,row.questionId)&&
     activityCatalogue[row.questionId][0]===course).map(row=>({...row,specificationRefs:activityCatalogue[row.questionId][3]}));
-  return {course,progress,timings};
+  return {course,progress,records,timings:records.filter(row=>row.attemptSeconds!==null),inventory:progressInventory(course)};
 }
