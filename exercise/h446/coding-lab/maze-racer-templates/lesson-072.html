@@ -63,7 +63,7 @@ window.addEventListener('keydown',e=>{if(document.activeElement===$('driveFocus'
 window.addEventListener('keyup',e=>{if(driveKeys.has(e.key))send({type:'key',key:e.key,down:false})},true);
 window.addEventListener('blur',()=>{send({type:'releaseKeys'})});
 document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();focusDriving();b.setPointerCapture(e.pointerId);send({type:'key',key:b.dataset.key,down:true})};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>send({type:'key',key:b.dataset.key,down:false})});window.addEventListener('message',e=>{if(e.source!==$('game').contentWindow)return;const d=e.data;if(d.runId!==runId)return;if(d.type==='ready'&&playRunId===runId){playRunId=-1;if(document.activeElement===$('driveFocus'))drivingText(true);}if(d.type==='driveFocus')drivingText(!!d.focused);if(d.type==='ready'&&(phase>=6)&&$('code').value===lastRunCode)send({type:'check',phase});if(d.type==='engine')$('engine').textContent=d.text;if(d.type==='error'){$('console').textContent=d.text;$('consolebox').open=true;if(phase===6){guided[mode]=[false,false,false];renderGuided();persist();refreshLocks()}}if(d.type==='result'&&d.phase===phase&&phase>=6&&$('code').value===lastRunCode){$('results').textContent=d.text;$('results').className='result '+(d.pass?'good':'bad');if(phase===6&&Array.isArray(d.steps)){guided[mode]=d.steps.map(Boolean);completed[mode][6]=guided[mode].every(Boolean);if(!completed[mode][6])completed[mode][7]=false;renderGuided();persist();refreshLocks()}else {completed[mode][phase]=!!d.pass;dirty[key()]=$('code').value;persist();refreshLocks()}}});$('copy').onclick=async()=>{let t=`${teacher?'TEACHER PREVIEW — not student evidence\n':''}H446 072 · ${mode?'3D':'2D'}\nI Do: ${completed[mode].slice(0,6).filter(Boolean).length}/6 correct · We Do: ${completed[mode][6]?'complete':'incomplete'} · You Do: ${completed[mode][7]?'complete':'incomplete'}\n${$('code').value}\n${$('results').textContent}`;try{await navigator.clipboard.writeText(t);$('status').textContent='Copied'}catch{let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();$('status').textContent='Copy attempted'}};$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:'text/javascript'}));a.download='maze-racer-072-'+(mode?'3d':'2d')+'.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-let lastRunCode='',runId=0,playRunId=-1;function runForPlay(){run();playRunId=runId;$('preview').scrollIntoView({block:'start',inline:'nearest'});focusDriving();}function run(){syncFocus();runId++;if(phase===6){completed[mode][6]=false;guided[mode]=[false,false,false];renderGuided();refreshLocks();}else if(teacher&&phase===7){completed[mode][7]=false;refreshLocks();}lastRunCode=$('code').value;dirty[key()]=lastRunCode;persist(); $('engine').textContent='Loading…';$('console').textContent='';$('results').textContent='';$('consolebox').open=false;const src=JSON.stringify($('code').value).replace(/</g,'\\u003c');$('game').srcdoc=runtime.replace('MODE_VALUE',String(mode)).replace('SOURCE_VALUE',()=>src).replace('RUN_ID_VALUE',String(runId))}
+let lastRunCode='',runId=0,playRunId=-1;function runForPlay(){run();if(phase>0){playRunId=runId;$('preview').scrollIntoView({block:'nearest',inline:'nearest'});focusDriving();}}function run(){syncFocus();runId++;if(phase===6){completed[mode][6]=false;guided[mode]=[false,false,false];renderGuided();refreshLocks();}else if(teacher&&phase===7){completed[mode][7]=false;refreshLocks();}lastRunCode=$('code').value;dirty[key()]=lastRunCode;persist(); $('engine').textContent='Loading…';$('console').textContent='';$('results').textContent='';$('consolebox').open=false;const src=JSON.stringify($('code').value).replace(/</g,'\\u003c');$('game').srcdoc=runtime.replace('MODE_VALUE',String(mode)).replace('SOURCE_VALUE',()=>src).replace('RUN_ID_VALUE',String(runId))}
 $('code').addEventListener('input',()=>{dirty[key()]=$('code').value;persist()});const previewToggle=document.createElement('button');previewToggle.id='teacherToggle';document.querySelector('.tabs').append(previewToggle);
 const previewLabel=document.createElement('div');previewLabel.id='previewLabel';previewLabel.style.cssText='color:var(--green);font-size:12px;font-weight:600';document.querySelector('header > div').append(previewLabel);
 function setPreview(enable){if(enable===teacher)return;if(enable){persist();studentSnapshot={completed,guided,dirty,mode,phase};teacher=true;completed=[Array.from({length:8},(_,i)=>i<6),Array.from({length:8},(_,i)=>i<6)];guided=[Array(3).fill(false),Array(3).fill(false)];dirty={};mode=0;phase=0;}else{teacher=false;({completed,guided,dirty,mode,phase}=studentSnapshot);studentSnapshot=null;}updatePreviewLabel();show();}
@@ -95,7 +95,7 @@ snakeDialog.addEventListener('close',()=>{snakeFrame.removeAttribute('srcdoc');s
 
 
 // Focused view is a projection of the existing complete source, not a second program.
-const focusMethods=["create", "update", "update", "update", "update", "update", "update", "update"];
+const focusMethods=["create", "update", "update", "update", "create", "moveVehicle", "moveVehicle", "moveVehicle"];
 const fullEditor=$('code');
 const focusBar=document.createElement('div');focusBar.className='focus-bar';
 const focusLabel=document.createElement('span');focusLabel.id='focusLabel';
@@ -114,11 +114,11 @@ function locateMethod(source,name){
 }
 function syncFocus(){
   const k=mode+':'+phase+':'+teacher;
-  if(k!==focusKey){fullView=false;focusKey=k;focusSource='';focusRange=null}
+  if(k!==focusKey){fullView=phase===5;focusKey=k;focusSource='';focusRange=null}
   const source=fullEditor.value;
   if(source!==focusSource||!focusRange){focusRange=locateMethod(source,focusMethods[phase]);focusSource=source;}
   // Short I Do examples are easier to understand in their entirety.
-  const available=!!focusRange&&(phase>=6||source.split('\n').length>65);
+  const available=!!focusRange&&(phase===4||phase>=6||source.split('\n').length>65);
   const focused=available&&!fullView;
   focusBar.hidden=!available;focusEditor.hidden=!focused;fullEditor.hidden=focused;
   if(focused){const piece=source.slice(focusRange.start,focusRange.end);if(focusEditor.value!==piece)focusEditor.value=piece;}

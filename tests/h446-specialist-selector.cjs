@@ -25,7 +25,7 @@ const assert=require("node:assert/strict");
  await maze.locator("#carOpen").click();await maze.locator("#carDemo").waitFor({state:"visible"});
  await page.waitForFunction(()=>{const f=document.querySelector("#game")?.contentDocument?.querySelector("#carFrame");return f?.getAttribute("srcdoc")?.includes("const mode=0, source=")});
  await maze.locator("#car3").click();await page.waitForFunction(()=>{const f=document.querySelector("#game")?.contentDocument?.querySelector("#carFrame");return f?.getAttribute("srcdoc")?.includes("const mode=1, source=")});
- await maze.locator("#carClose").click();await maze.locator("#next").click();
+ await maze.locator("#carClose").click();assert.ok(await maze.locator("#next").isHidden());await maze.locator("#startIDo").click();
  await maze.locator(".file #run").waitFor({state:"visible"});assert.ok(await maze.locator(".file #reset").isVisible());
  assert.ok(await maze.locator("#micro").isHidden());assert.ok(await maze.locator("#p0").isDisabled());
  for(let step=1;step<=5;step++){await maze.locator("#next").click();assert.match(await maze.locator("#step").textContent(),new RegExp("Learn · "+(step+1)+" / 6"));if(step===2)assert.ok(await maze.locator("#code").isVisible());}
@@ -35,6 +35,13 @@ const assert=require("node:assert/strict");
  assert.ok(await maze.locator("#next").isVisible());assert.ok(await maze.locator("#runPreview").isVisible());
  for(const mode of ["m2","m3"]){await maze.locator("#"+mode).click();let old=await maze.locator("#game").getAttribute("srcdoc");await maze.locator(".file #run").click();let fresh=await maze.locator("#game").getAttribute("srcdoc");assert.notEqual(fresh,old);await maze.locator("#runPreview").click();assert.notEqual(await maze.locator("#game").getAttribute("srcdoc"),fresh);}
  await maze.locator("#teacherToggle").click();
+ await page.selectOption("#lesson","072");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("H446 072")&&!document.querySelector("#game").hidden);
+ const movement=page.frameLocator("#game");await movement.getByText("Prepare the keyboard",{exact:true}).waitFor();
+ await movement.locator("#next").click();await movement.getByText("Worked example:",{exact:true}).waitFor();
+ await movement.locator("#teacherToggle").click();await movement.locator("#p1").click();
+ assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);assert.match(await movement.locator("#focusCode").inputValue(),/moveVehicle\(\)/);
+ await movement.locator("#p2").click();assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);
+ await movement.locator("#teacherToggle").click();
  await page.selectOption("#lesson","087");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("H446 087")&&!document.querySelector("#game").hidden);
  await page.frameLocator("#game").locator("#m3").waitFor({state:"visible"});assert.equal(await page.frameLocator("#game").locator(".file #run").count(),1);
  await page.locator("#codingLabBack").click();await page.waitForURL("**/index.html");
