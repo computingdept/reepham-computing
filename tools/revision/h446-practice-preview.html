@@ -72,7 +72,7 @@ const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:n
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
 function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(r.answer)?["True","False"]:null;if(r.format!=="mcq")return null;try{const a=JSON.parse(r.options_json);return Array.isArray(a)&&a.length>=2&&a.every(x=>typeof x==="string")&&a.some(x=>x===r.answer)?a:null;}catch{return null;}}
-function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"")||["/assets/exam-questions/h446/question-view/dijkstra-question.svg","/assets/exam-questions/h446/question-view/2021-nov-02-astar-rhs-question.svg"].includes(s);}
+function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"")||["/assets/exam-questions/h446/question-view/dijkstra-question.svg","/assets/exam-questions/h446/question-view/2021-nov-02-astar-rhs-question.svg",...["/assets/exam-questions/h446/revision/bst-067-question.svg","/assets/exam-questions/h446/revision/bst-067-answer.svg","/assets/exam-questions/h446/revision/bst-116-question.svg","/assets/exam-questions/h446/revision/bst-145-question.svg","/assets/exam-questions/h446/revision/bst-145-answer.svg","/assets/exam-questions/h446/revision/bst-207-answer.svg","/assets/exam-questions/h446/revision/bst-210-question.svg","/assets/exam-questions/h446/revision/bst-300-question.svg","/assets/exam-questions/h446/revision/bst-371-question.svg","/assets/exam-questions/h446/revision/bst-382-question.svg","/assets/exam-questions/h446/revision/astar-125-question.svg","/assets/exam-questions/h446/revision/dijkstra-212-question.svg","/assets/exam-questions/h446/revision/dijkstra-315-question.svg","/assets/exam-questions/h446/revision/full-adder-027-question.svg","/assets/exam-questions/h446/revision/full-adder-027-answer.svg","/assets/exam-questions/h446/revision/logic-105-answer.svg","/assets/exam-questions/h446/revision/logic-202-question.svg","/assets/exam-questions/h446/revision/half-adder-361-question.svg","/assets/exam-questions/h446/revision/erd-038-answer.svg","/assets/exam-questions/h446/revision/decomposition-401-answer.svg"]].includes(s);}
 // Reviewed specialist retrieval resources, used only in written Revision practice.
 const specialistPracticeIds=new Set(["H446-L016-Q4","H446-L024-Q4","H446-L030-Q4","H446-L037-Q4","H446-L046-Q4","H446-L061-Q4","H446-L097-Q4","H446-L098-Q4","H446-L141-Q4","H446-L142-Q4","H446-L145-Q4","H446-L182-Q4","H446-L183-Q4","H446-L203-Q4","H446-L227-Q4","H446-L230-Q4","H446-L232-Q4","H446-L245-Q4","H446-L270-Q4","H446-L273-Q4","H446-L303-Q4","H446-L310-Q4","H446-L312-Q4"]);
 function workedModel(r){
@@ -1406,6 +1406,455 @@ const reviewedSpecialistExam={
       ]
     ],
     "after": "headPointer = 2; freeListPointer = 4. A null pointer means no next row. The free-list starts at 4 and follows its nextPointer to 5.\n\nDescribe four important steps to APPEND a new loan labelled \"blue\", using the free-list and without losing the existing links. [4]"
+  },
+  "RHS-H446-027": {
+    "fingerprint": "e1652a8c",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "graph",
+    "before": "A team has begun a full-adder circuit for one-bit inputs A, B and Cin. The completed circuit needs a Sum output S and a Carry output Cout.",
+    "asset": "/assets/exam-questions/h446/revision/full-adder-027-question.svg",
+    "alt": "Question diagram: 027",
+    "after": "Draw the additional logic gates and connections necessary to complete the circuit, showing the two outputs. Use no unnecessary gates. [4]",
+    "answerAsset": "/assets/exam-questions/h446/revision/full-adder-027-answer.svg"
+  },
+  "RHS-H446-038": {
+    "fingerprint": "e32dd79b",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "rewrite",
+    "before": "A learning centre is designing four quiz database tables:\nTblLearner(LearnerID PK, LearnerName)\nTblTopic(TopicID PK, TopicName)\nTblTest(TestID PK, TopicID FK, TestTitle)\nTblAttempt(AttemptID PK, LearnerID FK, TestID FK, Score)\n\nDraw an entity relationship diagram linking all four tables with the correct one-to-many connectors. Do not add any relationships not implied by the keys. [3]",
+    "answerAsset": "/assets/exam-questions/h446/revision/erd-038-answer.svg"
+  },
+  "RHS-H446-067": {
+    "fingerprint": "5ce59445",
+    "status": "requires_original_svg_student_and_reveal_layout_review",
+    "kind": "graph",
+    "before": "A nature reserve indexes wildlife-sighting IDs in a binary search tree. The tree stores no duplicate values. Smaller values go left, larger values go right.",
+    "asset": "/assets/exam-questions/h446/revision/bst-067-question.svg",
+    "alt": "Question diagram: 067",
+    "after": "Draw the updated BST after inserting these five new IDs in this order: 30, 72, 5, 80, 95. Show precisely which new value is the left or right child of its parent. [3]",
+    "answerAsset": "/assets/exam-questions/h446/revision/bst-067-answer.svg"
+  },
+  "RHS-H446-069": {
+    "fingerprint": "6f31169d",
+    "status": "requires_original_svg_student_and_reveal_layout_review",
+    "kind": "graph",
+    "before": "A nature reserve indexes wildlife-sighting IDs in the binary search tree below. Smaller values go left, larger values go right.",
+    "asset": "/assets/exam-questions/h446/revision/bst-067-question.svg",
+    "alt": "Question diagram: 069",
+    "after": "Insert 30, 72, 5, 80 and 95 in that order. Then write (i) the post-order depth-first traversal (left, right, root); and (ii) the breadth-first traversal (level order, visiting left before right). Write every ID in each list. [4]"
+  },
+  "RHS-H446-105": {
+    "fingerprint": "6765dc9f",
+    "status": "requires_original_student_logic_gate_diagram",
+    "kind": "rewrite",
+    "before": "An equipment store has an alarm with four Boolean inputs: A is front door motion; B is rear door motion; C is the armed switch; D is a maintenance test switch. The siren sounds when either sensor detects motion, the system is armed and test mode is OFF. Draw a circuit using only two-input AND/OR gates and one NOT gate. Label all inputs and siren output S. [4]",
+    "answerAsset": "/assets/exam-questions/h446/revision/logic-105-answer.svg"
+  },
+  "RHS-H446-116": {
+    "fingerprint": "a2542334",
+    "status": "requires_original_bst_student_prompt_and_reveal",
+    "kind": "graph",
+    "before": "A wildlife centre stores eight numeric tag IDs in the binary search tree shown.",
+    "asset": "/assets/exam-questions/h446/revision/bst-116-question.svg",
+    "alt": "Question diagram: 116",
+    "after": "Insert the four new tag IDs 43, 5, 90, 77 into this tree, in that order. For each, state the parent and whether it becomes its left or right child. [4]"
+  },
+  "RHS-H446-125": {
+    "fingerprint": "10cb4123",
+    "status": "requires_original_matching_astar_graph_and_trace_grid",
+    "kind": "graph",
+    "before": "A museum puzzle game has six rooms with two-way passages. Edge labels give travel costs; h gives an admissible estimate of the remaining cost to G. Use g(n), h(n) and f(n)=g(n)+h(n). If equal f values arise, expand the earliest discovered candidate first.",
+    "asset": "/assets/exam-questions/h446/revision/astar-125-question.svg",
+    "alt": "Question diagram: 125",
+    "after": "Perform A* starting at S and finishing when G is selected. Complete a working table for S, A, B, C, D and G with cumulative g, heuristic h, f and predecessor; show the final shortest route and total cost. [6]"
+  },
+  "RHS-H446-128": {
+    "fingerprint": "a670d875",
+    "status": "requires_original_queue_array_layout",
+    "kind": "table",
+    "before": "A museum information desk maintains a FIFO queue in a zero-indexed array with space for ten values. headPointer = 0; tailPointer = 4.",
+    "cells": [
+      [
+        "Index",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      [
+        "Value",
+        "20",
+        "15",
+        "3",
+        "2",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "after": "Explain the distinct purposes of headPointer and tailPointer in this queue. [2]"
+  },
+  "RHS-H446-129": {
+    "fingerprint": "4a38d25f",
+    "status": "requires_original_queue_array_layout",
+    "kind": "table",
+    "before": "A museum information desk maintains a FIFO queue in a zero-indexed array. headPointer = 0 (next value to remove); tailPointer = 4 (next available slot).",
+    "cells": [
+      [
+        "Index",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      [
+        "Value",
+        "20",
+        "15",
+        "3",
+        "2",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "after": "Execute enqueue(20), dequeue(), dequeue(), in this order. Write the remaining logical queue from front to back, and give both pointers' new values. [2]"
+  },
+  "RHS-H446-145": {
+    "fingerprint": "0696c572",
+    "status": "requires_original_bst_question_and_answer_diagram",
+    "kind": "graph",
+    "before": "A wildlife-videography game holds its queued editing jobs in a BST using their numeric priority codes. When codes are equal, the later job is treated as greater and placed in the RIGHT subtree.",
+    "asset": "/assets/exam-questions/h446/revision/bst-145-question.svg",
+    "alt": "Question diagram: 145",
+    "after": "Draw the updated BST after inserting Job X (code 12), Job Y (code 7), and Job Z (code 11), in that order. State each new job's immediate parent and whether it is a left or right child. [3]",
+    "answerAsset": "/assets/exam-questions/h446/revision/bst-145-answer.svg"
+  },
+  "RHS-H446-157": {
+    "fingerprint": "d941d516",
+    "status": "requires_original_monospaced_code_panel",
+    "kind": "code",
+    "before": "A group of students is writing a treasure-hunting game called Undersea Trail. The game has exactly 50 numbered route positions, 0 to 49, held in a one-dimensional array road. Each position holds either null or a reference to a Cache object. Ten different cache objects will be placed at unique positions. The arrays and classes are original RHS examples, not the OCR game diagram.\n\nThe game uses a class called Cache with private attributes name (string), type (string) and value (integer). A public constructor Cache(name, type, value) assigns them. Its public functions getName(), getType() and getValue() return the respective existing attributes. The array allPrizes contains Cache references.\n\nThe game also uses a class Explorer with private attributes name, money, experience and roadPosition. Its public changePosition(step) method adds step to roadPosition; getRoadPosition() returns it; getMoney() and getExperience() are accessors. The game starts an explorer with five money points, zero experience and roadPosition zero. The public updateValues(pType, pValue) procedure is to increase the appropriate attribute by pValue based on pType (\"money\" or \"experience\").\n\nFill six blanks in this pseudocode that creates an explorer named Mina, takes random steps of 1–4, awards a cache found at an occupied road index and stops when the explorer reaches or exceeds position 50. [6]",
+    "code": "myExplorer = __________________\nposition = 0\nwhile position < ______\n  step = random(1, 4)\n  myExplorer.__________________(step)\n  position = myExplorer.__________________()\n  if position < 50 and road[position] != ______ then\n    pType = road[position].getType()\n    pValue = road[position].getValue()\n    myExplorer.__________________(pType, pValue)\n    print(\"Found\", road[position].getName())\n  endif\nendwhile\nprint(\"Finished\")",
+    "after": ""
+  },
+  "RHS-H446-158": {
+    "fingerprint": "9f2bf7bc",
+    "status": "requires_original_monospaced_code_panel",
+    "kind": "code",
+    "before": "A group of students is writing a treasure-hunting game called Undersea Trail. The game has exactly 50 numbered route positions, 0 to 49, held in a one-dimensional array road. Each position holds either null or a reference to a Cache object. Ten different cache objects will be placed at unique positions. The arrays and classes are original RHS examples, not the OCR game diagram.\n\nThe game uses a class called Cache with private attributes name (string), type (string) and value (integer). A public constructor Cache(name, type, value) assigns them. Its public functions getName(), getType() and getValue() return the respective existing attributes. The array allPrizes contains Cache references.\n\nA student writes the following original pseudocode to print the index and cache name (or Empty) for every road position. Exactly FOUR numbered lines are incorrect. Identify those lines and write the full corrected line for each. [4]",
+    "code": "01 procedure showRoad()\n02   for pos = 1 to 50\n03     print(\"Position\", 1)\n04     if road[pos] == null then\n05       print(\"Empty\")\n06     endif\n07     print(road[pos].getValue())\n08     endif\n09   next pos\n10 endprocedure",
+    "after": ""
+  },
+  "RHS-H446-202": {
+    "fingerprint": "cd7e5ff1",
+    "status": "requires_original_gate_diagram",
+    "kind": "graph",
+    "before": "An original greenhouse alarm has three inputs A, B and C.",
+    "asset": "/assets/exam-questions/h446/revision/logic-202-question.svg",
+    "alt": "Question diagram: 202",
+    "after": "Derive the Boolean expression for F. [2]"
+  },
+  "RHS-H446-207": {
+    "fingerprint": "c44d0261",
+    "status": "requires_original_bst_prompt_and_answer",
+    "kind": "rewrite",
+    "before": "A forest study centre inserts the following integer tags into an initially empty binary search tree in this order: 42, 24, 12, 68, 75, 31, 17. Smaller values go left; larger values go right.\n\nDraw the resulting BST, including every value and correct left/right links. [4]",
+    "answerAsset": "/assets/exam-questions/h446/revision/bst-207-answer.svg"
+  },
+  "RHS-H446-210": {
+    "fingerprint": "f1a5a899",
+    "status": "requires_original_letter_tree",
+    "kind": "graph",
+    "before": "A separate family-history tree is shown below.",
+    "asset": "/assets/exam-questions/h446/revision/bst-210-question.svg",
+    "alt": "Question diagram: 210",
+    "after": "Write the complete post-order depth-first traversal, visiting each node's left subtree, then right subtree, then the node. [4]"
+  },
+  "RHS-H446-212": {
+    "fingerprint": "01295424",
+    "status": "requires_original_dijkstra_graph_and_trace",
+    "kind": "graph",
+    "before": "An emergency service has directed travel routes between the sites shown. Only the displayed one-way edges exist and all costs are positive.",
+    "asset": "/assets/exam-questions/h446/revision/dijkstra-212-question.svg",
+    "alt": "Question diagram: 212",
+    "after": "Apply Dijkstra from P, recording final minimum distances and predecessor nodes for P,Q,R,S,T,U,V. Show the shortest route from P to V and its total travel cost. [6]"
+  },
+  "RHS-H446-214": {
+    "fingerprint": "306da3ae",
+    "status": "requires_original_linked_list_array_table",
+    "kind": "table",
+    "before": "A library represents loans using a singly linked list stored in an array. headPointer = 2; freeListPointer = 4.",
+    "cells": [
+      [
+        "Index",
+        "Data",
+        "Next pointer"
+      ],
+      [
+        "0",
+        "lilac",
+        "6"
+      ],
+      [
+        "1",
+        "amber",
+        "null"
+      ],
+      [
+        "2",
+        "cyan",
+        "0"
+      ],
+      [
+        "3",
+        "green",
+        "1"
+      ],
+      [
+        "4",
+        "empty",
+        "5"
+      ],
+      [
+        "5",
+        "empty",
+        "null"
+      ],
+      [
+        "6",
+        "red",
+        "3"
+      ]
+    ],
+    "after": "Explain the distinct meanings of headPointer and freeListPointer. [2]"
+  },
+  "RHS-H446-215": {
+    "fingerprint": "6325e13f",
+    "status": "requires_original_linked_list_array_table",
+    "kind": "table",
+    "before": "A library represents loans using a singly linked list stored in an array. headPointer = 2; freeListPointer = 4.",
+    "cells": [
+      [
+        "Index",
+        "Data",
+        "Next pointer"
+      ],
+      [
+        "0",
+        "lilac",
+        "6"
+      ],
+      [
+        "1",
+        "amber",
+        "null"
+      ],
+      [
+        "2",
+        "cyan",
+        "0"
+      ],
+      [
+        "3",
+        "green",
+        "1"
+      ],
+      [
+        "4",
+        "empty",
+        "5"
+      ],
+      [
+        "5",
+        "empty",
+        "null"
+      ],
+      [
+        "6",
+        "red",
+        "3"
+      ]
+    ],
+    "after": "Explain the significance of the null value in the pointer field for row 1. [1]"
+  },
+  "RHS-H446-256": {
+    "fingerprint": "7029dc0f",
+    "status": "requires_original_schema_table",
+    "kind": "rewrite",
+    "before": "A museum's video service stores two connected tables:\nTblMember(MemberID, UserName, FirstName, PlanID, Adverts)\nTblPlan(PlanID, PlanName, MonthlyCost)\n\nIdentify the foreign key used to link the two tables AND name the table containing it. [2]"
+  },
+  "RHS-H446-257": {
+    "fingerprint": "f8a51cd7",
+    "status": "requires_original_schema_table",
+    "kind": "rewrite",
+    "before": "A museum's video service stores two connected tables:\nTblMember(MemberID, UserName, FirstName, PlanID, Adverts)\nTblPlan(PlanID, PlanName, MonthlyCost)\n\nSelect a suitable data type for MonthlyCost, which can equal 6.99. [1]"
+  },
+  "RHS-H446-258": {
+    "fingerprint": "28074836",
+    "status": "requires_original_schema_table",
+    "kind": "rewrite",
+    "before": "A museum's video service stores two connected tables:\nTblMember(MemberID, UserName, FirstName, PlanID, Adverts)\nTblPlan(PlanID, PlanName, MonthlyCost)\n\nName the field used to record a customer's advertising consent. [1]"
+  },
+  "RHS-H446-300": {
+    "fingerprint": "f7403ec6",
+    "status": "requires_original_2022_bst_diagram",
+    "kind": "graph",
+    "before": "A museum archives historic event years in the binary search tree shown.",
+    "asset": "/assets/exam-questions/h446/revision/bst-300-question.svg",
+    "alt": "Question diagram: 300",
+    "after": "State the root value. [1]"
+  },
+  "RHS-H446-301": {
+    "fingerprint": "19badb7d",
+    "status": "requires_original_2022_bst_diagram",
+    "kind": "graph",
+    "before": "A museum archives historic event years in the binary search tree shown.",
+    "asset": "/assets/exam-questions/h446/revision/bst-300-question.svg",
+    "alt": "Question diagram: 301",
+    "after": "Name TWO different leaf years in the initial BST. [2]"
+  },
+  "RHS-H446-302": {
+    "fingerprint": "e1d06040",
+    "status": "requires_original_2022_bst_diagram_and_answer",
+    "kind": "graph",
+    "before": "A museum archives historic event years in the binary search tree shown. Smaller years go left and larger years go right.",
+    "asset": "/assets/exam-questions/h446/revision/bst-300-question.svg",
+    "alt": "Question diagram: 302",
+    "after": "Insert these four years, in order: 1420, 2050, 2780, 2600. For each new value, name its parent and LEFT or RIGHT link. [4]"
+  },
+  "RHS-H446-303": {
+    "fingerprint": "18a78144",
+    "status": "requires_original_2022_bst_diagram_and_trace",
+    "kind": "graph",
+    "before": "A museum archives historic event years in the binary search tree shown. Smaller years go left and larger years go right.",
+    "asset": "/assets/exam-questions/h446/revision/bst-300-question.svg",
+    "alt": "Question diagram: 303",
+    "after": "Insert 1420, 2050, 2780 and 2600 in that order. Compare BREADTH-FIRST traversal with POST-ORDER depth-first traversal. Describe how each works, supply the full visitation order for this museum tree and discuss when each might be more suitable. [9]"
+  },
+  "RHS-H446-314": {
+    "fingerprint": "64cd1590",
+    "status": "requires_original_8_node_weighted_graph",
+    "kind": "graph",
+    "before": "A countryside trail planner models locations A to H as an undirected weighted graph. The displayed edges represent two-way tracks with positive costs; no other edges exist.",
+    "asset": "/assets/exam-questions/h446/revision/dijkstra-315-question.svg",
+    "alt": "Question diagram: 314",
+    "after": "Explain one way representing the paths as a weighted graph helps a planner solve this travel problem. [1]"
+  },
+  "RHS-H446-315": {
+    "fingerprint": "56197dfd",
+    "status": "requires_original_8_node_weighted_graph_and_trace",
+    "kind": "graph",
+    "before": "A countryside trail planner models locations A to H as an undirected weighted graph. The displayed edges represent two-way tracks with positive costs; no other edges exist.",
+    "asset": "/assets/exam-questions/h446/revision/dijkstra-315-question.svg",
+    "alt": "Question diagram: 315",
+    "after": "Use DIJKSTRA'S algorithm to record the final minimum distance and predecessor of each node A–H. State the shortest path from A to H and its total cost. Show the updates needed to find the result. [6]"
+  },
+  "RHS-H446-341": {
+    "fingerprint": "d319fca0",
+    "status": "requires_original_customer_table",
+    "kind": "table",
+    "before": "A vehicle-repair cooperative stores customer and car-cover records in this original flat-file table. One row holds only one vehicle; each customer ID is unique.",
+    "cells": [
+      [
+        "CustomerID",
+        "Title",
+        "Surname",
+        "VehicleID"
+      ],
+      [
+        "101",
+        "Miss",
+        "Ross",
+        "UV-21"
+      ],
+      [
+        "102",
+        "Mrs",
+        "Chen",
+        "PV-17"
+      ],
+      [
+        "103",
+        "Mr",
+        "Adeyemi",
+        "CV-42"
+      ],
+      [
+        "104",
+        "Dr",
+        "Khan",
+        "RV-63"
+      ]
+    ],
+    "after": "Define the purpose of a PRIMARY KEY and identify the primary-key field in this table. [2]"
+  },
+  "RHS-H446-361": {
+    "fingerprint": "f791803a",
+    "status": "requires_original_half_adder_question_diagram",
+    "kind": "graph",
+    "before": "A greenhouse irrigation component uses two one-bit inputs A and B.",
+    "asset": "/assets/exam-questions/h446/revision/half-adder-361-question.svg",
+    "alt": "Question diagram: 361",
+    "after": "Write a Boolean expression for EACH output. [2]"
+  },
+  "RHS-H446-369": {
+    "fingerprint": "ecbd41e7",
+    "status": "requires_original_six_slot_stack",
+    "kind": "rewrite",
+    "before": "A theatre uses an array names[0..5] of SIX positions. The integer top is the index of the most recent occupied slot, so top = -1 means empty and top = 5 means full. Items are removed in LIFO order.\n\nIdentify the linear data structure described by the array and top pointer. [1]"
+  },
+  "RHS-H446-371": {
+    "fingerprint": "06ff592d",
+    "status": "requires_original_volunteer_bst_question_and_answer",
+    "kind": "graph",
+    "before": "A rescue centre stores volunteer surnames in an alphabetically ordered BST. Names are compared in ordinary alphabetical order.",
+    "asset": "/assets/exam-questions/h446/revision/bst-371-question.svg",
+    "alt": "Question diagram: 371",
+    "after": "Insert new volunteer names Ava, Nina, Zoe, Omar IN THAT ORDER. State the parent and left/right link for EACH new name. [4]"
+  },
+  "RHS-H446-372": {
+    "fingerprint": "44ec30dd",
+    "status": "requires_original_volunteer_bst_question_and_answer",
+    "kind": "graph",
+    "before": "A rescue centre stores volunteer surnames in an alphabetically ordered BST. Names are compared in ordinary alphabetical order.",
+    "asset": "/assets/exam-questions/h446/revision/bst-371-question.svg",
+    "alt": "Question diagram: 372",
+    "after": "Insert Ava, Nina, Zoe and Omar in that order. Then describe the comparisons made when searching for Xena, and identify where the search stops. [3]"
+  },
+  "RHS-H446-382": {
+    "fingerprint": "c5bc4c51",
+    "status": "requires_original_breadth_first_tree_diagram",
+    "kind": "graph",
+    "before": "An original family-tree structure is shown below.",
+    "asset": "/assets/exam-questions/h446/revision/bst-382-question.svg",
+    "alt": "Question diagram: 382",
+    "after": "Starting at K, give the full BREADTH-FIRST traversal of this binary tree, visiting left siblings before right siblings. Record each letter in order. [6]"
+  },
+  "RHS-H446-401": {
+    "fingerprint": "7738102d",
+    "status": "requires_original_decomposition_diagram",
+    "kind": "rewrite",
+    "before": "A school creates a five-by-five picture-logic puzzle called Forest Pixels. Each cell has a solution value 1 (black) or 0 (white). The solution array is solution[0..4,0..4]; answerGrid[0..4,0..4] holds the pupil's choices. Consecutive groups of black cells produce clues such as '2 1'; a fully white row has clue '0'. Pupils may choose a puzzle, toggle squares, or check their current answer.\n\nDraw a functional-decomposition tree with root Forest Pixels and branches New puzzle, Play puzzle and Check solution. Supply one appropriately placed operation beneath EACH branch. [3]",
+    "answerAsset": "/assets/exam-questions/h446/revision/decomposition-401-answer.svg"
   }
 };
 function specialistExamPresentation(r){
@@ -1599,7 +2048,8 @@ function revealExam(item){
  if(state.examActivity){state.examActivity.revealScheme();$("reveal").disabled=true;$("reveal").textContent="Mark scheme revealed";return;}
  const r=item.record;
  const stages=revisionExamStages(r,state.pointConfigs?.[item.id],state.bandConfigs?.[item.id],state.examIndex);
- state.examActivity=mountRevisionExam(panel,stages,r,addFigure);
+ const presentation=specialistExamPresentation(r);
+ state.examActivity=mountRevisionExam(panel,stages,presentation?.answerAsset?{...r,rhs_visual_answer_svg:presentation.answerAsset}:r,addFigure);
  panel.hidden=false;$("reveal").textContent="Reveal mark scheme";
 }
 function answer(e){
