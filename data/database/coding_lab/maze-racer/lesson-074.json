@@ -201,7 +201,7 @@
           "html": "<h2>Interpret results</h2><p>Big O describes growth as the input increases. The number of operations is not an exact measure of rendering time.</p><p><b>Try it:</b> Drive while changing the sample size. The counts refer to the test data, not frames per second or the number of objects currently on screen.</p><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(b–d) · Efficiency</h3><p>Operation counts model scaling; actual runtime also depends on implementation and hardware.</p></div>"
         },
         {
-          "html": "<h2>Measure the growth</h2><p>The track, movement and object creation are supplied. The direct read and repeated halving methods are already complete. Find visitAll(items). Add one line at a time, then press Run.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(d)</h3><p>Use direct access, iteration and repeated halving to model constant, linear and logarithmic growth.</p></div>"
+          "html": "<h2>Measure the growth</h2><p>The track, movement and object creation are supplied. The direct read and repeated halving methods are already complete. The editor shows visitAll(items). Complete each task in order and select Run &amp; check after each step.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(d)</h3><p>Use direct access, iteration and repeated halving to model constant, linear and logarithmic growth.</p></div>"
         },
         {
           "html": "<h2>Build a complete linear scan</h2><p><b>Independent challenge · 10 minutes</b></p><p>The movement, direct read and halving methods are supplied. Your <code>visitAll(items)</code> method is empty.</p><h3>Your task</h3><p>Independently visit every item, calculate their total and count the visits. Return an object with properties <code>value</code> (the total) and <code>count</code> (the number of visits).</p><p>Example: [4, 6, 4] should return value 14 and count 3. An empty array should return zero for both properties.</p><p><b>Type your own code.</b> Pasting and dropping code are disabled during You Do.</p><p id=\"pasteNotice\" role=\"status\" aria-live=\"polite\"></p><h3>Success criteria</h3><ul><li>Count every visit.</li><li>Calculate the correct total.</li><li>Handle negative, repeated and empty input.</li><li>Correctly scale visit counts as the input grows.</li></ul><h3>Test your solution</h3><p>Use <b>Run &amp; check</b>. Use the operation panel to compare direct access, a full scan and repeated halving at 8 and 64 items. Copy your evidence when all four checks pass.</p><p id=\"independentFeedback\" role=\"status\" aria-live=\"polite\"></p><div class=\"callout\"><b>Exam link:</b> Explain why a full scan has O(n) time complexity. (2 marks)</div><p><b>NEA link:</b> Where might you need to visit every object?</p>"
@@ -214,9 +214,9 @@
           "Check repeated and empty input"
         ],
         "bodies": [
-          "<p>Inside the supplied loop, increase <code>count</code> by one.</p><pre>count++;</pre>",
-          "<p>Add the current <code>value</code> to <code>total</code>.</p><pre>total += value;</pre><p>For [2, 3], expect total 5 and count 2.</p>",
-          "<p>Run again. The same loop should handle repeated values and an empty array, without extra code.</p>"
+          "<p><b>Your action:</b> In <code>visitAll(items)</code>, inside the supplied loop, replace the STEP 1 comment with:</p><pre>count++;</pre><p>Select <b>Run &amp; check</b>. [7,8,9] should record 3 visits.</p>",
+          "<p><b>Your action:</b> Inside the same loop, replace the STEP 2 comment with:</p><pre>total += value;</pre><p>Select <b>Run &amp; check</b>. [7,8,9] should give value 24 and count 3.</p>",
+          "<p><b>Your action:</b> Do not change code. Select <b>Run &amp; check</b> again. [-1,5,2,2] should give value 8, count 4; [] should give both zero. Then select Next.</p>"
         ]
       }
     },
@@ -242,7 +242,7 @@
           "html": "<h2>Interpret results</h2><p>Big O describes growth as the input increases. The number of operations is not an exact measure of rendering time.</p><p><b>Try it:</b> Drive while changing the sample size. The counts refer to the test data, not frames per second or the number of objects currently on screen.</p><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(b–d) · Efficiency</h3><p>Operation counts model scaling; actual runtime also depends on implementation and hardware.</p></div>"
         },
         {
-          "html": "<h2>Measure the growth</h2><p>The track, movement and object creation are supplied. The direct read and repeated halving methods are already complete. Find visitAll(items). Add one line at a time, then press Run.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(d)</h3><p>Use direct access, iteration and repeated halving to model constant, linear and logarithmic growth.</p></div>"
+          "html": "<h2>Measure the growth</h2><p>The track, movement and object creation are supplied. The direct read and repeated halving methods are already complete. The editor shows visitAll(items). Complete each task in order and select Run &amp; check after each step.</p><section id=\"guided\" aria-live=\"polite\"></section><div class=\"theory-link\"><h3>H446 theory link · 2.3.1(d)</h3><p>Use direct access, iteration and repeated halving to model constant, linear and logarithmic growth.</p></div>"
         },
         {
           "html": "<h2>Build a complete linear scan</h2><p><b>Independent challenge · 10 minutes</b></p><p>The movement, direct read and halving methods are supplied. Your <code>visitAll(items)</code> method is empty.</p><h3>Your task</h3><p>Independently visit every item, calculate their total and count the visits. Return an object with properties <code>value</code> (the total) and <code>count</code> (the number of visits).</p><p>Example: [4, 6, 4] should return value 14 and count 3. An empty array should return zero for both properties.</p><p><b>Type your own code.</b> Pasting and dropping code are disabled during You Do.</p><p id=\"pasteNotice\" role=\"status\" aria-live=\"polite\"></p><h3>Success criteria</h3><ul><li>Count every visit.</li><li>Calculate the correct total.</li><li>Handle negative, repeated and empty input.</li><li>Correctly scale visit counts as the input grows.</li></ul><h3>Test your solution</h3><p>Use <b>Run &amp; check</b>. Compare the three operation counts at 8, 16, 32 and 64 items in the 3D operation panel. Explain the growth pattern in your OneNote reflection. Copy your evidence when all four checks pass.</p><p id=\"independentFeedback\" role=\"status\" aria-live=\"polite\"></p><div class=\"callout\"><b>Exam link:</b> Explain why a full scan has O(n) time complexity. (2 marks)</div><p><b>NEA link:</b> Where might you need to visit every object?</p>"
@@ -255,9 +255,9 @@
           "Check repeated and empty input"
         ],
         "bodies": [
-          "<p>Inside the supplied loop, increase <code>count</code> by one.</p><pre>count++;</pre>",
-          "<p>Add the current <code>value</code> to <code>total</code>.</p><pre>total += value;</pre><p>For [2, 3], expect total 5 and count 2.</p>",
-          "<p>Run again. The same loop should handle repeated values and an empty array, without extra code.</p>"
+          "<p><b>Your action:</b> In <code>visitAll(items)</code>, inside the supplied loop, replace the STEP 1 comment with:</p><pre>count++;</pre><p>Select <b>Run &amp; check</b>. [7,8,9] should record 3 visits.</p>",
+          "<p><b>Your action:</b> Inside the same loop, replace the STEP 2 comment with:</p><pre>total += value;</pre><p>Select <b>Run &amp; check</b>. [7,8,9] should give value 24 and count 3.</p>",
+          "<p><b>Your action:</b> Do not change code. Select <b>Run &amp; check</b> again. [-1,5,2,2] should give value 8, count 4; [] should give both zero. Then select Next.</p>"
         ]
       }
     }
