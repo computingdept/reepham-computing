@@ -1,3 +1,4 @@
+import { courseFor, pilotEnabled, validateActivity, saveProgress, readProgress } from './activity-progress.mjs';
 // Cloudflare Workers + D1 backend for RHS Computing's code-only practice pilot.
 // No pupil names, email addresses, or school identifiers are accepted or stored.
 
@@ -749,6 +750,22 @@ async function handle(request, env) {
     return respond({ signedOut: true });
   }
 
+  if (path === '/v1/learner/activity-progress' && request.method === 'POST') {
+    const student = await sessionLearner(request, env);
+    if (!student) return respond({ error: 'Sign in to My Work to save progress.' }, 401);
+    if (!pilotEnabled(env, student)) return respond({ error: 'Activity progress pilot is not enabled for this account.' }, 403);
+    const item = validateActivity(student, await jsonBody(request));
+    if (!item) return respond({ error: 'Invalid activity progress.' }, 400);
+    await saveProgress(env.DB, student, item);
+    return respond({ saved: true });
+  }
+  if (path === '/v1/learner/activity-progress' && request.method === 'GET') {
+    const student = await sessionLearner(request, env);
+    if (!student) return respond({ error: 'Sign in to My Work.' }, 401);
+    if (!pilotEnabled(env, student)) return respond({ error: 'Activity progress pilot is not enabled for this account.' }, 403);
+    return respond({ course: courseFor(student.cohort), progress: await readProgress(env.DB, student) });
+  }
+
   if (path === '/v1/learner/overview' && request.method === 'POST') {
     const student = await sessionLearner(request, env);
     if (!student) return respond({ error: 'Please sign in to My Work.' }, 401);
@@ -1155,6 +1172,24 @@ async function handle(request, env) {
       }
       return respond({ cohort, pupilCount: profiles.length, activityCount: activities.length,
         newlyAssigned, renewed, alreadyActive: profiles.length * activities.length - newlyAssigned - renewed }, 201);
+    }
+    if (path === '/v1/teacher/activity-progress' && request.method === 'POST') {
+      const body = await jsonBody(request);
+      if (!Array.isArray(body.usernames) || body.usernames.length < 1 || body.usernames.length > 2 ||
+          Object.keys(body).some(k => k !== 'usernames')) return respond({ error: 'Enter one or two pilot usernames.' }, 400);
+      const usernames = body.usernames.map(normalizeUsername);
+      if (usernames.some(name => !name) || new Set(usernames).size !== usernames.length)
+        return respond({ error: 'Use distinct anonymous usernames.' }, 400);
+      const rows = [];
+      for (const username of usernames) {
+        const profile = await env.DB.prepare(`SELECT p.code, p.cohort FROM login_profiles l
+          JOIN practice_codes p ON p.code = l.code
+          WHERE l.username_key = ? AND p.enabled = 1`).bind(await usernameKey(username)).first();
+        if (!pilotEnabled(env, profile)) return respond({ error: 'One or more accounts are not enabled for this pilot.' }, 404);
+        rows.push({ username, cohort: profile.cohort, course: courseFor(profile.cohort),
+          progress: await readProgress(env.DB, profile) });
+      }
+      return respond({ students: rows });
     }
     if (path === '/v1/teacher/student-progress' && request.method === 'POST') {
       const { username: rawUsername } = await jsonBody(request);
