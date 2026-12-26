@@ -1,4 +1,5 @@
 // Revision-only self-marking. No answer text leaves the browser.
+import {createVisibleTimer} from "../../assets/progress-visible-timer.mjs";
 const KEY="rhs-my-work-learner-session-v1";
 const API="https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1/learner/revision-progress";
 const pilot=new URLSearchParams(location.search).get("progressPilot")==="1";
@@ -15,7 +16,7 @@ export function createRevisionSelfMark({course,form,response,reveal,answer}){
  async function post(v,status,mark){
   if(!v.bearer||v.bearer!==token()||!/^[-_A-Za-z0-9]{43}$/.test(v.bearer))throw Error("Sign in to My Work and reopen the pilot.");
   if(!v.attemptId)throw Error("Secure browser context required.");
-  const res=await fetch(API,{method:"POST",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+v.bearer},body:JSON.stringify({questionId:v.item.id,attemptId:v.attemptId,status,mark})});
+  const res=await fetch(API,{method:"POST",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+v.bearer},body:JSON.stringify({questionId:v.item.id,attemptId:v.attemptId,status,mark,attemptSeconds:v.attemptSeconds})});
   const data=await res.json().catch(()=>({}));if(!res.ok||data.saved!==true)throw Error(data.error||"Progress could not be saved.");
  }
  function queue(v,status,mark){if(!pilot)return;v.pending={status,mark};void flush(v);}
@@ -33,15 +34,16 @@ export function createRevisionSelfMark({course,form,response,reveal,answer}){
  }
  function begin(v,status,mark=null){
   if(v.status!==null)return;
-  v.status=status;v.bearer=token();v.attemptId=globalThis.crypto?.randomUUID?.()||null;
+  v.attemptSeconds=v.timer?.stop()??null;v.status=status;v.bearer=token();v.attemptId=globalThis.crypto?.randomUUID?.()||null;
   if(pilot)queue(v,status,mark);else say(v,status==="reviewed"?"Reviewed only — no independent attempt.":status==="attempted"?"Independent attempt declared.":"Checked — progress tracking is not enabled.");
  }
  retry.onclick=()=>{if(view)void flush(view);};
  help.onclick=()=>{if(!view||view.status!==null)return;begin(view,"reviewed");choices.hidden=true;response.readOnly=true;form.requestSubmit(reveal);};
  function reset(item,mode){
-  view={item,mode,status:null,attemptSaved:false,pending:null,inFlight:false,finished:false};
+  view?.timer?.dispose();
+  view={item,mode,status:null,attemptSaved:false,pending:null,inFlight:false,finished:false,timer:pilot&&item?createVisibleTimer():null,attemptSeconds:null};
   tick.checked=false;response.readOnly=false;message.textContent="";retry.hidden=true;choices.hidden=mode!=="exam"||!item;paper.hidden=course!=="J277";
-  if(pilot&&item)say(view,token()?"Progress pilot — authenticated session required.":"Progress pilot — sign in to My Work first.");
+  if(pilot&&item)say(view,token()?"Progress pilot — activity duration is recorded for authorised staff.":"Progress pilot — sign in to My Work first.");
  }
  function beforeReveal(){
   const v=view;if(!v||v.mode!=="exam")return false;if(v.status!==null)return true;

@@ -1628,7 +1628,9 @@ function workspaceChecklist(c){
  const focus=params.get("focus"),construct=params.get("construct");const next=filterChallenges(c.level,matchesConstruct(c,construct)?construct:"all",focus&&matchesTopic(c,focus)?focus:"all").filter(x=>x.id!==c.id);const nextLink=$("nextChallenge");nextLink.hidden=!next.length;if(next.length)nextLink.href=workspaceUrl(next[Math.floor(Math.random()*next.length)],focus,construct);else nextLink.removeAttribute("href");
 }
 function show(c){
- current=c;seen.add(c.id);$("startChallenge").href=workspaceUrl(c,$("topic").value,$("construct").value);if(!states.has(c.id))states.set(c.id,{checked:c.req.map(()=>false),devChecked:c.req.map(()=>false),hints:0});
+ current=c;
+ if(workspace&&journeyPilot&&document.documentElement.dataset.codingLabSource==="database")void codeLabProgressModule.then(m=>{if(current?.id===c.id)m.startCodeLabTiming("j277-"+c.id);}).catch(()=>{});
+ seen.add(c.id);$("startChallenge").href=workspaceUrl(c,$("topic").value,$("construct").value);if(!states.has(c.id))states.set(c.id,{checked:c.req.map(()=>false),devChecked:c.req.map(()=>false),hints:0});
  $("number").textContent="Challenge "+c.id+" · "+levelNames[c.level];$("title").textContent=c.title;$("story").textContent=c.story;diagram(c);
  if(workspace){$("requirements").replaceChildren(...c.req.map((r,i)=>requirementRow(c,r,i)))}else{const list=el("ul",undefined,"preview-list");list.append(...c.req.map((r,i)=>requirementRow(c,r,i)));$("requirements").replaceChildren(list)}
  renderTests();if(workspace)workspaceChecklist(c);if(c.language_id==="python")$("solution").replaceChildren(traceCodeImage(c.code.split("\n")));else $("solution").textContent=c.code;

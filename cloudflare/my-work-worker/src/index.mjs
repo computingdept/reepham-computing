@@ -899,7 +899,7 @@ async function handle(request, env) {
         JOIN practice_codes p ON p.code = l.code WHERE l.username_key = ? AND p.enabled = 1`)
         .bind(await usernameKey(username)).first();
       if (!pilotAllowed(student, env.REVISION_PROGRESS_PILOT_CODES)) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
-      return respond({ username, cohort: student.cohort, ...await revisionProgress(env.DB, student) });
+      return respond({ username, cohort: student.cohort, ...await revisionProgress(env.DB, student,{teacherView:true}) });
     }
     if (path === '/v1/teacher/synoptic/used' && request.method === 'GET') {
       const cohort = url.searchParams.get('cohort');

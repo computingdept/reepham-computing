@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS revision_progress_attempts (
   mark INTEGER,
   max_mark INTEGER,
   status TEXT NOT NULL CHECK(status IN ('attempted','reviewed','marked','self_checked','trace_checked')),
+  attempt_seconds INTEGER CHECK(attempt_seconds IS NULL OR (typeof(attempt_seconds)='integer' AND attempt_seconds BETWEEN 0 AND 28800)),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   PRIMARY KEY(code,attempt_id),
   CHECK((marking_kind='auto' AND status='marked' AND max_mark IS 1 AND mark IS NOT NULL AND mark IN (0,1)) OR

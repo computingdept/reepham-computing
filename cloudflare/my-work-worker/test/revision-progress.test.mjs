@@ -36,3 +36,10 @@ test('CodeLab uses registered challenge IDs, not implementation IDs or invented 
  for(const bad of [{questionId:'j277-01-ocr-erl'},{mark:1},{status:'verified'},{status:'attempted'}])assert.equal(validateRevisionAttempt(j,{...b,...bad}),null);
  assert.equal(validateRevisionAttempt(h,b),null);
 });
+
+test('duration accepts bounded whole seconds and is optional for older clients',()=>{
+ const b={questionId:id('J277','auto'),attemptId,status:'marked',mark:1};
+ for(const seconds of [0,12,28800,null])assert.equal(validateRevisionAttempt(j,{...b,attemptSeconds:seconds}).attemptSeconds,seconds);
+ for(const seconds of [-1,1.5,28801,'10',true])assert.equal(validateRevisionAttempt(j,{...b,attemptSeconds:seconds}),null);
+ assert.equal(validateRevisionAttempt(j,b).attemptSeconds,null);
+});

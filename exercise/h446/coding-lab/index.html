@@ -101,7 +101,7 @@
 <div class="actions"><button type="button" id="portfolioCancel">Cancel</button><button type="button" class="primary" id="portfolioConfirm">Print / save PDF</button></div>
 </dialog>
 <script type="module">
-import {prepareCodeLabCopy} from "/assets/codelab-progress-pilot.mjs";
+import {prepareCodeLabCopy,startCodeLabTiming} from "/assets/codelab-progress-pilot.mjs";
 import {loadRegisteredCodingLab} from "/data/database/coding_lab/loader.mjs";
 import {createCsharpTraceEvidence} from "/data/database/coding_lab/csharp-evidence-adapter.mjs";
 import {renderProgrammingPortfolio,createH446CsharpPortfolio} from "/data/database/coding_lab/portfolio.mjs";
@@ -174,7 +174,7 @@ function updateCount(){const req=[...document.querySelectorAll(".req input")];$(
 function selected(){return bank.filter(c=>c.source_fields.level===Number($("level").value)&&c.paradigm===$("paradigm").value);}
 function topics(){const options=[...new Set(selected().flatMap(c=>c.source_fields.topics))];$("topic").replaceChildren(...options.map(t=>{const o=el("option",t);o.value=t;return o}));$("levelDescription").textContent=levelDescriptions[Number($("level").value)];}
 function render(c){
- current=c;fields=c.source_fields;const f=fields,isOop=c.paradigm==="oop";
+ current=c;if(review)startCodeLabTiming(c.challenge_id);fields=c.source_fields;const f=fields,isOop=c.paradigm==="oop";
  $("number").textContent="Challenge "+c.challenge_id.slice(-3)+" · Level "+f.level+" · "+(isOop?"Object-oriented":"Procedural");
  $("title").textContent=c.title;$("story").textContent=erlMode&&f.story?f.story:c.story;
  $("requirements").replaceChildren(...f.req.map((r,i)=>{if(!workspace)return el("div",r,"req");const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();

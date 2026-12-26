@@ -15,14 +15,15 @@ export function courseFor(cohort) {
 }
 export function validateRevisionAttempt(student, body) {
   if (!body || typeof body !== 'object' || Array.isArray(body) ||
-      Object.keys(body).some(k=>!['questionId','attemptId','mark','status'].includes(k))) return null;
-  const {questionId,attemptId,mark,status}=body;
+      Object.keys(body).some(k=>!['questionId','attemptId','mark','status','attemptSeconds'].includes(k))) return null;
+  const {questionId,attemptId,mark,status,attemptSeconds=null}=body;
+  if(attemptSeconds!==null&&(!Number.isInteger(attemptSeconds)||attemptSeconds<0||attemptSeconds>28800))return null;
   if(typeof questionId!=='string'||typeof attemptId!=='string'||
      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(attemptId)||
      !Object.hasOwn(activityCatalogue,questionId))return null;
   const [course,kind,maxMark]=activityCatalogue[questionId];
   if(course!==courseFor(student?.cohort))return null;
-  if(kind==='codelab')return mark===null&&['self_checked','trace_checked'].includes(status)?{questionId,attemptId,course,kind,maxMark,mark,status}:null;
+  if(kind==='codelab')return mark===null&&['self_checked','trace_checked'].includes(status)?{questionId,attemptId,course,kind,maxMark,mark,status,attemptSeconds}:null;
   if(kind==='auto' && !(status==='marked' && (mark===0||mark===1)))return null;
   if(kind!=='auto' && ['attempted','reviewed'].includes(status)) {
     if(mark!==null)return null;
@@ -30,47 +31,47 @@ export function validateRevisionAttempt(student, body) {
     if(kind==='self_marks' && !(status==='marked' && Number.isInteger(mark)&&mark>=0&&mark<=maxMark))return null;
     if(kind==='self_check' && !(status==='self_checked' && mark===null))return null;
   }
-  return {questionId,attemptId,course,kind,maxMark,mark,status};
+  return {questionId,attemptId,course,kind,maxMark,mark,status,attemptSeconds};
 }
 export async function saveRevisionAttempt(db,student,attempt) {
   // Re-copying evidence never creates another completion or downgrades a checked trace.
   if(attempt.kind==='codelab'){
     const result=await db.prepare(`INSERT INTO revision_progress_attempts
-      (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status)
-      VALUES (?,?,?,?,?,NULL,NULL,?)
+      (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status,attempt_seconds)
+      VALUES (?,?,?,?,?,NULL,NULL,?,?)
       ON CONFLICT(code,course,question_id) WHERE marking_kind='codelab'
       DO UPDATE SET status=CASE WHEN excluded.status='trace_checked' THEN 'trace_checked'
         ELSE revision_progress_attempts.status END`).bind(student.code,attempt.attemptId,attempt.course,
-          attempt.questionId,attempt.kind,attempt.status).run();
+          attempt.questionId,attempt.kind,attempt.status,attempt.attemptSeconds).run();
     return {saved:true,duplicate:result.meta?.changes===0};
   }
   // Self-marking must finish a previously declared attempt.
   if(attempt.kind!=='auto' && ['marked','self_checked'].includes(attempt.status)){
     const changed=await db.prepare(`UPDATE revision_progress_attempts SET mark=?,status=?
       WHERE code=? AND attempt_id=? AND course=? AND question_id=? AND marking_kind=?
-      AND status='attempted' AND max_mark IS ?`).bind(attempt.mark,attempt.status,student.code,
-        attempt.attemptId,attempt.course,attempt.questionId,attempt.kind,attempt.maxMark).run();
+      AND status='attempted' AND max_mark IS ? AND attempt_seconds IS ?`).bind(attempt.mark,attempt.status,student.code,
+        attempt.attemptId,attempt.course,attempt.questionId,attempt.kind,attempt.maxMark,attempt.attemptSeconds).run();
     if(changed.meta?.changes===1)return {saved:true,duplicate:false};
     const existing=await db.prepare(`SELECT course,question_id AS questionId,marking_kind AS kind,
-      mark,max_mark AS maxMark,status FROM revision_progress_attempts WHERE code=? AND attempt_id=?`)
+      mark,max_mark AS maxMark,status,attempt_seconds AS attemptSeconds FROM revision_progress_attempts WHERE code=? AND attempt_id=?`)
       .bind(student.code,attempt.attemptId).first();
-    return existing&&['course','questionId','kind','mark','maxMark','status'].every(k=>existing[k]===attempt[k])?{saved:true,duplicate:true}:null;
+    return existing&&['course','questionId','kind','mark','maxMark','status','attemptSeconds'].every(k=>existing[k]===attempt[k])?{saved:true,duplicate:true}:null;
   }
   const result=await db.prepare(`INSERT OR IGNORE INTO revision_progress_attempts
-    (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status)
-    VALUES (?,?,?,?,?,?,?,?)`).bind(student.code,attempt.attemptId,attempt.course,attempt.questionId,
-      attempt.kind,attempt.mark,attempt.maxMark,attempt.status).run();
+    (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status,attempt_seconds)
+    VALUES (?,?,?,?,?,?,?,?,?)`).bind(student.code,attempt.attemptId,attempt.course,attempt.questionId,
+      attempt.kind,attempt.mark,attempt.maxMark,attempt.status,attempt.attemptSeconds).run();
   if(result.meta?.changes===1)return {saved:true,duplicate:false};
   const existing=await db.prepare(`SELECT course,question_id AS questionId,marking_kind AS kind,
-    mark,max_mark AS maxMark,status FROM revision_progress_attempts WHERE code=? AND attempt_id=?`)
+    mark,max_mark AS maxMark,status,attempt_seconds AS attemptSeconds FROM revision_progress_attempts WHERE code=? AND attempt_id=?`)
     .bind(student.code,attempt.attemptId).first();
   if(existing && attempt.status==='attempted' && ['marked','self_checked'].includes(existing.status)
-      && ['course','questionId','kind','maxMark'].every(k=>existing[k]===attempt[k]))return {saved:true,duplicate:true};
-  if(!existing || ['course','questionId','kind','mark','maxMark','status'].some(k=>existing[k]!==attempt[k]))
+      && ['course','questionId','kind','maxMark','attemptSeconds'].every(k=>existing[k]===attempt[k]))return {saved:true,duplicate:true};
+  if(!existing || ['course','questionId','kind','mark','maxMark','status','attemptSeconds'].some(k=>existing[k]!==attempt[k]))
     return null;
   return {saved:true,duplicate:true};
 }
-export async function revisionProgress(db,student) {
+export async function revisionProgress(db,student,{teacherView=false}={}) {
   const course=courseFor(student.cohort);
   const result=await db.prepare(`WITH ranked AS (
     SELECT question_id,marking_kind,mark,max_mark,status,created_at,
@@ -87,5 +88,13 @@ export async function revisionProgress(db,student) {
   // The server catalogue, rather than a browser-supplied spec point, defines the mapping.
   const progress=result.results.filter(row=>Object.hasOwn(activityCatalogue,row.questionId)&&
     activityCatalogue[row.questionId][0]===course).map(row=>({...row,specificationRefs:activityCatalogue[row.questionId][3]}));
-  return {course,progress};
+  if(!teacherView)return {course,progress};
+  // Raw durations are queried only for authenticated teacher requests.
+  const timed=await db.prepare(`SELECT question_id AS questionId,marking_kind AS kind,status,
+    mark,max_mark AS maxMark,attempt_seconds AS attemptSeconds,created_at AS recordedAt
+    FROM revision_progress_attempts WHERE code=? AND course=? AND attempt_seconds IS NOT NULL
+    ORDER BY rowid`).bind(student.code,course).all();
+  const timings=timed.results.filter(row=>Object.hasOwn(activityCatalogue,row.questionId)&&
+    activityCatalogue[row.questionId][0]===course).map(row=>({...row,specificationRefs:activityCatalogue[row.questionId][3]}));
+  return {course,progress,timings};
 }
