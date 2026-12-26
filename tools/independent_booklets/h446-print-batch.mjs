@@ -89,19 +89,38 @@ export async function assemble(id){
  content.push(block("2  Learning objectives",[heading("2  Learning objectives"),...objectives.filter(r=>r.objective_text).map(r=>text("- "+r.objective_text))]));
  content.push(block("3  Key Vocabulary",[heading("3  Key Vocabulary"),...vocab.filter(r=>r.term&&r.definition).map(r=>text(r.term+": "+r.definition))]));
  const figures=get("visual_assets").filter(r=>r.phase==="new-learning"&&["static_svg","staged_svg","external_svg","animated_svg"].includes(r.asset_type));
+ // Print-only representative frames for long step-by-step illustrations.
+ // Retain all written stages, preserve initial/final states and the key
+ // transition diagrams. Each omitted frame retains its original caption.
+ const keepFrame=v=>{
+  const n=Number(v.stage_order),phase=v.phase;
+  if(id==="056"&&v.asset_type==="staged_svg"){
+   if(phase==="new-learning")return [1,4,7,8,11,14].includes(n);
+   if(phase==="i-do"||phase==="we-do")return [1,3,6].includes(n);
+  }
+  if(id==="063"&&v.asset_type==="staged_svg"){
+   if(phase==="i-do")return [1,7].includes(n);
+   if(phase==="we-do")return [1,8].includes(n);
+  }
+  if(id==="243"&&phase==="new-learning"&&v.asset_type==="static_svg"){
+   return /(?:1 active calls|9 active calls|0 active calls|7 active calls\. Top of stack: \(3,7\)|3 active calls\. Top of stack: \(3,3\))/.test(v.label||"");
+  }
+  return true;
+ };
+ const frame=async v=>keepFrame(v)?await artwork(doc,v):text(v.label);
  const printed=new Set(),learningCodePrinted=new Set();
  for(const [i,r] of knowledge.entries()){
   const items=[...(i===0?[heading("4  New Learning")]:[]),text(r.stage_title,{bold:true}),text(r.teaching_text),...(r.worked_text_example&&!learningCodePrinted.has(r.worked_text_example)?[code(r.worked_text_example)]:[])];
   if(r.worked_text_example)learningCodePrinted.add(r.worked_text_example);
   for(const v of figures.filter(v=>Number(v.stage_order)===Number(r.stage_order))){
    if(printed.has(v.fingerprint))continue;
-   items.push(await artwork(doc,v));printed.add(v.fingerprint);
+   items.push(await frame(v));printed.add(v.fingerprint);
   }
   if(items.some(x=>x.s?.trim()||x.svg))content.push(block("New Learning "+r.stage_order,items));
  }
  // Every indexed teaching diagram must be reconciled; a missing source diagram is not silently omitted.
  for(const v of figures.filter(v=>!printed.has(v.fingerprint))){
-  content.push(block("New Learning diagram",[await artwork(doc,v)]));printed.add(v.fingerprint);
+  content.push(block("New Learning diagram",[await frame(v)]));printed.add(v.fingerprint);
  }
  for(const [key,label] of [["i_do","5  I Do"],["we_do","6  We Do"]]){
   const rows=order(get(key).filter(r=>r.example_order==="1"&&r.prompt&&r.stage_text),"stage_order");
@@ -119,7 +138,7 @@ export async function assemble(id){
   for(const r of rows){
    const codes=array(r.stage_code).filter(s=>!seen.has(s));codes.forEach(s=>seen.add(s));
    const pieces=[text(r.stage_text),...codes.map(code)];
-   for(const v of get("visual_assets").filter(v=>v.phase===key.replace("_","-")&&v.example_order==="1"&&Number(v.stage_order)===Number(r.stage_order)&&["static_svg","staged_svg","external_svg","animated_svg"].includes(v.asset_type))){if(!printed.has(v.fingerprint)){pieces.push(await artwork(doc,v));printed.add(v.fingerprint);}}
+   for(const v of get("visual_assets").filter(v=>v.phase===key.replace("_","-")&&v.example_order==="1"&&Number(v.stage_order)===Number(r.stage_order)&&["static_svg","staged_svg","external_svg","animated_svg"].includes(v.asset_type))){if(!printed.has(v.fingerprint)){pieces.push(await frame(v));printed.add(v.fingerprint);}}
    // Retain source guidance and model steps, including the final worked state.
    content.push(block(label+" stage "+r.stage_order,pieces));
   }
