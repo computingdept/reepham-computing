@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Revision and CodeLab progress pilot · RHS Computing</title>
+<link rel="stylesheet" href="/assets/my-work-student.css">
+</head>
+<body>
+<main id="main">
+<h1>Revision and CodeLab progress pilot</h1>
+<p>Two spare test accounts only. No real pupil details are required. Complete activities after signing in to My Work in this tab.</p>
+<p><a href="/my-work-login-pilot.html">Sign in to My Work</a></p>
+<h2>Test activities</h2>
+<table><thead><tr><th>Course</th><th>Revision</th><th>CodeLab</th></tr></thead><tbody>
+<tr><th>J277</th><td><a href="/revision/j277/section-1-1/?progressPilot=1#1.1/11-components">CPU components quiz</a></td><td><a href="/exercise/coding-lab/?workspace=1&amp;id=01&amp;progressPilot=1&amp;capture=0">Access code checker</a></td></tr>
+<tr><th>H446</th><td><a href="/revision/h446/section-1-1/?progressPilot=1#1.1/11-components">CPU components quiz</a></td><td><a href="/exercise/h446/coding-lab/?workspace=1&amp;id=h446-pilot-001&amp;progressPilot=1">Running total</a></td></tr>
+</tbody></table>
+<h2>Teacher progress</h2>
+<form id="report">
+<p>Enter the two existing anonymous usernames. Your teacher token stays in this tab and is sent only to the existing protected API.</p>
+<p><label>J277 username <input name="j277" required autocomplete="off" maxlength="40"></label></p>
+<p><label>H446 username <input name="h446" required autocomplete="off" maxlength="40"></label></p>
+<p><label>Teacher token <input name="token" type="password" required autocomplete="off"></label></p>
+<button type="submit">View progress</button>
+</form>
+<p id="status" role="status"></p>
+<table id="results" hidden><thead><tr><th>Username</th><th>Course</th><th>Revision</th><th>CodeLab</th><th>Last activity (UTC)</th></tr></thead><tbody></tbody></table>
+<p>Revision shows the latest quiz score. CodeLab means evidence recorded, not verified execution. Blank results mean no central pilot record.</p>
+</main>
+<script type="module">
+const api='https://rhsccs-my-work-api.jeromedthompson.workers.dev';
+const form=document.getElementById('report'),status=document.getElementById('status'),table=document.getElementById('results'),rows=table.tBodies[0];
+form.addEventListener('submit',async event=>{
+  event.preventDefault(); table.hidden=true; rows.replaceChildren();
+  const token=form.elements.token.value.trim();
+  const usernames=[form.elements.j277.value.trim().toLowerCase(),form.elements.h446.value.trim().toLowerCase()];
+  status.textContent='Loading…';
+  try{
+    const response=await fetch(api+'/v1/teacher/activity-progress',{method:'POST',cache:'no-store',
+      headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({usernames})});
+    const result=await response.json();
+    if(!response.ok||!Array.isArray(result.students))throw Error('Could not read the pilot accounts.');
+    if(result.students.length!==2||result.students[0].course!=='j277'||result.students[1].course!=='h446')throw Error('Check that the J277 and H446 usernames are in the correct fields.');
+    for(const student of result.students){
+      const rev=student.progress.find(p=>p.area==='revision'),code=student.progress.find(p=>p.area==='codelab');
+      const last=student.progress.map(p=>p.updatedAt).sort().at(-1)||'—';
+      const row=rows.insertRow();
+      for(const value of [student.username,student.course.toUpperCase(),rev?rev.score+'%':'—',code?'Evidence recorded':'—',last])row.insertCell().textContent=value;
+    }
+    table.hidden=false;status.textContent='Progress retrieved.';
+  }catch(error){status.textContent='Unable to retrieve progress. Check pilot setup, usernames and teacher access.';}
+});
+</script>
+</body></html>
