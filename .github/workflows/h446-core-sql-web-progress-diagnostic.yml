@@ -1,0 +1,187 @@
+name: H446 CodeLab 11 activity browser pilot
+on:
+  push:
+    branches: ['diagnostics/h446-browser-progress']
+    paths: ['.github/workflows/h446-core-sql-web-progress-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: h446-browser-disposable-pilot
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 sql.js@1.13.0
+          npx playwright install chromium
+      - name: Browser checks on disposable account
+        env:
+          H446_TEST_USERNAME: ${{ secrets.H446_TEST_USERNAME }}
+          H446_TEST_PIN: ${{ secrets.H446_TEST_PIN }}
+        shell: bash
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/j277-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node <<'JS'
+          const {chromium}=require("playwright"),assert=require("node:assert/strict");
+          const bank=require("./data/database/coding_lab/sql/pilot.json");
+          const origin="http://localhost:8000",api="https://rhsccs-my-work-api.jeromedthompson.workers.dev";
+          const endpoint=api+"/v1/learner/revision-progress",key="rhs-my-work-learner-session-v1";
+          const username=process.env.H446_TEST_USERNAME,pin=process.env.H446_TEST_PIN;
+          delete process.env.H446_TEST_USERNAME;delete process.env.H446_TEST_PIN;
+          let calls=0,stage="setup",browser,context,page,sessionVerified=false;
+          const events=[];
+          const passed=x=>console.log("PASS "+x);
+          async function main(){
+            assert.ok(username&&/^[0-9]{4}$/.test(pin));
+            browser=await chromium.launch({headless:true});
+            context=await browser.newContext({permissions:["clipboard-read","clipboard-write"]});
+            context.setDefaultTimeout(12000);
+            await context.route("**/*",async route=>{
+              const url=route.request().url();
+              if(url.startsWith(api+"/")){
+                if(++calls>30)return route.abort();
+                return route.continue();
+              }
+              if(url.startsWith(origin+"/"))return route.continue();
+              if(url.startsWith("https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/")){
+                const name=url.split("/").at(-1);
+                if(["sql-wasm.js","sql-wasm.wasm"].includes(name))
+                  return route.fulfill({path:"node_modules/sql.js/dist/"+name,contentType:name.endsWith(".wasm")?"application/wasm":"application/javascript"});
+              }
+              return route.abort();
+            });
+            page=await context.newPage();
+            page.on("response",r=>{
+              if(r.url().startsWith(api+"/")){
+                console.log("API "+r.request().method()+" "+new URL(r.url()).pathname+" "+r.status());
+                if(r.url()===endpoint&&r.request().method()==="POST")events.push({body:r.request().postDataJSON(),status:r.status()});
+              }
+            });
+            stage="entrance login";
+            await page.goto(origin+"/synergy-computing-entrance.html",{waitUntil:"domcontentloaded"});
+            await page.locator("#openLogin").click();
+            await page.locator("#username").fill(username);
+            await page.locator("#pin").fill(pin);
+            await page.locator("#submit").click();
+            await page.waitForURL(/h446-hub\.html/,{timeout:20000});
+            sessionVerified=true;
+            passed("Entrance login redirects to H446");
+            const read=async()=>page.evaluate(async ({endpoint,key})=>{
+              const r=await fetch(endpoint,{headers:{authorization:"Bearer "+sessionStorage.getItem(key)}});
+              if(!r.ok)throw Error("Progress read failed");
+              return await r.json();
+            },{endpoint,key});
+            stage="initial progress read";
+            const before=await read();assert.equal(before.course,"H446");
+            const expected=[], failures=[];
+            const core=require("./data/database/coding_lab/h446-pilot.json");
+            const overlay=require("./data/database/coding_lab/h446-ocr-erl-pilot.json");
+            const sql=require("./data/database/coding_lab/sql/h446-sql-pilot.json");
+            const web=require("./data/database/coding_lab/web/h446-web-pilot.json");
+            const base=origin+"/exercise/h446/coding-lab/";
+            const record=async(id,status,old)=>{
+              assert.equal(events.length,old+1);
+              const e=events.at(-1);
+              assert.equal(e.status,200);assert.equal(e.body.questionId,id);
+              assert.equal(e.body.status,status);assert.equal(e.body.mark,null);
+              assert.ok(Number.isInteger(e.body.attemptSeconds));
+              expected.push(e.body);passed(id+" "+status);
+            };
+            const test=async(label,fn)=>{stage=label;try{await fn();}catch(e){failures.push(label);console.log("FAIL "+label+" ("+e.name+")");}};
+            for(const [lang,ids] of [["csharp",["001","002","003"]],["ocr-erl",["005","013","053"]]]){
+              for(const suffix of ids){
+                const id="h446-pilot-"+suffix;
+                await test(lang+" "+id,async()=>{
+                  const item=core.implementations.find(x=>x.challenge_id===id);
+                  const fields={...item.source_fields,...(lang==="ocr-erl"?overlay.variants[id]:{})};
+                  await page.goto(base+"index.html?workspace=1&id="+id+"&lang="+lang+"&progressPilot=1",{waitUntil:"domcontentloaded"});
+                  await page.locator("#lab").waitFor();
+                  await page.locator("#reviewCheck").waitFor({state:"attached"});
+                  assert.ok(await page.locator("#notebook").isDisabled());
+                  for(const panel of ["reviewPlan","reviewScaffold","reviewIndependent"]){
+                    const d=page.locator("#"+panel);
+                    if(!await d.evaluate(e=>e.open))await d.locator(":scope > summary").click();
+                  }
+                  const inputs=page.locator(".review-trace input"),values=fields.trace.rows.flatMap(row=>row.slice(1));
+                  assert.equal(await inputs.count(),values.length);
+                  for(let i=0;i<values.length;i++)await inputs.nth(i).fill(String(values[i]??""));
+                  await page.locator("#reviewCheck").click();
+                  assert.ok(await page.locator("#notebook").isEnabled());
+                  const old=events.length;
+                  await page.locator("#notebook").click();
+                  await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
+                  await record(id,"trace_checked",old);
+                });
+              }
+            }
+            for(const id of ["h446-sql-003","h446-sql-025"]){
+              await test("SQL "+id,async()=>{
+                const task=sql.tasks.find(t=>t.id===id);
+                await page.goto(base+"sql-pilot.html?id="+id+"&progressPilot=1",{waitUntil:"domcontentloaded"});
+                await page.locator("#run:enabled").waitFor();
+                const old=events.length;
+                await page.locator("#query").fill(task.answer+";");
+                await page.locator("#run").click();
+                await page.waitForFunction(()=>/^1\/1/.test(document.querySelector("#status").textContent));
+                assert.equal(events.length,old);
+                await page.locator("#copyAlternatives > summary").click();
+                await page.locator("#copyFormatted").click();
+                await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Completion recorded."));
+                await record(id,"verified",old);
+              });
+            }
+            const webIds=["html","css","javascript"].map(lang=>web.tasks.find(t=>t.parts.length===1&&t.parts[0].language===lang)?.id);
+            assert.ok(webIds.every(Boolean));assert.equal(new Set(webIds).size,3);
+            for(const id of webIds){
+              await test("Web "+id,async()=>{
+                const t=web.tasks.find(t=>t.id===id);
+                await page.goto(base+"web-pilot.html?id="+id+"&progressPilot=1",{waitUntil:"domcontentloaded"});
+                await page.waitForFunction(id=>document.querySelector("#title").textContent.startsWith(id+" –"),id);
+                const old=events.length;
+                for(let i=0;i<t.parts.length;i++){
+                  const q=t.parts[i];
+                  await page.locator("#phase2").click();
+                  await page.locator("#editor").fill(q.model);
+                  await page.locator("#run").click();
+                  await page.waitForFunction(n=>document.querySelector("#feedback").textContent.trim()===n+"/"+n+" tests passed",q.checks.length);
+                  if(i<t.parts.length-1)await page.locator("#next").click();
+                }
+                await page.locator("#copy").click();
+                await page.waitForFunction(()=>document.querySelector("#counter").textContent.includes("Completion recorded."));
+                await record(id,"verified",old);
+              });
+            }
+            stage="database reconciliation";
+            const after=await read();
+            for(const e of expected){
+              const row=after.progress.find(p=>p.questionId===e.questionId);
+              assert.ok(row);assert.equal(row.status,e.status);assert.equal(row.attempts,1);assert.equal(row.completions,1);
+            }
+            console.log("Reconciled "+expected.length+"/11 CodeLab activities");
+            assert.equal(failures.length,0);assert.equal(expected.length,11);
+          }
+          main().catch(e=>{console.log("FAIL stage: "+stage+" ("+e.name+")");process.exitCode=1;}).finally(async()=>{
+            if(page&&sessionVerified){
+              try{
+                const status=await page.evaluate(async ({api,key})=>{
+                  const token=sessionStorage.getItem(key);if(!token)return 0;
+                  const r=await fetch(api+"/v1/logout",{method:"POST",headers:{authorization:"Bearer "+token}});return r.status;
+                },{api,key});
+                console.log("Cleanup logout HTTP "+status);
+                if(status!==200)process.exitCode=1;
+              }catch{console.log("Cleanup logout not confirmed");process.exitCode=1;}
+            }
+            console.log("API requests intercepted: "+calls+"/30.");
+            if(browser)await browser.close();
+          });
+          JS
