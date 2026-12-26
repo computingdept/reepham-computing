@@ -13,6 +13,7 @@ import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 import {revisionExamTip} from "../revision/revision-exam-tips.mjs";
 import {prepareLessonForPrint} from "./assemble-print-lessons.mjs";
 import {exceptionIds,renderException} from "./j277-print-exceptions.mjs";
+import {assembleSynoptic113,renderSynoptic113} from "./j277-print-synoptic-113.mjs";
 const params=new URLSearchParams(location.search);
 const requested=params.get("lesson")||"155";
 const lesson=batchIds.includes(requested)?requested:null;
@@ -23,6 +24,7 @@ const button=document.getElementById("generate"),status=document.getElementById(
 async function assembleReviewLesson(lesson){
  if(!batchIds.includes(lesson))throw Error("Outside review batch");
   if(!window.jspdf?.jsPDF)throw Error("Local PDF library failed to load");
+  if(lesson==="113")return assembleSynoptic113();
   const cache=new Map();
   const read=async (path,options)=>{if(!cache.has(path))cache.set(path,fetch(path,{...options,cache:"no-store"}).then(async r=>({ok:r.ok,body:await r.text()})));const r=await cache.get(path);return {ok:r.ok,text:async()=>r.body};};
   const data=await (lesson==="137"?loadCompactPrint(read):loadBatchPrint(read,lesson,window.J277Y11Diagram));
@@ -33,7 +35,7 @@ async function assembleReviewLesson(lesson){
   return prepareLessonForPrint(data);
 }
  // Automated browser checks use exactly the on-click generation path.
- async function renderPreparedLesson(data){return exceptionIds.has(data.lesson)?renderException(data,window.jspdf.jsPDF):generateBooklet(window.jspdf.jsPDF,data);}
+ async function renderPreparedLesson(data){return data.lesson==="113"?renderSynoptic113(data,window.jspdf.jsPDF):exceptionIds.has(data.lesson)?renderException(data,window.jspdf.jsPDF):generateBooklet(window.jspdf.jsPDF,data);}
  async function buildReviewPdf(lesson){return renderPreparedLesson(await assembleReviewLesson(lesson));}
  window.J277PrintReview={build:buildReviewPdf,assemble:assembleReviewLesson,render:renderPreparedLesson,ids:batchIds};
 async function openGeneratedPdf(sameTab=false){

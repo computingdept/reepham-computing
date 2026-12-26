@@ -170,6 +170,18 @@ export async function assemble(id){
   if(/teacher approval|teacher check|turn and talk/i.test(q.question_text)){omissions.push(q.record_id+": teacher-dependent task");continue;}
   selected.push(q);
  }
+ // Lesson 035 directs students to Teams questions. Those are not part of
+ // the published curriculum records. Provide explicitly original print-only
+ // practice aligned to the three revision blocks, rather than claim recovery.
+ if(id==="035"&&!selected.length){
+  const practice=[
+   ["Data types","Represent -13 in 8-bit two's complement. Then logically shift unsigned 00101100 right twice; state the result and decimal value.","13 = 00001101; invert to 11110010 and add 1: 11110011. 00101100 >> 2 = 00001011, which is 11."],
+   ["Data structures","Insert 40, 20, 60, 10, 30 into an empty binary search tree. Describe the search path for 30. Explain how a hash-table collision can occur.","40 is root; 20 is left, 60 right; 10 and 30 are left and right of 20. Search 40 -> 20 -> 30. A collision occurs when distinct keys map to the same hash-table location."],
+   ["Boolean algebra","Simplify NOT(NOT A AND NOT B). For a full adder with A=1, B=1, Cin=0, give S and Cout.","By De Morgan, NOT(NOT A AND NOT B) = A OR B. 1+1+0 = binary 10, so S=0 and Cout=1."]
+  ];
+  selected.push({record_id:"H446-035-print-revision",question_text:"Original print-only revision practice (not the Teams questions).\n"+practice.map(([title,q])=>title+": "+q).join("\n\n"),answer_text:practice.map(([title,q,answer])=>title+": "+answer).join("\n\n"),question_code:"[]",answer_code:"[]"});
+  omissions.push("Teams-only practice replaced by original print-only questions for 1.4.1, 1.4.2 and 1.4.3; teacher review pending.");
+ }
  need(selected.length,"No self-contained matched You Do question and answer");
  // Keep at most four paired questions. Additional classroom questions stay in their source.
  for(const [i,q] of selected.slice(0,4).entries()){
