@@ -38,12 +38,16 @@ export async function saveRevisionAttempt(db,student,attempt) {
   if(attempt.kind==='codelab'){
     const result=await db.prepare(`INSERT INTO revision_progress_attempts
       (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status,attempt_seconds)
-      VALUES (?,?,?,?,?,NULL,NULL,?,?)
+      SELECT ?,?,?,?,?,NULL,NULL,?,?
+      WHERE NOT EXISTS (SELECT 1 FROM revision_progress_attempts
+        WHERE code=? AND attempt_id=? AND
+        (course<>? OR question_id<>? OR marking_kind<>'codelab'))
       ON CONFLICT(code,course,question_id) WHERE marking_kind='codelab'
       DO UPDATE SET status=CASE WHEN excluded.status='trace_checked' THEN 'trace_checked'
         ELSE revision_progress_attempts.status END`).bind(student.code,attempt.attemptId,attempt.course,
-          attempt.questionId,attempt.kind,attempt.status,attempt.attemptSeconds).run();
-    return {saved:true,duplicate:result.meta?.changes===0};
+          attempt.questionId,attempt.kind,attempt.status,attempt.attemptSeconds,
+          student.code,attempt.attemptId,attempt.course,attempt.questionId).run();
+    return result.meta?.changes===1?{saved:true,duplicate:false}:null;
   }
   // Self-marking must finish a previously declared attempt.
   if(attempt.kind!=='auto' && ['marked','self_checked'].includes(attempt.status)){

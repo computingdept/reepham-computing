@@ -40,5 +40,33 @@ class ProgressQueryTest(unittest.TestCase):
         self.assertEqual(list(db.execute(query,("A","H446"))),[])
         db.close()
 
+
+    def test_codelab_uuid_collision_and_retry(self):
+        db = sqlite3.connect(":memory:")
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript("CREATE TABLE practice_codes(code TEXT PRIMARY KEY); INSERT INTO practice_codes VALUES('A'),('B');")
+        db.executescript((ROOT / "pilots/revision-progress.sql").read_text())
+        source = (ROOT / "src/revision-progress.mjs").read_text()
+        sql = source.split("db.prepare(`INSERT INTO revision_progress_attempts",1)[1].split("`",1)[0]
+        sql = "INSERT INTO revision_progress_attempts" + sql
+        def copy(code, attempt, question, status, seconds):
+            return db.execute(sql, (code,attempt,"J277",question,"codelab",status,seconds,
+                                    code,attempt,"J277",question)).rowcount
+        db.execute("""INSERT INTO revision_progress_attempts
+            (code,attempt_id,course,question_id,marking_kind,mark,max_mark,status,attempt_seconds)
+            VALUES('A','revision','J277','Q1','auto',1,1,'marked',12)""")
+        self.assertEqual(copy("A","revision","LAB1","self_checked",300),0)
+        self.assertEqual(copy("A","first","LAB1","self_checked",300),1)
+        self.assertEqual(copy("A","second","LAB2","self_checked",200),1)
+        self.assertEqual(copy("A","first","LAB2","trace_checked",100),0)
+        self.assertEqual(db.execute("SELECT status FROM revision_progress_attempts WHERE question_id='LAB2'").fetchone()[0],"self_checked")
+        self.assertEqual(copy("A","first","LAB1","trace_checked",300),1)
+        self.assertEqual(copy("A","third","LAB1","self_checked",5),1)
+        self.assertEqual(copy("B","first","LAB1","self_checked",180),1)
+        rows = list(db.execute("SELECT code,status,attempt_seconds FROM revision_progress_attempts WHERE question_id='LAB1' ORDER BY code"))
+        self.assertEqual([tuple(row) for row in rows],[("A","trace_checked",300),("B","self_checked",180)])
+        db.close()
+
 if __name__ == "__main__":
     unittest.main()
