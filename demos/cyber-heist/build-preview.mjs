@@ -1,0 +1,26 @@
+// Generate a disposable, offline teacher preview; never commit generated HTML.
+import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
+import {eligiblePool} from "./source.mjs";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+const rows=parseCurriculumCsv(read("../../data/database/do_now.csv"),[]),lessons=parseCurriculumCsv(read("../../data/database/lessons.csv"),[]);
+const contexts=[["J277","047"],["H446","060"]];
+const fields=["question_id","course","format","question","answer","explanation","correction","options_json","worked_answer_json"];
+const snapshot=Object.fromEntries(contexts.map(([course,id])=>[course+":"+id,eligiblePool(rows,lessons,course,id).map(q=>Object.fromEntries(fields.map(k=>[k,q.record[k]])))]));
+const lessonSnapshot=lessons.filter(r=>contexts.some(([c,id])=>r.course===c&&r.lesson_id===id)).map(({course,lesson_id,route_status,hub_title})=>({course,lesson_id,route_status,hub_title}));
+const entrance=read("../../synergy-computing-entrance.html");
+const animated=entrance.match(/<img src="(data:image\/webp;base64,[^"]+)"/)?.[1],still=entrance.match(/<source[^>]+srcset="(data:image\/webp;base64,[^"]+)"/)?.[1];
+if(!animated||!still)throw Error("Original mascot missing");
+const json=v=>JSON.stringify(v).replace(/</g,"\\u003c");
+const wrap=(path,names)=>"const {"+names.join(",")+"}=(()=>{\n"+read(path).replace(/^export /gm,"")+"\nreturn {"+names.join(",")+"};})();\n";
+const source=read("source.mjs"),classify=source.slice(source.indexOf("function optionsFor"),source.indexOf("export function taughtChain")).replace(/^export /gm,"");
+let code=wrap("../../tools/revision/typed-recall-marking.mjs",["typedRecallRule"])+wrap("../../tools/revision/order-recall-marking.mjs",["orderRecallRule","mountRecallOrder"])+wrap("../../tools/revision/match-recall-marking.mjs",["matchRecallRule","mountRecallMatch"])+wrap("game.mjs",["makeGame","shuffle"]);
+code+=classify+"\nconst SNAPSHOT="+json(snapshot)+";\nconst LESSONS="+json(lessonSnapshot)+";\n";
+code+="async function loadSources(){return {rows:[],lessons:LESSONS};}\nfunction eligiblePool(rows,lessons,c,id){return (SNAPSHOT[c+':'+id]||[]).map(r=>{const m=classify(r);if(!m)throw Error('Marking rule invalid');return {id:r.question_id,record:r,...m};});}\n";
+code+="async function loadMascot(img){img.src=matchMedia('(prefers-reduced-motion: reduce)').matches?"+json(still)+":"+json(animated)+";}\n";
+code+=read("app.mjs").replace(/^import .*;$/gm,"");
+const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">';
+const output=read("index.html").replace("<head>","<head>"+csp).replace('<link rel="stylesheet" href="style.css">',"<style>"+read("style.css")+"</style>").replace('<script type="module" src="app.mjs"></script>',()=>"<script>"+code+"</script>").replace("Standalone teacher prototype ·","OFFLINE TEACHER PREVIEW ·").replace("Loading central questions…","Loading temporary question snapshot…").replace("Test context only.","Two representative test lessons from a temporary source snapshot. Test context only.");
+if(!output.includes("OFFLINE TEACHER PREVIEW")||!output.includes("const SNAPSHOT=")||/<script[^>]+src=/.test(output))throw Error("Bundle incomplete");
+mkdirSync("qa-output/cyber-heist",{recursive:true});writeFileSync("qa-output/cyber-heist/cyber-heist-preview.html",output);
+console.log("Offline preview generated",Object.fromEntries(Object.entries(snapshot).map(([k,v])=>[k,v.length])),Buffer.byteLength(output));
