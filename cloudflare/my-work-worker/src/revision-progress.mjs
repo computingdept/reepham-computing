@@ -3,7 +3,8 @@ import {codeLabProgressCatalogue} from './codelab-progress-catalogue.mjs';
 import {sqlProgressCatalogue} from './sql-progress-catalogue.mjs';
 import {lmcProgressCatalogue} from './lmc-progress-catalogue.mjs';
 import {webProgressCatalogue} from './web-progress-catalogue.mjs';
-const activityCatalogue=Object.freeze({...revisionProgressCatalogue,...codeLabProgressCatalogue,...sqlProgressCatalogue,...lmcProgressCatalogue,...webProgressCatalogue});
+import {mazeProgressCatalogue} from './maze-progress-catalogue.mjs';
+const activityCatalogue=Object.freeze({...revisionProgressCatalogue,...codeLabProgressCatalogue,...sqlProgressCatalogue,...lmcProgressCatalogue,...webProgressCatalogue,...mazeProgressCatalogue});
 
 // This pilot is disabled unless exactly two existing practice codes are configured
 // privately as a Cloudflare secret. Cohort and identity come from the session.
@@ -26,7 +27,7 @@ export function validateRevisionAttempt(student, body) {
      !Object.hasOwn(activityCatalogue,questionId))return null;
   const [course,kind,maxMark]=activityCatalogue[questionId];
   if(course!==courseFor(student?.cohort))return null;
-  if(kind==='codelab')return mark===null&&((Object.hasOwn(sqlProgressCatalogue,questionId)||Object.hasOwn(webProgressCatalogue,questionId))?status==='verified':Object.hasOwn(lmcProgressCatalogue,questionId)?status==='self_checked':['self_checked','trace_checked'].includes(status))?{questionId,attemptId,course,kind,maxMark,mark,status,attemptSeconds}:null;
+  if(kind==='codelab')return mark===null&&((Object.hasOwn(sqlProgressCatalogue,questionId)||Object.hasOwn(webProgressCatalogue,questionId)||Object.hasOwn(mazeProgressCatalogue,questionId))?status==='verified':Object.hasOwn(lmcProgressCatalogue,questionId)?status==='self_checked':['self_checked','trace_checked'].includes(status))?{questionId,attemptId,course,kind,maxMark,mark,status,attemptSeconds}:null;
   if(kind==='auto' && !(status==='marked' && (mark===0||mark===1)))return null;
   if(kind!=='auto' && ['attempted','reviewed'].includes(status)) {
     if(mark!==null)return null;
