@@ -57,7 +57,7 @@ import {partitionRevisionPractice} from "./revision-practice-routing.mjs";
 import {revisionExamIndex,revisionExamStages,mountRevisionExam} from "./revision-exam-stages.mjs";
 import {createRevisionPracticeIndex,h446RevisionConfig} from "./h446-practice-read-model.mjs";
 import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
-import {groupModel,feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {groupModel,feedbackMarkup,fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
 import {validWorked,replaceWorkedDoNow} from "../../assets/h446-lesson/h446-do-now-q34.js";
 const $=id=>document.getElementById(id);
@@ -72,7 +72,7 @@ const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:n
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
 function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(r.answer)?["True","False"]:null;if(r.format!=="mcq")return null;try{const a=JSON.parse(r.options_json);return Array.isArray(a)&&a.length>=2&&a.every(x=>typeof x==="string")&&a.some(x=>x===r.answer)?a:null;}catch{return null;}}
-function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"");}
+function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"")||["/assets/exam-questions/h446/question-view/dijkstra-question.svg","/assets/exam-questions/h446/question-view/2021-nov-02-astar-rhs-question.svg"].includes(s);}
 // Reviewed specialist retrieval resources, used only in written Revision practice.
 const specialistPracticeIds=new Set(["H446-L016-Q4","H446-L024-Q4","H446-L030-Q4","H446-L037-Q4","H446-L046-Q4","H446-L061-Q4","H446-L097-Q4","H446-L098-Q4","H446-L141-Q4","H446-L142-Q4","H446-L145-Q4","H446-L182-Q4","H446-L183-Q4","H446-L203-Q4","H446-L227-Q4","H446-L230-Q4","H446-L232-Q4","H446-L245-Q4","H446-L270-Q4","H446-L273-Q4","H446-L303-Q4","H446-L310-Q4","H446-L312-Q4"]);
 function workedModel(r){
@@ -88,12 +88,584 @@ function workedModel(r){
   return validWorked(replacement)?replacement:null;
  }catch{return null;}
 }
+// Revision-only, reviewed presentation projections. Never use a generic teaching
+// diagram or silently accept an altered source record.
+const reviewedSpecialistExam={
+  "RHS-H446-004": {
+    "fingerprint": "05fd3768",
+    "status": "requires_source_table_or_code_layout_review",
+    "kind": "text"
+  },
+  "RHS-H446-022": {
+    "fingerprint": "42d212b2",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "text"
+  },
+  "RHS-H446-030": {
+    "fingerprint": "ee6bf75d",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "text"
+  },
+  "RHS-H446-036": {
+    "fingerprint": "841fdbc1",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "text"
+  },
+  "RHS-H446-044": {
+    "fingerprint": "6c06d05c",
+    "status": "requires_original_table_layout_and_projector_review",
+    "kind": "text"
+  },
+  "RHS-H446-053": {
+    "fingerprint": "102c1ecf",
+    "status": "requires_original_table_layout_and_projector_review",
+    "kind": "text"
+  },
+  "RHS-H446-055": {
+    "fingerprint": "5db1df6d",
+    "status": "requires_original_code_layout_and_projector_review",
+    "kind": "text"
+  },
+  "RHS-H446-056": {
+    "fingerprint": "a72338ae",
+    "status": "requires_original_code_layout_and_projector_review",
+    "kind": "text"
+  },
+  "RHS-H446-057": {
+    "fingerprint": "6220346c",
+    "status": "requires_original_table_layout_and_render_review",
+    "kind": "text"
+  },
+  "RHS-H446-061": {
+    "fingerprint": "ddc8a205",
+    "status": "requires_original_table_layout_and_render_review",
+    "kind": "text"
+  },
+  "RHS-H446-071": {
+    "fingerprint": "ad08626e",
+    "status": "requires_original_code_student_and_reveal_layout_review",
+    "kind": "text"
+  },
+  "RHS-H446-072": {
+    "fingerprint": "79351c88",
+    "status": "requires_original_code_student_and_reveal_layout_review",
+    "kind": "text"
+  },
+  "RHS-H446-073": {
+    "fingerprint": "c43c8c0e",
+    "status": "requires_original_code_student_and_reveal_layout_review",
+    "kind": "text"
+  },
+  "RHS-H446-075": {
+    "fingerprint": "7eb4db66",
+    "status": "requires_original_code_student_and_reveal_layout_review",
+    "kind": "text"
+  },
+  "RHS-H446-092": {
+    "fingerprint": "52c18466",
+    "status": "requires_original_matching_table",
+    "kind": "text"
+  },
+  "RHS-H446-094": {
+    "fingerprint": "38fffc1b",
+    "status": "requires_original_matching_table",
+    "kind": "text"
+  },
+  "RHS-H446-110": {
+    "fingerprint": "a7699213",
+    "status": "requires_original_matching_table",
+    "kind": "text"
+  },
+  "RHS-H446-136": {
+    "fingerprint": "6b1caf31",
+    "status": "requires_original_sort_trace_table",
+    "kind": "text"
+  },
+  "RHS-H446-144": {
+    "fingerprint": "e06eb281",
+    "status": "requires_original_matching_table",
+    "kind": "text"
+  },
+  "RHS-H446-146": {
+    "fingerprint": "19495fe4",
+    "status": "requires_original_input_output_grid",
+    "kind": "text"
+  },
+  "RHS-H446-163": {
+    "fingerprint": "9b8b6bfd",
+    "status": "requires_original_true_false_table",
+    "kind": "text"
+  },
+  "RHS-H446-369": {
+    "fingerprint": "ecbd41e7",
+    "status": "requires_original_six_slot_stack",
+    "kind": "text"
+  },
+  "RHS-H446-403": {
+    "fingerprint": "2b78be5c",
+    "status": "requires_original_ipo_table",
+    "kind": "text"
+  },
+  "RHS-H446-121": {
+    "fingerprint": "40d7cfbb",
+    "status": "requires_original_monospaced_code_panel",
+    "kind": "code",
+    "before": "A club uses the following program:",
+    "code": "01 limit = 12\n02 do\n03   rate = input(\"Enter a percentage\")\n04 until rate >= 0 and rate <= 100\n05 for index = 1 to limit\n06   print(index * limit)\n07 next index",
+    "after": "Give the identifiers of ALL variables used. [1]"
+  },
+  "RHS-H446-123": {
+    "fingerprint": "90863992",
+    "status": "requires_original_monospaced_code_panel",
+    "kind": "code",
+    "before": "A program uses the for-loop below:",
+    "code": "for index = 1 to 12\n  print(index * 12)\nnext index",
+    "after": "Rewrite it as a WHILE loop, preserving the exact outputs 12, 24, ..., 144 in order. [4]"
+  },
+  "RHS-H446-132": {
+    "fingerprint": "a068ca17",
+    "status": "requires_original_monospaced_code_panel",
+    "kind": "code",
+    "before": "A music studio holds sample IDs in a fixed array called stackData with 100 slots numbered 0–99. The variable nextFree is the index of the next available position. An empty stack has nextFree = 0; the full stack has nextFree = 100.\n\nComplete the four blanks in this push routine so it returns true on insertion and false when full. [4]",
+    "code": "function push(dataValue)\n  if ______ != 100 then\n    stackData[______] = dataValue\n    nextFree = nextFree + ______\n    return ______\n  else\n    return false\n  endif\nendfunction",
+    "after": ""
+  },
+  "RHS-H446-384": {
+    "fingerprint": "165f5bb1",
+    "status": "requires_original_binary_search_code_panel",
+    "kind": "code",
+    "before": "A school library stores sorted shelf numbers in array dataArray. A",
+    "code": "function binarySearch(dataArray, lower, upper, wanted) searches the INCLUSIVE interval lower..upper and returns its index or -1. Six expressions are missing:\nfunction binarySearch(dataArray, lower, upper, ______)\n  while true\n    if upper < lower then\n      return ______\n    endif\n    middle = lower + ((upper - lower) DIV ______)\n    if dataArray[middle] < wanted then\n      lower = ______\n    elseif dataArray[middle] > wanted then\n      upper = ______\n    else\n      return ______\n    endif\n  endwhile\nendfunction",
+    "after": "Fill all SIX gaps in their given order so this iterative binary search works correctly. [6]"
+  },
+  "RHS-H446-020": {
+    "fingerprint": "3131ba7e",
+    "status": "requires_source_table_or_code_layout_review",
+    "kind": "code",
+    "before": "A device checks individual bits using a bitwise AND operation.\n\nCalculate the eight-bit result of:",
+    "code": "1010 0011\nAND 1010 1110",
+    "after": "Show the result as two four-bit groups. [2]"
+  },
+  "RHS-H446-041": {
+    "fingerprint": "2322fd3f",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "code",
+    "before": "A school web quiz reads answers from HTML response elements, compares each with the correct answer and writes feedback. Fill the five blanks in this original JavaScript function. [5]",
+    "code": "function markQuiz(responseIds, feedbackIds, ____________) {\n  let ____________ = 0;\n  for (let qCount = 0; qCount < responseIds.length; qCount++) {\n    const response = document.getElementById(responseIds[qCount]).textContent;\n    const expected = answers[____________];\n    if (response === expected) {\n      score = ____________;\n      document.getElementById(feedbackIds[qCount]).textContent = 'Correct';\n    }\n  }\n  ____________ score;\n}",
+    "after": ""
+  },
+  "RHS-H446-045": {
+    "fingerprint": "41b5f859",
+    "status": "requires_original_code_layout_and_projector_review",
+    "kind": "code",
+    "before": "A wildlife-rescue centre has an array of animal record identifiers and uses the following original pseudocode to sort them into ascending order:",
+    "code": "01 function split(values, low, high)\n02   pivot = values[high]\n03   boundary = low\n04   for index = low to high - 1\n05     if values[index] < pivot then\n06       temp = values[boundary]\n07       values[boundary] = values[index]\n08       values[index] = temp\n09       boundary = boundary + 1\n10     endif\n11   next index\n12   temp = values[boundary]\n13   values[boundary] = values[high]\n14   values[high] = temp\n15   return boundary\n16 endfunction\n17 procedure quickSort(values, low, high)\n18   if low < high then\n19     position = split(values, low, high)\n20     quickSort(values, low, position - 1)\n21     quickSort(values, position + 1, high)\n22   endif\n23 endprocedure",
+    "after": "Name the recursive routine, then identify the two numbered lines on which that routine calls itself. [2]"
+  },
+  "RHS-H446-046": {
+    "fingerprint": "43e5b60d",
+    "status": "requires_original_code_layout_and_projector_review",
+    "kind": "code",
+    "before": "A wildlife-rescue centre has an array of animal record identifiers and uses the following original pseudocode to sort them into ascending order:",
+    "code": "01 function split(values, low, high)\n02   pivot = values[high]\n03   boundary = low\n04   for index = low to high - 1\n05     if values[index] < pivot then\n06       temp = values[boundary]\n07       values[boundary] = values[index]\n08       values[index] = temp\n09       boundary = boundary + 1\n10     endif\n11   next index\n12   temp = values[boundary]\n13   values[boundary] = values[high]\n14   values[high] = temp\n15   return boundary\n16 endfunction\n17 procedure quickSort(values, low, high)\n18   if low < high then\n19     position = split(values, low, high)\n20     quickSort(values, low, position - 1)\n21     quickSort(values, position + 1, high)\n22   endif\n23 endprocedure",
+    "after": "Identify the kind of iteration used within the split routine. [1]"
+  },
+  "RHS-H446-048": {
+    "fingerprint": "399b357e",
+    "status": "requires_original_code_layout_and_projector_review",
+    "kind": "code",
+    "before": "A wildlife-rescue centre has an array of animal record identifiers and uses the following original pseudocode to sort them into ascending order:",
+    "code": "01 function split(values, low, high)\n02   pivot = values[high]\n03   boundary = low\n04   for index = low to high - 1\n05     if values[index] < pivot then\n06       temp = values[boundary]\n07       values[boundary] = values[index]\n08       values[index] = temp\n09       boundary = boundary + 1\n10     endif\n11   next index\n12   temp = values[boundary]\n13   values[boundary] = values[high]\n14   values[high] = temp\n15   return boundary\n16 endfunction\n17 procedure quickSort(values, low, high)\n18   if low < high then\n19     position = split(values, low, high)\n20     quickSort(values, low, position - 1)\n21     quickSort(values, position + 1, high)\n22   endif\n23 endprocedure",
+    "after": "The centre now wants the same quicksort code to sort into descending order. Identify the numbered line requiring a changed comparison and write the complete corrected line. [2]"
+  },
+  "RHS-H446-054": {
+    "fingerprint": "ce680c05",
+    "status": "requires_original_code_layout_and_projector_review",
+    "kind": "code",
+    "before": "A 20-element stack theStack uses pointer = -1 for empty and index 19 for full. Complete the four blanks in the push function. Each correct blank is worth one mark. [4]",
+    "code": "function push(data)\n  if pointer == ______ then\n    return ______\n  else\n    pointer = ______\n    theStack[______] = data\n    return true\n  endif\nendfunction",
+    "after": ""
+  },
+  "RHS-H446-066": {
+    "fingerprint": "d9a0a2ff",
+    "status": "requires_original_code_layout_and_render_review",
+    "kind": "code",
+    "before": "A wildlife centre has written an original algorithm to count occurrences of integers in a list. It uses two parallel output arrays: distinct contains each unique integer and counts stores its frequency. Four numbered lines contain a logical error. Identify each wrong line and give a corrected complete line. [4]",
+    "code": "01 function countOccurrences(numbers)\n02   distinct = []\n03   counts = []\n04   size = numbers.length\n05   for i = 0 to size\n06     target = numbers[i]\n07     match = -1\n08     for j = 0 to distinct.length - 1\n09       if distinct[j] != target then\n10         match = j\n11       endif\n12     next j\n13     if match == -1 then\n14       distinct.append(target)\n15       counts.append(0)\n16     else\n17       counts[match] = counts[match] - 1\n18     endif\n19   next i\n20   return distinct, counts\n21 endfunction",
+    "after": "For a test, numbers = [4, 2, 4, 4, 2, 7] should produce distinct = [4, 2, 7], counts = [3, 2, 1]."
+  },
+  "RHS-H446-074": {
+    "fingerprint": "c6967047",
+    "status": "requires_original_code_student_and_reveal_layout_review",
+    "kind": "code",
+    "before": "The library kiosk also has a linkedList class containing a private headNode reference. Its public insertNode(value) method is already implemented: it appends the new node to the end of the list. A new linkedList has no nodes until one is inserted. The Node class has public getValue() and getNextNode() accessors.\n\nComplete the five blanks in this linkedList method. It must traverse from the first node to the end and return one string containing the node values in order, with spaces separating them. [5]",
+    "code": "function outputList()\n  result = \"\"\n  current = __________\n  while current != __________\n    result = result + current.__________() + \" \"\n    current = current.__________()\n  endwhile\n  return __________\nendfunction",
+    "after": ""
+  },
+  "RHS-H446-082": {
+    "fingerprint": "9756188c",
+    "status": "requires_original_code_panel",
+    "kind": "code",
+    "before": "A coding club attempts an LMC program that should display the first five Fibonacci values, 0, 1, 1, 2, 3. The club's faulty program is shown. Trace it exactly and give the five printed values. [3]",
+    "code": "LOOP LDA COUNT\nBRZ STOP\nLDA FIRST\nOUT\nLDA SECOND\nSTA FIRST\nLDA SECOND\nADD SECOND\nSTA SECOND\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA LOOP\nSTOP HLT\nFIRST DAT 0\nSECOND DAT 1\nCOUNT DAT 5\nONE DAT 1",
+    "after": ""
+  },
+  "RHS-H446-083": {
+    "fingerprint": "ac21c2a9",
+    "status": "requires_original_code_panel",
+    "kind": "code",
+    "before": "The coding club rewrites its Fibonacci code. Complete the four one-instruction blanks below so the five values printed become 0, 1, 1, 2, 3. [4]",
+    "code": "START LDA COUNT\nBRZ FINISH\nLDA FIRST\nOUT\nLDA FIRST\nADD SECOND\n________\n________\n________\n________\nSTA SECOND\nLDA COUNT\nSUB ONE\nSTA COUNT\nBRA START\nFINISH HLT\nFIRST DAT 0\nSECOND DAT 1\nNEXT DAT 0\nCOUNT DAT 5\nONE DAT 1",
+    "after": ""
+  },
+  "RHS-H446-025": {
+    "fingerprint": "25d7bfed",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "table",
+    "before": "A binary arithmetic component adds single-bit signals A and B. It sends A XOR B to the sum output S, and A AND B to the carry output C.\n\nComplete the output cells for the four input pairs below. [4]",
+    "cells": [
+      [
+        "A",
+        "B",
+        "S",
+        "C"
+      ],
+      [
+        "0",
+        "0",
+        "?",
+        "?"
+      ],
+      [
+        "0",
+        "1",
+        "?",
+        "?"
+      ],
+      [
+        "1",
+        "0",
+        "?",
+        "?"
+      ],
+      [
+        "1",
+        "1",
+        "?",
+        "?"
+      ]
+    ],
+    "after": ""
+  },
+  "RHS-H446-028": {
+    "fingerprint": "b2779557",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "table",
+    "before": "A four-input smart-light controller produces F from binary inputs A, B, C and D. Below is an independently arranged Karnaugh map: AB labels the rows, CD labels the columns, and both use Gray-code order.",
+    "cells": [
+      [
+        "AB / CD",
+        "00",
+        "01",
+        "11",
+        "10"
+      ],
+      [
+        "00",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "01",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "11",
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "10",
+        "1",
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "after": "Identify valid groups of adjacent 1s, including wrap-around if appropriate. Write the minimum sum-of-products expression for F, showing the groups used. [4]"
+  },
+  "RHS-H446-033": {
+    "fingerprint": "bf6895e5",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "table",
+    "before": "A school media club stores software products in TblSoftware(ProductID, Name, Type, Price), where Price is a number in pounds. The table currently contains:",
+    "cells": [
+      [
+        "ProductID",
+        "Name",
+        "Type",
+        "Price"
+      ],
+      [
+        "EDU01",
+        "EDUCanvas",
+        "Image",
+        "129.99"
+      ],
+      [
+        "EDU02",
+        "EDUDraw",
+        "Image",
+        "119.99"
+      ],
+      [
+        "EDU03",
+        "EDUAnimate",
+        "Image",
+        "99.99"
+      ],
+      [
+        "EDU04",
+        "EDUMovie",
+        "Video",
+        "189.99"
+      ],
+      [
+        "EDU05",
+        "EDUEffects",
+        "Video",
+        "99.99"
+      ],
+      [
+        "EDU06",
+        "EDUAudio",
+        "Sound",
+        "119.99"
+      ]
+    ],
+    "after": "The club now licenses a sound program with ProductID EDU07, Name EDUCast, Type Sound and Price 89.99. Write one complete SQL INSERT statement that adds this record. [3]"
+  },
+  "RHS-H446-034": {
+    "fingerprint": "d2116d62",
+    "status": "requires_original_table_code_or_svg_review",
+    "kind": "table",
+    "before": "A school media club stores software products in TblSoftware(ProductID, Name, Type, Price), where Price is a number in pounds. The table currently contains:",
+    "cells": [
+      [
+        "ProductID",
+        "Name",
+        "Type",
+        "Price"
+      ],
+      [
+        "EDU01",
+        "EDUCanvas",
+        "Image",
+        "129.99"
+      ],
+      [
+        "EDU02",
+        "EDUDraw",
+        "Image",
+        "119.99"
+      ],
+      [
+        "EDU03",
+        "EDUAnimate",
+        "Image",
+        "99.99"
+      ],
+      [
+        "EDU04",
+        "EDUMovie",
+        "Video",
+        "189.99"
+      ],
+      [
+        "EDU05",
+        "EDUEffects",
+        "Video",
+        "99.99"
+      ],
+      [
+        "EDU06",
+        "EDUAudio",
+        "Sound",
+        "119.99"
+      ]
+    ],
+    "after": "Write an SQL statement using a nested SELECT to return Name for software costing less than EDUDraw. The threshold must come from a subquery, not a fixed number. [5]"
+  },
+  "RHS-H446-050": {
+    "fingerprint": "dae64575",
+    "status": "requires_original_table_layout_and_projector_review",
+    "kind": "table",
+    "before": "A public library holds 500,000 book records, sorted by their numeric catalogue ID. Staff frequently need to find one record by ID. They are considering linear search and binary search.\n\nUse this comparison data:",
+    "cells": [
+      [
+        "Method",
+        "Worst-case time",
+        "Average-case time",
+        "Auxiliary space"
+      ],
+      [
+        "Linear",
+        "O(n)",
+        "O(n)",
+        "O(1)"
+      ],
+      [
+        "Binary",
+        "O(log n)",
+        "O(log n)",
+        "O(1)"
+      ]
+    ],
+    "after": "Evaluate the two approaches for this particular library. Explain how each method works, interpret the complexity data for a large sorted collection, and justify your recommendation. [9]"
+  },
+  "RHS-H446-362": {
+    "fingerprint": "d1e60927",
+    "status": "requires_original_half_adder_truth_grid",
+    "kind": "table",
+    "before": "For the irrigation component with S=A XOR B and C=A AND B, complete the two output columns of a truth table with inputs 00, 01, 10 and 11. [2]",
+    "cells": [
+      [
+        "A",
+        "B",
+        "S",
+        "C"
+      ],
+      [
+        "0",
+        "0",
+        "?",
+        "?"
+      ],
+      [
+        "0",
+        "1",
+        "?",
+        "?"
+      ],
+      [
+        "1",
+        "0",
+        "?",
+        "?"
+      ],
+      [
+        "1",
+        "1",
+        "?",
+        "?"
+      ]
+    ],
+    "after": ""
+  },
+  "RHS-H446-397": {
+    "fingerprint": "b5425098",
+    "status": "requires_original_pipeline_cycle_table",
+    "kind": "table",
+    "before": "A microprocessor runs four instructions I1, I2, I3, I4 with FETCH (F), DECODE (D), EXECUTE (E), one cycle per stage. Assume no stalls. Fill four question marks in the diagram, where each cell names the instruction in that stage:",
+    "cells": [
+      [
+        "Cycle",
+        "Fetch",
+        "Decode",
+        "Execute"
+      ],
+      [
+        "1",
+        "I1",
+        "–",
+        "–"
+      ],
+      [
+        "2",
+        "?",
+        "I1",
+        "–"
+      ],
+      [
+        "3",
+        "I3",
+        "?",
+        "I1"
+      ],
+      [
+        "4",
+        "I4",
+        "I3",
+        "?"
+      ],
+      [
+        "5",
+        "–",
+        "?",
+        "I3"
+      ],
+      [
+        "6",
+        "–",
+        "–",
+        "I4"
+      ]
+    ],
+    "after": "Write the four instruction identifiers in reading order to complete the pipeline. [4]"
+  },
+  "RHS-H446-058": {
+    "fingerprint": "f9a969b8",
+    "status": "requires_original_svg_layout_and_render_review",
+    "kind": "graph",
+    "before": "A delivery company models one-way road segments using the directed, weighted graph below. Each edge label gives the travel cost. Costs are non-negative; there are no other roads.",
+    "asset": "/assets/exam-questions/h446/question-view/dijkstra-question.svg",
+    "alt": "Directed graph. S → A (4), S → B (2), B → A (1), A → C (5), A → D (10), B → D (8), C → T (3), D → T (2).",
+    "after": "Explain two different ways that a labelled, directed, weighted graph helps somebody understand and work with this delivery problem. [2]"
+  },
+  "RHS-H446-059": {
+    "fingerprint": "8106b7ad",
+    "status": "requires_original_svg_and_table_layout_and_render_review",
+    "kind": "graph",
+    "before": "A delivery company models one-way road segments using the directed, weighted graph below. Each edge label gives the travel cost. Costs are non-negative; there are no other roads.",
+    "asset": "/assets/exam-questions/h446/question-view/dijkstra-question.svg",
+    "alt": "Directed graph. S → A (4), S → B (2), B → A (1), A → C (5), A → D (10), B → D (8), C → T (3), D → T (2).",
+    "after": "Apply Dijkstra's shortest-path method starting at S. Record the best final distance and the previous node for each of S, B, A, C, D and T. Then state the shortest permitted path from S to T and its total travel cost. [6]\n\nNode | Final distance from S | Previous node\nS | ___ | ___\nB | ___ | ___\nA | ___ | ___\nC | ___ | ___\nD | ___ | ___\nT | ___ | ___\n\nShortest path: __________\nTotal cost: __________"
+  },
+  "RHS-H446-380": {
+    "fingerprint": "4c7ba1fa",
+    "status": "requires_original_museum_astar_graph",
+    "kind": "graph",
+    "before": "An online multiplayer museum game models its walkways as the directed graph below. Edge weights are movement costs and h is the estimated remaining cost to Z. Use A* with g(n)=cumulative actual distance and f(n)=g(n)+h(n). Start at L and finish when Z is selected.",
+    "asset": "/assets/exam-questions/h446/question-view/2021-nov-02-astar-rhs-question.svg",
+    "alt": "Directed graph. The only routes are: L→M (3), L→N (5), M→P (4), M→Q (8), N→P (1), N→Q (4), P→Q (2), P→Z (6), Q→Z (2). Each weight is a movement cost.\nThe admissible estimated remaining costs to goal Z are h(L)=8, h(M)=8, h(N)=4, h(P)=3, h(Q)=1, h(Z)=0.",
+    "after": "Explain what the HEURISTIC h(n) means in this search, and what requirement makes the given h(n) admissible. [2]"
+  },
+  "RHS-H446-381": {
+    "fingerprint": "07df58e9",
+    "status": "requires_original_museum_astar_graph_and_working_grid",
+    "kind": "graph",
+    "before": "An online multiplayer museum game models its walkways as the directed graph below. Edge weights are movement costs and h is the estimated remaining cost to Z. Use A* with g(n)=cumulative actual distance and f(n)=g(n)+h(n). Start at L and finish when Z is selected.",
+    "asset": "/assets/exam-questions/h446/question-view/2021-nov-02-astar-rhs-question.svg",
+    "alt": "Directed graph. The only routes are: L→M (3), L→N (5), M→P (4), M→Q (8), N→P (1), N→Q (4), P→Q (2), P→Z (6), Q→Z (2). Each weight is a movement cost.\nThe admissible estimated remaining costs to goal Z are h(L)=8, h(M)=8, h(N)=4, h(P)=3, h(Q)=1, h(Z)=0.",
+    "after": "Perform A* on the network. Give the order of nodes SELECTED for expansion, the important updated g,h,f and predecessor values, the final route L to Z and its total movement cost. [7]"
+  }
+};
+function specialistExamPresentation(r){
+ const p=reviewedSpecialistExam[r.rhs_question_id];
+ return p&&p.status===r.visual_status&&p.fingerprint===fingerprint(r)?p:null;
+}
 function eligible(item){
  const r=item.record;if(item.flags.some(f=>["incomplete_question_or_answer","protected_legacy","revision_hold","declared_candidate_disagreement"].includes(f)))return false;
  if(item.kind==="exam"){
   if(!/^[1-9]\d*$/.test(r.marks))return false;
-  // Specialist question/answer diagrams remain in their original classroom layouts.
-  if(r.visual_status!=="not_required")return false;
+  if(r.visual_status!=="not_required"&&!specialistExamPresentation(r))return false;
   const point=state.pointConfigs?.[item.id],band=state.bandConfigs?.[item.id];
   if(point&&band)return false;
   try{if(point)groupModel(r,point);else if(band)bandedResponseMarkup(r,band);}catch{return false;}
@@ -105,10 +677,10 @@ function eligible(item){
  if(["true_false","mcq"].includes(r.format))return !!optionsFor(r);
  return ["constructed_response","authored_fallback"].includes(r.format);
 }
-function addFigure(parent,asset,alt){
+function addFigure(parent,asset,alt,onError){
  if(!figurePath(asset))throw Error("Invalid central exam figure");
  const img=document.createElement("img");img.className="practice-figure";img.src=path(asset.slice(1));img.alt=alt;
- img.addEventListener("error",()=>{const msg=document.createElement("p");msg.textContent="Central figure unavailable; review required.";img.replaceWith(msg);});
+ img.addEventListener("error",()=>{if(img.parentNode!==parent)return;const msg=document.createElement("p");msg.textContent="Central figure unavailable; review required.";img.replaceWith(msg);onError?.();});
  parent.append(img);
 }
 function appendText(parent,tag,content){const node=document.createElement(tag);node.textContent=content;parent.append(node);return node;}
@@ -146,6 +718,24 @@ function automaticRecall(item){
  const r=item.record;
  return !r.question_code&&!hasData(r.question_resources_json)&&!!(optionsFor(r)||typedRecallRule(r)||orderRecallRule(r)||matchRecallRule(r));
 }
+function showSpecialistExam(item,p){
+ const r=item.record,host=$("question");
+ if(p.kind==="text")return;
+ host.replaceChildren();
+ const paragraph=text=>{if(text)appendText(host,"p",text);};
+ paragraph(p.before);
+ if(p.kind==="code"){const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=p.code;pre.append(code);host.append(pre);}
+ if(p.kind==="table"){
+  const table=document.createElement("table");table.className="worked-table";
+  const head=document.createElement("thead"),body=document.createElement("tbody");
+  p.cells.forEach((row,i)=>{const tr=document.createElement("tr");row.forEach(value=>{const cell=document.createElement(i===0?"th":"td");if(i===0)cell.scope="col";cell.textContent=value;tr.append(cell);});(i===0?head:body).append(tr);});
+  table.append(head,body);host.append(table);
+ }
+ if(p.kind==="graph"){
+  addFigure(host,p.asset,p.alt,()=>{if(state.items[state.position]===item)setText("question",r.rhs_question_text);});
+ }
+ paragraph(p.after);
+}
 function show(){
  const unit=state.model.byUnit[state.unit];
  const modes=partitionRevisionPractice(unit,eligible,automaticRecall);
@@ -171,7 +761,7 @@ function show(){
    $("questionFigure").append(resource);$("questionFigure").hidden=false;
   }
  }
- if(item.kind==="exam"&&r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}
+ if(item.kind==="exam"){const p=specialistExamPresentation(r);if(p)showSpecialistExam(item,p);else if(r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}}
  const options=state.mode==="recall"&&item.kind==="recall"?optionsFor(r):null;
  const typed=state.mode==="recall"&&item.kind==="recall"&&!options?typedRecallRule(r):null;
  const order=state.mode==="recall"&&item.kind==="recall"&&!options&&!typed?orderRecallRule(r):null;
