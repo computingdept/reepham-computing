@@ -782,7 +782,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
     ()=>reattempt(pages===8)
    ]}
   ];
-  if(pages===4&&plan?.continuous){
+  if((pages===4||plan?.exceptionEight)&&plan?.continuous){
    // Handout flow: no fixed phase-to-page mapping. Compute the best ordered
    // partition of the complete activity stream into exactly four pages.
    // Measure each unit once per width; a band is either full-width or two
@@ -859,6 +859,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
       const key=start+":"+p;if(memo.has(key))return memo.get(key);
       let best=null;
       for(let end=start+1;end<=n-(pages-p-1);end++){
+       if(plan.exceptionEight){const answerStart=units.findIndex(u=>u.gi===3);if(p===pages-1?start!==answerStart:end>answerStart)continue;}
        const range=pageChoice(start,end,capacities[p]);if(!range)continue;
        const tail=solve(end,p+1);if(!tail)continue;
        const cost=range.cost+tail.cost;
@@ -1285,9 +1286,11 @@ export function measureBooklet(jsPDF,data){
   subsets.push(...choices);
  }
  const plans=data.batch?[{...base,compact:false},{...base,compact:true,dense:true},{...base,compact:true,dense:true,omitTips:true},...boundaries.filter(b=>b.splitStage).map(b=>({...base,compact:true,dense:true,omitTips:true,splitStage:b.splitStage})),...subsets.map(examIndices=>({...base,compact:true,dense:true,omitTips:true,examIndices})),... [3,2].flatMap(recallCount=>[indexes,...subsets].map(examIndices=>({...base,compact:true,dense:true,omitTips:true,lean:true,recallCount,examIndices})))]:[null];
- for(const requestedPages of [4]){
+ const exceptional=["107","115","118","139","145"].includes(data.lesson);
+ for(const requestedPages of exceptional?[4,8]:[4]){
   let success=false,issues=[];
-  for(const plan of plans){
+  for(const basePlan of plans){
+   const plan=requestedPages===8?{...basePlan,exceptionEight:true}:basePlan;
    try{
     const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4"});
     const measured=render(doc,requestedPages,data,new Map(),true,plan);
@@ -1299,7 +1302,7 @@ export function measureBooklet(jsPDF,data){
  }
  let layout;
  try{layout=chooseBookletLayout(attempts);}
- catch(e){throw Error("J277 requires exactly four A4 pages; teacher review required: "+attempts.flatMap(a=>a.issues.map(s=>a.requestedPages+" pages: "+s)).join("; "));}
+ catch(e){throw Error("J277 requires four A4 pages (eight for verified exceptions); teacher review required: "+attempts.flatMap(a=>a.issues.map(s=>a.requestedPages+" pages: "+s)).join("; "));}
  return {layout,attempts};
 }
 export async function generateBooklet(jsPDF,data){
