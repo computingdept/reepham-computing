@@ -1,0 +1,132 @@
+name: Bounded classroom MCQ submission capacity
+on:
+  push:
+    branches: ['diagnostics/h446-browser-progress']
+    paths: ['.github/workflows/classroom-mcq-capacity.yml']
+permissions:
+  contents: read
+concurrency:
+  group: h446-browser-disposable-pilot
+  cancel-in-progress: false
+jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/database/do_now.csv
+            cloudflare/my-work-worker/src/revision-progress-catalogue.mjs
+          sparse-checkout-cone-mode: false
+      - name: Four bounded bursts using two disposable accounts
+        env:
+          J277_TEST_USERNAME: ${{ secrets.J277_TEST_USERNAME }}
+          J277_TEST_PIN: ${{ secrets.J277_TEST_PIN }}
+          H446_TEST_USERNAME: ${{ secrets.H446_TEST_USERNAME }}
+          H446_TEST_PIN: ${{ secrets.H446_TEST_PIN }}
+        run: |
+          python3 -u - <<'PY'
+          import concurrent.futures as cf
+          import csv, json, os, subprocess, time, uuid, threading, math, re
+          api="https://rhsccs-my-work-api.jeromedthompson.workers.dev"
+          endpoint="/v1/learner/revision-progress"
+          courses=("J277","H446")
+          sizes=(10,30,60,100)
+          cap=214
+          creds={c:(os.environ.pop(c+"_TEST_USERNAME",""),os.environ.pop(c+"_TEST_PIN","")) for c in courses}
+          assert all(u and len(p)==4 and p.isascii() and p.isdigit() for u,p in creds.values()),"Missing disposable credentials"
+          assert creds["J277"][0]!=creds["H446"][0],"Distinct accounts required"
+          cat=json.loads(re.search(r"Object\.freeze\(([\s\S]*?)\);",open("cloudflare/my-work-worker/src/revision-progress-catalogue.mjs").read()).group(1))
+          with open("data/database/do_now.csv",encoding="utf-8-sig",newline="") as f:
+              rows=list(csv.DictReader(f))
+          ids={c:list(dict.fromkeys(r["question_id"] for r in rows if r.get("course")==c and r.get("format","").strip().lower()=="mcq" and cat.get(r.get("question_id"),[])[:3]==[c,"auto",1])) for c in courses}
+          assert all(len(v)>=100 for v in ids.values()),"Insufficient registered MCQ IDs; no requests sent"
+          print("Registered MCQ candidates:", {c:len(ids[c]) for c in courses})
+          calls=0;lock=threading.Lock();tokens={}
+          def request(path,method="GET",body=None,token=""):
+              global calls
+              with lock:
+                  if calls>=cap or (calls>=cap-2 and path!="/v1/logout"): raise RuntimeError("Request cap")
+                  calls+=1
+              cfg=['url = '+json.dumps(api+path),'request = '+json.dumps(method),'max-time = 8','silent','include']
+              headers={"Origin":"http://localhost:8000","Accept":"application/json"}
+              if body is not None: headers["Content-Type"]="application/json"
+              if token: headers["Authorization"]="Bearer "+token
+              for k,v in headers.items(): cfg.append("header = "+json.dumps(k+": "+v))
+              if body is not None: cfg.append("data-binary = "+json.dumps(json.dumps(body)))
+              started=time.monotonic()
+              try:
+                  p=subprocess.run(["curl","--disable","--config","-"],input="\n".join(cfg)+"\n",capture_output=True,text=True,timeout=10)
+                  if p.returncode: return 0,{},round((time.monotonic()-started)*1000)
+                  h,_,payload=p.stdout.replace("\r\n","\n").partition("\n\n")
+                  while payload.startswith("HTTP/"): h,_,payload=payload.partition("\n\n")
+                  code=int(h.splitlines()[0].split()[1])
+                  try: data=json.loads(payload)
+                  except ValueError: data={}
+                  return code,data,round((time.monotonic()-started)*1000)
+              except (subprocess.TimeoutExpired,ValueError,IndexError):
+                  return 0,{},round((time.monotonic()-started)*1000)
+          def ok(path,method="GET",body=None,token=""):
+              code,data,ms=request(path,method,body,token)
+              if code!=200: raise RuntimeError("HTTP "+str(code)+" at "+path)
+              return data
+          def read(c):
+              data=ok(endpoint,token=tokens[c])
+              assert data["course"]==c,"Unexpected course"
+              return {r["questionId"]:r for r in data["progress"]}
+          failed=False;offset=0;sent=0;verified=0
+          try:
+              for c in courses:
+                  u,p=creds[c]
+                  tokens[c]=ok("/v1/login","POST",{"username":u,"password":p})["session"]
+              previous={c:read(c) for c in courses}
+              for n in sizes:
+                  bodies=[]
+                  for c in courses:
+                      for i in range(n//2):
+                          body={"questionId":ids[c][offset+i],"attemptId":str(uuid.uuid4()),"status":"marked","mark":(i+offset)%2,"attemptSeconds":12+(i%19)}
+                          bodies.append((c,body))
+                  gate=threading.Barrier(n+1,timeout=12)
+                  def send(item):
+                      c,b=item
+                      gate.wait()
+                      launch=time.monotonic()
+                      status,data,ms=request(endpoint,"POST",b,tokens[c])
+                      return c,b,status,data.get("saved") is True,data.get("duplicate") is True,ms,launch
+                  with cf.ThreadPoolExecutor(max_workers=n) as pool:
+                      futures=[pool.submit(send,item) for item in bodies]
+                      gate.wait()
+                      results=[f.result() for f in futures]
+                  sent+=n
+                  lat=sorted(r[5] for r in results)
+                  p95=lat[math.ceil(.95*n)-1]
+                  median=round((lat[(n-1)//2]+lat[n//2])/2)
+                  status_counts={k:sum(r[2]==k for r in results) for k in set(r[2] for r in results)}
+                  span=round((max(r[6] for r in results)-min(r[6] for r in results))*1000)
+                  print("BURST",n,"HTTP",status_counts,"median_ms",median,"p95_ms",p95,"max_ms",lat[-1],"client_launch_spread_ms",span)
+                  current={c:read(c) for c in courses}
+                  matched=0
+                  for c,b,status,saved,duplicate,ms,launch in results:
+                      row=current[c].get(b["questionId"],{})
+                      before=previous[c].get(b["questionId"],{})
+                      if status==200 and saved and not duplicate and row.get("attempts")==before.get("attempts",0)+1 and row.get("latestMark")==b["mark"] and row.get("status")=="marked":
+                          matched+=1
+                  verified+=matched
+                  print("DATABASE",n,"verified",matched,"of",n)
+                  if matched!=n or p95>2000:
+                      print("STOP: stage failed integrity or two-second p95 criterion; no further load")
+                      failed=True;break
+                  print("PASS burst",n)
+                  previous=current;offset+=n//2
+              if verified==200: print("PASS all four bursts, 200 distinct MCQ results reconciled")
+          except Exception as e:
+              failed=True; print("FAIL",type(e).__name__)
+          finally:
+              for c,t in tokens.items():
+                  try: ok("/v1/logout","POST",{},t)
+                  except Exception: failed=True;print("FAIL logout",c)
+              print("SUMMARY submissions",sent,"verified",verified,"API calls",calls,"of",cap,"no retries")
+          raise SystemExit(int(failed or verified!=200))
+          PY
