@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Log in · Synergy Computing</title><link rel="stylesheet" href="/assets/my-work-student.css?v=20261119a"></head>
+<body><header class="site-header"><div class="site-bar"><a class="home-link" href="/" aria-label="Learning Hub home">Home</a><span class="site-name">Synergy Computing</span></div></header>
+<main id="main"><div class="login panel"><h1>Log in</h1><p class="muted">Save and track your progress in Revision and CodeLab.</p>
+<form id="signIn"><div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required></div><div class="field"><label for="pin">4-digit PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" required></div><button class="btn" type="submit" id="submit">Log in</button></form><p id="status" role="status" aria-live="polite"></p><p><a href="/" id="guest">Continue as a guest</a></p></div></main>
+<script>
+(() => {
+'use strict';
+const api='https://rhsccs-my-work-api.jeromedthompson.workers.dev', key='rhs-my-work-learner-session-v1';
+const routes={Y10:'/j277-hub.html?year=10#lessons',Y11:'/j277-hub.html?year=11#lessons',Y12:'/h446-hub.html?year=12#lessons',Y13:'/h446-hub.html?year=13#lessons'};
+const form=document.getElementById('signIn'), button=document.getElementById('submit'), status=document.getElementById('status'), pin=document.getElementById('pin');
+let busy=false;
+async function request(path,session='',body={}) {
+ const response=await fetch(api+path,{method:'POST',cache:'no-store',headers:{'content-type':'application/json',...(session?{authorization:'Bearer '+session}:{})},body:JSON.stringify(body)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok){const error=new Error(data.error||'Could not connect. Please try again.');error.status=response.status;throw error;}
+ return data;
+}
+async function route(session) {
+ const result=await request('/v1/learner/overview',session);
+ if(!Object.prototype.hasOwnProperty.call(routes,result.cohort))throw new Error('Your year group could not be identified.');
+ sessionStorage.setItem(key,session);
+ location.replace(routes[result.cohort]);
+}
+function waiting(active){busy=active;button.disabled=active;button.textContent=active?'Signing in…':'Log in';}
+function message(error){status.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();if(busy)return;waiting(true);status.textContent='';
+ try { const result=await request('/v1/login','',{username:document.getElementById('username').value,password:pin.value});if(typeof result.session!=='string'||!result.session)throw new Error('No login session returned.');pin.value='';await route(result.session);}
+ catch(error){message(error);waiting(false);}
+});
+const existing=sessionStorage.getItem(key);
+if(existing){waiting(true);status.textContent='Checking your session…';route(existing).catch(error=>{if(error.status===401){sessionStorage.removeItem(key);status.textContent='';}else message(error);waiting(false);});}
+})();
+</script></body></html>
