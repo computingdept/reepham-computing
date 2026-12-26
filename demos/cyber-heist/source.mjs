@@ -11,11 +11,20 @@ export function classify(r){const options=optionsFor(r);if(options){const correc
  const typed=typedRecallRule(r);if(typed)return {type:"Typed",rule:typed};
  const order=orderRecallRule(r);if(order)return {type:"Ordering",rule:order};
  const match=matchRecallRule(r);if(match)return {type:"Matching",rule:match};return null;}
-export function taughtChain(lessons,course,id){const byId=new Map(lessons.filter(r=>r.course===course&&r.route_status==="mapped").map(r=>[r.lesson_id,r]));const taught=new Set();let next=id;
- while(next){if(taught.has(next)||!byId.has(next))throw Error("Incomplete teaching sequence at "+next);taught.add(next);next=byId.get(next).previous_taught_lesson_id;}
- return taught;}
+export function taughtChain(lessons,course,id){
+ const records=lessons.filter(r=>r.course===course&&["mapped","guided"].includes(r.route_status));
+ const byId=new Map(records.map(r=>[r.lesson_id,r]));const start=byId.get(id);
+ if(start?.route_status!=="mapped")throw Error("Lesson is not a standard mapped launch");
+ const taught=new Set();let next=id;
+ while(next){if(taught.has(next)||!byId.has(next))throw Error("Incomplete teaching sequence at "+next);const r=byId.get(next);taught.add(next);
+  next=r.previous_taught_lesson_id;
+  if(!next&&Number(r.year_sequence)===1){const prior=records.filter(p=>Number(p.year_group)===Number(r.year_group)-1&&!p.next_taught_lesson_id);
+   if(prior.length===1)next=prior[0].lesson_id;else if(prior.length>1)throw Error("Ambiguous preceding year");}
+ }
+ return taught;
+}
 export function eligiblePool(rows,lessons,course,id){if(!["J277","H446"].includes(course)||!/^\d{3}$/.test(id))throw Error("Invalid launch context");const taught=taughtChain(lessons,course,id);
- return rows.flatMap(r=>{if(r.course!==course||!taught.has(r.lesson_id)||revisionProgressCatalogue[r.question_id]?.[0]!==course||revisionProgressCatalogue[r.question_id]?.[1]!=="auto"||!r.question.trim()||!r.answer.trim()||/protected_legacy/i.test(r.source_status)||r.question_code||hasData(r.question_resources_json))return [];
+ return rows.flatMap(r=>{if(r.course!==course||revisionProgressCatalogue[r.question_id]?.[0]!==course||revisionProgressCatalogue[r.question_id]?.[1]!=="auto"||!r.question.trim()||!r.answer.trim()||/protected_legacy/i.test(r.source_status)||r.question_code||hasData(r.question_resources_json))return [];
  const refs=list(r.source_refs_json),declared=list(r.spec_points_json),candidate=list(r.candidate_spec_points_json);if(!refs?.length||!declared||!candidate||declared.length&&candidate.length&&JSON.stringify([...declared].sort())!==JSON.stringify([...candidate].sort()))return [];
  if(!refs.every(ref=>/^L\d{3}$/.test(ref)&&taught.has(ref.slice(1))))return [];
  const marking=classify(r);return marking?[{id:r.question_id,record:r,...marking}]:[];});}
