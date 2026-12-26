@@ -154,13 +154,14 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null,dense=false){
  // Handouts contain the teaching and questions; all student work goes on separate paper.
  const handout=standard;
  const fittedSize=s=>dense&&s>=10?Math.max(10,s-1):s;
+ const compactException=data.batch&&dense&&["107","115","118","139","145"].includes(data.lesson);
  const ink=standard?"#000000":"#1a3d45",muted=standard?"#000000":"#506267",rule=standard?"#444444":"#b8c9ca",blue=standard?"#ffffff":"#e6f1f7",green=standard?"#000000":"#21613f";
  const font=(size=12,bold=false,mono=false)=>{doc.setFont(mono?"courier":"helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(connected?"#000000":ink);};
  const pageBottom=standard?bottom:762;
  let allowOverflow=false;
  const room=(height,label)=>{if(!allowOverflow&&y+height>pageBottom+.01)throw new Overflow("Page "+page+" ("+phase+"): "+label+" needs "+Math.ceil(y+height-pageBottom)+" more points");};
  const boxCheck=at=>{doc.setDrawColor(green);doc.setLineWidth(.75);doc.rect(left+width-10,at+2,10,10);};
- const text=(value,{size=data.batch&&pages===4?10.5:12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
+ const text=(value,{size=data.batch&&(pages===4||compactException)?10.5:12,bold=false,mono=false,indent=0,after=3,check=false}={})=>{
   check=check&&!handout;
   size=fittedSize(size);if(dense)after=Math.min(after,2);
   const s=clean(value),w=width-indent-(check?17:0);
@@ -176,7 +177,7 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null,dense=false){
  };
  // Inline markers retain the verified anchor position and reserve their own
  // width. Wrap with the same font metrics for measurement and PDF rendering.
- const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=data.batch&&pages===4?10.5:12}={})=>{
+ const rich=(value,{markers=[],boldUntil=0,check=false,after=3,size=data.batch&&(pages===4||compactException)?10.5:12}={})=>{
   check=check&&!handout;
   size=fittedSize(size);if(dense)after=Math.min(after,2);
   const raw=String(value),tokens=[],ordered=markers.slice().sort((a,b)=>a.pos-b.pos);
@@ -621,7 +622,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
    }else rich(q.model,{markers:a.markers,check:true,after:4});
    if(q.answerFigure&&!redundantCPUFigure(q,"answer"))originalPicture(q.answerFigure,400);
    // Retain verified marking rules; omit only exact duplicate model text.
-   if(q.rule.trim()&&q.rule.trim()!==q.model.trim())rich("Mark scheme: "+q.rule,{boldUntil:"Mark scheme:".length,size:11,after:5});
+   if(!plan?.exceptionAnswers&&q.rule.trim()&&q.rule.trim()!==q.model.trim())rich("Mark scheme: "+q.rule,{boldUntil:"Mark scheme:".length,size:11,after:5});
    const tip=plan?.omitTips?null:studentPrintTip(d.tips?.[q.id]);
    if(tip){for(const t of tip.text)rich("Exam tip: "+t,{boldUntil:"Exam tip:".length,size:11,after:2});if(tip.mistake)rich("Watch out: "+tip.mistake,{boldUntil:"Watch out:".length,size:11,after:3});}
    if(plan?.continuous&&!plan?.dense)gap(3);
@@ -775,8 +776,8 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      return units;
     })
     ]),
-    ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
-    ()=>{heading("Code First - model");for(const t of d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code]){if(t.label)text(t.label,{bold:true,size:11});text(t.model,{mono:true,size:11});text("Output: "+t.expected,{after:2,check:true});}},
+    ()=>{heading("We Do - check your answer");if(d.examples.we_do.coding)printCodeModel(d.examples.we_do,false);else if(plan?.exceptionAnswers)text(d.examples.we_do.steps.at(-1).text,{after:1});else d.examples.we_do.steps.forEach((s,i)=>text((i+1)+". "+s.text,{after:1,check:i===0}));},
+    ()=>{heading("Code First - model");for(const t of d.assessment.code.paired_tasks?.length?d.assessment.code.paired_tasks:[d.assessment.code]){if(t.label)text(t.label,{bold:true,size:11});const starter=t.starter.split("\n"),model=t.model.split("\n");const changes=model.flatMap((line,i)=>line!==starter[i]?[{line,i}]:[]);if(plan?.exceptionAnswers&&starter.length===model.length&&changes.length===1)text("Line "+(changes[0].i+1)+": "+changes[0].line,{mono:true,size:11});else text(t.model,{mono:true,size:11});text("Output: "+t.expected,{after:2,check:true});}},
     ...examIndices.map(i=>()=>examAnswers(i,i+1)),
     ()=>{text("Exit Ticket: "+(d.exitCheck.answer?"True":"False")+". Check your explanation against the learning and model answers.",{bold:true,size:11});},
     ()=>reattempt(pages===8)
@@ -859,7 +860,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
       const key=start+":"+p;if(memo.has(key))return memo.get(key);
       let best=null;
       for(let end=start+1;end<=n-(pages-p-1);end++){
-       if(plan.exceptionEight){const answerStart=units.findIndex(u=>u.gi===3);if(p===pages-1?start!==answerStart:end>answerStart)continue;}
+       if(plan.exceptionEight||plan.exceptionAnswers){const answerStart=units.findIndex(u=>u.gi===3);if(p===pages-1?start!==answerStart:end>answerStart)continue;}
        const range=pageChoice(start,end,capacities[p]);if(!range)continue;
        const tail=solve(end,p+1);if(!tail)continue;
        const cost=range.cost+tail.cost;
@@ -870,7 +871,7 @@ function render(doc,pages,d,images,measureOnly,plan=null){
      result=solve(0,0);
      if(result)break;
     }
-    if(!result)throw new Overflow("Continuous four-page handout cannot fit all "+n+" units; shortest measured content "+Math.ceil(shortest)+" points");
+    if(!result)throw new Overflow("Continuous handout cannot fit all "+n+" units; shortest measured content "+Math.ceil(shortest)+" points");
     layout=result.layout;
    }
    if(!layout||layout.length!==pages)throw Error("Missing continuous handout allocation");
@@ -1287,6 +1288,7 @@ export function measureBooklet(jsPDF,data){
  }
  const plans=data.batch?[{...base,compact:false},{...base,compact:true,dense:true},{...base,compact:true,dense:true,omitTips:true},...boundaries.filter(b=>b.splitStage).map(b=>({...base,compact:true,dense:true,omitTips:true,splitStage:b.splitStage})),...subsets.map(examIndices=>({...base,compact:true,dense:true,omitTips:true,examIndices})),... [3,2].flatMap(recallCount=>[indexes,...subsets].map(examIndices=>({...base,compact:true,dense:true,omitTips:true,lean:true,recallCount,examIndices})))]:[null];
  const exceptional=["107","115","118","139","145"].includes(data.lesson);
+ if(exceptional)for(const recallCount of [3,2])for(const examIndices of [...subsets,indexes].filter(x=>x.length===1))plans.push({...base,compact:true,dense:true,omitTips:true,lean:true,recallCount,examIndices,exceptionAnswers:true});
  for(const requestedPages of exceptional?[4,8]:[4]){
   let success=false,issues=[];
   for(const basePlan of plans){
