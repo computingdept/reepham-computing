@@ -211,7 +211,7 @@ function measure(doc,group,size,compact=false,width=WIDTH){
  for(const item of group.items){
   if(item.type==="svg"){
    const limit=compact===2||compact>=5?300:compact===4?360:compact?410:width;
-   const w=Math.min(limit,width,item.width),h=w*item.height/item.width;
+   const w=Math.min(width,Math.max(item.minWidth||0,Math.min(limit,item.width))),h=w*item.height/item.width;
    if(h>ROOM-28)throw Error("Oversize source diagram: "+item.label);
    doc.setFont("helvetica","normal");doc.setFontSize(9);const caption=doc.splitTextToSize(clean(item.label),width);
    items.push({...item,w,h,y,caption});y+=h+caption.length*11+6;continue;
@@ -230,6 +230,7 @@ function measure(doc,group,size,compact=false,width=WIDTH){
 function measurePaired(doc,g,size){
  const figs=g.items.filter(x=>x.type==="svg"),copy=g.items.filter(x=>x.type!=="svg");
  const normal=measure(doc,g,size,4);
+ if(figs.some(x=>x.minWidth))return normal;
  if(figs.length!==1||!copy.length||copy.some(x=>x.mono||x.heading)||!["New Learning","5  I Do stage","6  We Do stage"].some(p=>g.label.startsWith(p)))return normal;
  const figure=figs[0],svg=new DOMParser().parseFromString(figure.svg,"image/svg+xml");
  const labels=[...svg.querySelectorAll("text,tspan")].filter(n=>n.textContent.trim());
@@ -320,7 +321,7 @@ export async function render(data,jsPDF){
    for(const [i,page] of pages.entries()){
     if(i)doc.addPage();
     doc.setTextColor(0);doc.setDrawColor(0);doc.setFont("helvetica","bold");doc.setFontSize(12);
-    doc.text("OCR H446  |  Lesson "+data.id+"  |  Year "+data.year,LEFT,25);
+    doc.text("OCR "+(data.course==="J277"?"J277":"H446")+"  |  Lesson "+data.id+"  |  Year "+data.year,LEFT,25);
     doc.setFontSize(10);doc.setFont("helvetica","normal");doc.text(doc.splitTextToSize(clean(data.title),WIDTH),LEFT,40);
     doc.setDrawColor(120);doc.line(LEFT,53,LEFT+WIDTH,53);doc.line(LEFT,805,LEFT+WIDTH,805);doc.text("RHS Computing  |  "+(i===pageCount-1?"Green pen":"Black pen")+"  |  "+(i+1)+" / "+pageCount,LEFT,820);
     let y=TOP;
@@ -335,7 +336,7 @@ export async function render(data,jsPDF){
     need(y<=BOTTOM,"Page "+(i+1)+" overflow");
    }
    need(doc.getNumberOfPages()===pageCount,"Physical page count differs from selected layout");
-   doc.setProperties({title:"H446 Lesson "+data.id+" - "+data.title,subject:"Teacher review - current central lesson records"});
+   doc.setProperties({title:(data.course==="J277"?"J277":"H446")+" Lesson "+data.id+" - "+data.title,subject:"Teacher review - current central lesson records"});
    return {pdf:doc.output("blob"),pages:pageCount,diagnostics,selectedQuestions:count,omissions:data.omissions,pageGroups:pages.map(p=>p.map(g=>g.label))};
   }
  }
