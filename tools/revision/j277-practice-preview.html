@@ -90,12 +90,85 @@ function workedModel(r){
   return validWorked(replacement)?replacement:null;
  }catch{return null;}
 }
+// Reviewed one-sided figures: match the central question ID, status and exact asset roles.
+const oneSidedExamFigures=new Map([
+  [
+    "RHS-J277-033",
+    [
+      "requires_source_figure_review",
+      "",
+      "/assets/j277/exam-figures/or-and-not-answer.svg"
+    ]
+  ],
+  [
+    "RHS-J277-036",
+    [
+      "requires_source_figure_review",
+      "",
+      "/assets/j277/exam-figures/discount-flowchart-answer.svg"
+    ]
+  ],
+  [
+    "RHS-J277-098",
+    [
+      "requires_source_figure_review",
+      "",
+      "/assets/j277/exam-figures/floodlight-logic-answer.svg"
+    ]
+  ],
+  [
+    "RHS-J277-125",
+    [
+      "svg_required",
+      "",
+      "/assets/j277/exam-figures/star-network-answer.svg"
+    ]
+  ],
+  [
+    "RHS-J277-145",
+    [
+      "requires_source_figure_review",
+      "",
+      "/assets/j277/exam-figures/odd-even-flowchart-answer.svg"
+    ]
+  ],
+  [
+    "RHS-J277-154",
+    [
+      "requires_source_figure_review",
+      "",
+      "/assets/j277/exam-figures/access-controller-logic-answer.svg"
+    ]
+  ],
+  [
+    "RHS-J277-201",
+    [
+      "requires_source_figure_review",
+      "/assets/j277/exam-figures/loop-flowchart-question.svg",
+      ""
+    ]
+  ],
+  [
+    "RHS-J277-211",
+    [
+      "requires_source_figure_review",
+      "",
+      "/assets/j277/exam-figures/or-and-not-answer.svg"
+    ]
+  ]
+]);
+function reviewedOneSidedFigure(r){
+ const match=oneSidedExamFigures.get(r.rhs_question_id);
+ return !!match&&r.rhs_visual_layout_status==="svg_created_qa_pending"&&
+  r.visual_status===match[0]&&r.rhs_visual_question_svg===match[1]&&r.rhs_visual_answer_svg===match[2]&&
+  (match[1]?figurePath(match[1])&&!match[2]:figurePath(match[2])&&!match[1]);
+}
 function eligible(item){
  const r=item.record;if(item.flags.some(f=>["incomplete_question_or_answer","protected_legacy","revision_hold","declared_candidate_disagreement"].includes(f)))return false;
  if(item.kind==="exam"){
   if(!/^[1-9]\d*$/.test(r.marks))return false;
   const fig=r.visual_status==="not_required"&&r.rhs_visual_layout_status==="not_required"&&!r.rhs_visual_question_svg&&!r.rhs_visual_answer_svg||
-  r.visual_status==="requires_source_figure_review"&&r.rhs_visual_layout_status==="svg_created_qa_pending"&&figurePath(r.rhs_visual_question_svg)&&figurePath(r.rhs_visual_answer_svg);
+  r.visual_status==="requires_source_figure_review"&&r.rhs_visual_layout_status==="svg_created_qa_pending"&&figurePath(r.rhs_visual_question_svg)&&figurePath(r.rhs_visual_answer_svg)||reviewedOneSidedFigure(r);
   if(!fig)return false;
   const point=state.pointConfigs?.[item.id],band=state.bandConfigs?.[item.id];
   if(point&&band)return false;
