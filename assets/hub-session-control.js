@@ -1,0 +1,48 @@
+/* Shared optional learner session control. J277/H446 hub pilot. */
+(function(){
+  'use strict';
+  const key='rhs-my-work-learner-session-v1';
+  const api='https://rhsccs-my-work-api.jeromedthompson.workers.dev';
+  const entrance='/synergy-computing-entrance.html';
+  function init(){
+    if(!/^\/(j277|h446)-hub\.html$/i.test(location.pathname))return;
+    const controls=document.querySelector('.synergy-course-controls');
+    if(!controls||controls.querySelector('.rhsc-session-control'))return;
+    const button=document.createElement('button');
+    button.type='button';button.className='rhsc-session-control';
+    controls.appendChild(button);
+    let busy=false;
+    function session(){try{return sessionStorage.getItem(key)||'';}catch(_){return '';}}
+    function render(){button.textContent=session()?'Log out':'Log in';button.disabled=busy;}
+    async function request(path,token){
+      return fetch(api+path,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:'{}'});
+    }
+    async function verify(){
+      render();
+      const token=session();
+      if(!token||busy)return;
+      try{
+        const response=await request('/v1/learner/overview',token);
+        if((response.status===401||response.status===403)&&session()===token){sessionStorage.removeItem(key);render();}
+      }catch(_){/* A temporary network failure must not erase a valid session. */}
+    }
+    button.addEventListener('click',async function(){
+      if(busy)return;
+      const token=session();
+      if(!token){location.assign(entrance);return;}
+      busy=true;button.disabled=true;button.textContent='Logging out…';
+      try{
+        const response=await request('/v1/logout',token);
+        if(!response.ok&&response.status!==401)throw Error('Logout failed');
+        if(session()===token)sessionStorage.removeItem(key);
+        location.replace(entrance);
+      }catch(_){
+        busy=false;render();
+        alert('Could not log out. Please check your connection and try again.');
+      }
+    });
+    render();verify();
+    window.addEventListener('pageshow',function(event){if(event.persisted)verify();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
