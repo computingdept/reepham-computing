@@ -1,34 +1,63 @@
-name: J277 pilot connectivity diagnostic
+name: J277 disposable-account live smoke test
 on:
   push:
     branches: ['diagnostics/j277-api-preflight']
+    paths: ['.github/workflows/j277-api-preflight-diagnostic.yml']
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: j277-live-disposable-pilot
+  cancel-in-progress: false
 jobs:
-  preflight:
+  pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Probe both approved origins without credentials
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: cloudflare/my-work-worker/test/j277-live-smoke.py
+          sparse-checkout-cone-mode: false
+      - name: Run bounded J277 API checks using disposable credentials
+        env:
+          J277_TEST_USERNAME: ${{ secrets.J277_TEST_USERNAME }}
+          J277_TEST_PIN: ${{ secrets.J277_TEST_PIN }}
         shell: bash
         run: |
-          set +e
-          for origin in 'http://localhost:8000' 'https://rhsccs.org' 'https://example.invalid'; do
-            printf '\nOrigin: %s\n' "$origin"
-            curl --max-time 15 -sS -D - -o /dev/null -X OPTIONS \
-              'https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1/login' \
-              -H "Origin: $origin" \
-              -H 'Access-Control-Request-Method: POST' \
-              -H 'Access-Control-Request-Headers: content-type,authorization'
-            printf 'curl exit: %s\n' "$?"
-          done
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Run existing backend unit tests
-        working-directory: cloudflare/my-work-worker
-        run: node --test test/revision-progress.test.mjs
-      - name: Run existing SQLite regression
-        working-directory: cloudflare/my-work-worker
-        run: python3 test/revision-progress-sqlite.py
+          python3 -u - <<'PY'
+          import builtins, importlib.util, os, sys
+          username = os.environ.pop("J277_TEST_USERNAME", "")
+          pin = os.environ.pop("J277_TEST_PIN", "")
+          if not username or len(pin) != 4 or not pin.isascii() or not pin.isdigit():
+              print("Required disposable-account secrets are missing or malformed.")
+              sys.exit(1)
+          spec = importlib.util.spec_from_file_location("pilot", "cloudflare/my-work-worker/test/j277-live-smoke.py")
+          pilot = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(pilot)
+          inputs = iter((username, "TEST"))
+          passwords = iter((pin, ""))
+          builtins.input = lambda prompt: next(inputs)
+          pilot.getpass.getpass = lambda prompt: next(passwords)
+          original = pilot.req
+          calls = 0
+          def bounded(path, method="GET", body=None, auth="", origin=pilot.ORIGIN, extra=None):
+              global calls
+              if calls >= 50 or (calls >= 49 and path != "/v1/logout"):
+                  raise RuntimeError("Hard request budget exhausted")
+              calls += 1
+              result = original(path, method, body, auth, origin, extra)
+              print(f"Request {calls:02d}: {method} {path} -> HTTP {result[0]}", flush=True)
+              if method == "OPTIONS":
+                  print("CORS origin matches:", result[2].get("Access-Control-Allow-Origin") == origin)
+              return result
+          pilot.req = bounded
+          outcome = pilot.main()
+          passes = sum(s == "PASS" for s, _ in pilot.results)
+          skips = sum(s == "SKIP" for s, _ in pilot.results)
+          print(f"Total HTTP requests: {calls}/50")
+          if passes == 9 and skips == 1 and len(pilot.results) == 10:
+              print("All nine learner/API groups passed; teacher report skipped.")
+              sys.exit(0)
+          sys.exit(1 if outcome else 0)
+          PY
