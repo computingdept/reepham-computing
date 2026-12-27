@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#006347">
-  <meta name="description" content="J277 whole-class assignment and progress pilot for RHS Computing.">
-  <title>Teacher Dashboard · J277 · RHS Computing</title>
+  <meta name="description" content="J277 whole-class assignment and progress pilot for Synergy Computing.">
+  <title>Teacher Dashboard · J277 · Synergy Computing</title>
   <style>
     :root{color-scheme:light;--green:#006347;--dark:#153f31;--ink:#203e31;--muted:#587064;--line:#d0e0d6;--soft:#edf6f0;--bg:#f5f8f6;--red:#a33c36;--amber:#92620c}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--green)}:focus-visible{outline:3px solid #e5a52e;outline-offset:2px}.skip{position:absolute;left:-10000px}.skip:focus{top:8px;left:8px;z-index:9;background:#fff;padding:10px}
@@ -20,9 +20,9 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to dashboard</a>
-  <header class="top"><div class="bar"><a class="brand" href="/" aria-label="Learning Hub home"><span class="mark">SA</span><span><small>SYNERGY ASSIST</small><strong>Teacher Dashboard</strong></span></a><a class="home" href="/">← Learning Hub</a></div></header>
+  <header class="top"><div class="bar"><a class="brand" href="/" aria-label="Learning Hub home"><span class="mark">SC</span><span><small>SYNERGY COMPUTING</small><strong>Teacher Dashboard</strong></span></a><a class="home" href="/">← Learning Hub</a></div></header>
   <main id="main"><div id="app"><p>Loading J277 activities…</p></div></main>
-  <footer class="footer">RHS Computing · OCR J277 · Fictional demonstration data only</footer>
+  <footer class="footer">Synergy Computing · OCR J277 · Fictional demonstration data only</footer>
   <script src="/assets/j277-independent-work-hours.js"></script>
   <script>
   (()=>{'use strict';
@@ -36,7 +36,7 @@
     function read(){try{const v=JSON.parse(localStorage.getItem(STORE));if(v&&Array.isArray(v.assignments)&&Array.isArray(v.results))return v;}catch{}return{assignments:[],results:[]};}
     function save(){localStorage.setItem(STORE,JSON.stringify(data));}
     function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-    function heading(h,sub){return `<div class="heading"><div><span class="eyebrow">OCR J277 · RHS COMPUTING</span><h1>${h}</h1><p>${sub}</p></div></div>`;}
+    function heading(h,sub){return `<div class="heading"><div><span class="eyebrow">OCR J277 · SYNERGY COMPUTING</span><h1>${h}</h1><p>${sub}</p></div></div>`;}
     const warning='<div class="demo-note"><strong>Fictional pilot:</strong> 60 demonstration students. Assigned Skills and Revision Practice report completed scores when launched from My Work or the fictional learner view. Skills use first-try accuracy. Records stay in this browser, not across devices. No real pupil data.</div>';
     const byId=id=>catalog.find(c=>c.id===id);
     const workFor=y=>data.assignments.filter(a=>a.year===y&&byId(a.itemId));
