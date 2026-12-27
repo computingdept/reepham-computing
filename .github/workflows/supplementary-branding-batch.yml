@@ -1,0 +1,48 @@
+name: Supplementary lesson branding batch
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/supplementary-branding-batch.yml'
+      - 'scripts/supplementary_branding.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: supplementary-branding-batch
+  cancel-in-progress: false
+jobs:
+  brand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact branding substitutions
+        run: |
+          python3 scripts/supplementary_branding.py --apply > /tmp/branding-result.json
+          python3 - <<'PY'
+          import json, re, subprocess
+          r=json.load(open('/tmp/branding-result.json'))
+          for course, v in r.items():
+              print(course, 'inspected', v['inspected'], 'changed', len(v['changed']), 'unclassified', len(v['unclassified']))
+          expected=set(x for v in r.values() for x in v['changed'])
+          actual=set(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines())
+          assert actual==expected, (actual-expected,expected-actual)
+          assert all(re.fullmatch(r'lessons/(j277|h446)/lesson-\d{3}/(learn|independent)\.html', p) for p in actual)
+          PY
+          git diff --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supplementary-branding-result
+          path: /tmp/branding-result.json
+      - name: Publish scoped branding changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'lessons/j277/lesson-*/learn.html' 'lessons/j277/lesson-*/independent.html' 'lessons/h446/lesson-*/learn.html' 'lessons/h446/lesson-*/independent.html' 2>/dev/null || true
+          git add -u -- lessons/j277 lessons/h446
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m 'Rebrand supplementary Catch-Up and independent learning pages'
+            git push origin HEAD:main
+          fi
