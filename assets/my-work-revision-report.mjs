@@ -30,3 +30,21 @@ export function challengeStats(reports){
  }}
  return [...grouped.values()].map(g=>{const values=[...g.students.values()].filter(n=>Number.isFinite(n)&&n>=0);return {course:g.course,id:g.id,spec:g.spec,completed:g.students.size,n:values.length,median:median(values)};}).sort((a,b)=>(a.course.localeCompare(b.course)||(b.median??-1)-(a.median??-1)||a.id.localeCompare(b.id)));
 }
+
+export function cohortOverview(reports,cohort){
+ const selected=reports.filter(r=>r.cohort===cohort);
+ const students=selected.map(r=>{
+  const {total,bySpec}=summariseReport(r);
+  const times=r.records.filter(x=>x.status!=='reviewed'&&Number.isInteger(x.attemptSeconds)&&x.attemptSeconds>=0).map(x=>x.attemptSeconds);
+  return {username:r.username,total,bySpec,seconds:times.length?times.reduce((a,b)=>a+b,0):null,timed:times.length,attempts:r.progress.reduce((a,b)=>a+(b.attempts||0),0),labAvailable:r.inventory.totals.codelab};
+ });
+ const mean=values=>values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):null;
+ const specs=[...new Set(students.flatMap(s=>Object.keys(s.bySpec)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const specRows=specs.map(spec=>{
+  const records=students.map(s=>s.bySpec[spec]).filter(Boolean);
+  const sum=k=>records.reduce((a,r)=>a+r[k],0);
+  const recallAttempted=sum('autoAttempted'),examMaximum=sum('examMaximum');
+  return {spec,recallAttempted,recallCorrect:sum('autoCorrect'),examEarned:sum('examEarned'),examMaximum,codeCompleted:sum('codeCompleted'),studentsWithMarks:records.filter(r=>r.autoAttempted||r.examMaximum).length};
+ });
+ return {students,specRows,active:students.filter(s=>s.attempts>0).length,recallMean:mean(students.filter(s=>s.total.autoAttempted>0).map(s=>100*s.total.autoCorrect/s.total.autoAttempted)),examMean:mean(students.filter(s=>s.total.examMaximum>0).map(s=>100*s.total.examEarned/s.total.examMaximum)),codeCompleted:students.reduce((a,s)=>a+s.total.codeCompleted,0),timedStudents:students.filter(s=>s.seconds!==null).length};
+}
