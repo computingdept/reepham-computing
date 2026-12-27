@@ -292,7 +292,7 @@ body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-pr
 <main>
   <div class="course-topline"><div class="course-intro"><div class="heading"><div><p class="eyebrow">OCR H446 · A LEVEL</p><h1>Computer Science</h1></div><div class="sub">Years 12 and 13</div></div></div>
 
-  <nav class="course-nav" aria-label="Course resources"><div class="tabs"><button class="tab" data-tab="lessons" aria-selected="true">Lessons</button><button class="tab" data-tab="revisionhub" aria-selected="false">Revision</button><a class="tab" href="/exercise/h446/coding-lab/">CodeLab</a><a class="tab" href="/exercise/h446/tools.html">Skills</a></div></nav></div>
+  <nav class="course-nav" aria-label="Course resources"><div class="tabs"><button class="tab" data-tab="lessons" aria-selected="true">Lessons</button><button class="tab" data-tab="revisionhub" aria-selected="false">Revision</button><a class="tab" href="/exercise/h446/coding-lab/">CodeLab</a><a class="tab" href="/exercise/h446/tools.html">Skills</a><button class="tab" id="myProgressTab" data-tab="myprogress" aria-selected="false" hidden>My Progress</button></div></nav></div>
 
   <section class="panel active" id="lessons">
     <h2 id="lessonTitle" class="course-sr-only">Year 12 lessons</h2>
@@ -354,6 +354,7 @@ body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-pr
 <section class="panel" id="revisionhub" aria-label="A Level Computer Science revision">
   <iframe id="computingRevisionFrame" class="computing-revision-frame" title="A Level Computer Science revision guide and practice" data-src="/tools/revision/h446-practice-preview.html"></iframe>
 </section>
+<section class="panel" id="myprogress" data-course="H446" aria-label="My Progress"><h2>My Progress</h2><p>OCR H446 · Revision and CodeLab</p><p id="myProgressStatus" role="status" aria-live="polite"></p><div id="myProgressContent"></div></section>
 </main>
 
 <script src="assets/pilot-access.js?v=20261015-pilot2"></script>
@@ -407,10 +408,12 @@ function updateYearNavigation(){
 }
 const pad=n=>String(n).padStart(3,'0');
 
+const progressPilotNavigation=new URLSearchParams(location.search).get("progressPilot")==="1"&&!!sessionStorage.getItem("rhs-my-work-learner-session-v1");
+if(progressPilotNavigation){for(const link of document.querySelectorAll('a[href="/exercise/h446/coding-lab/"]'))link.href="/exercise/h446/coding-lab/?progressPilot=1";}
 function openTab(name){
   const t=tabs.find(x=>x.dataset.tab===name)||tabs[0];
   tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));
-  panels.forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));document.body.dataset.computingSection=t.dataset.tab;if(t.dataset.tab==='revisionhub'){const frame=document.getElementById('computingRevisionFrame');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
+  panels.forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));document.body.dataset.computingSection=t.dataset.tab;if(t.dataset.tab==='revisionhub'){const frame=document.getElementById('computingRevisionFrame');if(!frame.hasAttribute('src')){const url=new URL(frame.dataset.src,location.href);if(progressPilotNavigation)url.searchParams.set('progressPilot','1');frame.src=url.href;}}
 }
 tabs.forEach(t=>t.addEventListener('click',()=>{openTab(t.dataset.tab);history.replaceState(null,'','#'+t.dataset.tab)}));
 yearButtons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.year)===year)));yearButtons.forEach(b=>b.addEventListener('click',()=>{year=Number(b.dataset.year);const updated=new URL(location.href);updated.searchParams.set('year',String(year));updated.hash=document.body.dataset.computingSection||'lessons';history.replaceState(null,'',updated.pathname+updated.search+updated.hash);yearButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyYearTheme();updateYearNavigation();renderLessons();}));
@@ -887,8 +890,22 @@ function renderLessons(){
 }
 
 window.addEventListener('offline-booklets-loaded',renderLessons);
-applyYearTheme();updateYearNavigation();const requestedSection=(window.RHSCInitialHubSection||location.hash).slice(1);const requestedTab=({skills:'revisionhub',revision:'revisionhub',exam:'revisionhub',online:'revisionhub',guides:'revisionhub',booklet:'revisionhub',practice:'revisionhub'}[requestedSection]||requestedSection||'lessons');openTab(requestedTab);renderLessons();
+applyYearTheme();updateYearNavigation();const requestedSection=(window.RHSCInitialHubSection||location.hash).slice(1);const requestedTab=({skills:'revisionhub',revision:'revisionhub',exam:'revisionhub',online:'revisionhub',guides:'revisionhub',booklet:'revisionhub',practice:'revisionhub'}[requestedSection]||requestedSection||'lessons');openTab(requestedTab==='myprogress'?'lessons':requestedTab);renderLessons();
 </script>
 <script src="/revision/shared/revision-hub.js?v=20261026-direct-14-7"></script>
+<style>
+#myProgressTab[hidden]{display:none!important}
+#myProgressTab{white-space:nowrap!important;font-size:12px!important}
+#myprogress{padding:18px;max-width:1100px;margin-inline:auto;color:inherit}
+#myprogress h2{margin:0 0 8px}#myprogress h3{margin:24px 0 12px}
+#myprogress .mp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#myprogress .mp-card{display:grid;gap:7px;border:1px solid #cddbd3;border-radius:8px;padding:16px;background:#fff}
+#myprogress .mp-card strong{font-size:28px;color:#246b55}
+#myprogress .mp-card small{color:#47564e}
+#myprogress .mp-table-wrap{overflow-x:auto}#myprogress .mp-table{width:100%;border-collapse:collapse;background:#fff}
+#myprogress .mp-table :is(th,td){padding:10px;text-align:left;border-bottom:1px solid #dce5e0}
+#myprogress .mp-table th{background:#edf5f2}
+#myprogress a{color:#176b65;text-decoration:underline}
+</style><script type="module" src="/assets/j277-my-progress.mjs"></script>
 </body>
 </html>
