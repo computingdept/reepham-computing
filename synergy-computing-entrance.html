@@ -73,7 +73,7 @@ async function route(session) {
  sessionStorage.setItem(key,session);
  const destination=new URL(routes[result.cohort],location.href);
  // Preserve the explicit pilot route only; the Worker still authorizes every progress request.
- if(new URLSearchParams(location.search).get('progressPilot')==='1'&&['Y10','Y11'].includes(result.cohort))destination.searchParams.set('progressPilot','1');
+ if(new URLSearchParams(location.search).get('progressPilot')==='1'&&['Y10','Y11','Y12','Y13'].includes(result.cohort))destination.searchParams.set('progressPilot','1');
  location.replace(destination.href);
 }
 function waiting(active){busy=active;button.disabled=active;button.textContent=active?'Signing in…':'Log in';}

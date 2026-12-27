@@ -1,4 +1,8 @@
 import {j277RevisionConfig} from '../tools/revision/j277-revision-config.mjs';
+const course=document.getElementById('myprogress')?.dataset.course==='H446'?'H446':'J277';
+const config=course==='H446'?(await import('../tools/revision/h446-practice-read-model.mjs')).h446RevisionConfig:j277RevisionConfig;
+const revisionPath=course==='H446'?'/tools/revision/h446-practice-preview.html':'/tools/revision/j277-practice-preview.html';
+const labPath=course==='H446'?'/exercise/h446/coding-lab/':'/exercise/coding-lab/';
 // Read-only student pilot. Identity and course are determined by the existing Worker.
 export function summarise(rows,sections) {
  const completed=r=>r.completions>0;
@@ -28,7 +32,7 @@ function setVisible(visible){
 }
 function el(tag,value,cls){const node=document.createElement(tag);if(value!==undefined)node.textContent=value;if(cls)node.className=cls;return node;}
 function render(data){
- const summary=summarise(data.progress,j277RevisionConfig.sections);
+ const summary=summarise(data.progress,config.sections);
  const cards=el('div',undefined,'mp-cards');
  for(const [name,value,detail] of [
   ['Revision completed',summary.revision,'Unique completed activities'],
@@ -43,17 +47,17 @@ function render(data){
  const body=table.createTBody();
  for(const topic of summary.topics){
   const row=body.insertRow(),cell=row.insertCell(),a=el('a',topic.id+' '+topic.title);
-  a.href='/tools/revision/j277-practice-preview.html?unit='+encodeURIComponent(topic.id)+'&progressPilot=1';
+  a.href=revisionPath+'?unit='+encodeURIComponent(topic.id)+'&progressPilot=1';
   a.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();const frame=document.getElementById('computingRevisionFrame');frame.src=a.href;window.openTab('revisionhub');history.replaceState(null,'','#revisionhub');});
   cell.append(a);row.insertCell().textContent=String(topic.revision);row.insertCell().textContent=topic.mark===null?'—':topic.mark+'%';row.insertCell().textContent=String(topic.lab);
  }
  const wrap=el('div',undefined,'mp-table-wrap');wrap.append(table);
- const lab=el('a','Continue in CodeLab');lab.href='/exercise/coding-lab/?progressPilot=1';
+ const lab=el('a','Continue in CodeLab');lab.href=labPath+'?progressPilot=1';
  root.replaceChildren(cards,el('h3','Progress by specification topic'),wrap,el('p','Marks include auto-marked and self-marked Revision. Completion is not mastery. Activities linked to multiple topics appear in each relevant row; the summary counts each activity once.'),el('p','Course completion percentages and study duration are not yet available in the learner service.'),lab);
  status.textContent=data.progress.length?'Updated from your saved results.':'No results recorded yet. Complete Revision or CodeLab activities to get started.';
 }
 function valid(data){
- return data?.course==='J277'&&Array.isArray(data.progress)&&new Set(data.progress.map(r=>r?.questionId)).size===data.progress.length&&data.progress.every(r=>r&&typeof r.questionId==='string'&&['auto','self_marks','self_check','codelab'].includes(r.kind)&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.completions)&&r.completions>=0&&Array.isArray(r.specificationRefs)&&r.specificationRefs.every(x=>typeof x==='string'));
+ return data?.course===course&&Array.isArray(data.progress)&&new Set(data.progress.map(r=>r?.questionId)).size===data.progress.length&&data.progress.every(r=>r&&typeof r.questionId==='string'&&['auto','self_marks','self_check','codelab'].includes(r.kind)&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.completions)&&r.completions>=0&&Array.isArray(r.specificationRefs)&&r.specificationRefs.every(x=>typeof x==='string'));
 }
 async function refresh({open=false}={}){
  const run=++generation;controller?.abort();root.replaceChildren();status.textContent='Checking saved results…';
