@@ -310,7 +310,7 @@ class Paper:
         self.doc.setStrokeColor(colors.HexColor("#d4ded9"))
         self.doc.line(LEFT,H-43,RIGHT,H-43)
         self.doc.setFont("EightBold",8.7)
-        self.doc.drawString(LEFT,H-31,f"RHS COMPUTING  /  OCR H446  /  LESSON {self.n:03d}")
+        self.doc.drawString(LEFT,H-31,f"SYNERGY COMPUTING  /  OCR H446  /  LESSON {self.n:03d}")
         self.doc.setFont("Eight",8.3)
         self.doc.drawRightString(RIGHT,H-31,"DRAFT · TEACHER REVIEW")
         self.doc.setFont("EightBold",15.8)

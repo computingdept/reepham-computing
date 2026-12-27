@@ -335,7 +335,7 @@ export async function render(data,jsPDF){
     doc.setTextColor(0);doc.setDrawColor(0);doc.setFont("helvetica","bold");doc.setFontSize(12);
     doc.text("OCR "+(data.course==="J277"?"J277":"H446")+"  |  Lesson "+data.id+"  |  Year "+data.year,LEFT,25);
     doc.setFontSize(10);doc.setFont("helvetica","normal");doc.text(doc.splitTextToSize(clean(data.title),WIDTH),LEFT,40);
-    doc.setDrawColor(120);doc.line(LEFT,53,LEFT+WIDTH,53);doc.line(LEFT,805,LEFT+WIDTH,805);doc.text("RHS Computing  |  "+(i===pageCount-1?"Green pen":"Black pen")+"  |  "+(i+1)+" / "+pageCount,LEFT,820);
+    doc.setDrawColor(120);doc.line(LEFT,53,LEFT+WIDTH,53);doc.line(LEFT,805,LEFT+WIDTH,805);doc.text("Synergy Computing  |  "+(i===pageCount-1?"Green pen":"Black pen")+"  |  "+(i+1)+" / "+pageCount,LEFT,820);
     let y=TOP;
     for(const g of page){
      for(const item of g.items){
