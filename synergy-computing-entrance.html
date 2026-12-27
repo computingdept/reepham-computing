@@ -71,7 +71,10 @@ async function route(session) {
  const result=await request('/v1/learner/overview',session);
  if(!Object.prototype.hasOwnProperty.call(routes,result.cohort))throw new Error('Your year group could not be identified.');
  sessionStorage.setItem(key,session);
- location.replace(routes[result.cohort]);
+ const destination=new URL(routes[result.cohort],location.href);
+ // Preserve the explicit pilot route only; the Worker still authorizes every progress request.
+ if(new URLSearchParams(location.search).get('progressPilot')==='1'&&['Y10','Y11'].includes(result.cohort))destination.searchParams.set('progressPilot','1');
+ location.replace(destination.href);
 }
 function waiting(active){busy=active;button.disabled=active;button.textContent=active?'Signing in…':'Log in';}
 function message(error){status.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
