@@ -1,0 +1,193 @@
+name: J277 three-hour mixed study simulation
+on:
+  push:
+    branches: ['diagnostics/j277-browser-progress']
+    paths: ['.github/workflows/j277-three-hour-simulation.yml']
+permissions:
+  contents: read
+concurrency:
+  group: j277-disposable-progress
+  cancel-in-progress: false
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 105c7ef711b26ac2282047d5b8f5d40dceeee399
+          persist-credentials: false
+          sparse-checkout: |
+            cloudflare/my-work-worker
+            data/database/do_now.csv
+            data/database/curriculum-csv.mjs
+            tools/revision/typed-recall-marking.mjs
+            tools/revision/match-recall-marking.mjs
+            tools/revision/order-recall-marking.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Simulate 100 students locally then replay one full session against live pilot
+        env:
+          J277_TEST_USERNAME: ${{ secrets.J277_TEST_USERNAME }}
+          J277_TEST_PIN: ${{ secrets.J277_TEST_PIN }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { randomUUID } from 'node:crypto';
+          import { DatabaseSync } from 'node:sqlite';
+          import { spawnSync } from 'node:child_process';
+          import { performance } from 'node:perf_hooks';
+          import {parseCurriculumCsv} from './data/database/curriculum-csv.mjs';
+          import {typedRecallRule} from './tools/revision/typed-recall-marking.mjs';
+          import {matchRecallRule} from './tools/revision/match-recall-marking.mjs';
+          import {orderRecallRule} from './tools/revision/order-recall-marking.mjs';
+          import {revisionProgressCatalogue as rc} from './cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
+          import {codeLabProgressCatalogue as cc} from './cloudflare/my-work-worker/src/codelab-progress-catalogue.mjs';
+          import {sqlProgressCatalogue as sc} from './cloudflare/my-work-worker/src/sql-progress-catalogue.mjs';
+          import {validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './cloudflare/my-work-worker/src/revision-progress.mjs';
+          const username=process.env.J277_TEST_USERNAME,pin=process.env.J277_TEST_PIN;
+          delete process.env.J277_TEST_USERNAME;delete process.env.J277_TEST_PIN;
+          const names=['mcq','true_false','typed','matching','ordering','exam','core','sql'];
+          const pools=Object.fromEntries(names.map(n=>[n,[]]));
+          const expectedCounts={mcq:30,true_false:30,typed:12,matching:10,ordering:10,exam:12,core:4,sql:2};
+          function swapDifferent(a){const b=[...a],i=b.findIndex(x=>x!==b[0]);assert(i>0);[b[0],b[i]]=[b[i],b[0]];return b;}
+          for(const r of parseCurriculumCsv(fs.readFileSync('data/database/do_now.csv','utf8'),['question_id','course','format','answer'])){
+            const id=r.question_id;if(r.course!=='J277'||rc[id]?.[1]!=='auto')continue;
+            const typed=typedRecallRule(r),match=matchRecallRule(r),order=orderRecallRule(r);
+            let type,correct,wrong,check;
+            if(r.format==='mcq'){
+              const options=JSON.parse(r.options_json),i='ABCD'.indexOf(r.correct_option);
+              if(i<0||i>=options.length||options[i]!==r.answer)continue;
+              type='mcq';correct=options[i];wrong=options.find((x,j)=>j!==i&&x!==correct);check=x=>x===options[i];
+            }else if(r.format==='true_false'&&/^(true|false)$/i.test(r.answer.trim())){
+              type='true_false';correct=r.answer.trim().toLowerCase()==='true';wrong=!correct;check=x=>x===correct;
+            }else if(typed){type='typed';correct=typed.expected;wrong='__invalid__';check=typed.check;}
+            else if(match){type='matching';correct=match.pairs.map(p=>p.value);wrong=swapDifferent(correct);check=match.check;}
+            else if(order){type='ordering';correct=order.values;wrong=swapDifferent(correct);check=order.check;}
+            if(!type)continue;
+            assert.equal(check(correct),true,'Positive marking rule '+id);
+            assert.equal(check(wrong),false,'Negative marking rule '+id);
+            pools[type].push({id,correct,wrong,check});
+          }
+          for(const [id,v] of Object.entries(rc))if(v[0]==='J277'&&v[1]==='self_marks')pools.exam.push({id,max:v[2]});
+          for(const [id,v] of Object.entries(cc))if(v[0]==='J277'&&/^j277-\d+$/.test(id))pools.core.push({id});
+          for(const [id,v] of Object.entries(sc))if(v[0]==='J277')pools.sql.push({id});
+          for(const type of names)assert(pools[type].length>0,'Empty pool '+type);
+          console.log('MARKING_POOLS',JSON.stringify(Object.fromEntries(names.map(k=>[k,pools[k].length]))));
+          function plan(seed,excludeLabs=new Set()){
+            let counts=Object.fromEntries(names.map(x=>[x,0])),elapsed=0,events=[];
+            const available=Object.fromEntries(names.map(n=>[n,pools[n].filter(q=>!['core','sql'].includes(n)||!excludeLabs.has(q.id))]));
+            assert(available.core.length>=4&&available.sql.length>=2);
+            function activity(type,seconds,block){
+              const list=available[type],i=counts[type]++,q=list[(seed*17+i)%list.length];
+              const mark=type==='exam'?(seed+i)%(q.max+1):q.check?Number(q.check((seed+i)%4===0?q.wrong:q.correct)):null;
+              const status=type==='core'?'trace_checked':type==='sql'?'verified':'marked';
+              elapsed+=seconds;
+              events.push({type,block,elapsed,body:{questionId:q.id,attemptId:randomUUID(),status,mark,attemptSeconds:seconds}});
+            }
+            for(let block=0;block<6;block++){
+              for(let i=0;i<5;i++){activity('mcq',45,block);activity('true_false',45,block);}
+              for(let i=0;i<2;i++)activity('typed',75,block);
+              const nm=block>=4?2:block%2===0?2:1,no=block>=4?2:3-nm;
+              for(let i=0;i<nm;i++)activity('matching',90,block);
+              for(let i=0;i<no;i++)activity('ordering',90,block);
+              for(let i=0;i<2;i++)activity('exam',225,block);
+              activity(block<4?'core':'sql',1800-(450+150+(nm+no)*90+450),block);
+              assert.equal(elapsed,(block+1)*1800);
+            }
+            assert.deepEqual(counts,expectedCounts);assert.equal(elapsed,10800);assert.equal(events.length,110);
+            return events;
+          }
+          const db0=new DatabaseSync(':memory:');
+          db0.exec('PRAGMA foreign_keys=ON; CREATE TABLE practice_codes(code TEXT PRIMARY KEY);');
+          db0.exec(fs.readFileSync('cloudflare/my-work-worker/pilots/revision-progress.sql','utf8'));
+          const db={prepare(sql){const stmt=db0.prepare(sql);return{bind(...args){return{
+            async run(){return{meta:{changes:Number(stmt.run(...args).changes)}}},
+            async first(){return stmt.get(...args)??null},
+            async all(){return{results:stmt.all(...args)}}
+          }}}}};
+          function learnerProgress(rows){return new Map(rows.map(r=>[r.questionId,r]));}
+          function addExpected(m,e){const b=e.body,q=m.get(b.questionId)??{attempts:0,completions:0,reviews:0,bestMark:null};m.set(b.questionId,{attempts:q.attempts+1,completions:q.completions+1,reviews:q.reviews,latestMark:b.mark,status:b.status,bestMark:b.mark===null?q.bestMark:Math.max(q.bestMark??0,b.mark)});}
+          function reconcile(actual,expected){for(const [id,x] of expected){const y=actual.get(id);assert(y,'Missing '+id);for(const key of ['attempts','completions','reviews','latestMark','status','bestMark'])assert.equal(y[key],x[key],id+' '+key);}}
+          const localStarted=performance.now(),students=Array.from({length:100},(_,i)=>({code:'SIM-'+i,cohort:'Y11'}));
+          const plans=students.map((s,i)=>({s,events:plan(i),expected:new Map()}));
+          for(const {s} of plans)db0.prepare('INSERT INTO practice_codes VALUES(?)').run(s.code);
+          let writes=0,replayCount=0;
+          async function localPost(s,b,duplicate=false){
+            const v=validateRevisionAttempt(s,b);assert(v,'Rejected registered result '+b.questionId);
+            const result=await saveRevisionAttempt(db,s,v);assert(result?.saved,'Local save failure '+b.questionId);
+            if(duplicate)assert.equal(result.duplicate,true);
+            writes++;return result;
+          }
+          // Actual save/query code, virtual clock. No Cloudflare requests here.
+          const timeline=plans.flatMap(p=>p.events.map(e=>({p,e}))).sort((a,b)=>a.e.elapsed-b.e.elapsed);
+          for(const {p,e} of timeline){
+            if(e.type==='exam')await localPost(p.s,{...e.body,status:'attempted',mark:null});
+            await localPost(p.s,e.body);addExpected(p.expected,e);
+          }
+          for(const p of plans){
+            for(const type of ['mcq','exam','core']){
+              const e=p.events.find(e=>e.type===type);
+              await localPost(p.s,e.body,type!=='core');replayCount++;
+            }
+            const result=await revisionProgress(db,p.s,{teacherView:true});
+            reconcile(learnerProgress(result.progress),p.expected);
+            assert.equal(result.records.length,110);
+            assert.equal(result.records.reduce((sum,r)=>sum+r.attemptSeconds,0),10800);
+            const learner=await revisionProgress(db,p.s);
+            assert(learner.progress.every(r=>!('attemptSeconds'in r)&&!('attempt_seconds'in r)));
+            assert.equal(learner.progress.length,p.expected.size);
+            const actualDurations=Object.fromEntries(result.records.map(r=>[r.questionId,r.attemptSeconds]));
+            assert.equal(Object.keys(actualDurations).length,p.expected.size);
+          }
+          assert.equal(db0.prepare('SELECT COUNT(*) n FROM revision_progress_attempts').get().n,11000);
+          console.log('LOCAL_PASS',JSON.stringify({students:100,simulatedHoursPerStudent:3,activities:11000,rows:11000,countsPerStudent:expectedCounts,saveCalls:writes,replays:replayCount,learnerTimingPrivacy:true,elapsedMs:Math.round(performance.now()-localStarted)}));
+          db0.close();
+          // Live pilot: one account, at most 140 requests, no retry.
+          assert(username&&/^\d{4}$/.test(pin||''),'Missing J277 pilot credentials');
+          const url='https://rhsccs-my-work-api.jeromedthompson.workers.dev',endpoint='/v1/learner/revision-progress';
+          let calls=0,token='',liveDone=0,failed=false;const latencies=[];
+          function request(path,method='GET',body=null){
+            if(calls>=140||(calls>=139&&path!=='/v1/logout'))throw Error('Request cap');
+            calls++;
+            let cfg=['url = '+JSON.stringify(url+path),'request = '+JSON.stringify(method),'max-time = 8','silent','include','header = '+JSON.stringify('Origin: http://localhost:8000'),'header = '+JSON.stringify('Accept: application/json')];
+            if(token)cfg.push('header = '+JSON.stringify('Authorization: Bearer '+token));
+            if(body!==null)cfg.push('header = '+JSON.stringify('Content-Type: application/json'),'data-binary = '+JSON.stringify(JSON.stringify(body)));
+            const start=performance.now(),proc=spawnSync('curl',['--disable','--config','-'],{input:cfg.join('\n')+'\n',encoding:'utf8',timeout:10000,maxBuffer:4*1024*1024});
+            const ms=Math.round(performance.now()-start);
+            if(proc.status!==0)throw Error('Transport failure at '+path);
+            let raw=proc.stdout.replace(/\r\n/g,'\n'),status=0;
+            while(raw.startsWith('HTTP/')){const cut=raw.indexOf('\n\n');if(cut<0)throw Error('Missing HTTP headers');status=Number(raw.slice(0,cut).split('\n')[0].split(' ')[1]);raw=raw.slice(cut+2);}
+            if(status!==200)throw Error('HTTP '+status+' '+path);
+            if(path===endpoint&&method==='POST')latencies.push(ms);
+            return JSON.parse(raw);
+          }
+          function read(){const result=request(endpoint);assert.equal(result.course,'J277');assert(result.progress.every(r=>!('attemptSeconds'in r)));return learnerProgress(result.progress);}
+          function send(body,duplicate=false){const result=request(endpoint,'POST',body);assert.equal(result.saved,true);if(duplicate)assert.equal(result.duplicate,true);}
+          try{
+            token=request('/v1/login','POST',{username,password:pin}).session;assert(token);
+            const baseline=read(),expected=new Map(baseline),events=plan(137,new Set([...baseline.keys()]));
+            const touched=new Set();
+            for(let block=0;block<6;block++){
+              for(const e of events.filter(e=>e.block===block)){
+                if(e.type==='exam')send({...e.body,status:'attempted',mark:null});
+                send(e.body);addExpected(expected,e);touched.add(e.body.questionId);liveDone++;
+              }
+              const current=read();reconcile(current,new Map([...touched].map(id=>[id,expected.get(id)])));
+              assert.equal(current.size,expected.size);
+              console.log('LIVE_BLOCK_PASS',JSON.stringify({simulatedMinutes:30*(block+1),activities:liveDone,requests:calls}));
+            }
+            for(const type of ['mcq','exam','core'])send(events.find(e=>e.type===type).body,type!=='core');
+            const final=read();reconcile(final,new Map([...touched].map(id=>[id,expected.get(id)])));assert.equal(final.size,expected.size);
+            console.log('LIVE_PASS',JSON.stringify({activities:liveDone,simulatedHours:3,counts:expectedCounts,replays:3,distinctQuestions:touched.size}));
+          }catch(e){failed=true;console.log('LIVE_FAIL',String(e.message).slice(0,300));}
+          finally{
+            if(token){try{request('/v1/logout','POST',{});}catch{failed=true;console.log('LIVE_LOGOUT_FAIL');}}
+            latencies.sort((a,b)=>a-b);
+            console.log('LIVE_SUMMARY',JSON.stringify({completed:liveDone,requests:calls,cap:140,medianMs:latencies[Math.floor(latencies.length/2)],p95Ms:latencies[Math.ceil(latencies.length*.95)-1],maxMs:latencies.at(-1),noRetries:true}));
+          }
+          if(failed||liveDone!==110)process.exitCode=1;
+          JS
