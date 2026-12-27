@@ -377,9 +377,9 @@ function writer(doc,pages,data,images,measureOnly,diagnostic=null,dense=false){
    font(9,true);doc.text("BLACK PEN",left,penY);font(9);doc.text("Complete sections 1-8 first.",left+59,penY);
    font(9,true);doc.text("GREEN PEN",left+190,penY);font(9);doc.text("Then check, correct and improve on your paper.",left+250,penY);
    doc.line(left,penY+6,left+width,penY+6);
-   font(8);if(!diagnostic||page!==diagnostic.page){doc.text("Reepham High School & College | Computing | Teacher review",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});}return;
+   font(8);if(!diagnostic||page!==diagnostic.page){doc.text("Synergy Computing | Teacher review",left,821);doc.text(page+" / "+pages,left+width,821,{align:"right"});}return;
   }
-  font(9,true);doc.text(clean("RHS COMPUTING / OCR J277 / "+data.spec),left,25);doc.text("LESSON "+data.lesson,left+width,25,{align:"right"});
+  font(9,true);doc.text(clean("SYNERGY COMPUTING / OCR J277 / "+data.spec),left,25);doc.text("LESSON "+data.lesson,left+width,25,{align:"right"});
   doc.setDrawColor(rule);doc.setLineWidth(.6);doc.line(left,31,left+width,31);
   font(9,true);doc.text("BLACK PEN",left,44);font(9);doc.text("Answer all questions first.",left+59,44);
   font(9,true);doc.setTextColor(green);doc.text("GREEN PEN",left+240,44);font(9);doc.text("Then: tick correct answers; rewrite mistakes.",left+303,44);
@@ -1313,7 +1313,7 @@ export async function generateBooklet(jsPDF,data){
  const doc=new jsPDF({orientation:"portrait",unit:"pt",format:"a4",compress:true});
  const measured=render(doc,layout.actualPages,data,images,false,layout.plan);
  if(JSON.stringify(measured)!==JSON.stringify(layout.measured))throw Error("Rendered layout differs from measured layout");
- doc.setProperties({title:"J277 Lesson "+data.lesson+" - "+data.title,subject:"Teacher review - generated from current central records",author:"RHS Computing"});
+ doc.setProperties({title:"J277 Lesson "+data.lesson+" - "+data.title,subject:"Teacher review - generated from current central records",author:"Synergy Computing"});
  const pdf=doc.output("blob");if(!pdf||pdf.size<1000||doc.getNumberOfPages()!==layout.actualPages)throw Error("Invalid PDF output");
  return {pdf,pages:doc.getNumberOfPages(),attempts,measured};
 }

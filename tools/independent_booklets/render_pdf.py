@@ -147,7 +147,7 @@ def header_footer(canvas, doc, lesson, phase):
     canvas.setLineWidth(.6)
     canvas.setFont(BOLD, 8.4)
     canvas.setFillColor(GREEN)
-    canvas.drawString(37, h-27, f"RHS COMPUTING  /  OCR {lesson.course.upper()}  /  {lesson.spec or 'SPEC TO CHECK'}")
+    canvas.drawString(37, h-27, f"SYNERGY COMPUTING  /  OCR {lesson.course.upper()}  /  {lesson.spec or 'SPEC TO CHECK'}")
     canvas.setFillColor(GREY)
     canvas.drawRightString(w-37, h-27, f"LESSON {lesson.number:03d}   ·   " + ("STAFF ONLY" if lesson.is_assessment else "DRAFT"))
     canvas.line(37, h-34, w-37, h-34)
@@ -206,7 +206,7 @@ def make_doc(path, lesson, large=False):
                   topPadding=0, bottomPadding=0, showBoundary=0)
     doc = BaseDocTemplate(str(path), pagesize=A4, pageTemplates=[],
                           title=f"DRAFT OCR {lesson.course.upper()} Lesson {lesson.number:03d} {lesson.title}",
-                          author="RHS Computing · automatically sourced draft", allowSplitting=1,
+                          author="Synergy Computing · automatically sourced draft", allowSplitting=1,
                           pageCompression=1)
     for phase in ("recall", "learn", "practice", "review"):
         doc.addPageTemplates(PageTemplate(id=phase, frames=[frame],
