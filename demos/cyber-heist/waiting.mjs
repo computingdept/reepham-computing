@@ -39,22 +39,22 @@ export function mountWaiting({pairs,count,lesson,course,duration,onStart,onCance
   $("wait-board").replaceChildren(...[...state.players].sort((a,b)=>b.credits-a.credits||a.id-b.id).map(p=>{const li=document.createElement("li"),v=document.createElement("strong");li.textContent=p.name;v.textContent=p.credits;li.append(v);return li;}));
  }
  function draw(){
-  selected=null;batch=shuffle(remaining()).slice(0,4);$("wait-terms").replaceChildren();$("wait-defs").replaceChildren();
+  selected=null;$("wait-terms").classList.remove("signal-paused");batch=shuffle(remaining()).slice(0,4);$("wait-terms").replaceChildren();$("wait-defs").replaceChildren();
   if(!batch.length){$("wait-feedback").textContent=pairs.length?"All available keywords decoded. Ready for the heist!":"No eligible vocabulary available for this lesson. You can still launch the heist.";return;}
   $("wait-feedback").textContent="Select a keyword, then its definition.";
   function button(p,definition){
    const b=document.createElement("button");b.type="button";b.className="signal";b.dataset.key=p.id;b.textContent=definition?p.definition:p.term;
    if(!definition)b.setAttribute("aria-pressed","false");
    b.onclick=()=>{
-    if(!definition){selected=p.id;for(const x of $("wait-terms").children)x.setAttribute("aria-pressed",String(x.dataset.key===selected));for(const x of $("wait-defs").children)x.classList.toggle("signal-hint",x.dataset.key===selected);$("wait-feedback").textContent="Find the glowing matching definition.";return;}
+    if(!definition){selected=p.id;$("wait-terms").classList.add("signal-paused");for(const x of $("wait-terms").querySelectorAll("button"))x.setAttribute("aria-pressed",String(x.dataset.key===selected));for(const x of $("wait-defs").children)x.classList.toggle("signal-hint",x.dataset.key===selected);$("wait-feedback").textContent="Find the glowing matching definition.";return;}
     if(!selected){$("wait-feedback").textContent="Select a keyword first.";return;}
     if(!state.match(0,selected,p.id)){$("wait-feedback").textContent="Not a match. Try again.";return;}
-    for(const box of [$("wait-terms"),$("wait-defs")])for(const x of [...box.children])if(x.dataset.key===p.id)x.remove();
-    selected=null;for(const x of $("wait-defs").children)x.classList.remove("signal-hint");renderScore();
+    for(const x of [...$("wait-terms").children])if(x.dataset.key===p.id)x.remove();for(const x of [...$("wait-defs").children])if(x.dataset.key===p.id)x.remove();
+    selected=null;$("wait-terms").classList.remove("signal-paused");for(const x of $("wait-defs").children)x.classList.remove("signal-hint");renderScore();
     if(!$("wait-terms").children.length)draw();else $("wait-feedback").textContent="Signal decoded! +25 credits. Select another keyword.";
    };return b;
   }
-  for(const p of batch)$("wait-terms").append(button(p,false));
+  for(const [i,p] of batch.entries()){const lane=document.createElement("div");lane.className="signal-lane";lane.dataset.key=p.id;lane.style.setProperty("--fall-delay",String(-i*1.4)+"s");lane.append(button(p,false));$("wait-terms").append(lane);}
   for(const p of shuffle(batch))$("wait-defs").append(button(p,true));
  }
  function view(student){$("host-room").hidden=student;$("student-room").hidden=!student;$("host-view").setAttribute("aria-pressed",String(!student));$("student-view").setAttribute("aria-pressed",String(student));}
