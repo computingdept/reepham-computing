@@ -18,6 +18,7 @@ export function createRevisionSelfMark({course,form,response,reveal,answer}){
   if(!v.attemptId)throw Error("Secure browser context required.");
   const res=await fetch(API,{method:"POST",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+v.bearer},body:JSON.stringify({questionId:v.item.id,attemptId:v.attemptId,status,mark,attemptSeconds:v.attemptSeconds})});
   const data=await res.json().catch(()=>({}));if(!res.ok||data.saved!==true)throw Error(data.error||"Progress could not be saved.");
+  if(v.bearer===token())window.dispatchEvent(new CustomEvent("computing-progress-saved",{detail:{questionId:v.item.id,status}}));
  }
  function queue(v,status,mark){if(!pilot)return;v.pending={status,mark};void flush(v);}
  async function flush(v){
