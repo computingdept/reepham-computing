@@ -446,7 +446,7 @@
         </details>
       </section>
       <section class="panel" id="revision-progress-view" aria-labelledby="revision-progress-title" hidden>
-        <h2 id="revision-progress-title">Revision &amp; CodeLab progress</h2>
+        <h2 id="revision-progress-title">Teacher Progress</h2>
         <p class="sub">Private, read-only two-account pilot. Use anonymous usernames only. No names, PINs or practice codes. Durations are foreground seconds, not evidence of continuous effort.</p>
         <form id="revision-progress-form" class="connection">
           <div class="field"><label for="revision-progress-names">Anonymous usernames (one or two, one per line)</label><textarea id="revision-progress-names" rows="2" autocomplete="off" spellcheck="false" required></textarea></div>
@@ -876,10 +876,43 @@
       detail.append(progressTable(['Activity ID','Spec point','Type','Result','Marks','Seconds','Recorded (UTC)'],[...report.records].reverse().map(row=>[row.questionId,row.specificationRefs?.join(', ')||'Unmapped',label[row.kind]||row.kind,state[row.status]||row.status,Number.isInteger(row.mark)?row.mark+'/'+row.maxMark:'—',Number.isInteger(row.attemptSeconds)?row.attemptSeconds:'—',row.recordedAt])));
       section.append(detail);container.append(section);
     }
+    function renderPilotOverview(container,reports,model){
+      const wrap=progressNode('section',undefined,'pupil-progress');
+      wrap.append(progressNode('h3','Year group overview — loaded pilot accounts only'),progressNode('p','Not a class roster or weekly report. No extrapolation from missing accounts.','sub'));
+      const controls=progressNode('div',undefined,'connection');
+      const label=progressNode('label','Year group');label.htmlFor='progress-pilot-year';
+      const select=progressNode('select');select.id='progress-pilot-year';
+      for(const cohort of CLASSES){const option=progressNode('option','Year '+cohort.slice(1));option.value=cohort;select.append(option);}
+      select.value=reports[0].cohort;
+      controls.append(label,select);wrap.append(controls);
+      const content=progressNode('div');wrap.append(content);container.append(wrap);
+      const pct=v=>v===null?'—':v+'%';
+      const duration=seconds=>seconds===null?'—':Math.floor(seconds/3600)+'h '+Math.floor(seconds%3600/60)+'m '+seconds%60+'s';
+      function paint(){
+        content.replaceChildren();
+        const cohort=select.value, selected=reports.filter(r=>r.cohort===cohort), overview=model.cohortOverview(reports,cohort);
+        if(!selected.length){content.append(progressNode('p','No loaded pilot accounts for this year group.','sub'));return;}
+        const cards=progressNode('div',undefined,'score-line');
+        for(const [name,value] of [['Loaded accounts',overview.students.length],['Accounts with recorded attempts',overview.active],['Mean latest Recall mark',pct(overview.recallMean)],['Mean latest self-awarded exam mark',pct(overview.examMean)],['Recorded CodeLab completions',overview.codeCompleted],['Accounts with timed records',overview.timedStudents]]){
+          const card=progressNode('span',name);card.append(progressNode('strong',value));cards.append(card);
+        }
+        content.append(cards,progressNode('p','Marks are averages of students with marked evidence; missing marks are not zero. Timing is recorded foreground time for saved non-review activities, not total weekly study or effort.','sub'));
+        content.append(progressNode('h3','Student comparison'));
+        content.append(progressTable(['Anonymous username','Recall latest correct','Exam marks (self-awarded)','CodeLab completed','Attempts','Recorded time'],overview.students.map(s=>[s.username,fraction(s.total.autoCorrect,s.total.autoAttempted),achievement(s.total),fraction(s.total.codeCompleted,s.labAvailable),s.attempts,duration(s.seconds)])));
+        const individual=progressNode('details',undefined,'roster-entry');individual.append(progressNode('summary','Individual student breakdown'));
+        for(const report of selected){const item=progressNode('details',undefined,'roster-entry');item.append(progressNode('summary',report.username));renderRevisionReport(item,report,model);individual.append(item);}
+        const spec=progressNode('details',undefined,'roster-entry');spec.append(progressNode('summary','Specification analysis'));
+        spec.append(progressNode('p','Evidence only, not automatic knowledge-gap diagnoses. Multi-mapped activities may appear in multiple rows.','sub'),progressTable(['Spec point','Accounts with marked evidence','Recall correct','Exam marks','CodeLab completed'],overview.specRows.map(s=>[s.spec,s.studentsWithMarks,fraction(s.recallCorrect,s.recallAttempted),fraction(s.examEarned,s.examMaximum),s.codeCompleted])));
+        const challenge=progressNode('details',undefined,'roster-entry');challenge.append(progressNode('summary','CodeLab difficulty evidence'));
+        challenge.append(progressNode('p','First recorded completion per student and challenge. Timed sample size is shown; the pilot cannot establish class-wide difficulty.','sub'),progressTable(['Challenge','Spec point','Completed','Timed n','Median seconds'],model.challengeStats(selected).map(r=>[r.id,r.spec.join(', ')||'Unmapped',r.completed,r.n,r.median??'—'])));
+        content.append(individual,spec,challenge);
+      }
+      select.addEventListener('change',paint);paint();
+    }
     async function loadRevisionProgress(event){
       event.preventDefault();
       if(!teacherToken)return;
-      const names=[...new Set($('revision-progress-names').value.split(/\\r?\\n/).map(x=>x.trim().toLowerCase()).filter(Boolean))];
+      const names=[...new Set($('revision-progress-names').value.split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean))];
       const generation=++revisionReportGeneration,button=$('revision-progress-load'),container=$('revision-progress-results');
       container.replaceChildren();
       if(!names.length||names.length>2||names.some(x=>!validUsername(x)))return status('revision-progress-status','Enter one or two valid anonymous usernames, one per line.','error');
@@ -895,15 +928,10 @@
        const reports=[];
        for(const result of results){
         if(result.error){container.append(progressNode('p',result.username+': '+result.error.message,'state error'));continue;}
-        try{renderRevisionReport(container,result.data,model);reports.push(result.data);}
+        try{model.summariseReport(result.data);reports.push(result.data);}
         catch(error){container.append(progressNode('p','Unable to render progress: '+error.message,'state error'));}
        }
-       if(reports.length){
-        const group=progressNode('section',undefined,'pupil-progress');
-        group.append(progressNode('h3','CodeLab difficulty evidence — median completion seconds'),progressNode('p','Only loaded pilot accounts, grouped by course. One completion per student/challenge; n is the number with recorded seconds. A small sample is not a class-level difficulty estimate.','sub'));
-        group.append(progressTable(['Course','Challenge','Spec point','Completed','Timed n','Median seconds'],model.challengeStats(reports).map(r=>[r.course,r.id,r.spec.join(', ')||'Unmapped',r.completed,r.n,r.median??'—'])));
-        container.append(group);
-       }
+       if(reports.length)renderPilotOverview(container,reports,model);
        status('revision-progress-status',reports.length+'/'+names.length+' accounts loaded. '+(reports.length?'Private results.':'Pilot not available or no connection.'),reports.length===names.length?'good':'error');
       }catch(error){if(generation===revisionReportGeneration)status('revision-progress-status','Unable to load progress: '+error.message,'error');}
       finally{if(generation===revisionReportGeneration)button.disabled=false;}
