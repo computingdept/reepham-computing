@@ -22,6 +22,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 </style><link rel="stylesheet" href="../../assets/rhs-youdo/exam-feedback-preview.css"><link rel="stylesheet" href="../../assets/rhs-youdo/unannotated-model-answer.css">
 <link rel="stylesheet" href="../../assets/h446-lesson/do-now-worked-answers.css">
 <link rel="stylesheet" href="../../assets/rhs-youdo/banded-response-preview.css">
+<link rel="stylesheet" href="../../assets/student-progress-filter.css">
 </head>
 <body>
 <h1 id="unitTitle" class="revision-sr-only">J277 Revision</h1>
@@ -33,6 +34,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <button id="guideToggle" aria-pressed="false" type="button">Hide guide</button>
 <span id="state" role="status" class="revision-sr-only">Loading source records…</span>
 </div>
+<section id="studentProgressFilter" class="student-progress-filter" aria-label="Practice completion" hidden></section>
 <div class="workspace" id="workspace">
 <section class="pane" id="guidePane" aria-labelledby="guideHeading">
 <div class="pane-head"><h2 id="guideHeading">Revision guide</h2><span id="guideUnit" class="muted" hidden></span></div>
@@ -46,10 +48,11 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <form id="attempt"><div id="options" class="options"></div><div id="typed" hidden><label for="typedResponse" class="muted">Your answer</label><input type="text" id="typedResponse" autocomplete="off" spellcheck="false"></div><div id="written"><label for="response" class="muted">Your answer (optional)</label><textarea id="response" placeholder="Try answering before revealing the model answer."></textarea></div>
 <div class="actions" style="margin-top:12px"><button class="primary" id="reveal" type="submit">Reveal answer</button></div></form>
 <div id="answer" class="answer" aria-live="polite" hidden></div>
-<div class="actions"><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button></div>
+<div class="actions"><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button><button id="progressReattempt" type="button" hidden>Reattempt</button></div>
 <p class="source" id="source" hidden></p><p class="muted" id="held" hidden></p>
 </div></section></div></main>
 <script type="module">
+import {createProgressFilter} from "../../assets/student-progress-filter.mjs";
 import {createRevisionSelfMark} from "./revision-self-mark.mjs";
 import {typedRecallRule} from "./typed-recall-marking.mjs";
 import {orderRecallRule,mountRecallOrder} from "./order-recall-marking.mjs";
@@ -565,22 +568,26 @@ function examQuestionPresentation(r){
  return fallback;
 }
 const selfMark=createRevisionSelfMark({course:"J277",form:$("attempt"),response:$("response"),reveal:$("reveal"),answer:$("answer")});
-function show(){
+let progressFilter=null;
+function show(targetId=null){
  const unit=state.model.byUnit[state.unit];
  const modes=partitionRevisionPractice(unit,eligible,automaticRecall);
- state.items=modes[state.mode];
+ state.unfilteredItems=modes[state.mode];
+ progressFilter?.update(state.unfilteredItems.map(x=>x.id));
+ state.items=state.unfilteredItems.filter(x=>!progressFilter||progressFilter.allows(x.id));
+ if(targetId){const index=state.items.findIndex(x=>x.id===targetId);if(index>=0)state.position=index;}
  state.position=Math.min(state.position,Math.max(0,state.items.length-1));
  const item=state.items[state.position],r=item?.record;
  selfMark.reset(item,state.mode);
  $("answer").hidden=true;$("answer").removeAttribute("data-result");$("answer").replaceChildren();$("response").value="";$("typedResponse").value="";$("typedResponse").disabled=false;$("typedResponse").required=false;$("typed").hidden=true;state.orderActivity=null;state.matchActivity=null;state.examActivity=null;$("options").replaceChildren();$("code").hidden=true;$("code").textContent="";$("questionFigure").replaceChildren();$("questionFigure").hidden=true;
- $("attempt").hidden=!item;$("previous").disabled=state.position===0;$("next").disabled=state.position>=state.items.length-1;
+ $("attempt").hidden=!item;syncProgressNavigation();
  setText("position",item?"Question "+(state.position+1)+" of "+state.items.length:"No supported questions");
  setText("marks",item&&item.kind==="exam"?r.marks+" marks":item&&state.mode==="exam"?"Written practice":"");
  setText("held",([ ...unit.recall, ...unit.exam ].length-modes.recall.length-modes.exam.length)+" candidates withheld here (resource/renderer, review hold or incomplete source). All remain in the central bank.");
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
  const presentation=item?.kind==="exam"?examQuestionPresentation(r):null;
  setText("question",item?(presentation?presentation.prompt:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
- if(!item)return;
+ if(!item){if(progressFilter?.active&&state.unfilteredItems.length)setText("question","No activities match this filter. Choose All or another filter.");return;}
  if(item.kind==="recall"&&r.question_code){setText("code",r.question_code);$("code").hidden=false;}
  if(presentation?.code){setText("code",presentation.code);$("code").hidden=false;}
  if(presentation?.figure){addFigure($("questionFigure"),presentation.figure,"Question figure for "+item.id,()=>{if(state.items[state.position]===item)setText("question",r.rhs_question_text);});$("questionFigure").hidden=false;}
@@ -696,6 +703,18 @@ function answer(e){
  if(explanation){const h=document.createElement("h3");h.textContent="Explanation";const p=document.createElement("p");p.textContent=explanation;$("answer").append(h,p);}
  $("answer").hidden=false;$("reveal").disabled=true;selfMark.offerMark(item);
 }
+function adjacentProgressItem(direction){
+ const current=state.items[state.position],all=state.unfilteredItems||[];
+ if(!current)return null;
+ const i=all.findIndex(x=>x.id===current.id);
+ for(let n=i+direction;n>=0&&n<all.length;n+=direction){if(!progressFilter||progressFilter.allows(all[n].id))return all[n];}
+ return null;
+}
+function syncProgressNavigation(){
+ const item=state.items[state.position];
+ $("previous").disabled=!adjacentProgressItem(-1);$("next").disabled=!adjacentProgressItem(1);
+ $("progressReattempt").hidden=!(item&&progressFilter?.active&&progressFilter.mode!=="todo"&&progressFilter.isComplete(item.id));
+}
 function mode(m){state.mode=m;state.position=0;$("recall").setAttribute("aria-pressed",String(m==="recall"));$("exam").setAttribute("aria-pressed",String(m==="exam"));show();}
 function connectGuide(raw){
  const doc=new DOMParser().parseFromString(raw,"text/html");
@@ -763,9 +782,11 @@ async function init(){
  const selectUnit=()=>{const entry=j277RevisionConfig.sections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml[PILOT_UNITS.indexOf(state.unit)]);show();};
  $("unit").onchange=()=>{if(!PILOT_UNITS.includes($("unit").value))return;state.unit=$("unit").value;state.position=0;selectUnit();const url=new URL(location.href);url.searchParams.set("unit",state.unit);history.replaceState(null,"",url);};
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);$("options").addEventListener("change",markRecallChoice);
- $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};
+ $("previous").onclick=()=>{const item=adjacentProgressItem(-1);if(item)show(item.id);};$("next").onclick=()=>{const item=adjacentProgressItem(1);if(item)show(item.id);};
+ $("progressReattempt").onclick=()=>{const item=state.items[state.position];if(item)show(item.id);};
+ progressFilter=createProgressFilter({host:$("studentProgressFilter"),course:"J277",onFilterChange:()=>{state.position=0;show();},onDataChange:()=>{syncProgressNavigation();}});
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
- selectUnit();$("app").hidden=false;
+ selectUnit();$("app").hidden=false;void progressFilter.refresh();
  setText("state","Revision ready");$("notice").hidden=true;
  }catch(err){$("notice").hidden=false;setText("notice","Unable to load current central revision sources: "+err.message+". The approved specification-led guide must be present at "+guidePath(state.unit)+". No legacy fallback is used.");}
 }
