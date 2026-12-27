@@ -1,0 +1,95 @@
+name: J277 main progress filter browser verification
+on:
+  push:
+    branches: ['diagnostics/j277-browser-progress']
+    paths: ['.github/workflows/j277-progress-filter-check.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8705e390b05f419d8875a15f6e549e55e6fa5d59
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install chromium
+      - name: Check guest, signed-in filters and reattempts without live requests
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/filter-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          const origin='http://localhost:8000',endpoint='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1/learner/revision-progress';
+          const revision='/tools/revision/j277-practice-preview.html?unit=1.1&progressPilot=1',lab='/exercise/coding-lab/?progressPilot=1';
+          const fixture=new Map(),completed=id=>({questionId:id,completions:1,status:'marked'});
+          let browser,gets=0,posts=0;
+          const pass=x=>console.log('PASS '+x);
+          async function open(signedIn,width=1440){
+            const context=await browser.newContext({viewport:{width,height:900}});
+            context.setDefaultTimeout(20000);
+            if(signedIn)await context.addInitScript(()=>{if(location.origin==='http://localhost:8000')sessionStorage.setItem('rhs-my-work-learner-session-v1','A'.repeat(43));});
+            await context.route('**/*',async route=>{
+              const req=route.request(),url=req.url();
+              if(url===endpoint){
+                const headers={'access-control-allow-origin':origin,'access-control-allow-headers':'authorization,content-type','access-control-allow-methods':'GET,POST,OPTIONS'};
+                if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+                assert.equal(req.headers().authorization,'Bearer '+'A'.repeat(43));
+                if(req.method()==='GET'){gets++;return route.fulfill({status:200,headers,json:{course:'J277',progress:[...fixture.values()]}});}
+                if(req.method()==='POST'){posts++;const body=req.postDataJSON();fixture.set(body.questionId,completed(body.questionId));return route.fulfill({status:200,headers,json:{saved:true,duplicate:false}});}
+                throw Error('Unexpected request method');
+              }
+              if(url.startsWith(origin+'/'))return route.continue();
+              return route.abort();
+            });
+            return context;
+          }
+          async function rev(page){await page.goto(origin+revision,{waitUntil:'domcontentloaded'});await page.locator('#app').waitFor({state:'visible'});}
+          async function code(page){await page.goto(origin+lab,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.dataset.codingLabSource==='database'&&!document.body.inert&&document.querySelector('#number')?.textContent.includes('Challenge '));}
+          const qid=async p=>(await p.locator('#source').textContent()).split(' · ')[0];
+          const lid=async p=>'j277-'+(await p.locator('#number').textContent()).match(/Challenge (\S+)/)[1];
+          const filter=(p,k)=>p.locator('[data-progress-filter="'+k+'"]');
+          async function count(p,k){return Number((await filter(p,k).textContent()).match(/\((\d+)\)/)[1]);}
+          async function layout(p){assert(await p.locator('#studentProgressFilter').evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.height>0;}));}
+          (async()=>{
+            browser=await chromium.launch({headless:true});
+            const guest=await open(false),g=await guest.newPage();
+            await rev(g);assert.equal(await g.locator('#studentProgressFilter').isVisible(),false);assert.equal(await g.locator('#progressReattempt').isVisible(),false);
+            const first=await qid(g);assert(first.startsWith('J277-'));
+            await g.locator('#next').click();const second=await qid(g);assert.notEqual(first,second);await g.locator('#previous').click();assert.equal(await qid(g),first);
+            pass('Guest Revision hidden filter and unchanged navigation');
+            await code(g);assert.equal(await g.locator('#studentProgressFilter').isVisible(),false);const labId=await lid(g);
+            assert.equal(gets,0);assert.equal(posts,0);pass('Guest CodeLab hidden filter; no progress API calls');
+            await guest.close();
+            fixture.set(first,completed(first));fixture.set(labId,completed(labId));
+            const signed=await open(true),p=await signed.newPage();
+            await rev(p);await p.locator('#studentProgressFilter').waitFor({state:'visible'});await layout(p);
+            const total=await count(p,'all');assert(total>=2);assert.equal(await count(p,'completed'),1);assert.equal(await count(p,'todo'),total-1);assert.equal(await filter(p,'all').getAttribute('aria-pressed'),'true');
+            await filter(p,'completed').click();assert.equal(await qid(p),first);assert(await p.locator('#progressReattempt').isVisible());assert(await p.locator('#next').isDisabled());
+            await p.locator('#progressReattempt').click();assert.equal(await qid(p),first);
+            await filter(p,'todo').click();assert.notEqual(await qid(p),first);assert.equal(await p.locator('#progressReattempt').isVisible(),false);
+            await filter(p,'all').click();assert.equal(await qid(p),first);
+            pass('Revision completion counts, all three filters, and reattempt navigation');
+            await code(p);await p.locator('#studentProgressFilter').waitFor({state:'visible'});await layout(p);
+            const n=await count(p,'all');assert(n>=1);assert.equal(await count(p,'completed'),1);
+            await filter(p,'completed').click();assert.equal(await lid(p),labId);assert(await p.locator('#startChallenge').isVisible());
+            const href=await p.locator('#startChallenge').getAttribute('href');assert(href.includes('workspace=1')&&href.includes('progressPilot=1'));
+            await filter(p,'todo').click();
+            if(n>1){assert.notEqual(await lid(p),labId);assert(await p.locator('#generate').isEnabled());}
+            else {assert(await p.locator('#generate').isDisabled());assert(await p.locator('article.challenge').isHidden());}
+            await filter(p,'all').click();assert(await p.locator('article.challenge').isVisible());assert(await p.locator('#generate').isEnabled());
+            pass('CodeLab filters existing challenge pool and permits completed challenge reattempt');
+            const mobile=await open(true,390),m=await mobile.newPage();
+            await rev(m);await m.locator('#studentProgressFilter').waitFor({state:'visible'});await layout(m);
+            await code(m);await m.locator('#studentProgressFilter').waitFor({state:'visible'});await layout(m);pass('Both filter bars fit mobile viewport');
+            await mobile.close();await signed.close();
+            assert.equal(posts,0);console.log('SUMMARY five groups passed; fixture GETs '+gets+'; no live API requests or writes');
+          })().catch(e=>{console.error('FAIL',e.message);process.exitCode=1;}).finally(async()=>{await browser?.close();});
+          JS
