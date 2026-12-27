@@ -1,4 +1,4 @@
-/* Synergy Assist PDF viewer.
+/* Synergy Computing PDF viewer.
    Shared KS3, J277 and H446 booklets: show the exact source PDF page (paper-first), with
    PDF-derived speech text only. No duplicate lesson or answers are authored.
    Revision guides retain their existing text-extraction reading mode.
@@ -65,7 +65,7 @@
   let label=(params.get('title')||'Printable resource').trim().slice(0,110);
   if(!label)label='Printable resource';
   title.textContent=label;
-  document.title=label+' · Synergy Assist';
+  document.title=label+' · Synergy Computing';
   if(!file){
     error.textContent='This print link is invalid. Return to your resource hub and use its Print link.';
     error.hidden=false;
