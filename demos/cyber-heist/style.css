@@ -9,3 +9,35 @@
 .signal-lane:hover .signal,.signal-lane:focus-within .signal,#wait-terms.signal-paused .signal{animation-play-state:paused}
 @media(max-width:600px){#wait-terms{grid-template-columns:1fr}.signal-lane{min-height:110px}.signal-lane .signal{max-height:68px;animation-duration:6s}}
 @media(prefers-reduced-motion:reduce){.signal-lane .signal{animation:none}.signal-lane{min-height:0}}
+
+/* Cyber Heist game show: high-contrast instant-answer tiles, independent of marking. */
+#game .arena{grid-template-columns:minmax(0,3fr) minmax(200px,1fr);align-items:start}
+#game #prompt{font-size:clamp(1.4rem,2.8vw,2.15rem);line-height:1.3;margin:12px 0 24px}
+#game .arena article{background:linear-gradient(145deg,#142e39,#0b2027);border-color:#37535b}
+#game .stats>div{border-top:3px solid #50e2cc}
+#game .stats>div:nth-child(2) strong{color:#f8da77}
+#game.time-critical #time{color:#ff9d9d}
+.answer-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answer-tile{position:relative;display:flex;align-items:center;gap:14px;text-align:left;min-height:110px;margin:0;padding:18px;color:white;font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.4;border:2px solid #ffffff28;box-shadow:0 5px 0 #0007;overflow-wrap:anywhere;transition:transform .12s,filter .12s,opacity .12s}
+.answer-tile>span:last-child{min-width:0}
+.tile-0{background:#ae3547}.tile-1{background:#205da9}.tile-2{background:#8c5709}.tile-3{background:#207449}
+.tile-mark{flex:0 0 32px;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#0003;color:white;font-weight:900}
+.answer-tile:not(:disabled):hover{filter:brightness(1.15);transform:translateY(-2px)}
+.answer-tile:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #0007}
+.answer-tile:disabled{opacity:1;cursor:default}
+.answer-tile.tile-dim{opacity:.55}.answer-tile.tile-correct{outline:3px solid #8affbb;outline-offset:2px}.answer-tile.tile-correct .tile-mark{background:#12582f}.answer-tile.tile-wrong{outline:3px solid #ffb7b7;outline-offset:2px}.answer-tile.tile-wrong .tile-mark{background:#681822}
+#feedback:not(:empty){border-radius:12px;padding:16px;font-size:1.05rem;background:#102b2e;border-left:5px solid #50e2cc}
+#feedback.wrong{background:#342322;border-color:#ffbe94}
+#reward h3{margin:16px 0 4px;color:#f8da77;font-size:1.45rem}
+#game .rewards button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:135px;padding:14px 8px;background:#183c48;color:#f3fffe;border:2px solid #4e9caa;box-shadow:0 5px 0 #071419;font-size:1.05rem}
+#game .rewards button[data-action=hack]{background:#502448;border-color:#c474bd}
+#game .rewards button[data-action=firewall]{background:#174b50;border-color:#63cfc9}
+#game .rewards button[data-action=mystery]{background:#513d16;border-color:#e5bf58}
+#game .rewards small{color:#fff;opacity:.9;font-size:.83rem;text-align:center}
+#game .reward-symbol{font-size:2rem;line-height:1}
+#game .rewards button:hover{filter:brightness(1.2);transform:translateY(-2px)}
+#game #typed{min-height:64px;font-size:1.2rem;border:2px solid #50e2cc}
+#game #check,#game #next{min-height:52px;font-size:1.08rem}
+@media(max-width:760px){#game .arena{grid-template-columns:1fr}.answer-tile{min-height:96px;padding:12px;gap:8px}.tile-mark{flex-basis:26px;width:26px;height:26px}#game .rewards{grid-template-columns:repeat(3,minmax(0,1fr))}#game .rewards button{min-height:110px;font-size:.9rem}}
+@media(max-width:400px){.answer-tiles{grid-template-columns:1fr}.answer-tile{min-height:72px}#game .rewards{grid-template-columns:1fr}#game .rewards button{min-height:80px}}
+@media(prefers-reduced-motion:reduce){.answer-tile,#game .rewards button{transition:none;transform:none!important}}
