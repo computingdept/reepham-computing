@@ -13,6 +13,11 @@ const base="http://127.0.0.1:8765";
     if(width>760){assert.equal(await tabs.isVisible(),false);continue;}
     const task=page.locator('[data-mobile-lab-pane="task"]'),right=page.locator('[data-mobile-lab-pane="right"]');
     assert.equal(await task.isVisible(),true);assert.equal(await right.isVisible(),false);
+    if(path.includes("web-pilot")){
+     await page.waitForFunction(()=>document.querySelector("#title").textContent.trim()!==""&&!document.querySelector("#phase1").disabled);
+     await page.locator("#phase1").click();
+     assert.equal(await page.locator("#phase1").getAttribute("aria-expanded"),"true");
+    }
     await tabs.locator('[data-view="code"]').click();assert.equal(await task.isVisible(),false);assert.equal(await right.isVisible(),true);
     const input=page.locator("#query,#editor");
     if(await input.count()){
