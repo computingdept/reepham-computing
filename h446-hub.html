@@ -292,7 +292,7 @@ body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-pr
 <main>
   <div class="course-topline"><div class="course-intro"><div class="heading"><div><p class="eyebrow">OCR H446 · A LEVEL</p><h1>Computer Science</h1></div><div class="sub">Years 12 and 13</div></div></div>
 
-  <nav class="course-nav" aria-label="Course resources"><div class="tabs"><button class="tab" data-tab="lessons" aria-selected="true">Lessons</button><button class="tab" data-tab="revisionhub" aria-selected="false">Revision</button><a class="tab" href="/exercise/h446/coding-lab/">CodeLab</a><a class="tab" href="/exercise/h446/tools.html">Skills</a><button class="tab" id="myProgressTab" data-tab="myprogress" aria-selected="false" hidden>My Progress</button></div></nav></div>
+  <nav class="course-nav" aria-label="Course resources"><div class="tabs"><button class="tab" data-tab="lessons" aria-selected="true">Lessons</button><button class="tab" data-tab="revisionhub" aria-selected="false">Revision</button><select class="tab" id="codeLabMenu" aria-label="Choose CodeLab" style="text-align:center;cursor:pointer;appearance:auto"><option value="" selected>CodeLab</option><option value="/exercise/h446/coding-lab/">C#</option><option value="/exercise/h446/coding-lab/?lang=ocr-erl">OCR ERL</option><option value="/exercise/h446/coding-lab/sql-select.html">SQL</option><option value="/exercise/h446/coding-lab/lmc-select.html">LMC</option><option value="/exercise/h446/coding-lab/web-pilot.html">HTML, CSS &amp; JavaScript</option><option value="/exercise/h446/coding-lab/maze-racer.html">Maze Racer</option></select><a class="tab" href="/exercise/h446/tools.html">Skills</a><button class="tab" id="myProgressTab" data-tab="myprogress" aria-selected="false" hidden>My Progress</button></div></nav></div>
 
   <section class="panel active" id="lessons">
     <h2 id="lessonTitle" class="course-sr-only">Year 12 lessons</h2>
@@ -410,6 +410,7 @@ const pad=n=>String(n).padStart(3,'0');
 
 const progressPilotNavigation=new URLSearchParams(location.search).get("progressPilot")==="1"&&!!sessionStorage.getItem("rhs-my-work-learner-session-v1");
 if(progressPilotNavigation){for(const link of document.querySelectorAll('a[href="/exercise/h446/coding-lab/"]'))link.href="/exercise/h446/coding-lab/?progressPilot=1";}
+const codeLabMenu=document.getElementById('codeLabMenu');codeLabMenu.addEventListener('change',()=>{if(!codeLabMenu.value)return;const u=new URL(codeLabMenu.value,location.href);if(progressPilotNavigation)u.searchParams.set('progressPilot','1');location.assign(u.href);});window.addEventListener('pageshow',()=>{codeLabMenu.value='';});
 function openTab(name){
   const t=tabs.find(x=>x.dataset.tab===name)||tabs[0];
   tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));
