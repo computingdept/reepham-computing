@@ -1,0 +1,95 @@
+name: H446 paper homework pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/coding_homework/h446-*.mjs'
+      - 'tools/coding_homework/renderer.mjs'
+      - 'data/database/coding_lab/h446-*.json'
+      - '.github/workflows/h446-paper-homework.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Check H446 source coverage and print both pilot languages
+        run: |
+          mkdir -p h446-paper-review
+          node tools/coding_homework/h446-inventory.mjs > h446-paper-review/inventory.json
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFile,writeFile} from "node:fs/promises";
+          import {chromium} from "playwright";
+          import {renderH446Homework,pilotIds} from "./tools/coding_homework/h446-renderer.mjs";
+          const read=async p=>JSON.parse(await readFile("data/database/coding_lab/"+p,"utf8"));
+          await assert.rejects(renderH446Homework(read,{release:true}));
+          await assert.rejects(renderH446Homework(read,{selection:["h446-pilot-007"],calendar:null}));
+          const browser=await chromium.launch();
+          const failures=[];
+          try{
+            for(const language of ["csharp","ocr-erl"]){
+              const book=await renderH446Homework(read,{language});
+              assert.equal(book.pages,16);
+              assert.deepEqual(book.assignments.map(a=>a.assignment),[...pilotIds]);
+              assert.match(book.html,/TEACHER REVIEW DRAFT/);
+              assert.match(book.html,language==="csharp"?/C# quick reference/:/OCR ERL quick reference/);
+              await writeFile("h446-paper-review/"+language+".html",book.html);
+              const page=await browser.newPage({viewport:{width:794,height:1123}});
+              await page.emulateMedia({media:"print"});
+              await page.setContent(book.html,{waitUntil:"load"});
+              await page.evaluate(()=>document.fonts.ready);
+              const result=await page.evaluate(()=>{
+                const pages=[...document.querySelectorAll("section.page")],issues=[];
+                for(const p of pages){
+                  const body=p.querySelector(".body"),b=body.getBoundingClientRect(),f=p.querySelector(".foot").getBoundingClientRect();
+                  if(b.bottom>f.top+2)issues.push({page:p.dataset.page,issue:"footer overlap"});
+                  for(const e of body.querySelectorAll("*")){
+                    if(e instanceof SVGElement)continue;
+                    const r=e.getBoundingClientRect();
+                    if(!r.width||!r.height)continue;
+                    if(r.bottom>b.bottom+2||r.right>b.right+2||r.left<b.left-2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2))issues.push({page:p.dataset.page,assignment:p.dataset.assignment,element:e.tagName,cls:e.className,bottom:Math.round(r.bottom-b.bottom)});
+                  }
+                }
+                return {pages:pages.length,issues,code:[...document.querySelectorAll(".page[data-kind=code] .code")].map(t=>({lines:+t.dataset.handwrittenLines,actual:t.querySelectorAll("tr.handwrite").length,blank:[...t.querySelectorAll("tr.handwrite td:nth-child(2)")].every(td=>!td.textContent.trim())}))};
+              });
+              assert.equal(result.pages,16);
+              assert.equal(result.code.length,6);
+              assert.ok(result.code.every(c=>c.lines===c.actual&&c.lines<=14&&c.blank));
+              await writeFile("h446-paper-review/"+language+"-layout.json",JSON.stringify(result,null,2));
+              await page.pdf({path:"h446-paper-review/"+language+".pdf",preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+              await page.close();
+              failures.push(...result.issues.map(i=>({...i,language})));
+              console.log("H446_LAYOUT",language,JSON.stringify(result));
+            }
+          }finally{await browser.close();}
+          await writeFile("h446-paper-review/layout-failures.json",JSON.stringify(failures,null,2));
+          JS
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          for p in pathlib.Path("h446-paper-review").glob("*.pdf"):
+              info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+              assert int(re.search(r"^Pages:\s+(\d+)",info,re.M)[1])==16
+              size=re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts",info,re.M)
+              assert size and abs(float(size[1])-595.28)<2 and abs(float(size[2])-841.89)<2
+              for n in range(1,17):
+                  page=subprocess.check_output(["pdftotext","-f",str(n),"-l",str(n),"-layout",str(p),"-"],text=True)
+                  assert re.search(r"\b"+str(n)+r"\s*/\s*16\b",page),(p,n)
+              print(p.name,"PASS: 16 A4 pages and all page numbers")
+          PY
+          node --input-type=module -e 'import fs from "node:fs";const f=JSON.parse(fs.readFileSync("h446-paper-review/layout-failures.json","utf8"));if(f.length){console.error(f);process.exit(1);}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-paper-review
+          path: h446-paper-review/
