@@ -28,6 +28,7 @@ jobs:
           mkdir -p spring1-review
           node tools/coding_homework/inventory.mjs > spring1-review/challenge-inventory.json
           node --input-type=module -e 'import fs from "node:fs";const {total,counts,adaptations}=JSON.parse(fs.readFileSync("spring1-review/challenge-inventory.json","utf8"));console.log("PAPER_INVENTORY",JSON.stringify({total,counts,adaptations}));'
+          node --input-type=module -e 'import fs from "node:fs";const {records}=JSON.parse(fs.readFileSync("spring1-review/challenge-inventory.json","utf8"));const pending=records.filter(r=>!["enabled","staged"].includes(r.status));const groups={};for(const r of pending){const k=r.reasons.slice().sort().join("+")||"short-format";(groups[k]??=[]).push({id:r.id,erl:r.erlLines,python:r.pythonLines});}for(const [k,rows] of Object.entries(groups))console.log("PAPER_PENDING_GROUP",JSON.stringify({reason:k,rows}));'
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/spring1-http.log 2>&1 &
           PID=$!
           trap 'kill "$PID" || true' EXIT
