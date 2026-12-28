@@ -335,8 +335,9 @@ function updateProgressSelection(){
 }
 function topics(){
  const level=$("level").value,prev=$("topic").value,list=availableTopics(level,$("construct").value);
- $("topic").replaceChildren(new Option("Any topic","all"),...curriculumTopics.map(t=>{const option=new Option(t+(list.includes(t)?"":" (not yet available)"),t);option.disabled=!list.includes(t);return option}));
- if(list.includes(prev))$("topic").value=prev;
+ $("topic").replaceChildren(new Option("Mixed practice","all"),...curriculumTopics.map(t=>{const option=new Option(t+(list.includes(t)?"":" (not yet available)"),t);option.disabled=!list.includes(t);return option}));
+ if(prev==="all"||list.includes(prev))$("topic").value=prev;
+ else if(!workspace&&list.length)$("topic").value=list[0];
 }
 function refreshConstructs(){
  const level=$("level").value,prev=$("construct").value,list=availableConstructs(level);
