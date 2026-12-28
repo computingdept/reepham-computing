@@ -1,0 +1,26 @@
+/* Independent CodeLab only. Desktop and print retain their existing layouts. */
+#mobileLabTabs{display:none}
+@media screen and (max-width:760px){
+ body.lab-mobile-active:not(.j277-evidence-capture) #mobileLabTabs{display:flex;position:sticky;top:0;z-index:35;background:#fff;gap:6px;padding:8px 10px;border-bottom:1px solid #d5dfd9}
+ #mobileLabTabs button{flex:1;min-width:0;min-height:44px;padding:6px;font:600 15px/1.25 system-ui,sans-serif;border:1px solid #a8b9b0;border-radius:6px;background:#fff;color:#215846}
+ #mobileLabTabs button[aria-pressed="true"]{background:#215846;color:#fff}
+ body.lab-mobile-active.workspace:not(.j277-evidence-capture){display:block!important;height:auto!important;overflow:visible!important}
+ body.lab-mobile-active:not(.j277-evidence-capture)>main{height:auto!important;overflow:visible!important;max-width:100%;min-width:0}
+ body.lab-mobile-active:not(.j277-evidence-capture) .layout{display:block!important;height:auto!important;min-height:0!important}
+ body.lab-mobile-active:not(.j277-evidence-capture) :is(.panel.left,.panel.right){height:auto!important;overflow:visible!important;border-right:0!important;min-width:0}
+ body.lab-mobile-active:not(.j277-evidence-capture) #splitter{display:none!important}
+ body.lab-mobile-active:not(.j277-evidence-capture) #editorPane{height:calc(100dvh - 68px)!important;min-height:240px;width:100%;border-top:0}
+ body.lab-mobile-active:not(.j277-evidence-capture) .editor-bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+ body.lab-mobile-active:not(.j277-evidence-capture) :is(button,select,textarea,input[type=text]){font-size:16px}
+ body.lab-mobile-active:not(.j277-evidence-capture) :is(button,select){min-height:44px}
+ body.lab-mobile-active:not(.j277-evidence-capture) :is(.panel,.editor,.source-panel,.checks-panel){min-width:0;max-width:100%}
+ body.lab-mobile-active:not(.j277-evidence-capture) pre{max-width:100%;overflow-x:auto}
+ body.lab-mobile-active:not(.j277-evidence-capture) :is(.scroll,.table-wrap,.test-scroll){max-width:100%;overflow-x:auto}
+ body.lab-mobile-active:not(.j277-evidence-capture) .output-grid{display:block}
+ body.lab-mobile-active:not(.j277-evidence-capture) :is(#query,#editor){font-size:16px;min-height:180px}
+ body.lab-mobile-active[data-lab-view="task"]:not(.j277-evidence-capture) [data-mobile-lab-pane="right"],
+ body.lab-mobile-active:not([data-lab-view="task"]):not(.j277-evidence-capture) [data-mobile-lab-pane="task"]{display:none!important}
+ body.lab-mobile-active[data-lab-view="code"][data-lab-native="true"] [data-mobile-lab-output],
+ body.lab-mobile-active[data-lab-view="output"][data-lab-native="true"] [data-mobile-lab-code]{display:none!important}
+}
+@media print{#mobileLabTabs{display:none!important}}
