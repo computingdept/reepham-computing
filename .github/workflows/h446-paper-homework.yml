@@ -34,9 +34,11 @@ jobs:
           import {renderH446Homework,pilotIds,validatedIds,validatedGroups,candidateGroups,candidateIds} from "./tools/coding_homework/h446-renderer.mjs";
           const read=async p=>JSON.parse(await readFile("data/database/coding_lab/"+p,"utf8"));
           await assert.rejects(renderH446Homework(read,{release:true}));
-          await assert.rejects(renderH446Homework(read,{selection:["h446-pilot-031"],calendar:null}));
+          await assert.rejects(renderH446Homework(read,{selection:["h446-pilot-079"],calendar:null}));
           assert.equal(new Set([...validatedIds,...candidateIds]).size,validatedIds.length+candidateIds.length);
           const groups=[...validatedGroups,...candidateGroups];
+          const bank=await read("h446-pilot.json");
+          assert.deepEqual([...validatedIds,...candidateIds].sort(),bank.challenges.map(c=>c.id).sort());
           await writeFile("h446-paper-review/expected-count.json",JSON.stringify(groups.length*2));
           const browser=await chromium.launch();
           const failures=[];
