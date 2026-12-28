@@ -41,7 +41,7 @@ jobs:
           const origin="http://127.0.0.1:8765";
           for(let i=0;i<40;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
           const browser=await chromium.launch();
-          const layoutFailures=[];
+          const layoutFailures=[],expectedPagesByFile={};
           try{
             const page=await browser.newPage({viewport:{width:1280,height:900}});
             await page.goto(origin+"/exercise/coding-lab/homework/generate.html");
@@ -69,21 +69,25 @@ jobs:
             for(const group of [null,...paperExpansionValidatedGroups,...paperExpansionCandidateGroups])for(const lang of ["ocr-erl","python"]){
               const candidate=paperExpansionCandidateGroups.includes(group);
               const filename=(candidate?"candidate-"+(paperExpansionCandidateGroups.indexOf(group)+1)+"-":group?"validated-"+(paperExpansionValidatedGroups.indexOf(group)+1)+"-":"")+lang;
+              const expectedPages=4+2*(group?.length??6);
+              const calendar={period:"spring1",perWeek:1,...(group?.length===5?{end:"2027-02-05"}:{})};
+              expectedPagesByFile[filename]=expectedPages;
               let html;
               if(candidate){
                 const selection=group.map(n=>"paper-pilot-j277-"+n);
-                const [book]=await renderHomework(read,{selection,language:lang,calendar:{period:"spring1",perWeek:1},expansionCandidates:true});
+                const [book]=await renderHomework(read,{selection,language:lang,calendar,expansionCandidates:true});
                 assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
-                assert.equal(book.pages,16);
+                assert.equal(book.pages,expectedPages);
                 await assert.rejects(renderHomework(read,{selection,language:lang,expansionPilot:true}));
                 html=book.html;
               }else if(group){
                 const selection=group.map(n=>"paper-pilot-j277-"+n);
-                const [book]=await renderHomework(read,{selection,language:lang,calendar:{period:"spring1",perWeek:1},expansionPilot:true});
+                const [book]=await renderHomework(read,{selection,language:lang,calendar,expansionPilot:true});
                 assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
-                assert.equal(book.pages,16);
+                assert.equal(book.pages,expectedPages);
                 await assert.rejects(renderHomework(read,{selection,language:lang}));
                 await $("clear").click();
+                await $("end").fill(calendar.end??"");
                 for(const id of selection)await page.locator('#choices input[value="'+id+'"]').check();
                 assert.equal(await $("generate").isEnabled(),true);
                 await $("lab").selectOption(lang);
@@ -100,7 +104,7 @@ jobs:
               assert.ok(html);
               assert.match(html,/Spring 1/);
               assert.match(html,/6 Jan/);
-              assert.match(html,/12 Feb/);
+              assert.match(html,group?.length===5?/5 Feb/:/12 Feb/);
               assert.match(html,/TEACHER REVIEW DRAFT/);
               assert.match(html,lang==="python"?/Python quick reference/:/OCR ERL quick reference/);
               await writeFile("spring1-review/"+filename+".html",html);
@@ -127,10 +131,11 @@ jobs:
               await writeFile("spring1-review/"+filename+"-layout.json",JSON.stringify(findings,null,2));
               await print.pdf({path:"spring1-review/"+filename+".pdf",preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
               await print.close();
-              assert.equal(findings.pages,16);
+              assert.equal(findings.pages,expectedPages);
               if(findings.issues.length){layoutFailures.push({filename,...findings});console.log("LAYOUT_FAILURE",JSON.stringify({filename,...findings}));}else console.log("LAYOUT_PASS",filename);
             }
             await $("clear").click();
+            await $("end").fill("");
             const original=await page.locator('#choices input:not([value^="paper-pilot-"])').evaluateAll(nodes=>nodes.slice(0,3).map(n=>n.value));
             const mixed=[...original,"paper-pilot-j277-72","paper-pilot-j277-73","paper-pilot-j277-74"];
             for(const id of mixed)await page.locator('#choices input[value="'+id+'"]').check();
@@ -144,23 +149,27 @@ jobs:
           }finally{await browser.close();}
           await writeFile("spring1-review/layout-failures.json",JSON.stringify(layoutFailures,null,2));
           await writeFile("spring1-review/expected-count.json",JSON.stringify(2*(1+paperExpansionValidatedGroups.length+paperExpansionCandidateGroups.length)));
+          await writeFile("spring1-review/expected-pages.json",JSON.stringify(expectedPagesByFile));
           JS
           python3 - <<'PY'
           import re, subprocess, pathlib
           pdfs=sorted(pathlib.Path("spring1-review").glob("*.pdf"))
           expected=int(pathlib.Path("spring1-review/expected-count.json").read_text())
           assert len(pdfs)==expected, f"Expected {expected} booklets, got {len(pdfs)}"
+          import json
+          expected_pages=json.loads(pathlib.Path("spring1-review/expected-pages.json").read_text())
           for pdf_path in pdfs:
               pdf=str(pdf_path)
               lang=pdf_path.stem
               info=subprocess.check_output(['pdfinfo',pdf],text=True)
-              assert int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1])==16,lang
+              page_count=expected_pages[lang]
+              assert int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1])==page_count,lang
               size=re.search(r'^Page size:\s+([\d.]+) x ([\d.]+) pts',info,re.M)
               assert size and abs(float(size[1])-595.28)<2 and abs(float(size[2])-841.89)<2,lang
-              for n in range(1,17):
+              for n in range(1,page_count+1):
                   page=subprocess.check_output(['pdftotext','-f',str(n),'-l',str(n),'-layout',pdf,'-'],text=True)
-                  assert re.search(r'\b'+str(n)+r'\s*/\s*16\b',page), (lang,n)
-              print(lang,'PASS: 16 A4 pages and all page numbers')
+                  assert re.search(r'\b'+str(n)+r'\s*/\s*'+str(page_count)+r'\b',page), (lang,n)
+              print(lang,f'PASS: {page_count} A4 pages and all page numbers')
           PY
           node --input-type=module -e 'import fs from "node:fs";const failures=JSON.parse(fs.readFileSync("spring1-review/layout-failures.json","utf8"));if(failures.length){console.error("Failed layouts:",failures.map(f=>f.filename).join(", "));process.exit(1);}'
       - uses: actions/upload-artifact@v4
