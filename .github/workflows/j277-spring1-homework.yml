@@ -42,6 +42,13 @@ jobs:
           for(let i=0;i<40;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
           const browser=await chromium.launch();
           const layoutFailures=[],expectedPagesByFile={};
+          const mapped=await read("homework/assignments.json");
+          const originalGroups=Array.from({length:Math.ceil(mapped.length/6)},(_,i)=>mapped.slice(i*6,i*6+6).map(a=>a.id));
+          const allChallenges=[...mapped.map(a=>a.challenge_id),...[...paperExpansionValidatedGroups,...paperExpansionCandidateGroups].flat().map(n=>"j277-"+n)];
+          const inventory=JSON.parse(await readFile("spring1-review/challenge-inventory.json","utf8"));
+          assert.equal(allChallenges.length,515);
+          assert.equal(new Set(allChallenges).size,515);
+          assert.deepEqual([...allChallenges].sort(),inventory.records.map(r=>r.id).sort());
           try{
             const page=await browser.newPage({viewport:{width:1280,height:900}});
             await page.goto(origin+"/exercise/coding-lab/homework/generate.html");
@@ -66,9 +73,10 @@ jobs:
             await $("topic").selectOption("");
             await $("fill").click();
             assert.equal(await page.locator("#choices input:checked").count(),6);
-            for(const group of [null,...paperExpansionValidatedGroups,...paperExpansionCandidateGroups])for(const lang of ["ocr-erl","python"]){
+            for(const group of [null,...originalGroups,...paperExpansionValidatedGroups,...paperExpansionCandidateGroups])for(const lang of ["ocr-erl","python"]){
               const candidate=paperExpansionCandidateGroups.includes(group);
-              const filename=(candidate?"candidate-"+(paperExpansionCandidateGroups.indexOf(group)+1)+"-":group?"validated-"+(paperExpansionValidatedGroups.indexOf(group)+1)+"-":"")+lang;
+              const originalMapped=originalGroups.includes(group);
+              const filename=(originalMapped?"original-"+(originalGroups.indexOf(group)+1)+"-":candidate?"candidate-"+(paperExpansionCandidateGroups.indexOf(group)+1)+"-":group?"validated-"+(paperExpansionValidatedGroups.indexOf(group)+1)+"-":"")+lang;
               const expectedPages=4+2*(group?.length??6);
               const calendar={period:"spring1",perWeek:1,...(group?.length===5?{end:"2027-02-05"}:{})};
               expectedPagesByFile[filename]=expectedPages;
@@ -81,11 +89,11 @@ jobs:
                 await assert.rejects(renderHomework(read,{selection,language:lang,expansionPilot:true}));
                 html=book.html;
               }else if(group){
-                const selection=group.map(n=>"paper-pilot-j277-"+n);
-                const [book]=await renderHomework(read,{selection,language:lang,calendar,expansionPilot:true});
+                const selection=originalMapped?group:group.map(n=>"paper-pilot-j277-"+n);
+                const [book]=await renderHomework(read,{selection,language:lang,calendar,expansionPilot:!originalMapped});
                 assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
                 assert.equal(book.pages,expectedPages);
-                await assert.rejects(renderHomework(read,{selection,language:lang}));
+                if(!originalMapped)await assert.rejects(renderHomework(read,{selection,language:lang}));
                 await $("clear").click();
                 await $("end").fill(calendar.end??"");
                 for(const id of selection)await page.locator('#choices input[value="'+id+'"]').check();
@@ -148,7 +156,7 @@ jobs:
             }
           }finally{await browser.close();}
           await writeFile("spring1-review/layout-failures.json",JSON.stringify(layoutFailures,null,2));
-          await writeFile("spring1-review/expected-count.json",JSON.stringify(2*(1+paperExpansionValidatedGroups.length+paperExpansionCandidateGroups.length)));
+          await writeFile("spring1-review/expected-count.json",JSON.stringify(2*(1+originalGroups.length+paperExpansionValidatedGroups.length+paperExpansionCandidateGroups.length)));
           await writeFile("spring1-review/expected-pages.json",JSON.stringify(expectedPagesByFile));
           JS
           python3 - <<'PY'
