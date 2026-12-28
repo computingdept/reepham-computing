@@ -150,17 +150,19 @@ function graphSVG(ex,g){
  return '<svg class="flow" viewBox="0 0 '+dims+'" role="img" aria-label="Complete the flowchart"><defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z"/></marker></defs>'+edges+nodes+'</svg>';
 }
 export const paperExpansionChallengeNumbers=Object.freeze([72,73,74,75,76,77]);
-export async function renderHomework(read,{release=false,selection=null,calendar=null,language="ocr-erl",expansionPilot=false}={}){
+// Candidate groups are not visible in the teacher selector until physical PDF verification.
+export const paperExpansionCandidateGroups=Object.freeze([[33,38,41,54,56,64],[82,85,117,118,120,123],[90,92,97,128,162,163],[105,106,142,171,177,207]].map(Object.freeze));
+export async function renderHomework(read,{release=false,selection=null,calendar=null,language="ocr-erl",expansionPilot=false,expansionCandidates=false}={}){
  const db=await loadCodingLab(read);
  const [books,assignments,scaffolds,flows,audits,policy,tracePolicy]=await Promise.all(["booklets","assignments","code_test_scaffolds","flowcharts","reconciliation","print_code_policy","print_trace_policy"].map(x=>read("homework/"+x+".json")));
  // Review-only expansion: use canonical challenge records; never alter the source-mapped booklets.
- if(expansionPilot){
+ if(expansionPilot||expansionCandidates){
   if(release||selection===null)throw Error("Expansion pilot requires a selected teacher review draft");
-  for(const n of paperExpansionChallengeNumbers){
+  for(const n of [...paperExpansionChallengeNumbers,...(expansionCandidates?paperExpansionCandidateGroups.flat():[])]){
    const challenge_id="j277-"+n,implementation_id=challenge_id+"-ocr-erl",id="paper-pilot-"+challenge_id;
    if(assignments.some(a=>a.challenge_id===challenge_id))throw Error("Pilot overlaps a mapped challenge "+challenge_id);
    const c=db.challenges.get(challenge_id),v=db.implementations.get(implementation_id),m=v?.source_fields;
-   if(!c||!m||m.level!==1||m.code.split("\n").length>policy.maximum_handwritten_lines||!db.manifest.optional_implementations?.python?.by_challenge?.[challenge_id]||!m.tests?.length)throw Error("Pilot challenge requires review "+challenge_id);
+   if(!c||!m||![1,2,3,4].includes(m.level)||m.code.split("\n").length>policy.maximum_handwritten_lines||!db.manifest.optional_implementations?.python?.by_challenge?.[challenge_id]||!m.tests?.length)throw Error("Pilot challenge requires review "+challenge_id);
    const test_rows=m.tests.slice(0,3).map(t=>({input:t[0],shown_type:t[2]?null:"N/A",shown_expected:null}));
    const code_test_id="paper-pilot-code-"+challenge_id;
    assignments.push({id,challenge_id,implementation_id,code_test_id,flowchart_toolkit:true});
