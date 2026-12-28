@@ -1,0 +1,121 @@
+name: H446 SQL paper homework acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/coding_homework/h446-sql-paper.mjs'
+      - 'tools/coding_homework/renderer.mjs'
+      - 'data/database/coding_lab/sql/h446-sql-pilot.json'
+      - '.github/workflows/h446-sql-paper.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Verify canonical SQL tasks, layout and PDFs
+        run: |
+          mkdir -p h446-sql-review
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFile,writeFile} from "node:fs/promises";
+          import {chromium} from "playwright";
+          import {renderH446SQL,sqlValidatedIds,sqlCandidateIds,sqlCandidateGroups} from "./tools/coding_homework/h446-sql-paper.mjs";
+          const read=async p=>JSON.parse(await readFile("data/database/coding_lab/"+p,"utf8"));
+          const bank=await read("sql/h446-sql-pilot.json");
+          const all=[...sqlValidatedIds,...sqlCandidateIds];
+          assert.equal(all.length,40);
+          assert.equal(new Set(all).size,40);
+          assert.deepEqual(all.slice().sort(),bank.tasks.map(t=>t.id).sort());
+          await assert.rejects(renderH446SQL(read,{release:true,expansionCandidates:true}));
+          if(sqlCandidateIds.length)await assert.rejects(renderH446SQL(read,{selection:[sqlCandidateIds[0]],calendar:null}));
+          const groups=[...Array.from({length:Math.ceil(sqlValidatedIds.length/6)},(_,i)=>sqlValidatedIds.slice(i*6,i*6+6)),...sqlCandidateGroups];
+          const expected={},failures=[];
+          const browser=await chromium.launch();
+          try{
+            for(const selection of groups){
+              const filename="sql-"+(groups.indexOf(selection)+1),candidate=sqlCandidateGroups.includes(selection);
+              const calendar={period:"spring1",perWeek:1,...(selection.length===4?{end:"2027-01-29"}:{})};
+              const book=await renderH446SQL(read,{selection,calendar,expansionCandidates:candidate});
+              const count=4+2*selection.length;
+              expected[filename]=count;
+              assert.equal(book.pages,count);
+              assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
+              const page=await browser.newPage({viewport:{width:794,height:1123}});
+              await page.emulateMedia({media:"print"});
+              await page.setContent(book.html,{waitUntil:"load"});
+              await page.evaluate(()=>document.fonts.ready);
+              for(const id of selection){
+                const t=bank.tasks.find(t=>t.id===id),d=bank.datasets[t.dataset];
+                const design=page.locator('section[data-kind="design"][data-assignment="'+id+'"]');
+                const code=page.locator('section[data-kind="code"][data-assignment="'+id+'"]');
+                assert.ok((await design.textContent()).includes(t.prompt));
+                assert.ok((await code.textContent()).includes(t.prompt));
+                assert.equal(await code.locator(".handwrite").count(),10);
+                assert.ok(await code.locator(".handwrite td:nth-child(2)").evaluateAll(a=>a.every(e=>!e.textContent.trim())));
+                for(const table of d.tables){
+                  const rendered=design.locator('[data-table="'+table.table+'"]');
+                  const values=await rendered.locator("tbody tr").evaluateAll(trs=>trs.map(tr=>[...tr.cells].map(td=>td.textContent)));
+                  assert.deepEqual(values,table.rows.map(row=>row.map(v=>String(v??""))));
+                }
+                assert.equal(await code.locator(".result-grid").count(),t.operation==="SELECT"?1:0);
+                assert.ok(await code.locator(".result-grid th,.result-grid td").evaluateAll(a=>a.every(e=>!e.textContent.trim())));
+              }
+              const layout=await page.evaluate(()=>{
+                const pages=[...document.querySelectorAll("section.page")],issues=[];
+                for(const p of pages){
+                  const body=p.querySelector(".body"),b=body.getBoundingClientRect(),f=p.querySelector(".foot").getBoundingClientRect();
+                  if(b.bottom>f.top+2)issues.push({page:p.dataset.page,issue:"footer overlap"});
+                  for(const e of body.querySelectorAll("*")){
+                    if(e instanceof SVGElement)continue;
+                    const r=e.getBoundingClientRect();
+                    if(!r.width||!r.height)continue;
+                    if(r.bottom>b.bottom+2||r.right>b.right+2||r.left<b.left-2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2))issues.push({page:p.dataset.page,assignment:p.dataset.assignment,element:e.tagName,cls:e.className,bottom:Math.round(r.bottom-b.bottom)});
+                  }
+                }
+                return {pages:pages.length,issues};
+              });
+              assert.equal(layout.pages,count);
+              failures.push(...layout.issues);
+              console.log("SQL_LAYOUT",filename,JSON.stringify(layout));
+              await writeFile("h446-sql-review/"+filename+".html",book.html);
+              await page.pdf({path:"h446-sql-review/"+filename+".pdf",preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+              await page.close();
+            }
+          }finally{await browser.close();}
+          await writeFile("h446-sql-review/expected.json",JSON.stringify(expected));
+          await writeFile("h446-sql-review/failures.json",JSON.stringify(failures));
+          JS
+          python3 - <<'PY'
+          import pathlib, re, subprocess, json
+          root=pathlib.Path("h446-sql-review")
+          expected=json.loads((root/"expected.json").read_text())
+          pdfs=list(root.glob("*.pdf"))
+          assert len(pdfs)==len(expected)
+          for p in pdfs:
+              count=expected[p.stem]
+              info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+              assert int(re.search(r"^Pages:\s+(\d+)",info,re.M)[1])==count
+              size=re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts",info,re.M)
+              assert size and abs(float(size[1])-595.28)<2 and abs(float(size[2])-841.89)<2
+              for n in range(1,count+1):
+                  page=subprocess.check_output(["pdftotext","-f",str(n),"-l",str(n),"-layout",str(p),"-"],text=True)
+                  assert re.search(r"\b"+str(n)+r"\s*/\s*"+str(count)+r"\b",page),(p,n)
+              print(p.name,"PASS:",count,"A4 pages and all page numbers")
+          assert not json.loads((root/"failures.json").read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-sql-review
+          path: h446-sql-review/
