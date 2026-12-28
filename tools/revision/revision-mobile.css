@@ -1,0 +1,41 @@
+/* Revision only. The desktop layout remains unchanged. */
+#mobileRevisionTabs,#mobileRevisionProgress,.revision-zoom-trigger{display:none}
+@media(max-width:850px){
+ .revision-top{position:sticky;top:0;z-index:12;background:#fff}
+ .toolbar{padding:8px 10px}.toolbar select{flex:1;width:100%;min-height:44px;font-size:16px}
+ #guideToggle{display:none}
+ #mobileRevisionTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 10px 8px;border-bottom:1px solid #d6dfda;background:#fff}
+ #mobileRevisionTabs button{min-height:44px;padding:6px;font-size:15px}
+ #workspace,.workspace.independent{grid-template-columns:minmax(0,1fr);padding:8px;gap:0}
+ #workspace .pane{overflow:visible;min-width:0}
+ #workspace[data-mobile-view="guide"] #practicePane,#workspace:not([data-mobile-view="guide"]) #guidePane{display:none}
+ #practicePane>.pane-head{display:none}
+ #guidePane>.pane-head{display:none}
+ #guide{height:calc(100dvh - 116px);min-height:240px}
+ .practice{padding:12px;gap:12px;grid-template-columns:minmax(0,1fr)}
+ .practice>*{min-width:0}
+ .practice button,.practice select,.practice input[type=text]{min-height:44px;font-size:16px}
+ .practice textarea{font-size:16px}
+ .practice input[type=radio],.practice input[type=checkbox]{accent-color:var(--green);min-width:20px;min-height:20px}
+ .practice .options label{min-height:48px;align-items:center}
+ .recall-match-row{grid-template-columns:minmax(0,1fr)}
+ .recall-match-slot,.recall-match-token{width:100%}
+ .recall-order li button{min-width:44px;min-height:44px}
+ .practice pre{white-space:pre;overflow-x:auto;max-width:100%}
+ .practice table{display:block;max-width:100%;overflow-x:auto}
+ .practice img,.practice svg{max-width:100%}
+ #reveal{width:100%;white-space:normal}
+ #answer,.revision-mark-scheme{scroll-margin-top:120px;scroll-margin-bottom:84px;min-width:0;padding-inline:10px}
+ #mobileRevisionProgress{display:block;width:100%;height:6px;accent-color:var(--green)}
+ #revisionQuestionNav{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #d6dfda;padding:8px 0 max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #revisionQuestionNav button{white-space:normal}
+ #progressReattempt{grid-column:1/-1}
+ .revision-zoom-trigger{display:inline-block;margin:4px 0 8px;min-height:44px}
+ .student-progress-filter{margin:0}
+}
+.revision-zoom-dialog{box-sizing:border-box;width:min(96vw,1000px);max-width:96vw;max-height:92dvh;padding:12px;border:1px solid #aabbb2;border-radius:8px;background:#fff;color:#18221e}
+.revision-zoom-dialog::backdrop{background:rgba(0,0,0,.65)}
+.revision-zoom-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.revision-zoom-controls button{min-height:44px}
+.revision-zoom-scroll{overflow:auto;max-height:72dvh}
+.revision-zoom-scroll>img,.revision-zoom-scroll>svg{display:block;width:100%;height:auto;max-width:none!important;max-height:none!important;object-fit:contain}

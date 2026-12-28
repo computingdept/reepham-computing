@@ -23,36 +23,38 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <link rel="stylesheet" href="../../assets/h446-lesson/do-now-worked-answers.css">
 <link rel="stylesheet" href="../../assets/rhs-youdo/banded-response-preview.css">
 <link rel="stylesheet" href="../../assets/student-progress-filter.css">
+<link rel="stylesheet" href="./revision-mobile.css">
 </head>
 <body>
 <h1 id="unitTitle" class="revision-sr-only">J277 Revision</h1>
 <p class="notice" id="notice" role="status">Loading the current generated revision guide and central question records…</p>
 
 <main id="app" hidden>
-<div class="toolbar">
+<div class="revision-top"><div class="toolbar">
 <label for="unit" class="revision-sr-only">Specification unit</label><select id="unit"></select>
 <button id="guideToggle" aria-pressed="false" type="button">Hide guide</button>
 <span id="state" role="status" class="revision-sr-only">Loading source records…</span>
-</div>
+</div><nav id="mobileRevisionTabs" aria-label="Revision view"><button type="button" data-view="guide" aria-pressed="false">Guide</button><button type="button" data-view="recall" aria-pressed="true">Recall</button><button type="button" data-view="exam" aria-pressed="false">Exam</button></nav></div>
 <section id="studentProgressFilter" class="student-progress-filter" aria-label="Practice completion" hidden></section>
 <div class="workspace" id="workspace">
 <section class="pane" id="guidePane" aria-labelledby="guideHeading">
 <div class="pane-head"><h2 id="guideHeading">Revision guide</h2><span id="guideUnit" class="muted" hidden></span></div>
 <iframe id="guide" title="Revision guide for selected unit" sandbox="allow-scripts allow-downloads"></iframe>
 </section>
-<section class="pane" aria-labelledby="practiceHeading">
+<section class="pane" id="practicePane" aria-labelledby="practiceHeading">
 <div class="pane-head"><h2 id="practiceHeading">Practice</h2><div class="modes"><button id="recall" aria-pressed="true" type="button">Quick Recall</button><button id="exam" aria-pressed="false" type="button">Exam Practice</button></div></div>
 <div class="practice">
-<div class="question-meta muted"><span id="position"></span><span id="marks"></span></div>
+<div class="question-meta muted"><span id="position"></span><span id="marks"></span></div><progress id="mobileRevisionProgress" aria-label="Question position" hidden></progress>
 <div class="question" id="question"></div><div id="questionFigure" hidden></div><pre id="code" hidden></pre>
 <form id="attempt"><div id="options" class="options"></div><div id="typed" hidden><label for="typedResponse" class="muted">Your answer</label><input type="text" id="typedResponse" autocomplete="off" spellcheck="false"></div><div id="written"><label for="response" class="muted">Your answer (optional)</label><textarea id="response" placeholder="Try answering before revealing the model answer."></textarea></div>
 <div class="actions" style="margin-top:12px"><button class="primary" id="reveal" type="submit">Reveal answer</button></div></form>
 <div id="answer" class="answer" aria-live="polite" hidden></div>
-<div class="actions"><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button><button id="progressReattempt" type="button" hidden>Reattempt</button></div>
+<div class="actions" id="revisionQuestionNav"><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button><button id="progressReattempt" type="button" hidden>Reattempt</button></div>
 <p class="source" id="source" hidden></p><p class="muted" id="held" hidden></p>
 </div></section></div></main>
 <script type="module">
 import {createProgressFilter} from "../../assets/student-progress-filter.mjs";
+import {mountMobileRevision,enhanceMobileGuide} from "./revision-mobile.mjs";
 import {createRevisionSelfMark} from "./revision-self-mark.mjs";
 import {typedRecallRule} from "./typed-recall-marking.mjs";
 import {orderRecallRule,mountRecallOrder} from "./order-recall-marking.mjs";
@@ -764,7 +766,7 @@ function connectGuide(raw){
  }
  const learnerStyle=doc.createElement("style");
  learnerStyle.textContent="main{padding:12px!important}main > [hidden]{display:none!important}#sources[hidden]{display:none!important}main > section:first-of-type{margin-top:12px}main > section:first-of-type > h2:first-child{margin-top:0}details.learner-open-teaching > summary{display:none!important}details.learner-open-teaching{border:0;padding:0;margin:8px 0}.rhs-feedback-total{display:none!important}";
- doc.head.append(learnerStyle);
+ doc.head.append(learnerStyle);enhanceMobileGuide(doc);
  const base=doc.createElement("base");base.href=path(guidePath(state.unit));doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
  if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=new Set([state.unit]);guide();
@@ -786,7 +788,7 @@ async function init(){
  $("progressReattempt").onclick=()=>{const item=state.items[state.position];if(item)show(item.id);};
  progressFilter=createProgressFilter({host:$("studentProgressFilter"),course:"J277",onFilterChange:()=>{state.position=0;show();},onDataChange:()=>{syncProgressNavigation();}});
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
- selectUnit();$("app").hidden=false;void progressFilter.refresh();
+ selectUnit();$("app").hidden=false;mountMobileRevision({getMode:()=>state.mode,setMode:mode});void progressFilter.refresh();
  setText("state","Revision ready");$("notice").hidden=true;
  }catch(err){$("notice").hidden=false;setText("notice","Unable to load current central revision sources: "+err.message+". The approved specification-led guide must be present at "+guidePath(state.unit)+". No legacy fallback is used.");}
 }

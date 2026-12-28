@@ -6,6 +6,7 @@ on:
       - 'tools/revision/**'
       - 'docs/audits/*-spec-led-*.html'
       - 'qa/master-audit-2026/revision-answer-consistency.cjs'
+      - 'qa/master-audit-2026/revision-mobile-acceptance.cjs'
       - '.github/workflows/revision-answer-consistency.yml'
 permissions:
   contents: read
@@ -26,3 +27,4 @@ jobs:
           PID=$!
           trap 'kill "$PID" || true' EXIT
           node qa/master-audit-2026/revision-answer-consistency.cjs
+          node qa/master-audit-2026/revision-mobile-acceptance.cjs
