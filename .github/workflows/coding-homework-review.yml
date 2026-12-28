@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/coding-lab-homework.test.mjs tests/coding-homework-generator.test.mjs
+      - run: node --test tests/coding-lab-homework.test.mjs tests/coding-homework-generator.test.mjs tests/coding-homework-selection.test.mjs tests/coding-homework-calendar.test.mjs tests/coding-homework-python.test.mjs
       - run: node tools/coding_homework/generate.mjs review-output
       - name: Install print rendering tools
         run: |
