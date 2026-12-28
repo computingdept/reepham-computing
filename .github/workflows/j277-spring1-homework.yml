@@ -45,6 +45,8 @@ jobs:
             const $=id=>page.locator("#"+id);
             assert.equal(await $("period").inputValue(),"spring1");
             assert.equal(await $("lab").inputValue(),"ocr-erl");
+            assert.equal(await page.locator("#choices input").count(),54);
+            assert.equal(await page.locator('#choices input[value^="paper-pilot-"]').count(),6);
             assert.match(await $("calendarSummary").textContent(),/6 teaching weeks · 6 required challenges/);
             await $("fill").click();
             assert.equal(await page.locator("#choices input:checked").count(),6);
@@ -68,7 +70,14 @@ jobs:
                 assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
                 assert.equal(book.pages,16);
                 await assert.rejects(renderHomework(read,{selection,language:lang}));
-                html=book.html;
+                await $("clear").click();
+                for(const id of selection)await page.locator('#choices input[value="'+id+'"]').check();
+                assert.equal(await $("generate").isEnabled(),true);
+                await $("lab").selectOption(lang);
+                await $("generate").click();
+                await page.waitForFunction(()=>!document.getElementById("print").disabled);
+                html=await $("preview").getAttribute("srcdoc");
+                assert.equal(html,book.html);
               }else{
                 await $("lab").selectOption(lang);
                 await $("generate").click();
@@ -107,6 +116,17 @@ jobs:
               await print.close();
               assert.equal(findings.pages,16);
               assert.deepEqual(findings.issues,[]);
+            }
+            await $("clear").click();
+            const original=await page.locator('#choices input:not([value^="paper-pilot-"])').evaluateAll(nodes=>nodes.slice(0,3).map(n=>n.value));
+            const mixed=[...original,"paper-pilot-j277-72","paper-pilot-j277-73","paper-pilot-j277-74"];
+            for(const id of mixed)await page.locator('#choices input[value="'+id+'"]').check();
+            for(const lang of ["ocr-erl","python"]){
+              await $("lab").selectOption(lang);
+              await $("generate").click();
+              await page.waitForFunction(()=>!document.getElementById("print").disabled);
+              const html=await $("preview").getAttribute("srcdoc");
+              for(const id of mixed)assert.ok(html.includes('data-assignment="'+id+'"'));
             }
           }finally{await browser.close();}
           JS
