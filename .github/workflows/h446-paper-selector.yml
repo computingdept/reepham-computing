@@ -1,0 +1,131 @@
+name: H446 shared paper homework selector
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exercise/coding-lab/homework/generate.html'
+      - 'tools/coding_homework/h446-*.mjs'
+      - '.github/workflows/h446-paper-selector.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Validate course switching, all H446 CodeLabs and larger selections
+        run: |
+          mkdir -p h446-selector-review
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {chromium} from "playwright";
+          import {writeFile} from "node:fs/promises";
+          const browser=await chromium.launch();
+          const expected={};
+          try{
+            const page=await browser.newPage({viewport:{width:1280,height:900}});
+            const errors=[];
+            page.on("pageerror",e=>errors.push(e.message));
+            await page.goto("http://127.0.0.1:8765/exercise/coding-lab/homework/generate.html");
+            const $=id=>page.locator("#"+id);
+            await $("filters").waitFor({state:"visible"});
+            await page.waitForFunction(()=>!document.getElementById("filters").disabled);
+            assert.equal(await $("course").inputValue(),"j277");
+            assert.equal(await $("lab").inputValue(),"ocr-erl");
+            const j277Count=await page.locator("#choices input").count();
+            await $("course").selectOption("h446");
+            await page.waitForFunction(()=>!document.getElementById("filters").disabled);
+            assert.equal(await $("lab").inputValue(),"csharp");
+            const streams=[["csharp",120],["ocr-erl",120],["sql",40],["lmc",40],["web",16]];
+            const frame=page.frameLocator("#preview");
+            async function verifyBook(name,number,ids){
+              await $("generate").click();
+              await page.waitForFunction(()=>!document.getElementById("print").disabled);
+              assert.equal(await frame.locator(".page").count(),4+2*number);
+              assert.deepEqual(await frame.locator('[data-kind="design"]').evaluateAll(es=>es.map(e=>e.dataset.assignment)),ids);
+              assert.match(await frame.locator(".head").first().textContent(),/OCR H446/);
+              const html=await $("preview").getAttribute("srcdoc");
+              assert.ok(html);
+              const print=await browser.newPage({viewport:{width:794,height:1123}});
+              await print.emulateMedia({media:"print"});
+              await print.setContent(html,{waitUntil:"load"});
+              await print.evaluate(()=>document.fonts.ready);
+              const issues=await print.evaluate(()=>[...document.querySelectorAll("section.page")].flatMap(p=>{
+                const b=p.querySelector(".body").getBoundingClientRect(),f=p.querySelector(".foot").getBoundingClientRect();
+                return [ ...(b.bottom>f.top+2?[{page:p.dataset.page,issue:"footer overlap"}]:[]), ...[...p.querySelector(".body").querySelectorAll("*")].filter(e=>!(e instanceof SVGElement)).flatMap(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.bottom>b.bottom+2||r.right>b.right+2||r.left<b.left-2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2))?[{page:p.dataset.page,element:e.tagName,cls:e.className}]:[];}) ];
+              }));
+              await writeFile("h446-selector-review/"+name+".html",html);
+              await print.pdf({path:"h446-selector-review/"+name+".pdf",preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+              await print.close();
+              expected[name]=4+2*number;
+              assert.deepEqual(issues,[],name);
+              console.log("H446_SELECTOR_PASS",name,number,expected[name]);
+            }
+            for(const [lang,count] of streams){
+              await $("lab").selectOption(lang);
+              assert.equal(await page.locator("#choices input").count(),count);
+              assert.equal(await $("bankCount").textContent(),String(count));
+              const topics=await $("topic").locator("option").evaluateAll(os=>os.slice(1).map(o=>o.value));
+              assert.ok(topics.length);
+              await $("topic").selectOption(topics[0]);
+              assert.ok(await page.locator("#choices input").count()>0);
+              await $("topic").selectOption("");
+              await $("level").selectOption("1");
+              assert.ok(await page.locator("#choices input").count()>0);
+              await $("level").selectOption("");
+              await $("mode").selectOption("calendar");
+              await $("period").selectOption("spring1");
+              await $("perWeek").selectOption("1");
+              await $("fill").click();
+              const ids=await page.locator("#choices input:checked").evaluateAll(es=>es.map(e=>e.value));
+              // Automatic selection orders by difficulty; read the expected order from the source labels.
+              const ordered=await page.locator("#choices label").evaluateAll(ls=>ls.filter(l=>l.querySelector("input").checked).map(l=>({id:l.querySelector("input").value,level:Number(l.textContent.match(/Level (\d)/)[1])})).sort((a,b)=>a.level-b.level||a.id.localeCompare(b.id,undefined,{numeric:true})).map(r=>r.id));
+              assert.equal(ids.length,6);
+              await verifyBook(lang+"-spring1",6,ordered);
+              await $("clear").click();
+              assert.ok(await $("preview").isHidden());
+              await $("mode").selectOption("individual");
+              const selected=await page.locator("#choices input").evaluateAll((es,n)=>es.slice(0,n).map(e=>e.value),Math.min(count,24));
+              for(const id of selected)await page.locator('#choices input[value="'+id+'"]').check();
+              await verifyBook(lang+"-maximum",selected.length,selected);
+              await $("clear").click();
+            }
+            await $("course").selectOption("j277");
+            await page.waitForFunction(()=>!document.getElementById("filters").disabled);
+            assert.equal(await $("lab").inputValue(),"ocr-erl");
+            assert.equal(await page.locator("#choices input").count(),j277Count);
+            assert.deepEqual(errors,[]);
+          }finally{await browser.close();}
+          await writeFile("h446-selector-review/expected.json",JSON.stringify(expected));
+          JS
+          python3 - <<'PY'
+          import pathlib,re,subprocess,json
+          root=pathlib.Path("h446-selector-review")
+          expected=json.loads((root/"expected.json").read_text())
+          assert len(expected)==10
+          for name,count in expected.items():
+              p=root/(name+".pdf")
+              info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+              assert int(re.search(r"^Pages:\s+(\d+)",info,re.M)[1])==count
+              size=re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts",info,re.M)
+              assert size and abs(float(size[1])-595.28)<2 and abs(float(size[2])-841.89)<2
+              for n in range(1,count+1):
+                  page=subprocess.check_output(["pdftotext","-f",str(n),"-l",str(n),"-layout",str(p),"-"],text=True)
+                  assert re.search(r"\b"+str(n)+r"\s*/\s*"+str(count)+r"\b",page),(p,n)
+              print(name,"PASS:",count,"A4 pages")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-selector-review
+          path: h446-selector-review/
