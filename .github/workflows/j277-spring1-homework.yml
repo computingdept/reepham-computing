@@ -1,0 +1,117 @@
+name: J277 Spring 1 paper homework acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exercise/coding-lab/homework/**'
+      - 'tools/coding_homework/**'
+      - 'data/database/coding_lab/**'
+      - '.github/workflows/j277-spring1-homework.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Verify teacher controls and both physical Spring 1 booklets
+        run: |
+          mkdir -p spring1-review
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/spring1-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {chromium} from "playwright";
+          import {writeFile} from "node:fs/promises";
+          const origin="http://127.0.0.1:8765";
+          for(let i=0;i<40;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
+          const browser=await chromium.launch();
+          try{
+            const page=await browser.newPage({viewport:{width:1280,height:900}});
+            await page.goto(origin+"/exercise/coding-lab/homework/generate.html");
+            await page.waitForFunction(()=>!document.getElementById("filters").disabled);
+            const $=id=>page.locator("#"+id);
+            assert.equal(await $("period").inputValue(),"spring1");
+            assert.equal(await $("lab").inputValue(),"ocr-erl");
+            assert.match(await $("calendarSummary").textContent(),/6 teaching weeks · 6 required challenges/);
+            await $("fill").click();
+            assert.equal(await page.locator("#choices input:checked").count(),6);
+            // Select a topic which excludes at least one of the selected rows.
+            const options=await $("topic").locator("option").evaluateAll(o=>o.map(x=>x.value).filter(Boolean));
+            const labels=await page.locator("#choices label").evaluateAll(ls=>ls.filter(l=>l.querySelector("input").checked).map(l=>l.textContent));
+            const topic=options.find(t=>labels.some(l=>!l.includes(t)));
+            assert.ok(topic,"Expected an incompatible topic for filter regression");
+            await $("topic").selectOption(topic);
+            assert.ok(await page.locator("#choices input:checked").count()<6);
+            assert.equal(await $("generate").isDisabled(),true);
+            await $("topic").selectOption("");
+            await $("fill").click();
+            assert.equal(await page.locator("#choices input:checked").count(),6);
+            for(const lang of ["ocr-erl","python"]){
+              await $("lab").selectOption(lang);
+              await $("generate").click();
+              await page.waitForFunction(()=>!document.getElementById("print").disabled);
+              const html=await $("preview").getAttribute("srcdoc");
+              assert.ok(html);
+              assert.match(html,/Spring 1/);
+              assert.match(html,/6 Jan/);
+              assert.match(html,/12 Feb/);
+              assert.match(html,/TEACHER REVIEW DRAFT/);
+              assert.match(html,lang==="python"?/Python quick reference/:/OCR ERL quick reference/);
+              await writeFile("spring1-review/"+lang+".html",html);
+              const print=await browser.newPage({viewport:{width:794,height:1123}});
+              await print.emulateMedia({media:"print"});
+              await print.setContent(html,{waitUntil:"load"});
+              await print.evaluate(()=>document.fonts.ready);
+              const findings=await print.evaluate(()=>{
+                const issues=[];
+                const pages=[...document.querySelectorAll("section.page")];
+                for(const p of pages){
+                  const body=p.querySelector(".body"),foot=p.querySelector(".foot");
+                  const b=body.getBoundingClientRect(),f=foot.getBoundingClientRect();
+                  for(const e of body.querySelectorAll("*")){
+                    if(e instanceof SVGElement)continue;
+                    const r=e.getBoundingClientRect();
+                    if(!r.width||!r.height)continue;
+                    if(r.bottom>b.bottom+2||r.left<b.left-2||r.right>b.right+2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2))issues.push({page:p.dataset.page,element:e.tagName});
+                  }
+                  if(b.bottom>f.top+2)issues.push({page:p.dataset.page,element:"footer overlap"});
+                }
+                return {pages:pages.length,issues};
+              });
+              await writeFile("spring1-review/"+lang+"-layout.json",JSON.stringify(findings,null,2));
+              await print.pdf({path:"spring1-review/"+lang+".pdf",preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+              await print.close();
+              assert.equal(findings.pages,16);
+              assert.deepEqual(findings.issues,[]);
+            }
+          }finally{await browser.close();}
+          JS
+          python3 - <<'PY'
+          import re, subprocess
+          for lang in ('ocr-erl','python'):
+              pdf=f'spring1-review/{lang}.pdf'
+              info=subprocess.check_output(['pdfinfo',pdf],text=True)
+              assert int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1])==16,lang
+              size=re.search(r'^Page size:\s+([\d.]+) x ([\d.]+) pts',info,re.M)
+              assert size and abs(float(size[1])-595.28)<2 and abs(float(size[2])-841.89)<2,lang
+              for n in range(1,17):
+                  page=subprocess.check_output(['pdftotext','-f',str(n),'-l',str(n),'-layout',pdf,'-'],text=True)
+                  assert re.search(r'\b'+str(n)+r'\s*/\s*16\b',page), (lang,n)
+              print(lang,'PASS: 16 A4 pages and all page numbers')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spring1-homework-review
+          path: spring1-review/
