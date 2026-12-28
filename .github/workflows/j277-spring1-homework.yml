@@ -33,7 +33,7 @@ jobs:
           import assert from "node:assert/strict";
           import {chromium} from "playwright";
           import {writeFile,readFile} from "node:fs/promises";
-          import {renderHomework} from "./tools/coding_homework/renderer.mjs";
+          import {renderHomework,paperExpansionCandidateGroups} from "./tools/coding_homework/renderer.mjs";
           const read=async p=>JSON.parse(await readFile("data/database/coding_lab/"+p,"utf8"));
           const origin="http://127.0.0.1:8765";
           for(let i=0;i<40;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
@@ -61,10 +61,18 @@ jobs:
             await $("topic").selectOption("");
             await $("fill").click();
             assert.equal(await page.locator("#choices input:checked").count(),6);
-            for(const pilot of [false,true])for(const lang of ["ocr-erl","python"]){
-              const filename=(pilot?"pilot-":"")+lang;
+            for(const group of [null,[],...paperExpansionCandidateGroups])for(const lang of ["ocr-erl","python"]){
+              const candidate=group?.length>0;
+              const filename=(candidate?"candidate-"+(paperExpansionCandidateGroups.indexOf(group)+1)+"-":group?"pilot-":"")+lang;
               let html;
-              if(pilot){
+              if(candidate){
+                const selection=group.map(n=>"paper-pilot-j277-"+n);
+                const [book]=await renderHomework(read,{selection,language:lang,calendar:{period:"spring1",perWeek:1},expansionCandidates:true});
+                assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
+                assert.equal(book.pages,16);
+                await assert.rejects(renderHomework(read,{selection,language:lang,expansionPilot:true}));
+                html=book.html;
+              }else if(group){
                 const selection=[72,73,74,75,76,77].map(n=>"paper-pilot-j277-"+n);
                 const [book]=await renderHomework(read,{selection,language:lang,calendar:{period:"spring1",perWeek:1},expansionPilot:true});
                 assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
@@ -132,7 +140,7 @@ jobs:
           JS
           python3 - <<'PY'
           import re, subprocess
-          for lang in ('ocr-erl','python','pilot-ocr-erl','pilot-python'):
+          for lang in ('ocr-erl','python','pilot-ocr-erl','pilot-python',*(f'candidate-{level}-{language}' for level in range(1,5) for language in ('ocr-erl','python'))):
               pdf=f'spring1-review/{lang}.pdf'
               info=subprocess.check_output(['pdfinfo',pdf],text=True)
               assert int(re.search(r'^Pages:\s+(\d+)',info,re.M)[1])==16,lang
