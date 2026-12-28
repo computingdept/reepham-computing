@@ -41,8 +41,9 @@ img{width:150px;height:auto;display:block;margin:0 auto 24px}
 <div id="entranceChoices">
 <a id="openLogin" class="action" href="./synergy-computing-login-test.html" aria-describedby="login-reason">Log in</a>
 <p class="reason" id="login-reason">Save and track your progress in Revision and CodeLab.</p>
-<a class="action guest" href="./index.html" aria-describedby="guest-reason">Continue as a guest</a>
+<a id="guestLink" class="action guest" href="./index.html?guest=1" aria-describedby="guest-reason">Continue as a guest</a>
 <p class="reason" id="guest-reason">Access the same learning resources without saving personal progress.</p>
+<p class="notice" id="entranceStatus" role="status" aria-live="polite"></p>
 </div>
 <div id="loginPanel" hidden>
 <form id="signIn" method="post">
@@ -85,10 +86,26 @@ form.addEventListener('submit',async event=>{
 });
 const choices=document.getElementById('entranceChoices'), panel=document.getElementById('loginPanel'), open=document.getElementById('openLogin'), back=document.getElementById('backToChoices');
 function showLogin(){choices.hidden=true;panel.hidden=false;document.getElementById('username').focus();}
-open.addEventListener('click',event=>{event.preventDefault();showLogin();});
+const homeVisit=new URLSearchParams(location.search).get('home')==='1';
+const entranceStatus=document.getElementById('entranceStatus');
+function showSessionChoice(active){
+ open.textContent=active?'Continue to my course':'Log in';
+ document.getElementById('login-reason').textContent=active?'Continue learning with your current sign-in.':'Save and track your progress in Revision and CodeLab.';
+ document.getElementById('guestLink').textContent=active?'Browse learning resources':'Continue as a guest';
+ document.getElementById('guest-reason').textContent=active?'Choose another learning resource without signing out.':'Access the same learning resources without saving personal progress.';
+}
+open.addEventListener('click',async event=>{
+ event.preventDefault();if(busy)return;
+ const session=sessionStorage.getItem(key);
+ if(!session||!homeVisit){showLogin();return;}
+ waiting(true);entranceStatus.textContent='Opening your course…';
+ try{await route(session);}
+ catch(error){waiting(false);if(error.status===401||error.status===403){sessionStorage.removeItem(key);showSessionChoice(false);entranceStatus.textContent='';showLogin();status.textContent='Your session has expired. Please log in again.';}else entranceStatus.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
+});
 back.addEventListener('click',()=>{if(busy)return;pin.value='';status.textContent='';panel.hidden=true;choices.hidden=false;open.focus();});
 const existing=sessionStorage.getItem(key);
-if(existing){waiting(true);route(existing).catch(error=>{if(error.status===401||error.status===403)sessionStorage.removeItem(key);waiting(false);});}
+if(existing&&homeVisit)showSessionChoice(true);
+else if(existing){waiting(true);route(existing).catch(error=>{if(error.status===401||error.status===403)sessionStorage.removeItem(key);waiting(false);});}
 })();
 </script>
 </body>
