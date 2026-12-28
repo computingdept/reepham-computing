@@ -260,3 +260,6 @@ export async function renderHomework(read,{release=false,selection=null,calendar
  }
  return report;
 }
+
+// Reuse the established paper layout in isolated course-specific review renderers.
+export const paperWorkbookBaseCSS=CSS+PRINT_CODE_CSS+COMPACT_WORKBOOK_CSS+FRONT_MATTER_CSS;
