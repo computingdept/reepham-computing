@@ -31,18 +31,18 @@ jobs:
           import assert from "node:assert/strict";
           import {readFile,writeFile} from "node:fs/promises";
           import {chromium} from "playwright";
-          import {renderH446Homework,pilotIds,candidateGroups,candidateIds} from "./tools/coding_homework/h446-renderer.mjs";
+          import {renderH446Homework,pilotIds,validatedIds,validatedGroups,candidateGroups,candidateIds} from "./tools/coding_homework/h446-renderer.mjs";
           const read=async p=>JSON.parse(await readFile("data/database/coding_lab/"+p,"utf8"));
           await assert.rejects(renderH446Homework(read,{release:true}));
-          await assert.rejects(renderH446Homework(read,{selection:["h446-pilot-007"],calendar:null}));
-          assert.equal(new Set([...pilotIds,...candidateIds]).size,pilotIds.length+candidateIds.length);
-          const groups=[pilotIds,...candidateGroups];
+          await assert.rejects(renderH446Homework(read,{selection:["h446-pilot-031"],calendar:null}));
+          assert.equal(new Set([...validatedIds,...candidateIds]).size,validatedIds.length+candidateIds.length);
+          const groups=[...validatedGroups,...candidateGroups];
           await writeFile("h446-paper-review/expected-count.json",JSON.stringify(groups.length*2));
           const browser=await chromium.launch();
           const failures=[];
           try{
             for(const group of groups)for(const language of ["csharp","ocr-erl"]){
-              const candidate=group!==pilotIds, filename="group-"+(groups.indexOf(group)+1)+"-"+language;
+              const candidate=candidateGroups.includes(group), filename="group-"+(groups.indexOf(group)+1)+"-"+language;
               const book=await renderH446Homework(read,{language,selection:group,expansionCandidates:candidate});
               if(candidate)await assert.rejects(renderH446Homework(read,{language,selection:group}));
               assert.equal(book.pages,16);
