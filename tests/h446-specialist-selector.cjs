@@ -32,8 +32,17 @@ const assert=require("node:assert/strict");
  await maze.locator("#next").click();await maze.locator("#mcq").waitFor({state:"visible"});assert.ok(await maze.locator(".file #run").isHidden());assert.ok(await maze.locator("#next").isDisabled());
  await maze.locator("#prev").click();assert.ok(await maze.locator(".file #run").isVisible());
  await maze.locator("#teacherToggle").click();await maze.locator("#p1").click();
- assert.ok(await maze.locator("#next").isVisible());assert.ok(await maze.locator("#runPreview").isVisible());
- for(const mode of ["m2","m3"]){await maze.locator("#"+mode).click();let old=await maze.locator("#game").getAttribute("srcdoc");await maze.locator(".file #run").click();let fresh=await maze.locator("#game").getAttribute("srcdoc");assert.notEqual(fresh,old);await maze.locator("#runPreview").click();assert.notEqual(await maze.locator("#game").getAttribute("srcdoc"),fresh);}
+ // Practical stages deliberately expose a single Run & check action, including Teacher Preview.
+ assert.ok(await maze.locator("#next").isVisible());assert.ok(await maze.locator("#runPreview").isHidden());
+ for(const mode of ["m2","m3"]){
+  await maze.locator("#"+mode).click();await maze.locator("#p1").click();
+  assert.ok(await maze.locator("#runPreview").isHidden());
+  assert.match(await maze.locator(".file #run").textContent(),/Run & check/);
+  const old=await maze.locator("#game").getAttribute("srcdoc");
+  await maze.locator(".file #run").click();
+  const fresh=await maze.locator("#game").getAttribute("srcdoc");assert.notEqual(fresh,old);
+  await maze.locator(".file #run").click();assert.notEqual(await maze.locator("#game").getAttribute("srcdoc"),fresh);
+ }
  await maze.locator("#teacherToggle").click();
  await page.selectOption("#lesson","072");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("H446 072")&&!document.querySelector("#game").hidden);
  const movement=page.frameLocator("#game");await movement.getByText("Prepare the keyboard",{exact:true}).waitFor();
