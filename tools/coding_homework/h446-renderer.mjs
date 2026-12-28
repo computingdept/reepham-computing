@@ -375,11 +375,226 @@ Object.assign(focus,{
     "lines": 14
   }
 });
-export const validatedIds=Object.freeze(Array.from({length:30},(_,i)=>'h446-pilot-'+String(i+1).padStart(3,'0')));
+Object.assign(focus,{
+  "100": {
+    "task": "Write the outer traversal that starts a component search for each unvisited vertex. Assume a component-search routine exists. Complete formatting online.",
+    "plan": "Draw disconnected components, including an isolated vertex.",
+    "lines": 12
+  },
+  "101": {
+    "task": "Write bounded linear-probing search with wraparound and the appropriate stopping checks. Complete insertion online.",
+    "plan": "Trace collisions around the seven slots.",
+    "lines": 14
+  },
+  "102": {
+    "task": "Write bounded search distinguishing never-used and deleted slots. Complete insertion and removal online.",
+    "plan": "Trace a search crossing a deletion marker.",
+    "lines": 14
+  },
+  "103": {
+    "task": "Write lookup by following the linked chain for the hash location. Complete insertion and removal online.",
+    "plan": "Draw a collision chain and show removal without breaking it.",
+    "lines": 12
+  },
+  "104": {
+    "task": "Write the resize-and-reinsert step, assuming the insertion routine and occupied entries are available. Complete duplicate and threshold checks online.",
+    "plan": "Sketch storage before and after doubling and rehashing.",
+    "lines": 14
+  },
+  "105": {
+    "task": "Write the first-match linear search returning the name or Not found. Assume the Entry array exists.",
+    "plan": "Trace the examined records in original order.",
+    "lines": 12
+  },
+  "106": {
+    "task": "Write binary search returning the matching name or Not found. Assume the sorted array exists.",
+    "plan": "Trace inclusive low and high bounds.",
+    "lines": 14
+  },
+  "107": {
+    "task": "Write the inner bubble-sort pass using the stated key and tie comparison. Assume the array and pass bound exist.",
+    "plan": "Trace one pass containing equal keys.",
+    "lines": 14
+  },
+  "108": {
+    "task": "Write the insertion step using the specified key and tie comparison. Assume the array and current index exist.",
+    "plan": "Trace shifting entries while preserving the stated tie rule.",
+    "lines": 14
+  },
+  "109": {
+    "task": "Write the merge loop comparing the next available entries using the specified ordering. Assume the indices and temporary array exist.",
+    "plan": "Draw the split and merge and show equal-key handling.",
+    "lines": 14
+  },
+  "110": {
+    "task": "Write the partition loop using the scenario's ordering. Assume pivot and indices are initialised. Complete pivot placement and recursion online.",
+    "plan": "Trace partitioning with equal keys.",
+    "lines": 14
+  },
+  "111": {
+    "task": "Write the recursive include/exclude decision and undo step. Assume the choices and selection state exist. Complete setup and formatting online.",
+    "plan": "Sketch a search tree with a failed branch and backtracking.",
+    "lines": 14
+  },
+  "112": {
+    "task": "Write the neighbour relaxation step using the stated tie rule. Assume distances and predecessor arrays exist. Complete vertex selection and reconstruction online.",
+    "plan": "Trace updates to distance and predecessor tables.",
+    "lines": 12
+  },
+  "113": {
+    "task": "Write the neighbour update step for a cheaper g cost, including the heuristic and f calculation. Complete node selection and reconstruction online.",
+    "plan": "Sketch the grid and calculate g, h and f for a candidate square.",
+    "lines": 12
+  },
+  "114": {
+    "task": "Write the Hire operation with validation and a polymorphic Price call. Assume the equipment collection and hire state exist. Complete other operations online.",
+    "plan": "Draw the inheritance and composition relationships.",
+    "lines": 14
+  },
+  "115": {
+    "task": "Correct the starter's syntax and calculation errors on paper. Use the printed starter as the source.",
+    "plan": "Explain the difference between the syntax and logic errors.",
+    "lines": 10,
+    "debug": true
+  },
+  "116": {
+    "task": "Correct the starter's loop boundaries and return the sum. Use the printed starter as the source.",
+    "plan": "Trace empty, single-element and longer arrays.",
+    "lines": 10,
+    "debug": true
+  },
+  "117": {
+    "task": "Write the inner comparison/swap step with separate counters. Complete the outer loop and early exit online.",
+    "plan": "Trace comparisons and swaps for one pass.",
+    "lines": 12
+  },
+  "118": {
+    "task": "Write the cached recursive calculation, including the counter and cache-hit check. Complete the uncached comparison online.",
+    "plan": "Explain the time and space trade-off of storing results.",
+    "lines": 14
+  },
+  "119": {
+    "task": "Correct the starter's state declaration and validation logic. Use the printed starter as the source.",
+    "plan": "Explain independent object state and rejected transactions.",
+    "lines": 12,
+    "debug": true
+  },
+  "120": {
+    "task": "Write the bounded hash search and its inspection counter. Complete the array-search comparison online.",
+    "plan": "Trace the number of inspected slots and compare with linear search.",
+    "lines": 14
+  },
+  "079": {
+    "task": "Write Add with a duplicate-ID check, assuming the record collection exists. Complete Remove and Display online.",
+    "plan": "Sketch the record structure and trace attempts to insert duplicate IDs.",
+    "lines": 14
+  },
+  "080": {
+    "task": "Write indexed insertion and removal with bounds checks using the selected language's collection representation.",
+    "plan": "Trace an insertion and removal at the beginning and end.",
+    "lines": 14
+  },
+  "081": {
+    "task": "Write replacement and removal of a coordinate pair at a valid index. Complete insertion and display online.",
+    "plan": "Represent the coordinate collection before and after the edits.",
+    "lines": 12
+  },
+  "082": {
+    "task": "Write the bracket-processing loop, assuming a stack and input string exist. Check closing brackets and final empty state.",
+    "plan": "Trace stack contents for matched, mismatched and unclosed brackets.",
+    "lines": 14
+  },
+  "083": {
+    "task": "Write FIFO removal with the empty check and logical count update. Assume the array exists. Complete insertion and display online.",
+    "plan": "Draw the queue before and after removing its first element.",
+    "lines": 12
+  },
+  "084": {
+    "task": "Write Pop and Peek with empty checks. Assume the stack exists. Complete Push and non-destructive display online.",
+    "plan": "Trace the stack and distinguish Peek from Pop.",
+    "lines": 12
+  },
+  "085": {
+    "task": "Write Dequeue and Peek with empty checks. Assume the queue exists. Complete Enqueue and display online.",
+    "plan": "Trace the queue and distinguish Peek from Dequeue.",
+    "lines": 12
+  },
+  "086": {
+    "task": "Write Visit and Back using the current page and two stacks. Complete Forward and Current online.",
+    "plan": "Draw the back and forward stacks after navigation and a new visit.",
+    "lines": 14
+  },
+  "087": {
+    "task": "Write Enqueue with wraparound and the full check. Assume circular storage and indices exist.",
+    "plan": "Trace front, rear and count across a wraparound.",
+    "lines": 12
+  },
+  "088": {
+    "task": "Write traversal from head using the next-index array. Assume the arrays exist.",
+    "plan": "Draw physical slots and logical linked order.",
+    "lines": 10
+  },
+  "089": {
+    "task": "Write the link updates for insertion after a located node using a free slot. Complete slot allocation and deletion online.",
+    "plan": "Draw the links before and after insertion, including the tail case.",
+    "lines": 12
+  },
+  "090": {
+    "task": "Write append, maintaining both directions and head/tail references. Complete insertion and traversal online.",
+    "plan": "Draw the forward and backward links for an empty and non-empty list.",
+    "lines": 14
+  },
+  "091": {
+    "task": "Write the removal link updates for an already located node, including head and tail cases. Complete the search online.",
+    "plan": "Draw removal of first, last and middle nodes.",
+    "lines": 14
+  },
+  "092": {
+    "task": "Write recursive inorder traversal using integer child indices and the -1 base case. Complete preorder online.",
+    "plan": "Trace both traversal orders for a small tree.",
+    "lines": 12
+  },
+  "093": {
+    "task": "Write ordered search using the array-based BST links. Complete insertion, deletion and reuse online.",
+    "plan": "Draw the index-based tree and sketch the three deletion cases.",
+    "lines": 14
+  },
+  "094": {
+    "task": "Write recursive preorder and inorder traversal using Node references and null base cases. Assume output storage exists.",
+    "plan": "Label both visiting orders on the same tree.",
+    "lines": 14
+  },
+  "095": {
+    "task": "Write recursive name search using the ordered child collection. Complete editing and traversal online.",
+    "plan": "Sketch the tree and explain how root protection affects deletion.",
+    "lines": 14
+  },
+  "096": {
+    "task": "Write the recursive range traversal with pruning, assuming a valid range and output storage. Complete input handling online.",
+    "plan": "Show which branches can be skipped for a chosen range.",
+    "lines": 14
+  },
+  "097": {
+    "task": "Write the neighbour traversal of one matrix row in ascending index order.",
+    "plan": "Draw directed and undirected adjacency matrices.",
+    "lines": 10
+  },
+  "098": {
+    "task": "Write recursive DFS using shared visited flags and ascending neighbours. Complete disconnected traversal online.",
+    "plan": "Trace visit order including an isolated vertex.",
+    "lines": 14
+  },
+  "099": {
+    "task": "Write the BFS loop with ascending neighbours, assuming initialised queue and visited flags. Complete graph editing online.",
+    "plan": "Trace the queue and visited set for a small network.",
+    "lines": 14
+  }
+});
+export const validatedIds=Object.freeze(Array.from({length:78},(_,i)=>'h446-pilot-'+String(i+1).padStart(3,'0')));
 export const validatedGroups=Object.freeze(Array.from({length:validatedIds.length/6},(_,i)=>Object.freeze(validatedIds.slice(i*6,i*6+6))));
 export const candidateIds=Object.freeze(Object.keys(focus).map(n=>"h446-pilot-"+n).filter(id=>!validatedIds.includes(id)));
 export const candidateGroups=Object.freeze(Array.from({length:candidateIds.length/6},(_,i)=>Object.freeze(candidateIds.slice(i*6,i*6+6))));
-const extraCSS=".page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.page[data-kind=design] .req{font-size:11pt;line-height:1.25}.page[data-kind=design] .body>p{font-size:11pt}.planning{flex:1;border:1px solid #777;min-height:80mm;padding:3mm}.notes{border-bottom:1px dotted #555;height:9mm}.code tr.handwrite td{height:7.5mm}.task-instruction{font-size:10pt}.tests td{height:11mm}.ref-note{font-size:11pt}.page[data-kind=back] .body{gap:3mm}";
+const extraCSS=".debug-starter{font:9pt/1.1 Consolas,monospace;white-space:pre-wrap;border:1px solid #aaa;padding:2mm;margin:0;overflow-wrap:anywhere}.page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.page[data-kind=design] .req{font-size:11pt;line-height:1.25}.page[data-kind=design] .body>p{font-size:11pt}.planning{flex:1;border:1px solid #777;min-height:80mm;padding:3mm}.notes{border-bottom:1px dotted #555;height:9mm}.code tr.handwrite td{height:7.5mm}.task-instruction{font-size:10pt}.tests td{height:11mm}.ref-note{font-size:11pt}.page[data-kind=back] .body{gap:3mm}";
 export async function renderH446Homework(read,{selection=pilotIds,language="csharp",calendar={period:"spring1",perWeek:1},release=false,expansionCandidates=false}={}){
  if(release)throw Error("H446 pilot is teacher review only");
  if(!["csharp","ocr-erl"].includes(language))throw Error("Unsupported H446 pilot language");
@@ -404,7 +619,7 @@ export async function renderH446Homework(read,{selection=pilotIds,language="csha
  add("testing-reference",'<h2>Testing and evidence</h2><p>Normal data is typical valid data. Boundary data is at or next to a limit. Invalid data should be rejected. For object and data structure tests, consider initial state, operation, return value and final state.</p>'+table(["Test","Type","Expected"],[["Accept age 18 (minimum 18)","Boundary","Accepted"],["Accept age 25","Normal","Accepted"],["Accept age 17","Invalid","Rejected"]],"reference-trace")+'<h3>Online follow-up</h3><p>Use the original challenge, complete the whole program, run tests and explain corrections in OneNote.</p>');
  for(const r of models){
   const d=pages.length+1;
-  add("design",title(r,"Design")+'<h3>Scenario</h3><p>'+esc(r.c.story)+'</p><h3>Full challenge requirements</h3><ul class="req">'+r.variant.req.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><h3>Plan your solution</h3><p>'+esc(r.f.plan)+'</p><div class="planning"></div>',r.id);
+  add("design",title(r,"Design")+'<h3>Scenario</h3><p>'+esc(r.c.story)+'</p><h3>Full challenge requirements</h3><ul class="req">'+r.variant.req.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><h3>Plan your solution</h3><p>'+esc(r.f.plan)+'</p>'+(r.f.debug?'<h3>Starter code to correct</h3><pre class="debug-starter">'+esc(r.variant.starter)+'</pre>':'<div class="planning"></div>'),r.id);
   const rows=Array.from({length:r.f.lines},(_,i)=>'<tr class="handwrite"><td>'+String(i+1).padStart(2,"0")+'</td><td></td></tr>').join("");
   add("code",title(r,"Code & Test")+'<p class="task-instruction"><b>Paper coding task:</b> '+esc(r.f.task)+'</p><table class="code" data-handwritten-lines="'+r.f.lines+'"><tbody>'+rows+'</tbody></table><h3>Predict the results</h3><p class="task-instruction">Use the full challenge requirements. Identify the test type and expected output or state change.</p>'+table(["Test data / operation","Test type","Expected result"],r.m.tests.slice(0,3).map(t=>[t.input,"",""]),"tests"),r.id);
   assignments.push({assignment:r.id,design:d,code:d+1});
