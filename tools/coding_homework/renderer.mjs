@@ -149,13 +149,14 @@ function graphSVG(ex,g){
  const dims=ex.template_id==="sequence"?"420 335":ex.template_id==="selection"?"540 360":"560 495";
  return '<svg class="flow" viewBox="0 0 '+dims+'" role="img" aria-label="Complete the flowchart"><defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z"/></marker></defs>'+edges+nodes+'</svg>';
 }
+export const paperExpansionChallengeNumbers=Object.freeze([72,73,74,75,76,77]);
 export async function renderHomework(read,{release=false,selection=null,calendar=null,language="ocr-erl",expansionPilot=false}={}){
  const db=await loadCodingLab(read);
  const [books,assignments,scaffolds,flows,audits,policy,tracePolicy]=await Promise.all(["booklets","assignments","code_test_scaffolds","flowcharts","reconciliation","print_code_policy","print_trace_policy"].map(x=>read("homework/"+x+".json")));
  // Review-only expansion: use canonical challenge records; never alter the source-mapped booklets.
  if(expansionPilot){
   if(release||selection===null)throw Error("Expansion pilot requires a selected teacher review draft");
-  for(const n of [72,73,74,75,76,77]){
+  for(const n of paperExpansionChallengeNumbers){
    const challenge_id="j277-"+n,implementation_id=challenge_id+"-ocr-erl",id="paper-pilot-"+challenge_id;
    if(assignments.some(a=>a.challenge_id===challenge_id))throw Error("Pilot overlaps a mapped challenge "+challenge_id);
    const c=db.challenges.get(challenge_id),v=db.implementations.get(implementation_id),m=v?.source_fields;
