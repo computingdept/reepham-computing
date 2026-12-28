@@ -1,0 +1,122 @@
+name: H446 Web paper homework acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/coding_homework/h446-web-paper.mjs'
+      - 'tools/coding_homework/renderer.mjs'
+      - 'data/database/coding_lab/web/h446-web-pilot.json'
+      - '.github/workflows/h446-web-paper.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Verify canonical Web tasks, layout and PDFs
+        run: |
+          mkdir -p h446-web-review
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFile,writeFile} from "node:fs/promises";
+          import {chromium} from "playwright";
+          import {renderH446Web,webValidatedIds,webCandidateIds,webCandidateGroups} from "./tools/coding_homework/h446-web-paper.mjs";
+          const read=async p=>JSON.parse(await readFile("data/database/coding_lab/"+p,"utf8"));
+          const bank=await read("web/h446-web-pilot.json");
+          const all=[...webValidatedIds,...webCandidateIds];
+          assert.equal(all.length,16);
+          assert.equal(new Set(all).size,16);
+          assert.deepEqual(all.slice().sort(),bank.tasks.map(t=>t.id).sort());
+          await assert.rejects(renderH446Web(read,{release:true,expansionCandidates:true}));
+          if(webCandidateIds.length)await assert.rejects(renderH446Web(read,{selection:[webCandidateIds[0]],calendar:null}));
+          const groups=[...Array.from({length:Math.ceil(webValidatedIds.length/6)},(_,i)=>webValidatedIds.slice(i*6,i*6+6)),...webCandidateGroups];
+          const expected={},failures=[];
+          const browser=await chromium.launch();
+          try{
+            for(const selection of groups){
+              const filename="web-"+(groups.indexOf(selection)+1),candidate=webCandidateGroups.includes(selection);
+              const calendar={period:"spring1",perWeek:1,...(selection.length===4?{end:"2027-01-29"}:{})};
+              const book=await renderH446Web(read,{selection,calendar,expansionCandidates:candidate});
+              const count=4+2*selection.length;
+              expected[filename]=count;
+              assert.equal(book.pages,count);
+              assert.deepEqual(book.assignments.map(a=>a.assignment),selection);
+              const page=await browser.newPage({viewport:{width:794,height:1123}});
+              await page.emulateMedia({media:"print"});
+              await page.setContent(book.html,{waitUntil:"load"});
+              await page.evaluate(()=>document.fonts.ready);
+              for(const id of selection){
+                const t=bank.tasks.find(t=>t.id===id);
+                const design=page.locator('section[data-kind="design"][data-assignment="'+id+'"]');
+                const code=page.locator('section[data-kind="code"][data-assignment="'+id+'"]');
+                assert.equal(await design.locator(".part").count(),t.parts.length);
+                assert.equal(await code.locator(".part").count(),t.parts.length);
+                for(const p of t.parts){
+                  const part=design.locator('[data-part="'+p.id+'"]');
+                  assert.ok((await part.textContent()).includes(p.prompt));
+                  const supplied=[p.starter,p.fixture,p.reference].filter(Boolean);
+                  assert.deepEqual(await part.locator(".web-listing").allTextContents(),supplied);
+                  assert.ok((await code.locator('[data-part="'+p.id+'"]').textContent()).includes(p.marks+" marks"));
+                }
+                assert.ok(await code.locator(".handwrite").count()<=14);
+                assert.ok(await code.locator(".handwrite td:nth-child(2)").evaluateAll(a=>a.every(e=>!e.textContent.trim())));
+                assert.equal(await design.locator("script,iframe,img,form").count(),0);
+              }
+              const layout=await page.evaluate(()=>{
+                const pages=[...document.querySelectorAll("section.page")],issues=[];
+                for(const p of pages){
+                  const body=p.querySelector(".body"),b=body.getBoundingClientRect(),f=p.querySelector(".foot").getBoundingClientRect();
+                  if(b.bottom>f.top+2)issues.push({page:p.dataset.page,issue:"footer overlap"});
+                  for(const e of body.querySelectorAll("*")){
+                    if(e instanceof SVGElement)continue;
+                    const r=e.getBoundingClientRect();
+                    if(!r.width||!r.height)continue;
+                    if(r.bottom>b.bottom+2||r.right>b.right+2||r.left<b.left-2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2))issues.push({page:p.dataset.page,assignment:p.dataset.assignment,element:e.tagName,cls:e.className,bottom:Math.round(r.bottom-b.bottom)});
+                  }
+                }
+                return {pages:pages.length,issues};
+              });
+              assert.equal(layout.pages,count);
+              failures.push(...layout.issues);
+              console.log("Web_LAYOUT",filename,JSON.stringify(layout));
+              await writeFile("h446-web-review/"+filename+".html",book.html);
+              await page.pdf({path:"h446-web-review/"+filename+".pdf",preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+              await page.close();
+            }
+          }finally{await browser.close();}
+          await writeFile("h446-web-review/expected.json",JSON.stringify(expected));
+          await writeFile("h446-web-review/failures.json",JSON.stringify(failures));
+          JS
+          python3 - <<'PY'
+          import pathlib, re, subprocess, json
+          root=pathlib.Path("h446-web-review")
+          expected=json.loads((root/"expected.json").read_text())
+          pdfs=list(root.glob("*.pdf"))
+          assert len(pdfs)==len(expected)
+          for p in pdfs:
+              count=expected[p.stem]
+              info=subprocess.check_output(["pdfinfo",str(p)],text=True)
+              assert int(re.search(r"^Pages:\s+(\d+)",info,re.M)[1])==count
+              size=re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts",info,re.M)
+              assert size and abs(float(size[1])-595.28)<2 and abs(float(size[2])-841.89)<2
+              for n in range(1,count+1):
+                  page=subprocess.check_output(["pdftotext","-f",str(n),"-l",str(n),"-layout",str(p),"-"],text=True)
+                  assert re.search(r"\b"+str(n)+r"\s*/\s*"+str(count)+r"\b",page),(p,n)
+              print(p.name,"PASS:",count,"A4 pages and all page numbers")
+          assert not json.loads((root/"failures.json").read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-web-review
+          path: h446-web-review/
