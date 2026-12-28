@@ -149,9 +149,25 @@ function graphSVG(ex,g){
  const dims=ex.template_id==="sequence"?"420 335":ex.template_id==="selection"?"540 360":"560 495";
  return '<svg class="flow" viewBox="0 0 '+dims+'" role="img" aria-label="Complete the flowchart"><defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z"/></marker></defs>'+edges+nodes+'</svg>';
 }
-export async function renderHomework(read,{release=false,selection=null,calendar=null,language="ocr-erl"}={}){
+export async function renderHomework(read,{release=false,selection=null,calendar=null,language="ocr-erl",expansionPilot=false}={}){
  const db=await loadCodingLab(read);
  const [books,assignments,scaffolds,flows,audits,policy,tracePolicy]=await Promise.all(["booklets","assignments","code_test_scaffolds","flowcharts","reconciliation","print_code_policy","print_trace_policy"].map(x=>read("homework/"+x+".json")));
+ // Review-only expansion: use canonical challenge records; never alter the source-mapped booklets.
+ if(expansionPilot){
+  if(release||selection===null)throw Error("Expansion pilot requires a selected teacher review draft");
+  for(const n of [72,73,74,75,76,77]){
+   const challenge_id="j277-"+n,implementation_id=challenge_id+"-ocr-erl",id="paper-pilot-"+challenge_id;
+   if(assignments.some(a=>a.challenge_id===challenge_id))throw Error("Pilot overlaps a mapped challenge "+challenge_id);
+   const c=db.challenges.get(challenge_id),v=db.implementations.get(implementation_id),m=v?.source_fields;
+   if(!c||!m||m.level!==1||m.code.split("\n").length>policy.maximum_handwritten_lines||!db.manifest.optional_implementations?.python?.by_challenge?.[challenge_id]||!m.tests?.length)throw Error("Pilot challenge requires review "+challenge_id);
+   const test_rows=m.tests.slice(0,3).map(t=>({input:t[0],shown_type:t[2]?null:"N/A",shown_expected:null}));
+   const code_test_id="paper-pilot-code-"+challenge_id;
+   assignments.push({id,challenge_id,implementation_id,code_test_id,flowchart_toolkit:true});
+   scaffolds.push({id:code_test_id,implementation_id,code_mode:"write",writing_lines:Math.max(8,m.code.split("\n").length),printed_code:[],toolkit_text:[],testing_instruction:"Predict the expected output and identify the test data type where applicable.",test_rows});
+   audits.records.push({assignment_id:id,tests:test_rows.map((t,index)=>({slot:index+1,model_test_refs:[{index,input:t.input}]}))});
+   tracePolicy.decisions.push({assignment_id:id,mode:"omit"});
+  }
+ }
  const report=[];
  if(!["ocr-erl","python"].includes(language))throw Error("Unsupported paper language");
  const python=language==="python",languageLabel=python?"Python":"OCR ERL";
