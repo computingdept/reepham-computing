@@ -2115,9 +2115,9 @@ function connectGuide(raw){
  for(const detail of main.querySelectorAll("details")){
   const summary=detail.querySelector(":scope > summary");
   const label=summary?.textContent.trim()||"";
-  if(detail.matches(".sequence,.revision-sequence-detail")||detail.querySelector(".stepper")||/^(Show remaining visual stages|Show full worked sequence)\b/i.test(label))continue;
+  if(detail.matches(".sequence,.revision-sequence-detail")||/^(Show remaining visual stages|Show full worked sequence)\b/i.test(label))continue;
   detail.open=true;
-  if(/^(Reveal\b|Show supporting diagrams\b)/i.test(label)){
+  if(/^(Reveal\b|Show (?:supporting diagrams|worked solution|model answer)\b)/i.test(label)){
    detail.classList.add("learner-open-teaching");
   }
  }

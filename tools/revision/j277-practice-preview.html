@@ -599,7 +599,7 @@ function show(targetId=null){
  if(options){for(const [i,choice] of options.entries()){const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="choice";input.value=String(i);label.append(input,document.createTextNode(choice));$("options").append(label);}}
  if(order)state.orderActivity=mountRecallOrder($("options"),order);
  if(match)state.matchActivity=mountRecallMatch($("options"),match);
- $("reveal").hidden=!!options;$("reveal").disabled=false;$("reveal").textContent=typed||order||match?"Check answer":state.mode==="exam"?"Submit answer and reveal":"Reveal answer";
+ $("reveal").hidden=!!options;$("reveal").disabled=false;$("reveal").textContent=typed||order||match?"Check answer":state.mode==="exam"?"I've attempted — reveal model answer":"Reveal answer";
 }
 function markRecallChoice(){
  const item=state.items[state.position];
@@ -756,9 +756,9 @@ function connectGuide(raw){
  for(const detail of main.querySelectorAll("details")){
   const summary=detail.querySelector(":scope > summary");
   const label=summary?.textContent.trim()||"";
-  if(detail.matches(".sequence,.revision-sequence-detail")||detail.querySelector(".stepper")||/^(Show remaining visual stages|Show full worked sequence)\b/i.test(label))continue;
+  if(detail.matches(".sequence,.revision-sequence-detail")||/^(Show remaining visual stages|Show full worked sequence)\b/i.test(label))continue;
   detail.open=true;
-  if(/^(Reveal\b|Show supporting diagrams\b)/i.test(label)){
+  if(/^(Reveal\b|Show (?:supporting diagrams|worked solution|model answer)\b)/i.test(label)){
    detail.classList.add("learner-open-teaching");
   }
  }

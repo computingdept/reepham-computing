@@ -43,12 +43,12 @@ export function createRevisionSelfMark({course,form,response,reveal,answer}){
  function reset(item,mode){
   view?.timer?.dispose();
   view={item,mode,status:null,attemptSaved:false,pending:null,inFlight:false,finished:false,timer:pilot&&item?createVisibleTimer():null,attemptSeconds:null};
-  tick.checked=false;response.readOnly=false;message.textContent="";retry.hidden=true;choices.hidden=mode!=="exam"||!item;paper.hidden=course!=="J277";
+  tick.checked=false;response.readOnly=false;message.textContent="";retry.hidden=true;choices.hidden=mode!=="exam"||!item;paper.hidden=false;
   if(pilot&&item)say(view,token()?"Progress pilot — activity duration is recorded for authorised staff.":"Progress pilot — sign in to My Work first.");
  }
  function beforeReveal(){
   const v=view;if(!v||v.mode!=="exam")return false;if(v.status!==null)return true;
-  if(course==="J277"&&!response.value.trim()&&!tick.checked){say(v,"Enter your answer, confirm paper work, or choose I'm stuck.");response.focus();return false;}
+  if(!response.value.trim()&&!tick.checked){say(v,"Enter your answer, confirm paper work, or choose I'm stuck.");response.focus();return false;}
   begin(v,"attempted");choices.hidden=true;response.readOnly=true;return true;
  }
  function automatic(item,correct){if(view?.item===item&&view.status===null)begin(view,"marked",correct?1:0);}
