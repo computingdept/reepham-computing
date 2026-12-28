@@ -89,7 +89,7 @@ const assert=require("node:assert/strict");
 
  await movement.locator("#run").click();await movement.locator("#independentFeedback").filter({hasText:"Not all checks passed"}).waitFor();assert.ok(await movement.locator("#evidence").isHidden());
  await movement.locator("#focusCode").fill(all.replaceAll("this.speed","2"));await movement.locator("#run").click();await movement.locator("#independentFeedback").filter({hasText:"Not all checks passed"}).waitFor();assert.match(await movement.locator("#independentFeedback").textContent(),/TRY AGAIN · Configurable speed/);assert.ok(await movement.locator("#evidence").isHidden());
- await movement.locator("#focusCode").fill(all);await movement.locator("#run").click();await movement.locator("#independentFeedback").filter({hasText:"All four checks passed"}).waitFor();assert.ok(await movement.locator("#evidence").isVisible());
+ await movement.locator("#focusCode").fill(all);await movement.locator("#run").click();const success=movement.locator("#independentFeedback");await success.filter({hasText:"Core challenge complete"}).waitFor();for(const name of ["Horizontal movement","Vertical movement","Configurable speed","Stationary without input"])assert.ok((await success.textContent()).includes("PASS · "+name),"Missing validated check: "+name);assert.ok(await movement.locator("#evidence").isVisible());
  await movement.locator("#teacherToggle").click();await movement.locator("#p1").click();
  assert.deepEqual(await blocked(movement.locator("#focusCode")),[false,false,false]);
  assert.match(await movement.locator("#focusLabel").textContent(),/moveVehicle/);assert.match(await movement.locator("#focusCode").inputValue(),/moveVehicle\(\)/);
