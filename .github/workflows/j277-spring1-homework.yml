@@ -140,11 +140,13 @@ jobs:
             }
           }finally{await browser.close();}
           await writeFile("spring1-review/layout-failures.json",JSON.stringify(layoutFailures,null,2));
+          await writeFile("spring1-review/expected-count.json",JSON.stringify(2*(1+paperExpansionValidatedGroups.length+paperExpansionCandidateGroups.length)));
           JS
           python3 - <<'PY'
           import re, subprocess, pathlib
           pdfs=sorted(pathlib.Path("spring1-review").glob("*.pdf"))
-          assert len(pdfs)==28, f"Expected 28 booklets, got {len(pdfs)}"
+          expected=int(pathlib.Path("spring1-review/expected-count.json").read_text())
+          assert len(pdfs)==expected, f"Expected {expected} booklets, got {len(pdfs)}"
           for pdf_path in pdfs:
               pdf=str(pdf_path)
               lang=pdf_path.stem
