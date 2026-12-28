@@ -1,7 +1,7 @@
 // Code Wars first five battle stages. Regression checks; no student data.
 // Run from repository root: node --test tests/code-wars-first-five.test.mjs
-// Extra cases are QA only, not live hidden tests. Output-equivalent WHILE/DO
-// cases do not imply that the current explicit FOR requirement is satisfied.
+// Exercise the exact live marker as well as the interpreter. Additional tests
+// are client-side, not secret. All three iteration types are now permitted.
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -10,7 +10,7 @@ const html = read('../demos/code-wars/index.html');
 const start = html.indexOf('function execute('), end = html.indexOf('const $=id', start);
 const bankStart = html.indexOf('const ch=') + 9, bankEnd = html.indexOf(';\n',bankStart);
 assert.ok(start >= 0 && end > start && bankStart >= 9 && bankEnd > bankStart, 'Interpreter or bank extraction changed');
-const execute = new Function(html.slice(start,end) + '\nreturn execute;')();
+const {execute,markChallenge} = new Function(html.slice(start,end) + '\nreturn {execute,markChallenge};')();
 const bank = JSON.parse(html.slice(bankStart,bankEnd));
 const models = ['001-018','019-038'].flatMap(part=>JSON.parse(read('../data/database/coding_lab/implementations/'+part+'.json')));
 const fixtures = [
@@ -386,7 +386,7 @@ const gaps = [
   },
   {
     "id": "j277-34",
-    "name": "Five separate inputs with no required FOR should fail live marking",
+    "name": "Five separate inputs without iteration should fail live marking",
     "code": "a=int(input(\"Goals\"))\nb=int(input(\"Goals\"))\nc=int(input(\"Goals\"))\nd=int(input(\"Goals\"))\ne=int(input(\"Goals\"))\nprint(a+b+c+d+e)",
     "kind": "liveReject"
   },
@@ -407,14 +407,14 @@ const gaps = [
 ];
 function evaluate(execute,bank,models,fixtures,gaps){
  const report={stages:[],checks:[],gaps:[]};
- const inputs=raw=>raw?raw.split(",").map(x=>x.trim()):[];
+ const inputs=raw=>raw.slice();
  const passes=(code,i,w)=>{try{return execute(code,i).trim()===w.trim()}catch{return false}};
  for(const f of fixtures){const c=bank.find(c=>c[0]===f.id),model=models.find(x=>x.challenge_id===f.id)?.source_fields.code;if(!c||!model)throw Error("Missing source "+f.id);const pub=c[4].map(([raw,w])=>[inputs(raw),w]),all=[...pub,...f.extra];const checks=[];
  for(const [name,code] of [["canonical model",model],...f.valid])for(const [i,w] of all){let actual;try{actual=execute(code,i)}catch(e){actual="ERROR: "+e.message}checks.push({name:name+" · "+JSON.stringify(i),pass:actual.trim()===w.trim(),actual,expected:w});}
  for(const [name,code] of f.wrong)checks.push({name:"reject "+name,pass:!all.every(([i,w])=>passes(code,i,w))});
  report.stages.push({id:f.id,passed:checks.filter(c=>c.pass).length,total:checks.length,public:pub.length,extra:f.extra.length,validPrograms:f.valid.length+1,wrongPrograms:f.wrong.length});report.checks.push(...checks.map(x=>({...x,id:f.id})));
  }
- for(const g of gaps){let c=bank.find(c=>c[0]===g.id);let pass=g.kind==="liveReject"?!c[4].every(([raw,w])=>passes(g.code,inputs(raw),w)):passes(g.code,inputs(g.raw),g.expected);report.gaps.push({id:g.id,name:g.name,pass});}
+ for(const g of gaps){let c=bank.find(c=>c[0]===g.id);let pass=g.kind==="liveReject"?!markChallenge(g.code,c).passed:markChallenge(g.code,c).additional.some(r=>r.input.length===1&&r.input[0]===g.raw&&r.expected===g.expected&&r.passed);report.gaps.push({id:g.id,name:g.name,pass});}
  return report;
 }
 const report = evaluate(execute,bank,models,fixtures,gaps);
@@ -423,6 +423,16 @@ for (const stage of report.stages) {
     for(const c of report.checks.filter(c=>c.id===stage.id)) await t.test(c.name,()=>assert.ok(c.pass, 'Expected '+c.expected+'; got '+c.actual));
   });
 }
-// Explicit unresolved live-marking defects. TODO tests must remain visible
-// until live marking is changed, then convert them into mandatory regressions.
-for(const g of report.gaps) test(g.id+' '+g.name,{todo:'Live marking gap — fix before classroom pilot'},()=>assert.ok(g.pass,g.name));
+// Former defects are mandatory regressions.
+for(const g of report.gaps) test(g.id+' '+g.name,()=>assert.ok(g.pass,g.name));
+for(const f of fixtures){
+ const c=bank.find(c=>c[0]===f.id);
+ const model=models.find(x=>x.challenge_id===f.id).source_fields.code;
+ for(const [name,code] of [['canonical model',model],...f.valid])
+   test(f.id+' live accepts '+name,()=>{const r=markChallenge(code,c);assert.ok(r.passed,JSON.stringify(r))});
+ for(const [name,code] of f.wrong)
+   test(f.id+' live rejects '+name,()=>assert.equal(markChallenge(code,c).passed,false));
+}
+test('array declared but never read in loop',()=>assert.equal(markChallenge('array a=[8,3,6,1,9]\nprint(8)\nprint(3)\nprint(6)\nprint(1)\nprint(9)',bank[3]).passed,false));
+test('unused loop does not satisfy football input requirement',()=>assert.equal(markChallenge('for i=1 to 5\n x=i\nnext i\na=int(input("Goals"))\nb=int(input("Goals"))\nc=int(input("Goals"))\nd=int(input("Goals"))\ne=int(input("Goals"))\nprint(a+b+c+d+e)',bank[2]).passed,false));
+
