@@ -26,6 +26,8 @@ jobs:
       - name: Verify teacher controls and both physical Spring 1 booklets
         run: |
           mkdir -p spring1-review
+          node tools/coding_homework/inventory.mjs > spring1-review/challenge-inventory.json
+          node --input-type=module -e 'import fs from "node:fs";const {total,counts,adaptations}=JSON.parse(fs.readFileSync("spring1-review/challenge-inventory.json","utf8"));console.log("PAPER_INVENTORY",JSON.stringify({total,counts,adaptations}));'
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/spring1-http.log 2>&1 &
           PID=$!
           trap 'kill "$PID" || true' EXIT
