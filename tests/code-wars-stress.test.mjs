@@ -1,7 +1,7 @@
 // Deterministic stress and technique probes for the first five Code Wars challenges.
 // Run: node --test tests/code-wars-first-five.test.mjs tests/code-wars-stress.test.mjs
 // Generated inputs are a QA corpus, not the live game's additional cases.
-// Known defects are explicit TODO tests until the actual game marker is fixed.
+// All former defect probes are mandatory regressions.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -42,36 +42,31 @@ const probes=[
     "id": "j277-28",
     "name": "valid inline comment",
     "code": "n = int(input(\"Pens\")) // get quantity\nprint(n*2)",
-    "expected": true,
-    "todo": "Support inline comments outside quoted strings"
+    "expected": true
   },
   {
     "id": "j277-28",
     "name": "valid inline comment after print",
     "code": "n = int(input(\"Pens\"))\nprint(n*2) // total",
-    "expected": true,
-    "todo": "Support inline comments outside quoted strings"
+    "expected": true
   },
   {
     "id": "j277-37",
     "name": "array read with unrelated output",
     "code": "array a=[8,3,6,1,9]\nfor i=0 to 4\nx=a[i]\nif i==0 then\nprint(8)\nelseif i==1 then\nprint(3)\nelseif i==2 then\nprint(6)\nelseif i==3 then\nprint(1)\nelse\nprint(9)\nendif\nnext i",
-    "expected": false,
-    "todo": "Check that printed values actually depend on array reads"
+    "expected": false
   },
   {
     "id": "j277-01",
     "name": "unrelated loop then unrolled checks",
     "code": "s=input(\"Code\")\nfor i=1 to 1\nunused=0\nnext i\nn=0\nif s.length==6 then\nc=s.substring(1,1)\nif c>=\"0\" AND c<=\"9\" then\nn=n+1\nendif\nc=s.substring(2,1)\nif c>=\"0\" AND c<=\"9\" then\nn=n+1\nendif\nc=s.substring(3,1)\nif c>=\"0\" AND c<=\"9\" then\nn=n+1\nendif\nc=s.substring(4,1)\nif c>=\"0\" AND c<=\"9\" then\nn=n+1\nendif\nc=s.substring(5,1)\nif c>=\"0\" AND c<=\"9\" then\nn=n+1\nendif\nendif\nif s.length==6 AND s.left(1)==\"L\" AND n>=2 then\nprint(\"Valid\")\nelse\nprint(\"Invalid\")\nendif",
-    "expected": false,
-    "todo": "Check that iteration contributes to digit counting"
+    "expected": false
   },
   {
     "id": "j277-28",
     "name": "all current fixed cases memorised",
     "code": "n=int(input(\"Pens\"))\nif n==0 then\nprint(0)\nelseif n==1 then\nprint(2)\nelseif n==4 then\nprint(8)\nelseif n==2 then\nprint(4)\nelseif n==3 then\nprint(6)\nelseif n==12 then\nprint(24)\nelseif n==100 then\nprint(200)\nelse\nprint(0)\nendif",
-    "expected": false,
-    "todo": "Add generated live inputs to deter fixed lookup answers"
+    "expected": false
   },
   {
     "id": "j277-37",
@@ -96,9 +91,20 @@ const probes=[
     "name": "valid Boolean-controlled WHILE",
     "code": "s=input(\"Code\")\nn=0\ni=0\nfinished=false\nwhile NOT finished\nif i>=s.length then\nfinished=true\nelse\nc=s.substring(i,1)\nif c>=\"0\" AND c<=\"9\" then\nn=n+1\nendif\ni=i+1\nendif\nendwhile\nif s.length==6 AND s.left(1)==\"L\" AND n>=2 then\nprint(\"Valid\")\nelse\nprint(\"Invalid\")\nendif",
     "expected": true
+  },
+  {
+    "id": "j277-28",
+    "name": "comment markers inside quoted input prompt",
+    "code": "n=int(input(\"Pens // quantity\")) // comment\nprint(n*2)",
+    "expected": true
+  },
+  {
+    "id": "j277-37",
+    "name": "valid array values assigned to temporary variable",
+    "code": "array a=[8,3,6,1,9]\nfor i=0 to 4\nscore=a[i]\nprint(score)\nnext i",
+    "expected": true
   }
 ];
 for(const p of probes){
- const opts=p.todo?{todo:p.todo}:{};
- test(p.id+' '+p.name,opts,()=>assert.equal(markChallenge(p.code,bank.find(c=>c[0]===p.id)).passed,p.expected));
+ test(p.id+' '+p.name,()=>assert.equal(markChallenge(p.code,bank.find(c=>c[0]===p.id)).passed,p.expected));
 }
