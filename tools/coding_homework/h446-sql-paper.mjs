@@ -2,12 +2,12 @@
 import {paperWorkbookBaseCSS as baseCSS} from "./renderer.mjs";
 import {academicYear,periods,scheduleChallenges,weekLabel} from "./calendar.mjs";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-export const sqlCandidateIds=Object.freeze(Array.from({length:40},(_,i)=>"h446-sql-"+String(i+1).padStart(3,"0")));
-export const sqlValidatedIds=Object.freeze([]);
+export const sqlValidatedIds=Object.freeze(Array.from({length:40},(_,i)=>"h446-sql-"+String(i+1).padStart(3,"0")));
+export const sqlCandidateIds=Object.freeze([]);
 export const sqlCandidateGroups=Object.freeze(Array.from({length:Math.ceil(sqlCandidateIds.length/6)},(_,i)=>Object.freeze(sqlCandidateIds.slice(i*6,i*6+6))));
-const css=".page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.dataset{font-size:10pt;line-height:1.18}.dataset h3{font-size:11pt;margin:0 0 1mm}.dataset th{background:#eee;text-align:left}.dataset td,.dataset th{padding:1mm}.dataset p{font-size:9pt;margin:.7mm 0 1mm}.dataset-grid{display:grid;grid-template-columns:1fr;gap:2mm}.sql-prompt{border:1px solid #777;padding:2mm;font-size:11pt}.result-grid td,.result-grid th{height:8mm}.notes{border-bottom:1px dotted #555;height:9mm}.sql-lines td{height:7.5mm}.sql-lines td:first-child{width:9mm}.page[data-kind=code] h3{font-size:12pt;margin:1mm 0}.reference-item pre{font-size:10pt}.dataset-grid .dataset{break-inside:avoid}";
+const css=".page[data-kind=cover] .reference-trace td,.page[data-kind=cover] .reference-trace th{height:auto;padding:.7mm 1mm;font-size:10pt;line-height:1.2}.page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.dataset{font-size:10pt;line-height:1.18}.dataset h3{font-size:11pt;margin:0 0 1mm}.dataset th{background:#eee;text-align:left}.dataset td,.dataset th{padding:1mm}.dataset p{font-size:9pt;margin:.7mm 0 1mm}.dataset-grid{display:grid;grid-template-columns:1fr;gap:2mm}.sql-prompt{border:1px solid #777;padding:2mm;font-size:11pt}.result-grid td,.result-grid th{height:8mm}.notes{border-bottom:1px dotted #555;height:9mm}.sql-lines td{height:7.5mm}.sql-lines td:first-child{width:9mm}.page[data-kind=code] h3{font-size:12pt;margin:1mm 0}.reference-item pre{font-size:10pt}.dataset-grid .dataset{break-inside:avoid}";
 const table=(heads,rows,cls="")=>'<table class="'+cls+'"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+esc(t)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
-export async function renderH446SQL(read,{selection=sqlCandidateIds.slice(0,6),calendar={period:"spring1",perWeek:1},release=false,expansionCandidates=false}={}){
+export async function renderH446SQL(read,{selection=sqlValidatedIds.slice(0,6),calendar={period:"spring1",perWeek:1},release=false,expansionCandidates=false}={}){
  if(release)throw Error("SQL paper preview is teacher review only");
  if(!Array.isArray(selection)||!selection.length||selection.length>24||new Set(selection).size!==selection.length||selection.some(id=>!sqlValidatedIds.includes(id)&&!(expansionCandidates&&sqlCandidateIds.includes(id))))throw Error("Unvalidated SQL homework selection");
  const bank=await read("sql/h446-sql-pilot.json");

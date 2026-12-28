@@ -2,16 +2,16 @@
 import {paperWorkbookBaseCSS as baseCSS} from "./renderer.mjs";
 import {academicYear,periods,scheduleChallenges,weekLabel} from "./calendar.mjs";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-export const webValidatedIds=Object.freeze([]);
+export const webValidatedIds=Object.freeze(Array.from({length:16},(_,i)=>"WEB"+String(i+1).padStart(2,"0")));
 export const webCandidateIds=Object.freeze(Array.from({length:16},(_,i)=>"WEB"+String(i+1).padStart(2,"0")).filter(id=>!webValidatedIds.includes(id)));
 export const webCandidateGroups=Object.freeze(Array.from({length:Math.ceil(webCandidateIds.length/6)},(_,i)=>Object.freeze(webCandidateIds.slice(i*6,i*6+6))));
-const css=".page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.page[data-kind=code] .body{gap:2mm}.web-listing{border:1px solid #888;padding:1.5mm;margin:0;font:9.5pt/1.15 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.question{font-size:11pt;line-height:1.25;margin:0}.part{border-top:1px solid #aaa;padding-top:1.5mm}.part h3{font-size:11pt;margin:0 0 1mm}.notes{height:8mm;border-bottom:1px dotted #555}.code tr.handwrite td{height:7.5mm}.page[data-kind=code] .part{break-inside:avoid}.reference-item pre{font-size:10pt}.page[data-kind=design] .part p{margin:0 0 1mm}";
+const css=".page[data-kind=cover] .reference-trace td,.page[data-kind=cover] .reference-trace th{height:auto;padding:.7mm 1mm;font-size:10pt;line-height:1.2}.page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.page[data-kind=code] .body{gap:2mm}.web-listing{border:1px solid #888;padding:1.5mm;margin:0;font:9.5pt/1.15 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.question{font-size:11pt;line-height:1.25;margin:0}.part{border-top:1px solid #aaa;padding-top:1.5mm}.part h3{font-size:11pt;margin:0 0 1mm}.notes{height:8mm;border-bottom:1px dotted #555}.code tr.handwrite td{height:7.5mm}.page[data-kind=code] .part{break-inside:avoid}.reference-item pre{font-size:10pt}.page[data-kind=design] .part p{margin:0 0 1mm}";
 const label={html:"HTML",css:"CSS",javascript:"JavaScript"};
 const table=(heads,rows,cls="")=>'<table class="'+cls+'"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+esc(t)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 // Compact, intentional response budgets by question, rather than deriving visible space from model answers.
 const budgets={"WEB01":[6,3],"WEB02":[8],"WEB03":[3],"WEB04":[2,3],"WEB05":[7],"WEB06":[7],"WEB07":[5,4],"WEB08":[2,2,2],"WEB09":[9],"WEB10":[9],"WEB11":[8],"WEB12":[9],"WEB13":[4,4,6],"WEB14":[3,7,4],"WEB15":[7,3],"WEB16":[4,5,5]};
 const writing=n=>'<table class="code" data-handwritten-lines="'+n+'"><tbody>'+Array.from({length:n},(_,i)=>'<tr class="handwrite"><td>'+String(i+1).padStart(2,"0")+'</td><td></td></tr>').join("")+'</tbody></table>';
-export async function renderH446Web(read,{selection=webCandidateIds.slice(0,6),calendar={period:"spring1",perWeek:1},release=false,expansionCandidates=false}={}){
+export async function renderH446Web(read,{selection=webValidatedIds.slice(0,6),calendar={period:"spring1",perWeek:1},release=false,expansionCandidates=false}={}){
  if(release)throw Error("Web paper preview is teacher review only");
  if(!Array.isArray(selection)||!selection.length||selection.length>24||new Set(selection).size!==selection.length||selection.some(id=>!webValidatedIds.includes(id)&&!(expansionCandidates&&webCandidateIds.includes(id))))throw Error("Unvalidated web homework selection");
  const bank=await read("web/h446-web-pilot.json");

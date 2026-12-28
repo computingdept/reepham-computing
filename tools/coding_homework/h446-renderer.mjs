@@ -590,15 +590,15 @@ Object.assign(focus,{
     "lines": 14
   }
 });
-export const validatedIds=Object.freeze(Array.from({length:78},(_,i)=>'h446-pilot-'+String(i+1).padStart(3,'0')));
+export const validatedIds=Object.freeze(Array.from({length:120},(_,i)=>'h446-pilot-'+String(i+1).padStart(3,'0')));
 export const validatedGroups=Object.freeze(Array.from({length:validatedIds.length/6},(_,i)=>Object.freeze(validatedIds.slice(i*6,i*6+6))));
 export const candidateIds=Object.freeze(Object.keys(focus).map(n=>"h446-pilot-"+n).filter(id=>!validatedIds.includes(id)));
 export const candidateGroups=Object.freeze(Array.from({length:candidateIds.length/6},(_,i)=>Object.freeze(candidateIds.slice(i*6,i*6+6))));
-const extraCSS=".debug-starter{font:9pt/1.1 Consolas,monospace;white-space:pre-wrap;border:1px solid #aaa;padding:2mm;margin:0;overflow-wrap:anywhere}.page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.page[data-kind=design] .req{font-size:11pt;line-height:1.25}.page[data-kind=design] .body>p{font-size:11pt}.planning{flex:1;border:1px solid #777;min-height:80mm;padding:3mm}.notes{border-bottom:1px dotted #555;height:9mm}.code tr.handwrite td{height:7.5mm}.task-instruction{font-size:10pt}.tests td{height:11mm}.ref-note{font-size:11pt}.page[data-kind=back] .body{gap:3mm}";
+const extraCSS=".page[data-kind=cover] .reference-trace td,.page[data-kind=cover] .reference-trace th{height:auto;padding:.7mm 1mm;font-size:10pt;line-height:1.2}.debug-starter{font:9pt/1.1 Consolas,monospace;white-space:pre-wrap;border:1px solid #aaa;padding:2mm;margin:0;overflow-wrap:anywhere}.page{padding:10mm 12mm 9mm;gap:2mm}.body{gap:2mm}.page[data-kind=design] .req{font-size:11pt;line-height:1.25}.page[data-kind=design] .body>p{font-size:11pt}.planning{flex:1;border:1px solid #777;min-height:80mm;padding:3mm}.notes{border-bottom:1px dotted #555;height:9mm}.code tr.handwrite td{height:7.5mm}.task-instruction{font-size:10pt}.tests td{height:11mm}.ref-note{font-size:11pt}.page[data-kind=back] .body{gap:3mm}";
 export async function renderH446Homework(read,{selection=pilotIds,language="csharp",calendar={period:"spring1",perWeek:1},release=false,expansionCandidates=false}={}){
  if(release)throw Error("H446 pilot is teacher review only");
  if(!["csharp","ocr-erl"].includes(language))throw Error("Unsupported H446 pilot language");
- if(!Array.isArray(selection)||!selection.length||new Set(selection).size!==selection.length||selection.some(id=>!validatedIds.includes(id)&&!(expansionCandidates&&candidateIds.includes(id))))throw Error("Invalid H446 pilot selection");
+ if(!Array.isArray(selection)||!selection.length||selection.length>24||new Set(selection).size!==selection.length||selection.some(id=>!validatedIds.includes(id)&&!(expansionCandidates&&candidateIds.includes(id))))throw Error("Invalid H446 pilot selection");
  const [bank,erl]=await Promise.all([read("h446-pilot.json"),read("h446-ocr-erl-pilot.json")]);
  const models=selection.map(id=>{
   const c=bank.challenges.find(x=>x.id===id),v=bank.implementations.find(x=>x.challenge_id===id),e=erl.variants[id],f=focus[id.slice(-3)];
