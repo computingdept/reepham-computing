@@ -2,6 +2,7 @@
 // No pupil names, email addresses, or school identifiers are accepted or stored.
 
 import {pilotAllowed,validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './revision-progress.mjs';
+import {isTeacherToken,teacherSignIn,teacherSession,teacherSignOut} from './teacher-auth.mjs';
 
 const CODE_PATTERN = /^P-[A-HJ-NP-Z2-9]{10}$/;
 const ITEM_PATTERN = /^(j277|h446)-(?:skill|practice)-[a-z0-9-]{1,80}$/;
@@ -96,6 +97,7 @@ async function sessionLearner(request, env) {
 async function signIn(request, env) {
   const { username: rawUsername, password } = await jsonBody(request);
   const username = normalizeUsername(rawUsername);
+  if (username === 'teacher') { const result = await teacherSignIn(env,password); return respond(result.body,result.status); }
   if (!username || typeof password !== 'string' || !PASSWORD_PATTERN.test(password)) {
     return respond({ error: 'Username or password not recognised' }, 401);
   }
@@ -131,7 +133,7 @@ async function provisionLogins(request, env) {
     const code = entry?.code;
     const password = entry?.password;
     const expectedCohort = entry?.expectedCohort;
-    if (!username || !codeIsValid(code) || typeof password !== 'string' || !PASSWORD_PATTERN.test(password) ||
+    if (!username || username === 'teacher' || !codeIsValid(code) || typeof password !== 'string' || !PASSWORD_PATTERN.test(password) ||
         !cohortIsValid(expectedCohort) || seen.has(username)) {
       return respond({ error: 'Every login needs a valid anonymous username, practice code, four-digit PIN and expected year group (expectedCohort: Y10–Y13)' }, 400);
     }
@@ -747,9 +749,12 @@ async function handle(request, env) {
   if (path === '/v1/login' && request.method === 'POST') return signIn(request, env);
   if (path === '/v1/logout' && request.method === 'POST') {
     const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') || '';
-    if (SESSION_PATTERN.test(token)) await env.DB.prepare('DELETE FROM login_sessions WHERE token_hash = ?').bind(await digest(token)).run();
+    if (isTeacherToken(token)) await teacherSignOut(env,token);
+    else if (SESSION_PATTERN.test(token)) await env.DB.prepare('DELETE FROM login_sessions WHERE token_hash = ?').bind(await digest(token)).run();
     return respond({ signedOut: true });
   }
+
+  if (isTeacherToken(request.headers.get('authorization')?.replace(/^Bearer\s+/i,'')||'')&&!path.startsWith('/v1/teacher/')) return respond({error:'Student session required'},403);
 
   if (path === '/v1/learner/revision-progress' && (request.method === 'GET' || request.method === 'POST')) {
     const student = await sessionLearner(request, env);
@@ -890,7 +895,14 @@ async function handle(request, env) {
   }
 
   if (path.startsWith('/v1/teacher/')) {
-    if (!teacherIsValid(request, env)) return respond({ error: 'Teacher access required' }, 401);
+    const bearer=request.headers.get('authorization')?.replace(/^Bearer\s+/i,'')||'';
+    if (path === '/v1/teacher/session' && request.method === 'POST')
+      return await teacherSession(env,bearer) ? respond({role:'teacher'}) : respond({error:'Teacher access required'},401);
+    // The new session is read-only and may never be used for administrative writes.
+    if (!teacherIsValid(request, env)) {
+      const readOnly=request.method==='POST'&&['/v1/teacher/revision-progress','/v1/teacher/student-progress'].includes(path);
+      if (!readOnly||!await teacherSession(env,bearer)) return respond({error:'Teacher access required'},401);
+    }
     if (path === '/v1/teacher/revision-progress' && request.method === 'POST') {
       const { username: rawUsername } = await jsonBody(request);
       const username = normalizeUsername(rawUsername);

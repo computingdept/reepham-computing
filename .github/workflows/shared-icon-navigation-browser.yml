@@ -1,7 +1,7 @@
 name: Shared icon course navigation
 on:
   push:
-    branches: [shared-icon-course-navigation, compact-nav-normal-progress, compact-nav-touch-labels]
+    branches: [shared-icon-course-navigation, compact-nav-normal-progress, compact-nav-touch-labels, teacher-shared-login-interim]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test cloudflare/my-work-worker/test/revision-progress.test.mjs
+      - run: node --test cloudflare/my-work-worker/test/revision-progress.test.mjs cloudflare/my-work-worker/test/teacher-auth.test.mjs
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium webkit
