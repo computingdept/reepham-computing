@@ -15,7 +15,7 @@ const page=await browser.newPage({viewport:{width:1600,height:900}});
 const results=[],posts=[],errors=[];
 const url="http://127.0.0.1:8765/tools/revision/j277-practice-preview.html?unit=1.1.3&coverage=1&progressPilot=1";
 const out="qa-output/j277-embedded-systems";
-await page.addInitScript(()=>sessionStorage.setItem("rhs-my-work-learner-session-v1","Q".repeat(43)));
+await page.addInitScript(()=>{if(window===window.top)sessionStorage.setItem("rhs-my-work-learner-session-v1","Q".repeat(43));});
 page.on("pageerror",e=>errors.push(e.message));
 await page.route("https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1/learner/revision-progress",async route=>{
  const req=route.request(),headers={"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"authorization,content-type"};
