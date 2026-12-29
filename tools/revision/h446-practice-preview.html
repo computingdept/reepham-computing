@@ -28,6 +28,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <h1 id="unitTitle" class="revision-sr-only">H446 Revision</h1>
 <p class="notice" id="notice" role="status">Loading the current generated revision guide and central question records…</p>
 
+<div id="revisionAccountBar" class="computing-standalone-account" aria-label="Revision navigation"></div>
 <main id="app" hidden>
 <div class="revision-top"><div class="toolbar">
 <label for="unit" class="revision-sr-only">Specification unit</label><select id="unit"></select>
@@ -2157,5 +2158,7 @@ async function init(){
 }
 init();
 </script>
+<script src="/assets/learner-login.js?v=2"></script>
+<script>window.ComputingLearnerLogin?.mount(document.getElementById("revisionAccountBar"),{back:true});</script>
 </body>
 </html>

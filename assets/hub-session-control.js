@@ -29,7 +29,7 @@
     button.addEventListener('click',async function(){
       if(busy)return;
       const token=session();
-      if(!token){location.assign(entrance);return;}
+      if(!token){if(window.ComputingLearnerLogin)window.ComputingLearnerLogin.open();else alert('Sign-in is unavailable. Please reload this page.');return;}
       busy=true;button.disabled=true;button.textContent='Logging out…';
       try{
         const response=await request('/v1/logout',token);
@@ -41,6 +41,8 @@
         alert('Could not log out. Please check your connection and try again.');
       }
     });
+    window.addEventListener('computing-session-changed',verify);
+    window.addEventListener('storage',event=>{if(event.key===key||event.key===null)verify();});
     render();verify();
     window.addEventListener('pageshow',function(event){if(event.persisted)verify();});
   }

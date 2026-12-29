@@ -323,7 +323,34 @@
     script.dataset.synergyVoice='1';
     document.head.append(script);
   }
-  function ready(){init();positionCorners();enablePdfPrintViewer();enableSharedListening();}
+  /* Attach only to existing learner navigation, never the classroom phases themselves. */
+  function enableInPlaceLogin(){
+    const path=location.pathname;
+    if(/^\/(j277|h446)-hub\.html$/i.test(path))return; // their existing account button owns login/logout
+    if(!/^\/(?:lessons\/(?:j277|h446|year[789])\/|exercise\/(?:paper[12]\/|h446\/|skills-review\/)|revision\/(?:j277|h446)\/|learning-hub\.html$)/i.test(path))return;
+    const signal=document.querySelector('.signal-wrap');
+    const mount=signal||document.querySelector('.catchup-top-inner,.home-work-links,header.practice-nav,header.review-header,header.topbar,.navwrap');
+    if(!mount)return;
+    const attach=()=>{
+      window.ComputingLearnerLogin?.mount(mount);
+      // Lessons have a fixed, fully occupied bottom teaching toolbar.
+      // Keep the account control in the top status area, including phones.
+      if(signal){
+        const control=signal.querySelector(':scope > .computing-session-actions');
+        if(!control)return;
+        const media=matchMedia('(max-width:700px)');
+        const place=()=>{
+          const mobile=document.querySelector('.mobile-lesson-status .mobile-lesson-copy');
+          if(media.matches&&mobile)mobile.append(control);
+          else signal.insertBefore(control,signal.querySelector(':scope > .signal-meta'));
+        };
+        place();media.addEventListener('change',place);
+      }
+    };
+    if(window.ComputingLearnerLogin){attach();return;}
+    const script=document.createElement('script');script.src='/assets/learner-login.js?v=1';script.addEventListener('load',attach,{once:true});document.head.append(script);
+  }
+  function ready(){init();positionCorners();enablePdfPrintViewer();enableSharedListening();enableInPlaceLogin();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
   else ready();
 })();

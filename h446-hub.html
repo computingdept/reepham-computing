@@ -282,7 +282,8 @@ body.course-hub #lessons .lesson-grid .lesson-direct-actions > .lesson-action-pr
 <script src="assets/hub-navigation.js?v=20261110-no-tab-scroll1"></script><script src="assets/lesson-topic-icons.js?v=20261209-1"></script><script src="assets/offline-booklet-catalogue.js?v=20261028-draft1"></script>
 <link rel="stylesheet" href="/assets/computing-course-navigation.css?v=20261224-3">
 <link rel="stylesheet" href="/assets/hub-session-control.css?v=20261226-2">
-<script defer src="/assets/hub-session-control.js?v=20261226-2"></script>
+<script defer src="/assets/learner-login.js?v=1"></script>
+<script defer src="/assets/hub-session-control.js?v=20261229-inplace1"></script>
 </head>
 <body data-computing-nav="true" class="course-hub course-compact course-inline-nav" data-year="12">
 <header class="topbar">
@@ -408,7 +409,7 @@ function updateYearNavigation(){
 }
 const pad=n=>String(n).padStart(3,'0');
 
-const progressPilotNavigation=new URLSearchParams(location.search).get("progressPilot")==="1"&&!!sessionStorage.getItem("rhs-my-work-learner-session-v1");
+const progressPilotNavigation=new URLSearchParams(location.search).get("progressPilot")==="1";
 if(progressPilotNavigation){for(const link of document.querySelectorAll('a[href="/exercise/h446/coding-lab/"]'))link.href="/exercise/h446/coding-lab/?progressPilot=1";}
 function openTab(name){
   const t=tabs.find(x=>x.dataset.tab===name)||tabs[0];
