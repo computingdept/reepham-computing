@@ -13,7 +13,12 @@
     controls.appendChild(button);
     let busy=false;
     function session(){try{return sessionStorage.getItem(key)||'';}catch(_){return '';}}
-    function render(){button.textContent=session()?'Log out':'Log in';button.disabled=busy;}
+    function render(){
+      const active=!!session(),label=busy?'Logging out…':active?'Log out':'Log in';
+      button.replaceChildren(window.ComputingLearnerLogin?.accountIcon(active?'logout':'account')||document.createTextNode(''));
+      const span=document.createElement('span');span.className='computing-account-label';span.textContent=label;button.append(span);
+      button.setAttribute('aria-label',label);button.title=label;button.disabled=busy;
+    }
     async function request(path,token){
       return fetch(api+path,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:'{}'});
     }
@@ -30,7 +35,7 @@
       if(busy)return;
       const token=session();
       if(!token){if(window.ComputingLearnerLogin)window.ComputingLearnerLogin.open();else alert('Sign-in is unavailable. Please reload this page.');return;}
-      busy=true;button.disabled=true;button.textContent='Logging out…';
+      busy=true;render();
       try{
         const response=await request('/v1/logout',token);
         if(!response.ok&&response.status!==401)throw Error('Logout failed');
