@@ -82,4 +82,4 @@ try{
  $("level").addEventListener("change",()=>{$("levelDescription").textContent=descriptions[Number($("level").value)];generate()});$("generate").addEventListener("click",generate);
  function renderSource(d){const table=document.createElement("table"),head=table.createTHead().insertRow();for(const col of d.columns){const th=document.createElement("th");th.scope="col";th.textContent=col;head.append(th)}const body=table.createTBody();for(const row of d.rows){const tr=body.insertRow();for(const val of row)tr.insertCell().textContent=String(val)}$("source").replaceChildren(table)}generate();
 }catch(e){$("title").textContent="Unable to load SQL challenges";$("prompt").textContent=e.message;$("generate").disabled=true}
-</script></body></html>
+</script><script defer src="/assets/learner-login.js?v=1"></script><script>window.addEventListener("DOMContentLoaded",()=>{const login=window.ComputingLearnerLogin;if(!login)return;const bar=document.querySelector(".computing-lab-bar .computing-course-title");if(bar)login.mount(bar);const header=document.querySelector("main header,body > header");if(header)login.mount(header);},{once:true});</script></body></html>
