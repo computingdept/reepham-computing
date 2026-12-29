@@ -1,0 +1,18 @@
+/* Scoped to the approved optional sign-in navigation only. */
+.computing-session-actions{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font:600 13px/1.3 system-ui,sans-serif;flex:0 0 auto}
+.computing-session-actions>[hidden]{display:none!important}
+.computing-session-actions>button,.computing-session-actions>a{font:inherit;color:#285348;background:#fff;border:1px solid #d5ddda;border-radius:6px;padding:6px 9px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.computing-login-notice{font-size:12px;font-weight:400}
+.computing-login-dialog{box-sizing:border-box;width:min(92vw,380px);max-height:90vh;overflow:auto;border:1px solid #c4d2cc;border-radius:12px;background:#fff;color:#18221e;padding:22px;font:15px/1.45 system-ui,sans-serif;z-index:99999}
+.computing-login-dialog::backdrop{background:rgba(16,32,29,.48)}
+.computing-login-dialog h2{margin:0 0 10px;font-size:20px}
+.computing-login-dialog p{margin:8px 0}
+.computing-login-dialog label{display:block;margin:12px 0;font-weight:600}
+.computing-login-dialog input{display:block;box-sizing:border-box;width:100%;font:inherit;color:inherit;background:white;border:1px solid #aebeb5;border-radius:6px;padding:10px;margin-top:5px}
+.computing-login-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.computing-login-actions button{font:inherit;cursor:pointer;padding:8px 12px;border:1px solid #285348;border-radius:6px;background:#fff;color:#285348}
+.computing-login-actions button[type=submit]{background:#285348;color:white}
+.computing-login-actions button:disabled{opacity:.65;cursor:wait}
+.computing-login-dialog :focus-visible,.computing-session-actions :focus-visible{outline:2px solid #087d80;outline-offset:2px}
+.computing-standalone-account{display:flex;justify-content:flex-end;padding:5px 16px;background:#fff;border-bottom:1px solid #d6dfda}
+@media print{.computing-session-actions,.computing-standalone-account,.computing-login-dialog{display:none!important}}
