@@ -788,10 +788,10 @@ function connectGuide(raw){
 }
 async function init(){
  try{
- const [retrievalCsv,examCsv,coverageCsv,selection,points,guideHtml]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),Promise.all(GUIDE_UNITS.map(u=>get(guidePath(u))))]);
+ const [retrievalCsv,additionalRetrievalCsv,examCsv,coverageCsv,selection,points,guideHtml]=await Promise.all([
+ get("data/database/do_now.csv"),get("data/database/revision_retrieval.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),Promise.all(GUIDE_UNITS.map(u=>get(guidePath(u))))]);
  state.pointConfigs=JSON.parse(points);state.bandConfigs=JSON.parse(await get("data/exam-questions/banded-response-preview.json"));
- state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
+ state.model=createRevisionPracticeIndex({retrievalCsv,additionalRetrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
  const [variantData,alternativeData]=await Promise.all([get("data/database/assessment-response-variants.json"),get("data/exam-questions/alternative-programming-solutions.json")]);
  const bank=new Map([...Object.values(state.model.byUnit).flatMap(unit=>unit.exam),...state.model.unmapped.filter(item=>item.kind==="exam")].map(item=>[item.id,item.record]));
  state.examIndex=revisionExamIndex(JSON.parse(variantData),JSON.parse(alternativeData),bank);
