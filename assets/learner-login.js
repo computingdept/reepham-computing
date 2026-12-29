@@ -67,11 +67,11 @@ function progressHref(){
 function mount(host,{back=false}={}){
  if(!host||host.querySelector(":scope > .computing-session-actions"))return;
  const nav=element("span");nav.className="computing-session-actions";nav.setAttribute("role","group");nav.setAttribute("aria-label","Learning account");
- if(back){const a=element("a","← Learning Hub"),c=courseForPath();a.href=c?"/"+c+"-hub.html#revisionhub":"/learning-hub.html";a.target="_top";nav.append(a)}
+ if(back){const a=element("a","← Learning Hub"),c=courseForPath();const url=new URL(c?"/"+c+"-hub.html":"/learning-hub.html",location.origin);if(c)url.hash="revisionhub";try{const parent=new URL(document.referrer);if(parent.origin===location.origin&&parent.pathname===url.pathname&&parent.searchParams.has("year"))url.searchParams.set("year",parent.searchParams.get("year"))}catch{}if(new URLSearchParams(location.search).get("progressPilot")==="1")url.searchParams.set("progressPilot","1");a.href=url.pathname+url.search+url.hash;a.target="_top";nav.append(a)}
  const login=element("button","Log in");login.type="button";login.onclick=open;const progress=element("a","My Progress");progress.target="_top";
  const state=element("span");state.className="computing-login-notice";state.setAttribute("role","status");
  nav.append(login,progress,state);host.append(nav);
- function render(){const active=valid(session());login.hidden=active;progress.hidden=!active;progress.href=progressHref()}
+ function render(){const active=valid(session());login.hidden=active;progress.hidden=!active;progress.textContent=new URLSearchParams(location.search).get("progressPilot")==="1"?"My Progress":"My Work";progress.href=new URLSearchParams(location.search).get("progressPilot")==="1"?progressHref():"/my-work.html"}
  window.addEventListener("computing-session-changed",()=>{render();if(valid(session()))state.textContent="Signed in — your place is unchanged."});
  window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null)render()});
  window.addEventListener("pageshow",render);render();
