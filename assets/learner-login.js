@@ -30,6 +30,8 @@ function makeDialog(){
  function setBusy(on){busy=on;submit.disabled=cancel.disabled=on;username.readOnly=pin.readOnly=on;submit.textContent=on?"Signing in…":"Log in";}
  cancel.onclick=()=>{if(!busy)dialog.close()};
  dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
+ // Lesson-wide keyboard shortcuts must not run while credentials are being entered.
+ for(const type of ["keydown","keyup","keypress"])dialog.addEventListener(type,e=>e.stopPropagation());
  dialog.addEventListener("close",()=>{pin.value="";username.value="";status.textContent="";if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})});
  form.addEventListener("submit",async e=>{
   e.preventDefault();if(busy)return;setBusy(true);status.textContent="";
