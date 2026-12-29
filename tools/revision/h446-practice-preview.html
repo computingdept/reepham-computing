@@ -34,6 +34,11 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <button id="guideToggle" aria-pressed="false" type="button">Hide guide</button>
 <span id="state" role="status" class="revision-sr-only">Loading source records…</span>
 </div><nav id="mobileRevisionTabs" aria-label="Revision view"><button type="button" data-view="guide" aria-pressed="false">Guide</button><button type="button" data-view="recall" aria-pressed="true">Recall</button><button type="button" data-view="exam" aria-pressed="false">Exam</button></nav></div>
+<details id="questionCoverage" class="pane" style="margin:8px 16px 0">
+<summary style="padding:8px 12px;cursor:pointer;font-weight:600">Question coverage by specification point</summary>
+<div style="padding:0 12px 12px"><p class="muted">Available activities before personal progress filters. Questions mapped to several specification points count in each relevant row. Exam includes written practice.</p>
+<table class="worked-table"><thead><tr><th scope="col">Specification point</th><th scope="col">Auto-marked</th><th scope="col">Exam</th></tr></thead><tbody id="questionCoverageRows"></tbody></table></div>
+</details>
 <div class="workspace" id="workspace">
 <section class="pane" id="guidePane" aria-labelledby="guideHeading">
 <div class="pane-head"><h2 id="guideHeading">Revision guide</h2><span id="guideUnit" class="muted" hidden></span></div>
@@ -2139,7 +2144,8 @@ async function init(){
  const [variantData,alternativeData]=await Promise.all([get("data/database/assessment-response-variants.json"),get("data/exam-questions/alternative-programming-solutions.json")]);
  const bank=new Map([...Object.values(state.model.byUnit).flatMap(unit=>unit.exam),...state.model.unmapped.filter(item=>item.kind==="exam")].map(item=>[item.id,item.record]));
  state.examIndex=revisionExamIndex(JSON.parse(variantData),JSON.parse(alternativeData),bank);
- for(const u of PILOT_UNITS){if(!state.model.byUnit[u])throw Error("Missing pilot unit "+u);const entry=h446RevisionConfig.sections.find(s=>s.id===u);const modes=partitionRevisionPractice(state.model.byUnit[u],eligible,automaticRecall);const total=modes.recall.length+modes.exam.length;const option=new Option(u+" – "+entry.title+" ("+total+" questions)",u);option.title=modes.recall.length+" Quick Recall · "+modes.exam.length+" Exam Practice";$("unit").add(option);}
+ for(const u of PILOT_UNITS){if(!state.model.byUnit[u])throw Error("Missing pilot unit "+u);const entry=h446RevisionConfig.sections.find(s=>s.id===u);const modes=partitionRevisionPractice(state.model.byUnit[u],eligible,automaticRecall);const total=modes.recall.length+modes.exam.length;const option=new Option(u+" – "+entry.title+" ("+total+" questions)",u);option.title=modes.recall.length+" Quick Recall · "+modes.exam.length+" Exam Practice";$("unit").add(option);if(u.split(".").length===3){const row=document.createElement("tr");const label=document.createElement("th");label.scope="row";label.textContent=u+" – "+entry.title;row.append(label);for(const n of [modes.recall.length,modes.exam.length]){const cell=document.createElement("td");cell.textContent=String(n);row.append(cell);}$("questionCoverageRows").append(row);}}
+ $("questionCoverage").open=new URLSearchParams(location.search).get("coverage")==="1";
  const selectUnit=()=>{const entry=h446RevisionConfig.sections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml[PILOT_UNITS.indexOf(state.unit)]);show();};
  $("unit").onchange=()=>{if(!PILOT_UNITS.includes($("unit").value))return;state.unit=$("unit").value;state.position=0;selectUnit();const url=new URL(location.href);url.searchParams.set("unit",state.unit);history.replaceState(null,"",url);};
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);$("options").addEventListener("change",markRecallChoice);
