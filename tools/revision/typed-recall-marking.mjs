@@ -43,6 +43,10 @@ function normalize(value,kind){
 }
 
 const RULES=Object.freeze({
+ "J277-R-1.1.3-011": ["98:991aed37","term","whole",["embedded firmware"]],
+ "J277-R-1.1.3-012": ["137:5347d89a","term","whole",["general purpose computer","general-purpose system","general purpose system"]],
+ "J277-R-1.1.3-013": ["86:76163e64","term","whole",[]],
+ "J277-R-1.1.3-014": ["122:d90f8dc2","term","whole",["embedded controller","dedicated controller"]],
  "J277-L002-Q3": [
   "60:1b936b17",
   "binary",

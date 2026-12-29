@@ -4,7 +4,7 @@
  * Consumers must explicitly resolve release approval and render original resources.
  */
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
-export function createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection}){
+export function createRevisionPracticeIndex({retrievalCsv,additionalRetrievalCsv=null,examCsv,coverageCsv,examSelection}){
  const coverage=parseCurriculumCsv(coverageCsv,["course","specification_ref"]).filter(r=>r.course==="J277");
  const valid=new Set(coverage.map(r=>r.specification_ref).filter(s=>/^[12]\.\d\.\d$/.test(s)));
  const units=[...new Set([...valid].map(s=>s.split(".").slice(0,2).join(".")))].sort();
@@ -12,6 +12,7 @@ export function createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,ex
  const unitOf=s=>s.split(".").slice(0,2).join(".");
  const refList=v=>{if(!v)return [];const a=JSON.parse(v);if(!Array.isArray(a)||a.some(x=>typeof x!=="string"))throw Error("Invalid question specification references");return [...new Set(a)];};
  const retrieval=parseCurriculumCsv(retrievalCsv,["course","question_id","question","answer","source_status","mapping_review_status","spec_points_json","candidate_spec_points_json"]).filter(r=>r.course==="J277");
+ if(additionalRetrievalCsv!==null)retrieval.push(...parseCurriculumCsv(additionalRetrievalCsv,["course","question_id","question","answer","source_status","mapping_review_status","spec_points_json","candidate_spec_points_json"]).filter(r=>r.course==="J277"));
  const exams=parseCurriculumCsv(examCsv,["rhs_question_id","rhs_question_text","model_student_answer","marks","spec_point","draft_status","rhs_answer_verification_status","rhs_verified_marking_rule"]);
  if(examSelection.course!=="J277"||!Array.isArray(examSelection.holds))throw Error("Missing J277 revision exam review register");
  const holds=new Map(examSelection.holds.flatMap(h=>h.ids.map(id=>[id,h.reason])));
