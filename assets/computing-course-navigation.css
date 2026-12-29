@@ -209,3 +209,12 @@ body[data-computing-nav] .computing-shared-account svg{width:18px;height:18px;fl
  }
  body[data-computing-nav] .course-nav .tabs .computing-icon-tab svg{width:19px;height:19px}
 }
+
+/* Visibility is a hard constraint, not a layout preference. Never let the
+   shared flex rules display an account-restricted or otherwise hidden tab. */
+body[data-computing-nav] .course-nav .tabs > .tab[hidden],
+body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs > .tab[hidden],
+body[data-computing-nav] .computing-lab-bar .computing-course-controls .course-nav .tabs > .tab[hidden],
+html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs > .tab[hidden]{
+ display:none!important;
+}
