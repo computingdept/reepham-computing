@@ -240,3 +240,12 @@ body[data-computing-nav] :is(.computing-icon-tab,.computing-course-home,.computi
  body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .computing-shared-account{grid-column:3!important;grid-row:1!important}
 }
 @media(max-width:760px){body[data-computing-nav] .course-nav .tabs .tab.computing-icon-tab{flex:1 1 0!important;min-width:44px!important;width:auto!important}}
+
+/* Preserve tablet hit targets at the specificity of the original hub rules. */
+@media(min-width:761px){
+ body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,
+ html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,
+ body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab.computing-icon-tab{
+ width:44px!important;min-width:44px!important;flex:0 0 44px!important;padding:0!important;
+ }
+}
