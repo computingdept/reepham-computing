@@ -21,7 +21,7 @@ test('validates catalogue identity, course, result and mark tariff',()=>{
  const c=id('J277','self_check');assert.ok(validateRevisionAttempt(j,{questionId:c,attemptId,status:'self_checked',mark:null}));
  assert.equal(validateRevisionAttempt(j,{questionId:c,attemptId,status:'marked',mark:1}),null);
 });
-test('catalogue contains exactly the eligible frozen baseline',()=>assert.equal(Object.keys(revisionProgressCatalogue).length,2451));
+test('catalogue contains baseline plus 26 embedded systems activities',()=>{assert.equal(Object.keys(revisionProgressCatalogue).length,2477);const entries=Object.entries(revisionProgressCatalogue).filter(([id])=>id.startsWith('J277-R-1.1.3-'));assert.equal(entries.filter(([,r])=>r[1]==='auto').length,18);assert.equal(entries.filter(([,r])=>r[1]==='self_marks').length,8);for(const [id,[course,kind,max,refs]] of entries){assert.equal(course,'J277');assert.deepEqual(refs,['1.1.3']);const body={questionId:id,attemptId,status:'marked',mark:max};assert.ok(validateRevisionAttempt(j,body));assert.equal(validateRevisionAttempt(h,body),null);assert.equal(validateRevisionAttempt(j,{...body,mark:max+1}),null);}});
 
 test('review and independent attempt have no marks; zero is a valid self-mark',()=>{
  const questionId=id('H446','self_marks');
