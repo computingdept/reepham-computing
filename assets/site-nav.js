@@ -329,7 +329,7 @@
     if(/^\/(j277|h446)-hub\.html$/i.test(path))return; // their existing account button owns login/logout
     if(!/^\/(?:lessons\/(?:j277|h446|year[789])\/|exercise\/(?:paper[12]\/|h446\/|skills-review\/)|revision\/(?:j277|h446)\/|learning-hub\.html$)/i.test(path))return;
     const signal=document.querySelector('.signal-wrap');
-    const mount=signal||document.querySelector('.catchup-top-inner,.home-work-links,header.practice-nav,header.review-header,header.topbar,.navwrap');
+    const mount=signal||document.querySelector('body[data-computing-nav] > .topbar .synergy-course-controls')||document.querySelector('.catchup-top-inner,.home-work-links,header.practice-nav,header.review-header,header.topbar,.navwrap');
     if(!mount)return;
     const attach=()=>{
       window.ComputingLearnerLogin?.mount(mount);
@@ -348,7 +348,7 @@
       }
     };
     if(window.ComputingLearnerLogin){attach();return;}
-    const script=document.createElement('script');script.src='/assets/learner-login.js?v=1';script.addEventListener('load',attach,{once:true});document.head.append(script);
+    const script=document.createElement('script');script.src='/assets/learner-login.js?v=20261229-compact1';script.addEventListener('load',attach,{once:true});document.head.append(script);
   }
   function ready(){init();positionCorners();enablePdfPrintViewer();enableSharedListening();enableInPlaceLogin();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});

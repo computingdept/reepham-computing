@@ -34,9 +34,8 @@ const pilot=()=>new URLSearchParams(location.search).get('progressPilot')==='1';
 let generation=0,controller=null;
 function setVisible(visible){
  tab.hidden=!visible;
- const tabs=tab.parentElement;
- if(visible)tabs.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr)) minmax(82px,1.35fr)','important');
- else tabs.style.removeProperty('grid-template-columns');
+ // The responsive shared navigation sizes only visible tabs.
+ tab.parentElement.style.removeProperty('grid-template-columns');
  if(!visible&&tab.getAttribute('aria-selected')==='true'){
   window.openTab('lessons');history.replaceState(null,'','#lessons');
  }

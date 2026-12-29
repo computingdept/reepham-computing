@@ -112,3 +112,55 @@ body[data-computing-nav].workspace > .computing-lab-bar{display:none!important;}
   body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab{height:44px!important;min-height:44px!important;}
 }
 @media print{body[data-computing-nav] .computing-lab-bar{display:none!important;}}
+
+/* Responsive account-aware course navigation. Allocate space to the actual
+   visible tabs, not a fixed four-tab grid. No classroom/editor layout rules. */
+body[data-computing-nav].course-hub.course-inline-nav.synergy-unified-hub > .topbar.synergy-corners,
+body[data-computing-nav]:not(.workspace) > .computing-lab-bar{
+ grid-template-columns:36px minmax(0,1fr) auto!important;
+}
+body[data-computing-nav].course-hub.synergy-unified-hub > .topbar.synergy-corners > .synergy-course-controls,
+body[data-computing-nav] .computing-lab-bar > .computing-course-controls{
+ grid-template-columns:132px auto auto!important;width:auto!important;gap:10px!important;
+}
+body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .course-nav{width:auto!important}
+body[data-computing-nav].course-hub.course-inline-nav.synergy-unified-hub .synergy-course-controls .course-nav .tabs,
+html.synergy-hub-preview body[data-computing-nav].course-hub.course-inline-nav.synergy-unified-hub .synergy-course-controls .course-nav .tabs,
+body[data-computing-nav] .computing-lab-bar .course-nav .tabs{
+ display:flex!important;gap:4px!important;align-items:stretch!important;
+}
+body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab,
+html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab,
+body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab{
+ width:auto!important;min-width:max-content!important;padding:0 9px!important;flex:1 1 auto!important;
+}
+body[data-computing-nav] .course-nav .tabs > [hidden]{display:none!important}
+body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > :is(.computing-session-actions,.rhsc-session-control){
+ grid-column:3;grid-row:1;justify-self:end;flex-wrap:nowrap;
+}
+@media(max-width:900px){
+ body[data-computing-nav]:not(.workspace){--computing-header-height:88px}
+ body[data-computing-nav].course-hub.course-inline-nav.synergy-unified-hub > .topbar.synergy-corners,
+ body[data-computing-nav]:not(.workspace) > .computing-lab-bar{
+  grid-template-columns:32px minmax(0,1fr) 88px 44px!important;grid-template-rows:44px 44px!important;
+  height:88px!important;min-height:88px!important;padding:0 6px!important;column-gap:4px!important;
+ }
+ body[data-computing-nav] > .topbar.synergy-corners > .synergy-corner-title,
+ body[data-computing-nav] .computing-lab-bar > .computing-course-title{font-size:14px!important}
+ body[data-computing-nav].course-hub.synergy-unified-hub > .topbar.synergy-corners > .synergy-course-controls,
+ body[data-computing-nav] .computing-lab-bar > .computing-course-controls{display:contents!important}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > :is(.year-switch,.computing-years){
+  grid-column:3!important;grid-row:1!important;width:88px!important
+ }
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) :is(.year-btn,.computing-years a){height:40px!important;min-height:40px!important}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) .year-word{font-size:0!important;margin-right:0!important}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) .year-word::after{content:"Y";font-size:12px}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .course-nav{grid-column:1/-1!important;grid-row:2!important;width:100%!important}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > :is(.computing-session-actions,.rhsc-session-control){grid-column:4!important;grid-row:1!important;justify-self:end}
+ body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab,
+ html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab,
+ body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:44px!important;height:44px!important;padding:0 3px!important;white-space:normal!important;text-align:center!important;
+ }
+ body[data-computing-nav] .course-nav .tabs{gap:2px!important}
+}

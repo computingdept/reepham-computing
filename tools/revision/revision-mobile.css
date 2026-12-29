@@ -39,3 +39,18 @@
 .revision-zoom-controls button{min-height:44px}
 .revision-zoom-scroll{overflow:auto;max-height:72dvh}
 .revision-zoom-scroll>img,.revision-zoom-scroll>svg{display:block;width:100%;height:auto;max-width:none!important;max-height:none!important;object-fit:contain}
+
+/* Compact navigation without reducing reading size or touch targets. */
+.workspace{padding:8px 12px;gap:12px}
+.toolbar{padding:4px 10px;gap:6px}
+.student-progress-filter{margin-bottom:0;padding:4px 10px}
+@media(max-width:850px){
+ .toolbar{padding:4px 8px;gap:4px}
+ .toolbar select{min-width:0;flex:1 1 0;width:auto}
+ #mobileRevisionTabs{padding:4px 8px;gap:4px}
+ #workspace,.workspace.independent{padding:6px;gap:0}
+ .student-progress-filter{gap:4px;padding:4px 8px}
+ .student-progress-options{flex-wrap:nowrap;max-width:100%;gap:4px}
+ .student-progress-options button{min-height:44px;padding:4px 7px}
+ .student-progress-summary{flex-basis:auto;min-width:0}
+}
