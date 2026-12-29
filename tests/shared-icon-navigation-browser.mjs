@@ -11,7 +11,7 @@ for(const engine of [chromium,webkit]){
  const height=width<=390?844:width===768?1024:900;
  const cohort=course==="j277"?"Y11":"Y13",spec=course==="j277"?"1.1.2":"2.1.4",lab=course==="j277"?"/exercise/coding-lab/":"/exercise/h446/coding-lab/",skills=course==="j277"?"/exercise/paper1/":"/exercise/h446/tools.html";
  let allowed=true;
- const context=await browser.newContext({viewport:{width,height},isMobile:width<=390,hasTouch:width<=390});
+ const context=await browser.newContext({viewport:{width,height},isMobile:width<=390,hasTouch:width<=768});
  await context.route(api+"/**",async route=>{
   const req=route.request(),headers={"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"authorization,content-type"};
   if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});
@@ -28,8 +28,9 @@ for(const engine of [chromium,webkit]){
  async function headerCheck(selector){
   const top=page.locator(selector);await top.waitFor({state:"visible"});
   await top.locator(".course-nav .tabs .computing-icon-tab").first().waitFor();
-  const icons=await top.locator(".course-nav .tab:visible").evaluateAll(nodes=>nodes.every(n=>n.querySelector("svg")&&n.getAttribute("aria-label")&&n.title===n.getAttribute("aria-label")&&getComputedStyle(n.querySelector(".computing-account-label")).display==="none"));assert.ok(icons,"Every visible tab must have an icon, accessible name and hover title without visible text");
+  const icons=await top.locator(".course-nav .tab:visible").evaluateAll(nodes=>nodes.every(n=>n.querySelector("svg")&&n.getAttribute("aria-label")&&n.title===n.getAttribute("aria-label")&&(getComputedStyle(n.querySelector(".computing-account-label")).display!=="none")===(matchMedia("(hover:none),(pointer:coarse)").matches)));assert.ok(icons,"Every visible tab must have an icon, accessible name, hover title and pointer-appropriate text");
   assert.equal(await top.locator(".computing-shared-account").count(),1);
+  assert.ok(await top.locator(".year-switch .year-btn,.computing-years a").evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>/^Y(10|11|12|13)$/.test(n.textContent)&&n.title===n.getAttribute("aria-label"))),"Compact year labels required");
   const info=await top.evaluate(el=>{
    const rect=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
    const visible=n=>!!n.getClientRects().length&&getComputedStyle(n).visibility!=="hidden";
@@ -37,6 +38,10 @@ for(const engine of [chromium,webkit]){
    return {header:rect(el),viewport:innerWidth,controls:nodes.map(n=>({label:n.getAttribute("aria-label")||n.textContent.trim(),...rect(n)}))};
   });
   assert.ok(info.header.h<= (width<=1100?98:54),JSON.stringify(info));
+  const order=await top.evaluate(el=>{const bounds=selector=>{const r=el.querySelector(selector)?.getBoundingClientRect();return r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null};return {home:bounds(".computing-home,.rhsc-site-nav-home"),years:bounds(".year-switch,.computing-years"),title:bounds(".synergy-corner-title,.computing-course-title"),nav:bounds(".course-nav"),account:bounds(".computing-shared-account")}});
+  assert.ok(order.home&&order.years&&order.title&&order.nav&&order.account,JSON.stringify(order));
+  assert.ok(order.home.right<=order.years.left+1&&order.years.right<=order.title.left+1,JSON.stringify(order));
+  if(order.nav.top<order.years.bottom){assert.ok(order.title.right<=order.nav.left+1&&order.nav.right<=order.account.left+1,JSON.stringify(order));}else{assert.ok(order.title.right<=order.account.left+1,JSON.stringify(order));}
   for(const r of info.controls){assert.ok(r.x>=-1&&r.right<=info.viewport+1,JSON.stringify(info));assert.ok(r.w>=30&&r.h>=30,JSON.stringify(info));}
   for(let i=0;i<info.controls.length;i++)for(let j=i+1;j<info.controls.length;j++){const a=info.controls[i],b=info.controls[j];assert.ok(Math.min(a.right,b.right)-Math.max(a.x,b.x)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)<=1,JSON.stringify(info));}
  }

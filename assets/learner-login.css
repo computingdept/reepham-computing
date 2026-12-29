@@ -47,3 +47,10 @@
 .toolbar > .computing-standalone-account .computing-session-actions .computing-account-label{display:none!important}
 .toolbar > .computing-standalone-account .computing-session-actions > :is(button,a){min-width:44px;min-height:44px;padding:0;position:relative}
 .toolbar > .computing-standalone-account .computing-session-actions > :is(button,a):focus-visible::after{content:attr(aria-label);position:absolute;top:100%;right:0;background:#285348;color:white;border-radius:4px;padding:5px 8px;white-space:nowrap;z-index:50;pointer-events:none}
+
+/* Standalone Revision only: touch labels without changing classroom controls. */
+@media(hover:none),(pointer:coarse){
+ .toolbar > .computing-standalone-account .computing-session-actions .computing-account-label{display:block!important;font:650 10px/1.1 system-ui,sans-serif}
+ .toolbar > .computing-standalone-account .computing-session-actions > :is(button,a){flex-direction:column;gap:2px;min-width:52px;padding:2px 4px}
+ .toolbar > .computing-standalone-account .computing-session-actions > :is(button,a):focus-visible::after{content:none}
+}
