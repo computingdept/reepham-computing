@@ -22,6 +22,7 @@ try{
  for(const f of fixtures){
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await context.newPage();
+ console.log("Checking",f.path);page.on("pageerror",e=>console.log("PAGE ERROR",f.path,e.message));
  let attempts=0,overviews=0;
  await context.route(api+"/**",async route=>{
   const req=route.request(),headers={"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"authorization,content-type"};
@@ -36,7 +37,7 @@ try{
   return route.fulfill({status:403,headers,json:{error:"Mock fixture: no live data"}});
  });
  await page.goto(origin+f.path,{waitUntil:"domcontentloaded"});
- const login=page.getByRole("button",{name:"Log in",exact:true}).filter({visible:true}).first();await login.waitFor({state:"visible",timeout:30000});
+ const login=page.getByRole("button",{name:"Log in",exact:true}).first();try{await login.waitFor({state:"visible",timeout:30000});}catch(e){console.log("LOGIN CONTROL DIAGNOSTIC",await page.evaluate(()=>({url:location.href,ready:document.readyState,shared:!!window.ComputingLearnerLogin,bar:document.getElementById("revisionAccountBar")?.outerHTML,notice:document.getElementById("notice")?.textContent,body:document.body.innerText.slice(0,1200)})));throw e;}
  let state=async()=>({url:page.url()});
  if(f.kind==="revision"){
   await page.locator("#app").waitFor({state:"visible"});await page.locator("#exam").click();await page.locator("#next").click();await page.locator("#response").fill("My unfinished answer");
@@ -65,7 +66,7 @@ try{
  assert.deepEqual(await state(),before,f.path);
  assert.ok(overviews>=1);assert.equal(attempts,2);
  if(f.kind==="revision")assert.equal(await page.getByRole("link",{name:"My Progress",exact:true}).isVisible(),true);
- results.push({path:f.path,passed:true});
+ results.push({path:f.path,passed:true});console.log("PASS",f.path);
  await context.close();
  }
  console.log("SHARED_LOGIN_PASS",JSON.stringify({pages:results.length,liveDataWritten:false}));
