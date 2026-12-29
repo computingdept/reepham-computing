@@ -1,0 +1,30 @@
+name: Shared icon course navigation
+on:
+  push:
+    branches: [shared-icon-course-navigation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test cloudflare/my-work-worker/test/revision-progress.test.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/compact-nav-http.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/shared-icon-navigation-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-icon-navigation
+          path: qa-output/shared-icon-navigation/

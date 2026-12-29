@@ -35,3 +35,10 @@
  .computing-session-actions .computing-account-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .mobile-lesson-copy > .computing-session-actions > :is(a,button){min-height:44px;min-width:44px;padding:0}
 }
+
+/* Retain labels on compact standalone and classroom account controls. */
+.computing-session-actions .computing-account-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap}
+@media(max-width:900px){
+ .computing-session-actions>button,.computing-session-actions>a{padding:2px 5px;flex-direction:column;gap:1px;font-size:10px;min-width:52px}
+ .mobile-lesson-copy>.computing-session-actions>:is(a,button){padding:2px 5px}
+}
