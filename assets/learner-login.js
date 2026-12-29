@@ -16,7 +16,7 @@ let dialog,form,username,pin,status,submit,cancel,previousFocus,busy=false,cohor
 async function request(path,body,token){
  const r=await fetch(API+path,{method:"POST",cache:"no-store",headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});
  const d=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(d.error||"Could not sign in. Please try again.");
+ if(!r.ok){const error=Error(d.error||"Could not sign in. Please try again.");error.status=r.status;throw error;}
  return d;
 }
 function notify(){window.dispatchEvent(new Event("computing-session-changed"));}
@@ -60,6 +60,7 @@ function open(){
 }
 function courseForPath(){
  const p=location.pathname.toLowerCase();
+ if(document.querySelector(".synergy-course-controls .course-nav a[href*='h446-hub']"))return "h446";
  if(p.includes("h446")||p.startsWith("/exercise/phaser-lab/"))return "h446";
  if(p.includes("j277")||p.startsWith("/exercise/paper")||p.startsWith("/exercise/coding-lab/"))return "j277";
  return cohort==="Y12"||cohort==="Y13"?"h446":cohort?"j277":"";
@@ -67,7 +68,8 @@ function courseForPath(){
 function progressHref(){
  const c=courseForPath();if(!c)return "/learning-hub.html";
  const url=new URL("/"+c+"-hub.html",location.origin);
- if(cohort&&(c==="h446"?(cohort==="Y12"||cohort==="Y13"):(cohort==="Y10"||cohort==="Y11")))url.searchParams.set("year",cohort.slice(1));
+ const year=new URLSearchParams(location.search).get("year");if(year&&(c==="h446"?["12","13"].includes(year):["10","11"].includes(year)))url.searchParams.set("year",year);
+ else if(cohort&&(c==="h446"?(cohort==="Y12"||cohort==="Y13"):(cohort==="Y10"||cohort==="Y11")))url.searchParams.set("year",cohort.slice(1));
  if(pilotEnabled())url.searchParams.set("progressPilot","1");
  url.hash="myprogress";return url.pathname+url.search+url.hash;
 }
@@ -81,7 +83,6 @@ function accountIcon(kind="account"){
 function labelledIcon(node,label,kind){
  const span=element("span",label);span.className="computing-account-label";node.replaceChildren(accountIcon(kind),span);node.setAttribute("aria-label",label);node.title=label;
 }
-let permissionRun=0;
 async function canViewProgress(){
  const bearer=session(),c=courseForPath();
  if(!valid(bearer)||!pilotEnabled()||!c)return false;
@@ -137,7 +138,7 @@ function mountCourse(host){
   for(const a of host.querySelectorAll("a[href]"))contextLink(a);
   if(!active)return;
   const bearer=session();
-  try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch{}
+  try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch(e){if([401,403].includes(e.status)&&session()===bearer){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);notify();return}}
   if(run!==serial||session()!==bearer)return;
   if(await canViewProgress()&&run===serial&&session()===bearer){
    if(!nativeProgress){progress.href=progressHref();progress.hidden=false;}
