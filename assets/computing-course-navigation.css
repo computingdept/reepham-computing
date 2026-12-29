@@ -218,3 +218,6 @@ body[data-computing-nav] .computing-lab-bar .computing-course-controls .course-n
 html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs > .tab[hidden]{
  display:none!important;
 }
+
+/* Hidden permission-gated tabs must win over the icon-tab display rules. */
+body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) .course-nav .tabs > .tab[hidden]{display:none!important}
