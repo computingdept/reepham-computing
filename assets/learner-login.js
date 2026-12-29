@@ -121,6 +121,17 @@ function mountCourse(host){
  if(!host||host.dataset.sharedCourseNavigation==="1")return;
  const tabs=host.querySelector(".course-nav .tabs");if(!tabs)return;
  host.dataset.sharedCourseNavigation="1";
+ const years=[...host.querySelectorAll(".year-switch .year-btn,.computing-years a")];
+ for(const year of years){
+  const number=year.dataset.year||new URL(year.getAttribute("href")||location.href,location.href).searchParams.get("year")||year.textContent.match(/\d+/)?.[0];
+  if(!["10","11","12","13"].includes(number))continue;
+  year.textContent="Y"+number;year.setAttribute("aria-label","Year "+number);year.title="Year "+number;
+ }
+ function showYear(){
+  const selected=new URLSearchParams(location.search).get("year")||document.body?.dataset.year||cohort.slice(1);
+  for(const year of years){if(year.tagName!=="A")continue;const n=new URL(year.href,location.href).searchParams.get("year");if(n===selected)year.setAttribute("aria-current","true");else year.removeAttribute("aria-current")}
+ }
+ showYear();
  const header=host.closest(".topbar,.computing-lab-bar");
  const home=header?.querySelector(".rhsc-site-nav-home,.computing-home");
  if(home){labelledIcon(home,"Home","home");home.classList.add("computing-course-home")}
@@ -140,6 +151,7 @@ function mountCourse(host){
   const bearer=session();
   try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch(e){if([401,403].includes(e.status)&&session()===bearer){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);notify();return}}
   if(run!==serial||session()!==bearer)return;
+  showYear();
   if(await canViewProgress()&&run===serial&&session()===bearer){
    if(!nativeProgress){progress.href=progressHref();progress.hidden=false;}
    for(const a of host.querySelectorAll("a[href]"))contextLink(a);
@@ -167,5 +179,5 @@ function mount(host,{back=false}={}){
  window.addEventListener("pageshow",render);render();
 }
 window.ComputingLearnerLogin={open,mount,mountCourse,accountIcon,pilotEnabled};
-if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-compact2";css.dataset.computingLogin="1";document.head.append(css)}
+if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-touch3";css.dataset.computingLogin="1";document.head.append(css)}
 })();
