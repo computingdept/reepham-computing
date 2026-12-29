@@ -7,8 +7,9 @@ import {matchRecallRule} from "../tools/revision/match-recall-marking.mjs";
 import {validateRevisionAttempt} from "../cloudflare/my-work-worker/src/revision-progress.mjs";
 const read=p=>readFileSync(p,"utf8");
 const auto=parseCurriculumCsv(read("data/database/revision_retrieval.csv"),["question_id"]).filter(r=>r.question_id.startsWith("J277-R-1.1.3-"));
-const exams=parseCurriculumCsv(read("data/exam-questions/j277-rhs-practice-drafts.csv"),["rhs_question_id"]).filter(r=>r.rhs_question_id.startsWith("J277-R-1.1.3-"));
-assert.equal(auto.length,18);assert.equal(exams.length,8);
+const held=new Set(JSON.parse(read("tools/revision/j277-exam-selection.json")).holds.flatMap(h=>h.ids));
+const exams=parseCurriculumCsv(read("data/exam-questions/j277-rhs-practice-drafts.csv"),["rhs_question_id"]).filter(r=>r.rhs_question_id.startsWith("J277-R-1.1.3-")&&!held.has(r.rhs_question_id));
+assert.equal(auto.length,10);assert.equal(exams.length,4);
 const records=new Map([...auto.map(r=>[r.question_id,r]),...exams.map(r=>[r.rhs_question_id,r])]);
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1600,height:900}});
@@ -35,11 +36,11 @@ try{
  await page.goto(url,{waitUntil:"domcontentloaded"});await visible("#app");await visible("#studentProgressFilter");
  assert.equal(await page.locator("#unit option").count(),26);
  const coverage=page.locator("#questionCoverageRows tr").filter({hasText:"1.1.3"});
- assert.deepEqual(await coverage.locator("td").allTextContents(),["20","10"]);
+ assert.deepEqual(await coverage.locator("td").allTextContents(),["12","6"]);
  await page.frameLocator("#guide").locator("#spec-1\\.1\\.3").waitFor({state:"visible"});
  assert.equal(await page.frameLocator("#guide").locator("#spec-1\\.1\\.2").isVisible(),false);
  await page.locator("#questionCoverage summary").click();
- for(const [mode,count] of [["recall",20],["exam",10]]){
+ for(const [mode,count] of [["recall",12],["exam",6]]){
   await page.locator("#"+mode).click();
   for(let i=0;i<count;i++){
    const qid=await id(),r=records.get(qid);
@@ -77,9 +78,9 @@ try{
    if(i<count-1)await page.locator("#next").click();
   }
  }
- assert.equal(results.length,26);assert.equal(new Set(results.map(r=>r.id)).size,26);
+ assert.equal(results.length,14);assert.equal(new Set(results.map(r=>r.id)).size,14);
  assert.equal(posts.filter(p=>!p.valid).length,0);assert.deepEqual(errors,[]);
- console.log("EMBEDDED_SYSTEMS_BROWSER_PASS",JSON.stringify({auto:18,exam:8,posts:posts.length,liveDataWritten:false}));
+ console.log("EMBEDDED_SYSTEMS_BROWSER_PASS",JSON.stringify({auto:10,exam:4,posts:posts.length,liveDataWritten:false}));
 }finally{
  mkdirSync(out,{recursive:true});writeFileSync(out+"/report.json",JSON.stringify({results,posts,errors},null,2));await browser.close();
 }
