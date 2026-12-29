@@ -60,6 +60,8 @@ export function createProgressFilter({host,course,onFilterChange=()=>{},onDataCh
   if(typeof questionId!=="string"||!completedStatuses.has(status))return;
   records.set(questionId,Math.max(1,records.get(questionId)||0));paint();onDataChange();
  });
+ window.addEventListener("computing-session-changed",()=>void refresh());
+ window.addEventListener("storage",event=>{if(event.key===KEY||event.key===null)void refresh();});
  window.addEventListener("pageshow",event=>{if(event.persisted)void refresh();});
  return {update,refresh,allows,isComplete,get active(){return active;},get mode(){return mode;}};
 }
