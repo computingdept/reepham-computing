@@ -2137,10 +2137,10 @@ function connectGuide(raw){
 }
 async function init(){
  try{
- const [retrievalCsv,examCsv,points,bands,guideHtml]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/h446-rhs-practice-drafts.csv"),get("data/exam-questions/exam-feedback-pilot.json"),get("data/exam-questions/banded-response-preview.json"),Promise.all(PILOT_UNITS.map(u=>get(guidePath(u))))]);
+ const [retrievalCsv,examCsv,points,bands,guideHtml,additionalRetrievalCsv]=await Promise.all([
+ get("data/database/do_now.csv"),get("data/exam-questions/h446-rhs-practice-drafts.csv"),get("data/exam-questions/exam-feedback-pilot.json"),get("data/exam-questions/banded-response-preview.json"),Promise.all(PILOT_UNITS.map(u=>get(guidePath(u)))),get("data/database/revision_retrieval.csv")]);
  state.pointConfigs=JSON.parse(points);state.bandConfigs=JSON.parse(bands);
- state.model=createRevisionPracticeIndex({retrievalCsv,examCsv});
+ state.model=createRevisionPracticeIndex({retrievalCsv,additionalRetrievalCsv,examCsv});
  const [variantData,alternativeData]=await Promise.all([get("data/database/assessment-response-variants.json"),get("data/exam-questions/alternative-programming-solutions.json")]);
  const bank=new Map([...Object.values(state.model.byUnit).flatMap(unit=>unit.exam),...state.model.unmapped.filter(item=>item.kind==="exam")].map(item=>[item.id,item.record]));
  state.examIndex=revisionExamIndex(JSON.parse(variantData),JSON.parse(alternativeData),bank);
