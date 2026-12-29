@@ -38,6 +38,10 @@ for(const engine of [chromium,webkit]){
    return {header:rect(el),viewport:innerWidth,controls:nodes.map(n=>({label:n.getAttribute("aria-label")||n.textContent.trim(),...rect(n)}))};
   });
   assert.ok(info.header.h<= (width<=1100?98:54),JSON.stringify(info));
+  const order=await top.evaluate(el=>{const bounds=selector=>{const r=el.querySelector(selector)?.getBoundingClientRect();return r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null};return {home:bounds(".computing-home,.rhsc-site-nav-home"),years:bounds(".year-switch,.computing-years"),title:bounds(".synergy-corner-title,.computing-course-title"),nav:bounds(".course-nav"),account:bounds(".computing-shared-account")}});
+  assert.ok(order.home&&order.years&&order.title&&order.nav&&order.account,JSON.stringify(order));
+  assert.ok(order.home.right<=order.years.left+1&&order.years.right<=order.title.left+1,JSON.stringify(order));
+  if(order.nav.top<order.years.bottom){assert.ok(order.title.right<=order.nav.left+1&&order.nav.right<=order.account.left+1,JSON.stringify(order));}else{assert.ok(order.title.right<=order.account.left+1,JSON.stringify(order));}
   for(const r of info.controls){assert.ok(r.x>=-1&&r.right<=info.viewport+1,JSON.stringify(info));assert.ok(r.w>=30&&r.h>=30,JSON.stringify(info));}
   for(let i=0;i<info.controls.length;i++)for(let j=i+1;j<info.controls.length;j++){const a=info.controls[i],b=info.controls[j];assert.ok(Math.min(a.right,b.right)-Math.max(a.x,b.x)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)<=1,JSON.stringify(info));}
  }

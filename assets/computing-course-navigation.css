@@ -276,3 +276,28 @@ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls
  body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .computing-shared-account{grid-column:4!important;grid-row:1!important}
  body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab.computing-icon-tab{flex:1 1 0!important;width:auto!important;min-width:44px!important;height:48px!important}
 }
+
+/* Approved visual order: Home, year selectors, flexible course title,
+   resource navigation, account. The same DOM and controls are retained. */
+body[data-computing-nav].course-hub.course-inline-nav.synergy-unified-hub > .topbar.synergy-corners,
+body[data-computing-nav]:not(.workspace) > .computing-lab-bar{
+ grid-template-columns:44px 92px minmax(0,1fr) auto auto!important;
+}
+body[data-computing-nav].course-hub.synergy-unified-hub > .topbar.synergy-corners > .synergy-course-controls,
+body[data-computing-nav] .computing-lab-bar > .computing-course-controls{display:contents!important}
+body[data-computing-nav] > .topbar.synergy-corners > .synergy-corner-title,
+body[data-computing-nav] .computing-lab-bar > .computing-course-title{grid-column:3!important;grid-row:1!important}
+body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > :is(.year-switch,.computing-years){grid-column:2!important;grid-row:1!important;width:92px!important}
+body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .course-nav{grid-column:4!important;grid-row:1!important;width:auto!important}
+body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .computing-shared-account{grid-column:5!important;grid-row:1!important;justify-self:end}
+@media(max-width:760px), (max-width:900px) and (pointer:coarse){
+ body[data-computing-nav].course-hub.course-inline-nav.synergy-unified-hub > .topbar.synergy-corners,
+ body[data-computing-nav]:not(.workspace) > .computing-lab-bar{grid-template-columns:44px 92px minmax(0,1fr) 52px!important}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .course-nav{grid-column:1/-1!important;grid-row:2!important;width:100%!important}
+ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls) > .computing-shared-account{grid-column:4!important;grid-row:1!important}
+}
+@media(min-width:901px) and (pointer:coarse){
+ body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,
+ html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,
+ body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab.computing-icon-tab{width:64px!important;min-width:64px!important;flex:0 0 64px!important}
+}
