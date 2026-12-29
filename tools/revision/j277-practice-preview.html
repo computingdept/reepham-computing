@@ -63,6 +63,7 @@ import {partitionRevisionPractice} from "./revision-practice-routing.mjs";
 import {revisionExamIndex,revisionExamStages,mountRevisionExam} from "./revision-exam-stages.mjs";
 import {createRevisionPracticeIndex} from "./j277-practice-read-model.mjs";
 import {j277RevisionConfig} from "./j277-revision-config.mjs";
+import {specificationSections,parentUnit,practiceForSpecification} from "./j277-specification-sections.mjs";
 import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 import {groupModel,feedbackMarkup,fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
@@ -70,11 +71,14 @@ import {validWorked,replaceWorkedDoNow} from "../../assets/h446-lesson/h446-do-n
 const $=id=>document.getElementById(id);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
-const PILOT_UNITS=j277RevisionConfig.sections.map(s=>s.id);
+const GUIDE_UNITS=j277RevisionConfig.sections.map(s=>s.id);
 const requestedUnit=new URLSearchParams(location.search).get("unit");
+// Retain bookmarked broad-unit views without cluttering the normal specification selector.
+const displaySections=GUIDE_UNITS.includes(requestedUnit)?[...specificationSections,...j277RevisionConfig.sections.filter(s=>s.id===requestedUnit).map(s=>({...s,title:s.title+" (all sections)"}))]:specificationSections;
+const PILOT_UNITS=displaySections.map(s=>s.id);
 const PILOT_UNIT=PILOT_UNITS.includes(requestedUnit)?requestedUnit:PILOT_UNITS[0];
 // Use the approved specification-led output, without a separate content copy.
-const guidePath=unit=>"docs/audits/j277-spec-led-"+unit+".html";
+const guidePath=unit=>"docs/audits/j277-spec-led-"+parentUnit(unit)+".html";
 const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,pointConfigs:null,items:[],independent:false};
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
@@ -227,7 +231,7 @@ function renderWorked(parent,replacement){
 function guide(){
  if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current specification-led guide unit unavailable");
  $("guide").src=state.guideUrl;
- setText("guideUnit",state.unit+" · "+j277RevisionConfig.sections.find(s=>s.id===state.unit).title);
+ setText("guideUnit",state.unit+" · "+displaySections.find(s=>s.id===state.unit).title);
 }
 function automaticRecall(item){
  if(item.kind!=="recall")return false;
@@ -572,7 +576,7 @@ function examQuestionPresentation(r){
 const selfMark=createRevisionSelfMark({course:"J277",form:$("attempt"),response:$("response"),reveal:$("reveal"),answer:$("answer")});
 let progressFilter=null;
 function show(targetId=null){
- const unit=state.model.byUnit[state.unit];
+ const unit=practiceForSpecification(state.model,state.unit);
  const modes=partitionRevisionPractice(unit,eligible,automaticRecall);
  state.unfilteredItems=modes[state.mode];
  progressFilter?.update(state.unfilteredItems.map(x=>x.id));
@@ -722,7 +726,13 @@ function connectGuide(raw){
  const doc=new DOMParser().parseFromString(raw,"text/html");
  const main=doc.querySelector("main");
  const sections=[...(main?.querySelectorAll(":scope > section[id^='spec-']")||[])];
- if(!main||!sections.length||!sections.every(section=>section.id.startsWith("spec-"+state.unit+".")&&section.querySelector(".source")&&[...section.querySelectorAll("h3")].some(h=>h.textContent==="Essential Knowledge")))throw Error("Missing specification-led source records for "+state.unit);
+ if(!main||!sections.length||!sections.every(section=>section.id.startsWith("spec-"+parentUnit(state.unit)+".")&&section.querySelector(".source")&&[...section.querySelectorAll("h3")].some(h=>h.textContent==="Essential Knowledge")))throw Error("Missing specification-led source records for "+state.unit);
+ // Restrict the visible reading guide to the selected specification section.
+ if(state.unit!==parentUnit(state.unit)){
+  if(!sections.some(section=>section.id==="spec-"+state.unit))throw Error("Missing guide section "+state.unit);
+  for(const section of sections)section.hidden=section.id!=="spec-"+state.unit;
+  const contents=main.querySelector(":scope > nav");if(contents)contents.hidden=true;
+ }
  // The guide panel retains the approved teaching and worked examples; exam practice stays on the RHS.
  for(const section of sections){
   let omit=false;
@@ -743,7 +753,7 @@ function connectGuide(raw){
  // Hide only duplicated headings and known teacher metadata in the learner
  // projection. Keep the original content, source references and scripts.
  const duplicateHeading=main.querySelector(":scope > h1");
- if(duplicateHeading?.textContent.trim().startsWith(state.unit+" "))duplicateHeading.hidden=true;
+ if(duplicateHeading?.textContent.trim().startsWith(parentUnit(state.unit)+" "))duplicateHeading.hidden=true;
  const teacherNotes=new Set([
   "OCR J277 · Revision · Teacher review",
   "OCR H446 · Revision · Teacher review",
@@ -774,14 +784,14 @@ function connectGuide(raw){
 async function init(){
  try{
  const [retrievalCsv,examCsv,coverageCsv,selection,points,guideHtml]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),Promise.all(PILOT_UNITS.map(u=>get(guidePath(u))))]);
+ get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),Promise.all(GUIDE_UNITS.map(u=>get(guidePath(u))))]);
  state.pointConfigs=JSON.parse(points);state.bandConfigs=JSON.parse(await get("data/exam-questions/banded-response-preview.json"));
  state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
  const [variantData,alternativeData]=await Promise.all([get("data/database/assessment-response-variants.json"),get("data/exam-questions/alternative-programming-solutions.json")]);
  const bank=new Map([...Object.values(state.model.byUnit).flatMap(unit=>unit.exam),...state.model.unmapped.filter(item=>item.kind==="exam")].map(item=>[item.id,item.record]));
  state.examIndex=revisionExamIndex(JSON.parse(variantData),JSON.parse(alternativeData),bank);
- for(const u of PILOT_UNITS){if(!state.model.byUnit[u])throw Error("Missing pilot unit "+u);const entry=j277RevisionConfig.sections.find(s=>s.id===u);$("unit").add(new Option(u+" – "+entry.title,u));}
- const selectUnit=()=>{const entry=j277RevisionConfig.sections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml[PILOT_UNITS.indexOf(state.unit)]);show();};
+ for(const u of PILOT_UNITS){if(!state.model.byUnit[parentUnit(u)])throw Error("Missing pilot unit "+u);const entry=displaySections.find(s=>s.id===u);$("unit").add(new Option(u+" – "+entry.title,u));}
+ const selectUnit=()=>{const entry=displaySections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml[GUIDE_UNITS.indexOf(parentUnit(state.unit))]);show();};
  $("unit").onchange=()=>{if(!PILOT_UNITS.includes($("unit").value))return;state.unit=$("unit").value;state.position=0;selectUnit();const url=new URL(location.href);url.searchParams.set("unit",state.unit);history.replaceState(null,"",url);};
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);$("options").addEventListener("change",markRecallChoice);
  $("previous").onclick=()=>{const item=adjacentProgressItem(-1);if(item)show(item.id);};$("next").onclick=()=>{const item=adjacentProgressItem(1);if(item)show(item.id);};
