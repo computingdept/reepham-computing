@@ -30,6 +30,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <p class="notice" id="notice" role="status">Loading the current generated revision guide and central question records…</p>
 
 <main id="app" hidden>
+<div id="revisionAccountBar" class="computing-standalone-account" aria-label="Revision navigation"></div>
 <div class="revision-top"><div class="toolbar">
 <label for="unit" class="revision-sr-only">Specification unit</label><select id="unit"></select>
 <button id="guideToggle" aria-pressed="false" type="button">Hide guide</button>
@@ -810,5 +811,7 @@ async function init(){
 }
 init();
 </script>
+<script defer src="/assets/learner-login.js?v=1"></script>
+<script>window.addEventListener("DOMContentLoaded",()=>window.ComputingLearnerLogin?.mount(document.getElementById("revisionAccountBar"),{back:true}),{once:true});</script>
 </body>
 </html>
