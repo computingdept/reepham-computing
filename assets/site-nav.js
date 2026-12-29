@@ -323,7 +323,18 @@
     script.dataset.synergyVoice='1';
     document.head.append(script);
   }
-  function ready(){init();positionCorners();enablePdfPrintViewer();enableSharedListening();}
+  /* Attach only to existing learner navigation, never the classroom phases themselves. */
+  function enableInPlaceLogin(){
+    const path=location.pathname;
+    if(/^\/(j277|h446)-hub\.html$/i.test(path))return; // their existing account button owns login/logout
+    if(!/^\/(?:lessons\/(?:j277|h446|year[789])\/|exercise\/(?:paper[12]\/|h446\/|skills-review\/)|revision\/(?:j277|h446)\/|learning-hub\.html$)/i.test(path))return;
+    const mount=document.querySelector('.navwrap .rhsc-site-nav,.navwrap .lesson-header-links,.navwrap,.catchup-top-inner,.home-work-links,header.practice-nav,header.review-header,header.topbar');
+    if(!mount)return;
+    const attach=()=>window.ComputingLearnerLogin?.mount(mount);
+    if(window.ComputingLearnerLogin){attach();return;}
+    const script=document.createElement('script');script.src='/assets/learner-login.js?v=1';script.addEventListener('load',attach,{once:true});document.head.append(script);
+  }
+  function ready(){init();positionCorners();enablePdfPrintViewer();enableSharedListening();enableInPlaceLogin();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
   else ready();
 })();
