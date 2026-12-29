@@ -25,6 +25,10 @@ function shuffledTokens(pairs,random=Math.random){
 }
 
 const RULES=Object.freeze({
+ "J277-R-1.1.3-015": ["158:cc2e6fa4","colon"],
+ "J277-R-1.1.3-016": ["223:47fa1531","colon"],
+ "J277-R-1.1.3-017": ["190:10537cf3","colon"],
+ "J277-R-1.1.3-018": ["183:ca4fc870","colon"],
  "J277-L003-Q3": [
   "475:9f20a7b8",
   "sentences"
