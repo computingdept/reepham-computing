@@ -3,10 +3,15 @@
 (function(){
 "use strict";
 if(window.ComputingLearnerLogin)return;
-const KEY="rhs-my-work-learner-session-v1",API="https://rhsccs-my-work-api.jeromedthompson.workers.dev";
+const KEY="rhs-my-work-learner-session-v1",PILOT="rhs-computing-progress-pilot-v1",API="https://rhsccs-my-work-api.jeromedthompson.workers.dev";
 const valid=s=>/^[-_A-Za-z0-9]{43}$/.test(s||"");
 const session=()=>{try{return sessionStorage.getItem(KEY)||""}catch{return ""}};
-const element=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
+const pilotEnabled=()=>{try{return new URLSearchParams(location.search).get("progressPilot")==="1"||(valid(session())&&sessionStorage.getItem(PILOT)==="1")}catch{return false}};
+ // A verified pilot session keeps its opt-in when moving between learner pages.
+ if(pilotEnabled()&&!new URLSearchParams(location.search).has("progressPilot")&&/^\/(?:j277-hub\.html|h446-hub\.html|tools\/revision\/|exercise\/)/.test(location.pathname)){
+  const url=new URL(location.href);url.searchParams.set("progressPilot","1");history.replaceState(history.state,"",url.href);
+ }
+ const element=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
 let dialog,form,username,pin,status,submit,cancel,previousFocus,busy=false,cohort="";
 async function request(path,body,token){
  const r=await fetch(API+path,{method:"POST",cache:"no-store",headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});
@@ -41,7 +46,7 @@ function makeDialog(){
    if(!valid(result.session))throw Error("No valid sign-in session returned.");
    const overview=await request("/v1/learner/overview",{},result.session);
    if(!["Y10","Y11","Y12","Y13"].includes(overview.cohort))throw Error("Your year group could not be identified.");
-   sessionStorage.setItem(KEY,result.session);cohort=overview.cohort;
+   sessionStorage.removeItem(PILOT);sessionStorage.setItem(KEY,result.session);cohort=overview.cohort;
    setBusy(false);dialog.close();notify();
   }catch(error){pin.value="";status.textContent=error instanceof TypeError?"Connection problem. Please try again.":error.message;setBusy(false);pin.focus()}
  });
@@ -60,22 +65,91 @@ function courseForPath(){
  return cohort==="Y12"||cohort==="Y13"?"h446":cohort?"j277":"";
 }
 function progressHref(){
- const c=courseForPath();if(!c)return "/my-work.html";
+ const c=courseForPath();if(!c)return "/learning-hub.html";
  const url=new URL("/"+c+"-hub.html",location.origin);
  if(cohort&&(c==="h446"?(cohort==="Y12"||cohort==="Y13"):(cohort==="Y10"||cohort==="Y11")))url.searchParams.set("year",cohort.slice(1));
- if(new URLSearchParams(location.search).get("progressPilot")==="1")url.searchParams.set("progressPilot","1");
+ if(pilotEnabled())url.searchParams.set("progressPilot","1");
  url.hash="myprogress";return url.pathname+url.search+url.hash;
 }
 function accountIcon(kind="account"){
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","18");svg.setAttribute("height","18");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");
  const path=document.createElementNS(ns,"path");
- path.setAttribute("d",kind==="home"?"m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7":kind==="logout"?"M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7":"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z");svg.append(path);return svg;
+ const courseIcons={lessons:"M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M8 7h7M8 11h7",revision:"M4 11a8 8 0 1 1 2 6M4 4v7h7M12 8v5l3 2",codelab:"m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",skills:"M9 3H4v6a3 3 0 1 1 0 6v5h5a3 3 0 1 1 6 0h5v-5a3 3 0 1 1 0-6V3h-5a3 3 0 1 1-6 0",progress:"M3 3v18h18M8 16v-5m5 5V7m5 9V4"};
+ path.setAttribute("d",courseIcons[kind]|| (kind==="home"?"m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7":kind==="logout"?"M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7":"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"));svg.append(path);return svg;
 }
 function labelledIcon(node,label,kind){
  const span=element("span",label);span.className="computing-account-label";node.replaceChildren(accountIcon(kind),span);node.setAttribute("aria-label",label);node.title=label;
 }
+let permissionRun=0;
+async function canViewProgress(){
+ const bearer=session(),c=courseForPath();
+ if(!valid(bearer)||!pilotEnabled()||!c)return false;
+ try{
+  const r=await fetch(API+"/v1/learner/revision-progress",{cache:"no-store",headers:{authorization:"Bearer "+bearer}});
+  if(!r.ok)return false;
+  const data=await r.json();
+  if(session()!==bearer||data.course!==c.toUpperCase()||!Array.isArray(data.progress))return false;
+  sessionStorage.setItem(PILOT,"1");return true;
+ }catch{return false}
+}
+function contextLink(a){
+ if(!a.hasAttribute("href"))return;
+ try{const url=new URL(a.href,location.origin);if(url.origin!==location.origin||!/^\/(?:j277-hub\.html|h446-hub\.html|exercise\/|tools\/revision\/|lessons\/)/.test(url.pathname))return;
+  if(pilotEnabled())url.searchParams.set("progressPilot","1");
+  const c=courseForPath(),year=new URLSearchParams(location.search).get("year")||document.body?.dataset.year||cohort.slice(1);
+  if(!url.searchParams.has("year")&&((c==="j277"&&["10","11"].includes(year))||(c==="h446"&&["12","13"].includes(year))))url.searchParams.set("year",year);
+  a.href=url.pathname+url.search+url.hash;
+ }catch{}
+}
+async function logout(button){
+ const bearer=session();if(!valid(bearer)){open();return}
+ button.disabled=true;
+ try{const r=await fetch(API+"/v1/logout",{method:"POST",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+bearer},body:"{}"});
+  if(!r.ok&&r.status!==401)throw Error("Logout failed");
+  if(session()===bearer){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT)}
+  notify();location.replace("/synergy-computing-entrance.html");
+ }catch{button.disabled=false;alert("Could not log out. Please check your connection and try again.")}
+}
+function watch(render){
+ window.addEventListener("computing-session-changed",render);
+ window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null)render()});
+ window.addEventListener("pageshow",render);
+}
+function mountCourse(host){
+ if(!host||host.dataset.sharedCourseNavigation==="1")return;
+ const tabs=host.querySelector(".course-nav .tabs");if(!tabs)return;
+ host.dataset.sharedCourseNavigation="1";
+ const header=host.closest(".topbar,.computing-lab-bar");
+ const home=header?.querySelector(".rhsc-site-nav-home,.computing-home");
+ if(home){labelledIcon(home,"Home","home");home.classList.add("computing-course-home")}
+ const kinds={"Lessons":"lessons","Revision":"revision","CodeLab":"codelab","Skills":"skills","My Progress":"progress"};
+ for(const tab of tabs.querySelectorAll(".tab")){
+  const name=tab.textContent.trim();if(kinds[name]){labelledIcon(tab,name,kinds[name]);tab.classList.add("computing-icon-tab")}
+ }
+ let progress=tabs.querySelector("#myProgressTab"),nativeProgress=!!progress;
+ if(!progress){progress=element("a");progress.className="tab computing-icon-tab";progress.hidden=true;labelledIcon(progress,"My Progress","progress");tabs.append(progress)}
+ const button=element("button");button.type="button";button.className="rhsc-session-control computing-shared-account";host.append(button);button.onclick=()=>valid(session())?logout(button):open();
+ let serial=0;
+ async function render(){
+  const run=++serial,active=valid(session());labelledIcon(button,active?"Log out":"Log in",active?"logout":"account");
+  if(!nativeProgress)progress.hidden=true;
+  for(const a of host.querySelectorAll("a[href]"))contextLink(a);
+  if(!active)return;
+  const bearer=session();
+  try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch{}
+  if(run!==serial||session()!==bearer)return;
+  if(await canViewProgress()&&run===serial&&session()===bearer){
+   if(!nativeProgress){progress.href=progressHref();progress.hidden=false;}
+   for(const a of host.querySelectorAll("a[href]"))contextLink(a);
+  }
+ }
+ // Capture latest year and pilot context before links navigate.
+ host.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a)contextLink(a)});
+ watch(render);void render();
+}
 function mount(host,{back=false}={}){
+ if(host?.matches(".synergy-course-controls,.computing-course-controls")){mountCourse(host);return}
  if(!host||host.querySelector(":scope > .computing-session-actions"))return;
  if(back){
   // Embedded Revision inherits the parent course navigation; no second bar.
@@ -83,14 +157,14 @@ function mount(host,{back=false}={}){
  }
  const nav=element("span");nav.className="computing-session-actions";nav.setAttribute("role","group");nav.setAttribute("aria-label","Learning account");
  if(back){const a=element("a","← Learning Hub"),c=courseForPath();const url=new URL(c?"/"+c+"-hub.html":"/learning-hub.html",location.origin);if(c)url.hash="revisionhub";try{const parent=new URL(document.referrer);if(parent.origin===location.origin&&parent.pathname===url.pathname&&parent.searchParams.has("year"))url.searchParams.set("year",parent.searchParams.get("year"))}catch{}if(new URLSearchParams(location.search).get("progressPilot")==="1")url.searchParams.set("progressPilot","1");a.href=url.pathname+url.search+url.hash;a.target="_top";labelledIcon(a,"Learning Hub","home");nav.append(a)}
- const login=element("button","Log in");login.type="button";labelledIcon(login,"Log in","account");login.onclick=open;const progress=element("a","My Progress");progress.target="_top";
+ const login=element("button","Log in");login.type="button";labelledIcon(login,"Log in","account");login.onclick=()=>valid(session())?logout(login):open();const progress=element("a","My Progress");progress.target="_top";progress.hidden=true;
  const state=element("span");state.className="computing-login-notice";state.setAttribute("role","status");
  nav.append(login,progress,state);host.append(nav);
- function render(){const active=valid(session());login.hidden=active;progress.hidden=!active;labelledIcon(progress,new URLSearchParams(location.search).get("progressPilot")==="1"?"My Progress":"My Work","account");progress.href=new URLSearchParams(location.search).get("progressPilot")==="1"?progressHref():"/my-work.html"}
+ let serial=0;async function render(){const run=++serial,active=valid(session());labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"My Progress","progress");progress.href=progressHref();progress.hidden=false;}}
  window.addEventListener("computing-session-changed",()=>{render();if(valid(session()))state.textContent="Signed in — your place is unchanged."});
  window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null)render()});
  window.addEventListener("pageshow",render);render();
 }
-window.ComputingLearnerLogin={open,mount,accountIcon};
-if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-compact1";css.dataset.computingLogin="1";document.head.append(css)}
+window.ComputingLearnerLogin={open,mount,mountCourse,accountIcon,pilotEnabled};
+if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-icons1";css.dataset.computingLogin="1";document.head.append(css)}
 })();
