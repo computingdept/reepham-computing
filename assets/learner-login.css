@@ -42,3 +42,8 @@
  .computing-session-actions>button,.computing-session-actions>a{padding:2px 5px;flex-direction:column;gap:1px;font-size:10px;min-width:52px}
  .mobile-lesson-copy>.computing-session-actions>:is(a,button){padding:2px 5px}
 }
+
+/* Compact standalone Revision account bar; classroom account styling unchanged. */
+.toolbar > .computing-standalone-account .computing-session-actions .computing-account-label{display:none!important}
+.toolbar > .computing-standalone-account .computing-session-actions > :is(button,a){min-width:44px;min-height:44px;padding:0;position:relative}
+.toolbar > .computing-standalone-account .computing-session-actions > :is(button,a):focus-visible::after{content:attr(aria-label);position:absolute;top:100%;right:0;background:#285348;color:white;border-radius:4px;padding:5px 8px;white-space:nowrap;z-index:50;pointer-events:none}

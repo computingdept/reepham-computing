@@ -28,7 +28,7 @@ for(const engine of [chromium,webkit]){
  async function headerCheck(selector){
   const top=page.locator(selector);await top.waitFor({state:"visible"});
   await top.locator(".course-nav .tabs .computing-icon-tab").first().waitFor();
-  const icons=await top.locator(".course-nav .tab:visible").evaluateAll(nodes=>nodes.every(n=>n.querySelector("svg")&&n.querySelector(".computing-account-label")?.getBoundingClientRect().width>0));assert.ok(icons,"Every visible tab must have icon and visible text");
+  const icons=await top.locator(".course-nav .tab:visible").evaluateAll(nodes=>nodes.every(n=>n.querySelector("svg")&&n.getAttribute("aria-label")&&n.title===n.getAttribute("aria-label")&&getComputedStyle(n.querySelector(".computing-account-label")).display==="none"));assert.ok(icons,"Every visible tab must have an icon, accessible name and hover title without visible text");
   assert.equal(await top.locator(".computing-shared-account").count(),1);
   const info=await top.evaluate(el=>{
    const rect=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
@@ -41,7 +41,7 @@ for(const engine of [chromium,webkit]){
   for(let i=0;i<info.controls.length;i++)for(let j=i+1;j<info.controls.length;j++){const a=info.controls[i],b=info.controls[j];assert.ok(Math.min(a.right,b.right)-Math.max(a.x,b.x)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)<=1,JSON.stringify(info));}
  }
  await check("hub",async()=>{
-  await page.goto(origin+"/"+course+"-hub.html?year="+cohort.slice(1)+"&progressPilot=1#revisionhub");
+  await page.goto(origin+"/"+course+"-hub.html?year="+cohort.slice(1)+"#revisionhub");
   const frame=page.frameLocator("#computingRevisionFrame");await frame.locator("#app").waitFor({state:"visible"});
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);await page.getByRole("button",{name:"Log in",exact:true}).click();const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("fixture");await dialog.getByLabel("4-digit PIN").fill("1234");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
   await page.locator("#myProgressTab").waitFor({state:"visible"});
@@ -51,7 +51,7 @@ for(const engine of [chromium,webkit]){
   await page.screenshot({path:out+"/"+base+"-hub.png"});
  });
  await check("standalone",async()=>{
-  await page.goto(origin+"/tools/revision/"+course+"-practice-preview.html?unit="+spec+"&progressPilot=1");
+  await page.goto(origin+"/tools/revision/"+course+"-practice-preview.html?unit="+spec+"");
   await page.locator("#app").waitFor({state:"visible"});assert.equal(await page.locator("#questionCoverage").isVisible(),false);assert.ok(await page.locator(".toolbar #revisionAccountBar").isVisible());assert.ok(await page.getByRole("link",{name:"Learning Hub",exact:true}).isVisible());
   if(width<=850){await page.locator('#mobileRevisionTabs [data-view="exam"]').click();await page.locator("#response").waitFor({state:"visible"});await page.locator('#mobileRevisionTabs [data-view="guide"]').click();await page.locator("#guidePane").waitFor({state:"visible"});await page.locator('#mobileRevisionTabs [data-view="recall"]').click();}
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Unexpected horizontal page scroll");
@@ -59,7 +59,7 @@ for(const engine of [chromium,webkit]){
  });
  await check("skills",async()=>{await page.goto(origin+skills);await page.locator("header.topbar .computing-shared-account").waitFor({state:"visible"});await page.locator("header.topbar .course-nav .tab[aria-label='My Progress']").waitFor({state:"visible"});await headerCheck("header.topbar")});
  await check("codelab",async()=>{await page.goto(origin+lab);await page.locator(".computing-lab-bar .computing-shared-account").waitFor({state:"visible"});await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").waitFor({state:"visible"});await headerCheck(".computing-lab-bar");assert.equal(await page.locator(".computing-lab-bar a[href*='my-work.html']").count(),0);await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").click();await page.waitForURL(/#myprogress$/);await page.locator("#myProgressTab").waitFor({state:"visible"});assert.equal(new URL(page.url()).searchParams.get("progressPilot"),"1");assert.equal(new URL(page.url()).searchParams.get("year"),cohort.slice(1))});
- await check("denied",async()=>{allowed=false;await Promise.all([page.waitForResponse(r=>r.url().endsWith("/v1/learner/revision-progress")&&r.status()===403),page.goto(origin+lab+"?progressPilot=1")]);await page.locator(".computing-lab-bar .computing-shared-account").waitFor({state:"visible"});assert.equal(await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").isVisible(),false);assert.equal(await page.locator(".computing-lab-bar a[href*='my-work.html']").count(),0);});
+ await check("denied",async()=>{allowed=false;await Promise.all([page.waitForResponse(r=>r.url().endsWith("/v1/learner/revision-progress")&&r.status()===403),page.goto(origin+lab)]);await page.locator(".computing-lab-bar .computing-shared-account").waitFor({state:"visible"});assert.equal(await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").isVisible(),false);assert.equal(await page.locator(".computing-lab-bar a[href*='my-work.html']").count(),0);await Promise.all([page.waitForResponse(r=>r.url().endsWith("/v1/learner/revision-progress")&&r.status()===403),page.goto(origin+"/"+course+"-hub.html")]);assert.equal(await page.locator("#myProgressTab").isVisible(),false);});
  await context.close();
  }
  }finally{await browser.close()}

@@ -30,7 +30,6 @@ const KEY='rhs-my-work-learner-session-v1';
 const tab=document.getElementById('myProgressTab'), root=document.getElementById('myProgressContent');
 const status=document.getElementById('myProgressStatus');
 const token=()=>{try{return sessionStorage.getItem(KEY)||'';}catch{return '';}};
-const pilot=()=>new URLSearchParams(location.search).get('progressPilot')==='1';
 let generation=0,controller=null;
 function setVisible(visible){
  tab.hidden=!visible;
@@ -102,7 +101,7 @@ function valid(data){
 async function refresh({open=false}={}){
  const run=++generation;controller?.abort();root.replaceChildren();status.textContent='Checking saved results…';
  const bearer=token();
- if(!pilot()||!/^[-_A-Za-z0-9]{43}$/.test(bearer)){setVisible(false);status.textContent='';return;}
+ if(!/^[-_A-Za-z0-9]{43}$/.test(bearer)){setVisible(false);status.textContent='';return;}
  controller=new AbortController();const current=controller;const timer=setTimeout(()=>current.abort(),5000);
  try{
   const res=await fetch(API,{cache:'no-store',headers:{authorization:'Bearer '+bearer},signal:current.signal});

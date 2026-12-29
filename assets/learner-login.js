@@ -85,7 +85,7 @@ function labelledIcon(node,label,kind){
 }
 async function canViewProgress(){
  const bearer=session(),c=courseForPath();
- if(!valid(bearer)||!pilotEnabled()||!c)return false;
+ if(!valid(bearer)||!c)return false;
  try{
   const r=await fetch(API+"/v1/learner/revision-progress",{cache:"no-store",headers:{authorization:"Bearer "+bearer}});
   if(!r.ok)return false;
@@ -167,5 +167,5 @@ function mount(host,{back=false}={}){
  window.addEventListener("pageshow",render);render();
 }
 window.ComputingLearnerLogin={open,mount,mountCourse,accountIcon,pilotEnabled};
-if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-icons1";css.dataset.computingLogin="1";document.head.append(css)}
+if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-compact2";css.dataset.computingLogin="1";document.head.append(css)}
 })();
