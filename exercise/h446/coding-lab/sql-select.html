@@ -136,4 +136,4 @@ try{
  }
  const chosen=tasks.find(t=>t.id===p.get("id")&&String(t.level)===$("level").value);if(chosen)show(chosen);else generate();
 }catch(e){$("title").textContent="Unable to load SQL challenges";$("prompt").textContent=e.message;$("generate").disabled=true}
-</script></body></html>
+</script><script defer src="/assets/learner-login.js?v=1"></script><script>window.addEventListener("DOMContentLoaded",()=>{const login=window.ComputingLearnerLogin;if(!login)return;const bar=document.querySelector(".computing-lab-bar .computing-course-title");if(bar)login.mount(bar);const header=document.querySelector("main header,body > header");if(header)login.mount(header);},{once:true});</script></body></html>
