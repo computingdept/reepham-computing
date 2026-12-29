@@ -117,6 +117,7 @@ async function refresh({open=false}={}){
  finally{clearTimeout(timer);}
 }
 tab.addEventListener('click',()=>void refresh());
+window.addEventListener('computing-session-changed',()=>void refresh());
 window.addEventListener('pageshow',event=>{if(event.persisted)void refresh();});
 window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)void refresh();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){++generation;controller?.abort();root.replaceChildren();status.textContent='';}else void refresh();});
