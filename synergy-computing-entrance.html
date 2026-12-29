@@ -58,10 +58,14 @@ img{width:150px;height:auto;display:block;margin:0 auto 24px}
 <script>
 (() => {
 'use strict';
-const api='https://rhsccs-my-work-api.jeromedthompson.workers.dev', key='rhs-my-work-learner-session-v1';
+const api='https://rhsccs-my-work-api.jeromedthompson.workers.dev', key='rhs-my-work-learner-session-v1', staffKey='rhs-computing-teacher-session-v1';
 const routes={Y10:'/j277-hub.html?year=10#lessons',Y11:'/j277-hub.html?year=11#lessons',Y12:'/h446-hub.html?year=12#lessons',Y13:'/h446-hub.html?year=13#lessons'};
 const form=document.getElementById('signIn'), button=document.getElementById('submit'), status=document.getElementById('status'), pin=document.getElementById('pin');
 let busy=false;
+const username=document.getElementById('username');
+const pinLabel=document.querySelector('label[for="pin"]');
+function credentialMode(){const teacher=username.value.trim().toLowerCase()==='teacher';pinLabel.textContent=teacher?'Password':'4-digit PIN';pin.inputMode=teacher?'text':'numeric';pin.maxLength=teacher?256:4;if(teacher){pin.removeAttribute('pattern');pin.removeAttribute('minlength')}else{pin.pattern='[0-9]{4}';pin.minLength=4}}
+username.addEventListener('input',credentialMode);
 async function request(path,session='',body={}) {
  const response=await fetch(api+path,{method:'POST',cache:'no-store',headers:{'content-type':'application/json',...(session?{authorization:'Bearer '+session}:{})},body:JSON.stringify(body)});
  const data=await response.json().catch(()=>({}));
@@ -69,9 +73,15 @@ async function request(path,session='',body={}) {
  return data;
 }
 async function route(session) {
+ if(/^T\.[A-Za-z0-9_-]{43}$/.test(session)){
+  const verified=await request('/v1/teacher/session',session);
+  if(verified.role!=='teacher')throw Error('Teacher access could not be verified.');
+  sessionStorage.removeItem(key);sessionStorage.removeItem('rhs-computing-progress-pilot-v1');sessionStorage.setItem(staffKey,session);
+  location.replace('/learning-hub.html');return;
+ }
  const result=await request('/v1/learner/overview',session);
  if(!Object.prototype.hasOwnProperty.call(routes,result.cohort))throw new Error('Your year group could not be identified.');
- sessionStorage.setItem(key,session);
+ sessionStorage.removeItem(staffKey);sessionStorage.setItem(key,session);
  const destination=new URL(routes[result.cohort],location.href);
  // Preserve the explicit pilot route only; the Worker still authorizes every progress request.
  if(new URLSearchParams(location.search).get('progressPilot')==='1'&&['Y10','Y11','Y12','Y13'].includes(result.cohort))destination.searchParams.set('progressPilot','1');
@@ -96,16 +106,16 @@ function showSessionChoice(active){
 }
 open.addEventListener('click',async event=>{
  event.preventDefault();if(busy)return;
- const session=sessionStorage.getItem(key);
+ const session=(sessionStorage.getItem(staffKey)||sessionStorage.getItem(key));
  if(!session||!homeVisit){showLogin();return;}
  waiting(true);entranceStatus.textContent='Opening your course…';
  try{await route(session);}
- catch(error){waiting(false);if(error.status===401||error.status===403){sessionStorage.removeItem(key);showSessionChoice(false);entranceStatus.textContent='';showLogin();status.textContent='Your session has expired. Please log in again.';}else entranceStatus.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
+ catch(error){waiting(false);if(error.status===401||error.status===403){sessionStorage.removeItem(staffKey);sessionStorage.removeItem(key);showSessionChoice(false);entranceStatus.textContent='';showLogin();status.textContent='Your session has expired. Please log in again.';}else entranceStatus.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
 });
 back.addEventListener('click',()=>{if(busy)return;pin.value='';status.textContent='';panel.hidden=true;choices.hidden=false;open.focus();});
-const existing=sessionStorage.getItem(key);
+const existing=(sessionStorage.getItem(staffKey)||sessionStorage.getItem(key));
 if(existing&&homeVisit)showSessionChoice(true);
-else if(existing){waiting(true);route(existing).catch(error=>{if(error.status===401||error.status===403)sessionStorage.removeItem(key);waiting(false);});}
+else if(existing){waiting(true);route(existing).catch(error=>{if(error.status===401||error.status===403){sessionStorage.removeItem(staffKey);sessionStorage.removeItem(key)}waiting(false);});}
 })();
 </script>
 </body>

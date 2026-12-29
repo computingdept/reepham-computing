@@ -17,7 +17,8 @@ for(const engine of [chromium,webkit]){
   if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});
   const path=new URL(req.url()).pathname;
   if(path==="/v1/logout")return route.fulfill({headers,json:{ok:true}});
-  if(path==="/v1/login")return route.fulfill({headers,json:{session:"Q".repeat(43)}});
+  if(path==="/v1/login"){const teacher=req.postDataJSON()?.username==="teacher";return route.fulfill({headers,json:teacher?{session:"T."+"A".repeat(43),role:"teacher"}:{session:"Q".repeat(43)}})}
+  if(path==="/v1/teacher/session")return route.fulfill(req.headers().authorization==="Bearer T."+"A".repeat(43)?{headers,json:{role:"teacher"}}:{status:401,headers,json:{error:"Denied"}});
   if(path==="/v1/learner/overview")return route.fulfill({headers,json:{cohort}});
   if(path==="/v1/learner/revision-progress"&&req.method()==="GET")return route.fulfill(allowed?{headers,json:{course:course.toUpperCase(),progress:[]}}:{status:403,headers,json:{error:"Pilot not available"}});
   return route.fulfill({status:403,headers,json:{error:"No live writes in browser fixture"}});
@@ -65,6 +66,20 @@ for(const engine of [chromium,webkit]){
  await check("skills",async()=>{await page.goto(origin+skills);await page.locator("header.topbar .computing-shared-account").waitFor({state:"visible"});await page.locator("header.topbar .course-nav .tab[aria-label='My Progress']").waitFor({state:"visible"});await headerCheck("header.topbar")});
  await check("codelab",async()=>{await page.goto(origin+lab);await page.locator(".computing-lab-bar .computing-shared-account").waitFor({state:"visible"});await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").waitFor({state:"visible"});await headerCheck(".computing-lab-bar");assert.equal(await page.locator(".computing-lab-bar a[href*='my-work.html']").count(),0);await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").click();await page.waitForURL(/#myprogress$/);await page.locator("#myProgressTab").waitFor({state:"visible"});assert.equal(new URL(page.url()).searchParams.get("progressPilot"),"1");assert.equal(new URL(page.url()).searchParams.get("year"),cohort.slice(1))});
  await check("denied",async()=>{allowed=false;await Promise.all([page.waitForResponse(r=>r.url().endsWith("/v1/learner/revision-progress")&&r.status()===403),page.goto(origin+lab)]);await page.locator(".computing-lab-bar .computing-shared-account").waitFor({state:"visible"});assert.equal(await page.locator(".computing-lab-bar .course-nav .tab[aria-label='My Progress']").isVisible(),false);assert.equal(await page.locator(".computing-lab-bar a[href*='my-work.html']").count(),0);await Promise.all([page.waitForResponse(r=>r.url().endsWith("/v1/learner/revision-progress")&&r.status()===403),page.goto(origin+"/"+course+"-hub.html")]);assert.equal(await page.locator("#myProgressTab").isVisible(),false);});
+ await check("teacher",async()=>{
+  await page.evaluate(()=>{sessionStorage.removeItem(key);sessionStorage.removeItem("rhs-computing-progress-pilot-v1")});
+  await page.goto(origin+"/"+course+"-hub.html");
+  assert.equal(await page.getByRole("link",{name:"Teacher Dashboard",exact:true}).isVisible(),false);
+  await page.getByRole("button",{name:"Log in",exact:true}).click();
+  const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("teacher");await dialog.getByLabel("Password",{exact:true}).fill("fixture-only-strong-password-1234567890");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
+  await page.getByRole("link",{name:"Teacher Dashboard",exact:true}).waitFor({state:"visible"});
+  assert.equal(await page.locator("#myProgressTab").isVisible(),false);
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-my-work-learner-session-v1")),null);
+  await headerCheck("header.topbar");
+  await page.goto(origin+lab);await page.getByRole("link",{name:"Teacher Dashboard",exact:true}).waitFor({state:"visible"});await headerCheck(".computing-lab-bar");
+  await page.getByRole("button",{name:"Log out",exact:true}).click();await page.waitForURL(/synergy-computing-entrance\.html/);
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),null);
+ });
  await context.close();
  }
  }finally{await browser.close()}
