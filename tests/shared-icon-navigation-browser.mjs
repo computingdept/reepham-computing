@@ -68,6 +68,22 @@ for(const engine of [chromium,webkit]){
   await frame.getByRole('button',{name:'Replace photo',exact:true}).waitFor();
   await frame.getByRole('button',{name:'Remove photo',exact:true}).click();
   await frame.getByRole('button',{name:'Attach photo',exact:true}).waitFor();
+  await frame.locator('.independent-photo input[type=file]').setInputFiles({name:'test.mp4',mimeType:'video/mp4',buffer:Buffer.from('test video')});
+  await frame.getByText('Choose a photograph, not a video or document.',{exact:true}).waitFor();
+  assert.equal(await frame.locator('.independent-photo img').isVisible(),false);
+  if(width===390&&course==='j277'){
+   const result=await page.evaluate(async()=>{
+    const {compressHandwrittenPhoto}=await import('/tools/revision/independent-exam-preview.mjs?v=20261230-photo1');
+    const c=document.createElement('canvas');c.width=4096;c.height=2160;const ctx=c.getContext('2d'),data=ctx.createImageData(c.width,c.height);
+    let seed=12345;for(let i=0;i<data.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data.data[i]=seed>>>24;data.data[i+1]=(seed>>>16)&255;data.data[i+2]=(seed>>>8)&255;data.data[i+3]=255}ctx.putImageData(data,0,0);
+    const source=await new Promise(resolve=>c.toBlob(resolve,'image/png'));c.width=c.height=1;
+    const compressed=await compressHandwrittenPhoto(new File([source],'4k.png',{type:'image/png'}));
+    const url=URL.createObjectURL(compressed);try{const image=new Image();image.src=url;await image.decode();return {original:source.size,compressed:compressed.size,width:image.naturalWidth,height:image.naturalHeight,type:compressed.type}}finally{URL.revokeObjectURL(url)}
+   });
+   assert.ok(result.original>5*1024*1024,'Original exceeds former 5 MB restriction');
+   assert.ok(result.compressed<=500000&&Math.max(result.width,result.height)<=2000&&result.type==='image/jpeg',JSON.stringify(result));
+  }
+
 
 
   await page.waitForFunction(()=>sessionStorage.getItem("rhs-computing-progress-pilot-v1")==="1");

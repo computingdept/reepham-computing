@@ -15,10 +15,39 @@ export async function verifiedPilot(course){
   return bearer===sessionStorage.getItem(KEY)&&data.course===course&&Array.isArray(data.progress);
  }catch{return false}
 }
+// Native high-quality resize and adaptive JPEG encoding, entirely on the device.
+const PHOTO_INPUT_MAX=40*1024*1024,PHOTO_MAX=500000;
+export async function compressHandwrittenPhoto(file){
+ const types=new Set(['image/jpeg','image/png','image/webp','image/heic','image/heif','image/avif']);
+ const mime=(file.type||'').toLowerCase(),extension=/\.(?:jpe?g|png|webp|heic|heif|avif)$/i.test(file.name||'');
+ if(!types.has(mime)&&!(mime===''&&extension))throw Error('Choose a photograph, not a video or document.');
+ if(!file.size||file.size>PHOTO_INPUT_MAX)throw Error('This photograph is too large to process safely. Take another photo.');
+ const url=URL.createObjectURL(file),image=new Image(),canvas=document.createElement('canvas');
+ try{
+  image.src=url;
+  try{await image.decode()}catch{throw Error('This photo format could not be opened. Try another photo or choose a JPEG or PNG.')}
+  const w=image.naturalWidth,h=image.naturalHeight;
+  if(!w||!h||w*h>80000000)throw Error('This photograph is too large to process safely. Take another photo.');
+  const largest=Math.max(w,h),ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx)throw Error('Unable to prepare the photograph on this device.');
+  for(const dimension of [2000,1700,1450,1200]){
+   const scale=Math.min(1,dimension/largest);
+   canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   for(const quality of [0.88,0.80,0.72,0.64]){
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+    if(blob?.type==='image/jpeg'&&blob.size<=PHOTO_MAX)return blob;
+   }
+  }
+  throw Error('Could not make this photo small enough. Try another clear photograph.');
+ }finally{URL.revokeObjectURL(url);image.removeAttribute('src');canvas.width=canvas.height=1;}
+}
+const photoDataURL=blob=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Unable to prepare the photograph.'));r.readAsDataURL(blob)});
 export function createIndependentExamPreview({course}){
  const $=id=>document.getElementById(id),form=$('attempt'),field=$('response'),reveal=$('reveal'),label=form.querySelector('label[for=response]');
  const choicePanel=reveal.parentElement.nextElementSibling,legacyMessage=form.nextElementSibling,legacyRetry=legacyMessage?.nextElementSibling;
- const drafts=new Map();let allowed=false,active=false,current=null,photoVersion=0,serial=0,account='',lastItem=null,lastMode=null;
+ const drafts=new Map();let allowed=false,active=false,current=null,photoVersion=0,serial=0,account='',lastItem=null,lastMode=null,preparing=false;
  const make=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
  const panel=make('div');panel.className='independent-photo';panel.hidden=true;
  const attach=make('button','Attach photo'),file=make('input');attach.type='button';attach.className='independent-attach';
@@ -26,7 +55,7 @@ export function createIndependentExamPreview({course}){
  camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('width','20');camera.setAttribute('height','20');camera.setAttribute('fill','none');camera.setAttribute('stroke','currentColor');camera.setAttribute('stroke-width','1.8');camera.setAttribute('stroke-linecap','round');camera.setAttribute('stroke-linejoin','round');camera.setAttribute('aria-hidden','true');
  cameraPath.setAttribute('d','M3 7h4l2-3h6l2 3h4v14H3z M16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0');camera.append(cameraPath);attach.prepend(camera);
  attach.onclick=()=>{if(active)file.click()};
- file.type='file';file.accept='image/jpeg,image/png,image/webp';file.setAttribute('aria-label','Photograph of handwritten answer');file.hidden=true;
+ file.type='file';file.accept='image/*';file.setAttribute('aria-label','Photograph of handwritten answer');file.hidden=true;
  const photo=make('img');photo.hidden=true;photo.alt='Local handwritten answer preview';
  const remove=make('button','Remove photo');remove.type='button';remove.hidden=true;
  const info=make('p');info.className='muted';info.setAttribute('role','status');
@@ -52,7 +81,7 @@ export function createIndependentExamPreview({course}){
  document.head.append(style);
  const get=()=>drafts.get(current)||{text:'',photo:null};
  const update=patch=>{if(current)drafts.set(current,{...get(),...patch})};
- function sync(){const d=get();reveal.disabled=!d.text.trim()&&!d.photo;photo.hidden=remove.hidden=!d.photo;if(d.photo){photo.src=d.photo;attach.lastChild.textContent='Replace photo'}else{photo.removeAttribute('src');attach.lastChild.textContent='Attach photo'}}
+ function sync(){const d=get();reveal.disabled=preparing||(!d.text.trim()&&!d.photo);attach.disabled=preparing;photo.hidden=remove.hidden=!d.photo;if(d.photo){photo.src=d.photo;attach.lastChild.textContent='Replace photo'}else{photo.removeAttribute('src');attach.lastChild.textContent='Attach photo'}}
  function icons(){
   for(const b of $('mobileRevisionTabs').querySelectorAll('button')){
    if(b.querySelector('svg'))continue;
@@ -62,20 +91,29 @@ export function createIndependentExamPreview({course}){
  }
  field.addEventListener('input',()=>{if(active){update({text:field.value});sync()}});
  for(const event of ['paste','cut','drop'])field.addEventListener(event,e=>{if(active)e.preventDefault()});
- file.addEventListener('change',()=>{const f=file.files?.[0],version=++photoVersion,id=current;if(!active||!f)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){info.textContent='Choose a JPEG, PNG or WebP under 5 MB.';file.value='';return}
-  const reader=new FileReader();reader.onload=()=>{if(active&&version===photoVersion&&id===current){update({photo:String(reader.result)});info.textContent='Photo attached locally.';sync()}};reader.onerror=()=>{info.textContent='Unable to open the photo.'};reader.readAsDataURL(f);
+ file.addEventListener('change',async()=>{const f=file.files?.[0];if(!active||!f)return;
+  const version=++photoVersion,id=current;
+  preparing=true;info.textContent='Preparing photo…';sync();
+  const stillCurrent=()=>active&&version===photoVersion&&id===current;
+  try{
+   const compressed=await compressHandwrittenPhoto(f);
+   if(!stillCurrent())return;
+   const data=await photoDataURL(compressed);
+   if(!stillCurrent())return;
+   update({photo:data});info.textContent='Photo ready. Check it is readable.';
+  }catch(err){if(stillCurrent())info.textContent=err.message||'Unable to prepare the photograph.'}
+  finally{if(stillCurrent()){preparing=false;file.value='';sync()}}
  });
- remove.onclick=()=>{photoVersion++;update({photo:null});file.value='';info.textContent='Photo removed.';sync()};
+ remove.onclick=()=>{photoVersion++;preparing=false;update({photo:null});file.value='';info.textContent='Photo removed.';sync()};
  form.addEventListener('submit',e=>{
   if(!active)return;
   e.preventDefault();e.stopImmediatePropagation();
-  const d=get();if(!d.text.trim()&&!d.photo)return;
+  const d=get();if(preparing||(!d.text.trim()&&!d.photo))return;
   info.textContent='Answer retained for this preview only. Nothing sent to your teacher.';
   if(!$('next').disabled)$('next').click();
  },true);
  function render(item,mode){
-  photoVersion++;current=item?.id||null;lastItem=item;lastMode=mode;
+  photoVersion++;preparing=false;attach.disabled=false;current=item?.id||null;lastItem=item;lastMode=mode;
   active=allowed&&(course==='H446'||outsideSchoolHours())&&mode==='exam'&&!!item;
   document.body.classList.toggle('independent-exam-preview',active);
   panel.hidden=!active;attach.hidden=!active;
