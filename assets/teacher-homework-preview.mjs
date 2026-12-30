@@ -1,3 +1,4 @@
+import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-1';
 import {buildPool,planPreview} from './teacher-homework-preview-model.mjs?v=1';
 import {revisionProgressCatalogue} from '../cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
 import {specificationSections} from '../tools/revision/j277-specification-sections.mjs';
@@ -49,6 +50,10 @@ export async function mountHomeworkPreview(host,{course,year,reports}){
    const result=planPreview({pool,course,coreTopic:select.value,taughtTopics:[...form.querySelectorAll('input[name=taught]:checked')].map(x=>x.value),coreMinutes,responsiveMinutes,reports});
    output.append(n('h3','Draft · Year '+year),n('p','Estimated time only: 1 minute per recall and 1.5 minutes per exam mark (rounded up, minimum 2). Teacher review required.','sub'));
    renderItems(output,result.core,'Shared Core');
+   const sample=result.core.items.filter(x=>x.kind==='self_marks');
+   const studentView=n('section');const open=n('button','Try student exam screen');open.type='button';open.disabled=!sample.length;
+   open.addEventListener('click',()=>{mountStudentPreview(studentView,{course,items:sample});studentView.scrollIntoView({block:'start'})});
+   output.append(open,studentView);if(!sample.length)output.append(n('p','This draft has no exam question to preview.','sub'));
    output.append(n('h3','Individual Responsive recommendations'));
    if(!result.students.length)output.append(n('p','No approved pilot accounts in this year group. Core preview only.'));
    for(const student of result.students){const section=n('section',undefined,'tp-rag tp-rag-grey');renderItems(section,student.responsive,student.username);output.append(section)}
