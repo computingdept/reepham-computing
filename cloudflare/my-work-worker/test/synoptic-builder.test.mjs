@@ -25,6 +25,11 @@ test('browser selection uses authoritative bank URLs, prior used IDs and no auto
   assert.match(script, /\/v1\/teacher\/synoptic\/publish/);
   assert.match(script, /confirm: true/);
   assert.match(script, /if \(!draft \|\| busy \|\| !\$\('approval'\)\.checked\) return/);
-  assert.doesNotMatch(script, /localStorage|sessionStorage|document\.cookie/);
+  // The shared login owns the session. The builder may only read that exact
+  // session key; it must not persist credentials, draft questions or pupil data.
+  const sharedSessionRead = "sessionStorage.getItem('rhs-computing-teacher-session-v1')";
+  assert.ok(script.includes(sharedSessionRead));
+  assert.doesNotMatch(script.split(sharedSessionRead).join(''), /localStorage|sessionStorage|document\.cookie/);
+  assert.doesNotMatch(page, /id="teacher-token"/);
   assert.match(script, /cache: 'no-store'/);
 });

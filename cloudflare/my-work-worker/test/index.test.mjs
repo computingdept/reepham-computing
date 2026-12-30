@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { assignmentKey, isIndependentWorkTime, newPracticeCode, liveClasswork, workSetIsCurrent } from '../src/index.mjs';
 
-const TOKEN = 'fictional-teacher-secret-for-local-tests-only';
+const TOKEN = 'T.'+'a'.repeat(43);
+const TEST_PASSWORD_HASH='a'.repeat(64), TEST_TOTP='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+const TEST_STAFF_KEY='session:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('staff:v1:'+TEST_PASSWORD_HASH+':'+TEST_TOTP+':'+TOKEN))),x=>x.toString(16).padStart(2,'0')).join('');
 const ORIGIN = 'https://rhsccs.org';
 
 function attemptStats(scores) {
@@ -30,6 +32,7 @@ class FakeD1 {
   prepare(sql) {
     return { run: () => this.prepare(sql).bind().run(), bind: (...args) => {
       const first = async () => {
+        if (sql.includes('SELECT expires_at FROM teacher_auth')) return args[0]===TEST_STAFF_KEY ? {expires_at:args[1]+3600} : null;
         if (sql.includes('COUNT(*) AS count FROM assignments'))
           return { count: [...this.assignments.values()].filter(row => row.cohort === args[0] && row.active).length };
         if (sql.includes('COUNT(*) AS count FROM student_assignments'))
@@ -277,7 +280,7 @@ function request(path, method = 'GET', body, { teacher = false, bearer = '', ori
 
 async function call(db, path, method = 'GET', body, opts = {}) {
   const response = await worker.fetch(request(path, method, body, opts), {
-    DB: db, TEACHER_TOKEN: TOKEN, ALLOWED_ORIGINS: ORIGIN
+    DB: db, TEACHER_PASSWORD_HASH: TEST_PASSWORD_HASH, TEACHER_TOTP_SECRET: TEST_TOTP, ALLOWED_ORIGINS: ORIGIN
   });
   return { status: response.status, cors: response.headers.get('access-control-allow-origin'), data: await response.json() };
 }
@@ -859,6 +862,10 @@ test('audit accepts a complete 63-login original roster and does not require pra
 });
 
 test('10 Year 12 and 10 Year 13 codes, assignment, repeat score saving', async () => {
+  const RealDate = globalThis.Date;
+  const fixed = new RealDate('2026-11-15T16:00:00Z').valueOf();
+  globalThis.Date = class extends RealDate { constructor(...args){super(...(args.length?args:[fixed]))} static now(){return fixed} };
+  try {
   const db = new FakeD1();
   const y12 = await call(db, '/v1/teacher/codes', 'POST', { cohort: 'Y12', count: 10 }, { teacher: true });
   const y13 = await call(db, '/v1/teacher/codes', 'POST', { cohort: 'Y13', count: 10 }, { teacher: true });
@@ -867,23 +874,24 @@ test('10 Year 12 and 10 Year 13 codes, assignment, repeat score saving', async (
   assert.equal(new Set([...y12.data.codes, ...y13.data.codes]).size, 20);
   const issued = await call(db, '/v1/teacher/assignments', 'POST', { cohort: 'Y12', itemId: 'h446-practice-141-data-types', level: '' }, { teacher: true });
   assert.equal(issued.status, 201);
-  const assigned = await call(db, '/v1/work', 'POST', { code: y12.data.codes[0] }, { teacher: true });
+  const assigned = await call(db, '/v1/work', 'POST', { code: y12.data.codes[0] });
   assert.equal(assigned.data.work.length, 1);
   assert.equal(assigned.data.work[0].attempts, 0);
   const submission = { code: y12.data.codes[0], assignmentKey: issued.data.assignmentKey, attemptId: crypto.randomUUID(), score: 80, level: '', source: 'practice' };
-  const first = await call(db, '/v1/attempts', 'POST', submission, { teacher: true });
+  const first = await call(db, '/v1/attempts', 'POST', submission);
   assert.equal(first.status, 200); assert.equal(first.data.saved, true);
-  const repeat = await call(db, '/v1/attempts', 'POST', submission, { teacher: true });
+  const repeat = await call(db, '/v1/attempts', 'POST', submission);
   assert.equal(repeat.data.saved, false); assert.equal(repeat.data.duplicate, true);
-  const second = await call(db, '/v1/attempts', 'POST', { ...submission, attemptId: crypto.randomUUID(), score: 100 }, { teacher: true });
+  const second = await call(db, '/v1/attempts', 'POST', { ...submission, attemptId: crypto.randomUUID(), score: 100 });
   assert.equal(second.data.saved, true);
-  const updated = await call(db, '/v1/work', 'POST', { code: y12.data.codes[0] }, { teacher: true });
+  const updated = await call(db, '/v1/work', 'POST', { code: y12.data.codes[0] });
   assert.equal(updated.data.work[0].attempts, 2); assert.equal(updated.data.work[0].bestScore, 100);
   const teacher = await call(db, '/v1/teacher/progress?cohort=Y12', 'GET', undefined, { teacher: true });
   assert.equal(teacher.data.codes.length, 10);
   assert.equal(teacher.data.progress.length, 2);
-  const wrongCohort = await call(db, '/v1/attempts', 'POST', { ...submission, code: y13.data.codes[0], attemptId: crypto.randomUUID() }, { teacher: true });
+  const wrongCohort = await call(db, '/v1/attempts', 'POST', { ...submission, code: y13.data.codes[0], attemptId: crypto.randomUUID() });
   assert.equal(wrongCohort.status, 404);
+  } finally { globalThis.Date = RealDate; }
 });
 
 test('anonymous username and four-digit PIN sign-in can read work but not teacher data', async () => {
@@ -909,16 +917,16 @@ test('anonymous username and four-digit PIN sign-in can read work but not teache
   assert.equal(good.data.session.includes(code), false);
   const response = await worker.fetch(new Request('https://example.workers.dev/v1/work', {
     method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json', authorization: 'Bearer ' + good.data.session }, body: '{}'
-  }), { DB: db, TEACHER_TOKEN: TOKEN, ALLOWED_ORIGINS: ORIGIN });
+  }), { DB: db, TEACHER_PASSWORD_HASH: TEST_PASSWORD_HASH, TEACHER_TOTP_SECRET: TEST_TOTP, ALLOWED_ORIGINS: ORIGIN });
   // Session authentication is valid; the same UK-time window still gates access.
   assert.ok([200, 403].includes(response.status));
   const teacher = await worker.fetch(new Request('https://example.workers.dev/v1/teacher/progress?cohort=Y12', {
     headers: { origin: ORIGIN, authorization: 'Bearer ' + good.data.session }
-  }), { DB: db, TEACHER_TOKEN: TOKEN, ALLOWED_ORIGINS: ORIGIN });
+  }), { DB: db, TEACHER_PASSWORD_HASH: TEST_PASSWORD_HASH, TEACHER_TOTP_SECRET: TEST_TOTP, ALLOWED_ORIGINS: ORIGIN });
   assert.equal(teacher.status, 401);
   const logout = await worker.fetch(new Request('https://example.workers.dev/v1/logout', {
     method: 'POST', headers: { origin: ORIGIN, authorization: 'Bearer ' + good.data.session }
-  }), { DB: db, TEACHER_TOKEN: TOKEN, ALLOWED_ORIGINS: ORIGIN });
+  }), { DB: db, TEACHER_PASSWORD_HASH: TEST_PASSWORD_HASH, TEACHER_TOTP_SECRET: TEST_TOTP, ALLOWED_ORIGINS: ORIGIN });
   assert.equal(logout.status, 200);
   assert.equal(db.sessions.size, 0);
 });
@@ -935,6 +943,10 @@ test('repeated wrong PINs lock one anonymous ID for 15 minutes', async () => {
 });
 
 test('individual assignment stays private, accepts scores and can later become year-wide', async () => {
+  const RealDate = globalThis.Date;
+  const fixed = new RealDate('2026-11-15T16:00:00Z').valueOf();
+  globalThis.Date = class extends RealDate { constructor(...args){super(...(args.length?args:[fixed]))} static now(){return fixed} };
+  try {
   const db = new FakeD1();
   const codes = (await call(db, '/v1/teacher/codes', 'POST', { cohort: 'Y10', count: 2 }, { teacher: true })).data.codes;
   const addLogins = await call(db, '/v1/teacher/logins', 'POST', { logins: [
@@ -961,8 +973,8 @@ test('individual assignment stays private, accepts scores and can later become y
 
   const repeat = await call(db, '/v1/teacher/student-assignments', 'POST', activity, { teacher: true });
   assert.equal(repeat.data.added, false);
-  const mine = await call(db, '/v1/work', 'POST', { code: codes[0] }, { teacher: true });
-  const other = await call(db, '/v1/work', 'POST', { code: codes[1] }, { teacher: true });
+  const mine = await call(db, '/v1/work', 'POST', { code: codes[0] });
+  const other = await call(db, '/v1/work', 'POST', { code: codes[1] });
   assert.equal(mine.data.work.length, 1);
   assert.equal(other.data.work.length, 0);
   const cohortProgress = await call(db, '/v1/teacher/progress?cohort=Y10', 'GET', undefined, { teacher: true });
@@ -970,11 +982,11 @@ test('individual assignment stays private, accepts scores and can later become y
 
   const attempt = { code: codes[0], assignmentKey: assign.data.assignmentKey,
     attemptId: crypto.randomUUID(), score: 85, level: '', source: 'practice' };
-  const score = await call(db, '/v1/attempts', 'POST', attempt, { teacher: true });
+  const score = await call(db, '/v1/attempts', 'POST', attempt);
   assert.equal(score.status, 200); assert.equal(score.data.saved, true);
-  const otherScore = await call(db, '/v1/attempts', 'POST', { ...attempt, code: codes[1], attemptId: crypto.randomUUID() }, { teacher: true });
+  const otherScore = await call(db, '/v1/attempts', 'POST', { ...attempt, code: codes[1], attemptId: crypto.randomUUID() });
   assert.equal(otherScore.status, 403);
-  const refreshed = await call(db, '/v1/work', 'POST', { code: codes[0] }, { teacher: true });
+  const refreshed = await call(db, '/v1/work', 'POST', { code: codes[0] });
   assert.equal(refreshed.data.work[0].attempts, 1);
   assert.equal(refreshed.data.work[0].bestScore, 85);
 
@@ -983,9 +995,10 @@ test('individual assignment stays private, accepts scores and can later become y
   assert.equal(everyone.status, 201);
   assert.equal(everyone.data.added, true, 'Whole-year assignment activates existing inactive definition');
   assert.equal(db.assignments.get(assign.data.assignmentKey).active, 1);
-  const nowBoth = await Promise.all(codes.map(code => call(db, '/v1/work', 'POST', { code }, { teacher: true })));
+  const nowBoth = await Promise.all(codes.map(code => call(db, '/v1/work', 'POST', { code })));
   assert.deepEqual(nowBoth.map(result => result.data.work.length), [1, 1], 'First pupil is not shown a duplicate');
   assert.equal(nowBoth[0].data.work[0].bestScore, 85);
+  } finally { globalThis.Date = RealDate; }
 });
 
 test('Conversion Grid reports with the pupil session only to their own assignment', async () => {

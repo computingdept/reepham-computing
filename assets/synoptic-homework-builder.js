@@ -38,7 +38,7 @@ function defaultDueDate() {
 }
 
 async function api(path, { method = 'GET', body } = {}) {
-  if (!token) throw new Error('Connect with your teacher token first.');
+  if (!token) throw new Error('Sign in to Synergy Computing as teacher first.');
   const response = await fetch(API + path, {
     method, cache: 'no-store',
     headers: { authorization: 'Bearer ' + token, ...(body ? { 'content-type': 'application/json' } : {}) },
@@ -305,7 +305,6 @@ function disconnect() {
   selectedSkills = new Set();
   usedIds = new Set();
   skillCatalog = [];
-  $('teacher-token').value = '';
   $('connect-form').hidden = false;
   $('disconnect-button').hidden = true;
   $('workspace').hidden = true;
@@ -314,10 +313,10 @@ function disconnect() {
 }
 
 async function connect(event) {
-  event.preventDefault();
+  event?.preventDefault();
   if (busy) return;
-  const candidate = $('teacher-token').value.trim();
-  if (!candidate) return;
+  const candidate = sessionStorage.getItem('rhs-computing-teacher-session-v1') || '';
+  if (!/^T\.[A-Za-z0-9_-]{43}$/.test(candidate)) { status('access-status', 'Sign in through the shared login first.', 'error'); return; }
   busy = true;
   token = candidate;
   $('connect-button').disabled = true;
@@ -333,14 +332,13 @@ async function connect(event) {
     if (!availableSkills().length) throw new Error('No Skills found for Year 13.');
     usedIds = new Set(usage.usedIds);
     $('connect-form').hidden = true;
-    $('teacher-token').value = '';
-    $('disconnect-button').hidden = false;
+      $('disconnect-button').hidden = false;
     $('workspace').hidden = false;
     renderSkills();
     status('access-status', 'Connected. Teacher access verified.', 'good');
   } catch (error) {
     disconnect();
-    status('access-status', error.code === 401 ? 'Teacher token not recognised.' : error.message, 'error');
+    status('access-status', error.code === 401 ? 'Teacher session expired. Sign in again.' : error.message, 'error');
   } finally {
     busy = false;
     $('connect-button').disabled = false;
@@ -364,3 +362,5 @@ $('regenerate-button').addEventListener('click', generate);
 $('save-button').addEventListener('click', save);
 $('approval').addEventListener('change', () => { $('save-button').disabled = !draft || !$('approval').checked || busy; });
 for (const paper of ['paper1', 'paper2']) $(paper + '-tab').addEventListener('click', () => setPaper(paper));
+
+if (sessionStorage.getItem('rhs-computing-teacher-session-v1')) void connect();
