@@ -32,13 +32,14 @@ function makeDialog(){
  form=element("form");form.autocomplete="off";
  const ul=element("label","Username");username=element("input");username.name="username";username.autocomplete="username";username.required=true;username.maxLength=40;username.autocapitalize="none";username.spellcheck=false;ul.append(username);
  const pl=element("label","4-digit PIN");pin=element("input");pin.name="pin";pin.type="password";pin.inputMode="numeric";pin.pattern="[0-9]{4}";pin.maxLength=4;pin.required=true;pin.autocomplete="off";pl.append(pin);
- function credentialMode(){const teacher=username.value.trim().toLowerCase()==="teacher";pl.firstChild.nodeValue=teacher?"Password":"4-digit PIN";pin.inputMode=teacher?"text":"numeric";pin.maxLength=teacher?256:4;if(teacher)pin.removeAttribute("pattern");else pin.pattern="[0-9]{4}";}
+ const otpLabel=element("label","Authenticator code");const otp=element("input");otp.type="text";otp.name="otp";otp.inputMode="numeric";otp.autocomplete="one-time-code";otp.pattern="[0-9]{6}";otp.maxLength=6;otp.disabled=true;otpLabel.hidden=true;otpLabel.append(otp);
+ function credentialMode(){const teacher=username.value.trim().toLowerCase()==="teacher";pl.firstChild.nodeValue=teacher?"Password":"4-digit PIN";pin.inputMode=teacher?"text":"numeric";pin.maxLength=teacher?256:4;if(teacher)pin.removeAttribute("pattern");else pin.pattern="[0-9]{4}";otpLabel.hidden=!teacher;otp.disabled=!teacher;otp.required=teacher;if(!teacher)otp.value="";}
  username.addEventListener("input",credentialMode);
  status=element("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const actions=element("div");actions.className="computing-login-actions";
  submit=element("button","Log in");submit.type="submit";cancel=element("button","Cancel");cancel.type="button";
- actions.append(cancel,submit);form.append(ul,pl,status,actions);dialog.append(title,note,form);document.body.append(dialog);
- function setBusy(on){busy=on;submit.disabled=cancel.disabled=on;username.readOnly=pin.readOnly=on;submit.textContent=on?"Signing in…":"Log in";}
+ actions.append(cancel,submit);form.append(ul,pl,otpLabel,status,actions);dialog.append(title,note,form);document.body.append(dialog);
+ function setBusy(on){busy=on;submit.disabled=cancel.disabled=on;username.readOnly=pin.readOnly=otp.readOnly=on;submit.textContent=on?"Signing in…":"Log in";}
  cancel.onclick=()=>{if(!busy)dialog.close()};
  dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
  // Lesson-wide keyboard shortcuts must not run while credentials are being entered.
@@ -47,8 +48,8 @@ function makeDialog(){
  form.addEventListener("submit",async e=>{
   e.preventDefault();if(busy)return;setBusy(true);status.textContent="";
   try{
-   const result=await request("/v1/login",{username:username.value,password:pin.value});
-   pin.value="";
+   const result=await request("/v1/login",{username:username.value,password:pin.value,...(otp.disabled?{}:{otp:otp.value})});
+   pin.value="";otp.value="";
    if(result.role==="teacher"&&staffValid(result.session)){
     const verified=await request("/v1/teacher/session",{},result.session);if(verified.role!=="teacher")throw Error("Teacher access could not be verified.");
     sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);sessionStorage.setItem(STAFF,result.session);cohort="";setBusy(false);dialog.close();notify();return;
@@ -58,7 +59,7 @@ function makeDialog(){
    if(!["Y10","Y11","Y12","Y13"].includes(overview.cohort))throw Error("Your year group could not be identified.");
    sessionStorage.removeItem(STAFF);sessionStorage.removeItem(PILOT);sessionStorage.setItem(KEY,result.session);cohort=overview.cohort;
    setBusy(false);dialog.close();notify();
-  }catch(error){pin.value="";status.textContent=error instanceof TypeError?"Connection problem. Please try again.":error.message;setBusy(false);pin.focus()}
+  }catch(error){pin.value="";otp.value="";status.textContent=error instanceof TypeError?"Connection problem. Please try again.":error.message;setBusy(false);pin.focus()}
  });
 }
 function open(){

@@ -71,7 +71,7 @@ for(const engine of [chromium,webkit]){
   await page.goto(origin+"/"+course+"-hub.html");
   assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),0);
   await page.getByRole("button",{name:"Log in",exact:true}).click();
-  const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("teacher");await dialog.getByLabel("Password",{exact:true}).fill("fixture-only-strong-password-1234567890");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
+  const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("teacher");await dialog.getByLabel("Password",{exact:true}).fill("fixture-only-strong-password-1234567890");await dialog.getByLabel("Authenticator code",{exact:true}).fill("123456");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
   await page.locator("header.topbar .course-nav a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),1);
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-my-work-learner-session-v1")),null);

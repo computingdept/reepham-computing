@@ -95,9 +95,9 @@ async function sessionLearner(request, env) {
 }
 
 async function signIn(request, env) {
-  const { username: rawUsername, password } = await jsonBody(request);
+  const { username: rawUsername, password, otp } = await jsonBody(request);
   const username = normalizeUsername(rawUsername);
-  if (username === 'teacher') { const result = await teacherSignIn(env,password); return respond(result.body,result.status); }
+  if (username === 'teacher') { const result = await teacherSignIn(env,password,otp); return respond(result.body,result.status); }
   if (!username || typeof password !== 'string' || !PASSWORD_PATTERN.test(password)) {
     return respond({ error: 'Username or password not recognised' }, 401);
   }
