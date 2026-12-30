@@ -1,4 +1,4 @@
-import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-1';
+import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-responsive2';
 import {buildPool,planPreview} from './teacher-homework-preview-model.mjs?v=1';
 import {revisionProgressCatalogue} from '../cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
 import {specificationSections} from '../tools/revision/j277-specification-sections.mjs';
