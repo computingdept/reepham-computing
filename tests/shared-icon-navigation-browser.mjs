@@ -80,6 +80,30 @@ for(const engine of [chromium,webkit]){
   await page.getByRole("button",{name:"Log out",exact:true}).click();await page.waitForURL(/synergy-computing-entrance\.html/);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),null);
  });
+ await check("public-entrance",async()=>{
+  for(const entrance of ["/","/synergy-computing-entrance.html"]){
+   await page.goto(origin+entrance);
+   await page.locator("#openLogin").click();
+   await page.locator("#username").fill("fixture");
+   assert.equal(await page.locator("#pin").getAttribute("maxlength"),"4");
+   assert.equal(await page.locator("#otpField").isVisible(),false);
+   await page.locator("#username").fill("teacher");
+   assert.equal(await page.locator('label[for="pin"]').textContent(),"Password");
+   assert.equal(await page.locator("#pin").getAttribute("maxlength"),"256");
+   assert.equal(await page.locator("#otpField").isVisible(),true);
+   await page.locator("#username").fill("fixture");
+   assert.equal(await page.locator("#otpField").isVisible(),false);
+   await page.locator("#username").fill("teacher");
+   await page.locator("#pin").fill("fixture-only-strong-password-1234567890");
+   await page.locator("#otp").fill("123456");
+   const loginRequest=page.waitForRequest(r=>r.url().endsWith("/v1/login")&&r.method()==="POST");
+   await page.locator("#submit").click();
+   const sent=await loginRequest;assert.equal(sent.postDataJSON().otp,"123456");
+   await page.waitForURL(/learning-hub\.html/);
+   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),"T."+"A".repeat(43));
+   await page.evaluate(()=>sessionStorage.removeItem("rhs-computing-teacher-session-v1"));
+  }
+ });
  await context.close();
  }
  }finally{await browser.close()}
