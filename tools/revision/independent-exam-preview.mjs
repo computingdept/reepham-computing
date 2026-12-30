@@ -18,7 +18,7 @@ export async function verifiedPilot(course){
 export function createIndependentExamPreview({course}){
  const $=id=>document.getElementById(id),form=$('attempt'),field=$('response'),reveal=$('reveal'),label=form.querySelector('label[for=response]');
  const choicePanel=reveal.parentElement.nextElementSibling,legacyMessage=form.nextElementSibling,legacyRetry=legacyMessage?.nextElementSibling;
- const drafts=new Map();let allowed=false,active=false,current=null,photoVersion=0;
+ const drafts=new Map();let allowed=false,active=false,current=null,photoVersion=0,serial=0,account='',lastItem=null,lastMode=null;
  const make=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
  const panel=make('div');panel.className='independent-photo';panel.hidden=true;
  const details=make('details'),summary=make('summary','Writing on paper? Add a photo'),file=make('input');
@@ -54,7 +54,7 @@ export function createIndependentExamPreview({course}){
   if(!$('next').disabled)$('next').click();
  },true);
  function render(item,mode){
-  photoVersion++;current=item?.id||null;
+  photoVersion++;current=item?.id||null;lastItem=item;lastMode=mode;
   active=allowed&&(course==='H446'||outsideSchoolHours())&&mode==='exam'&&!!item;
   document.body.classList.toggle('independent-exam-preview',active);
   panel.hidden=!active;
@@ -68,6 +68,35 @@ export function createIndependentExamPreview({course}){
   info.textContent='Interface test only — answers and photographs are not sent to your teacher.';
   $('answer').hidden=true;icons();sync();
  }
- async function enable(){allowed=await verifiedPilot(course);return allowed}
- return {enable,render};
+ async function enable(){
+  const run=++serial,bearer=sessionStorage.getItem(KEY)||'';
+  const result=await verifiedPilot(course);
+  if(run!==serial||bearer!==(sessionStorage.getItem(KEY)||''))return allowed;
+  allowed=result;
+  if(allowed&&new URLSearchParams(location.search).get('progressPilot')!=='1'){
+   const url=new URL(location.href);url.searchParams.set('progressPilot','1');history.replaceState(history.state,'',url);
+   // The existing completion filter listens to this event.
+   window.dispatchEvent(new Event('computing-independent-pilot-ready'));
+  }
+  return allowed;
+ }
+ async function refreshSession(){
+  const bearer=sessionStorage.getItem(KEY)||'';
+  if(bearer===account)return;
+  const previous=account,wasActive=active;
+  account=bearer;
+  if(previous&&previous!==bearer){drafts.clear();photoVersion++;field.value='';}
+  const before=allowed;
+  await enable();
+  if(account!==bearer||bearer!==(sessionStorage.getItem(KEY)||''))return;
+  if(lastMode!==null&&(allowed!==before||wasActive)){
+   if(!wasActive&&allowed&&lastMode==='exam'&&current&&$('answer').hidden&&field.value.trim())update({text:field.value});
+   if(wasActive&&!allowed){reveal.textContent="I've attempted — reveal model answer";reveal.disabled=false;field.readOnly=false;if(choicePanel)choicePanel.hidden=lastMode!=='exam';for(const b of $('mobileRevisionTabs').querySelectorAll('button'))b.querySelector('svg')?.remove();}
+   render(lastItem,lastMode);
+  }
+ }
+ window.addEventListener('computing-session-changed',()=>void refreshSession());
+ window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)void refreshSession()});
+ window.addEventListener('pageshow',()=>void refreshSession());
+ return {enable:async()=>{account=sessionStorage.getItem(KEY)||'';return enable()},render};
 }

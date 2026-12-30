@@ -48,10 +48,20 @@ for(const engine of [chromium,webkit]){
   for(let i=0;i<info.controls.length;i++)for(let j=i+1;j<info.controls.length;j++){const a=info.controls[i],b=info.controls[j];assert.ok(Math.min(a.right,b.right)-Math.max(a.x,b.x)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)<=1,JSON.stringify(info));}
  }
  await check("hub",async()=>{
+  await page.clock.setFixedTime(new Date('2026-12-30T18:45:00Z'));
   await page.goto(origin+"/"+course+"-hub.html?year="+cohort.slice(1)+"#revisionhub");
   const frame=page.frameLocator("#computingRevisionFrame");await frame.locator("#app").waitFor({state:"visible"});
+  if(width<=850)await frame.locator('#mobileRevisionTabs [data-view="exam"]').click();else await frame.locator('#exam').click();
+  await frame.locator('#response').waitFor({state:'visible'});
+  await frame.locator('#response').fill('Draft before signing in');
+  assert.equal(await frame.locator('#practiceHeading').textContent(),'Practice');
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);await page.getByRole("button",{name:"Log in",exact:true}).click();const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("fixture");await dialog.getByLabel("4-digit PIN").fill("1234");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
   await page.locator("#myProgressTab").waitFor({state:"visible"});
+  await frame.getByRole('heading',{name:'Independent learning · Preview',exact:true}).waitFor();
+  assert.equal(await frame.locator('#response').inputValue(),'Draft before signing in');
+  assert.equal(await frame.locator('#response').evaluate(el=>el.dispatchEvent(new Event('paste',{bubbles:true,cancelable:true}))),false);
+  assert.equal(await frame.locator('#reveal').textContent(),'Save & continue');
+
   await page.waitForFunction(()=>sessionStorage.getItem("rhs-computing-progress-pilot-v1")==="1");
   assert.equal(await frame.locator("#revisionAccountBar").isVisible(),false);assert.equal(await frame.locator("#questionCoverage").isVisible(),false);
   await headerCheck("header.topbar");assert.equal(await page.locator(".course-nav .tab:visible").count(),5);
