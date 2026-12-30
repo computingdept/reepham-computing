@@ -21,17 +21,38 @@ export function createIndependentExamPreview({course}){
  const drafts=new Map();let allowed=false,active=false,current=null,photoVersion=0,serial=0,account='',lastItem=null,lastMode=null;
  const make=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
  const panel=make('div');panel.className='independent-photo';panel.hidden=true;
- const details=make('details'),summary=make('summary','Writing on paper? Add a photo'),file=make('input');
- file.type='file';file.accept='image/jpeg,image/png,image/webp';file.setAttribute('aria-label','Photograph of handwritten answer');
+ const attach=make('button','Attach photo'),file=make('input');attach.type='button';attach.className='independent-attach';
+ const ns='http://www.w3.org/2000/svg',camera=document.createElementNS(ns,'svg'),cameraPath=document.createElementNS(ns,'path');
+ camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('width','20');camera.setAttribute('height','20');camera.setAttribute('fill','none');camera.setAttribute('stroke','currentColor');camera.setAttribute('stroke-width','1.8');camera.setAttribute('stroke-linecap','round');camera.setAttribute('stroke-linejoin','round');camera.setAttribute('aria-hidden','true');
+ cameraPath.setAttribute('d','M3 7h4l2-3h6l2 3h4v14H3z M16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0');camera.append(cameraPath);attach.prepend(camera);
+ attach.onclick=()=>{if(active)file.click()};
+ file.type='file';file.accept='image/jpeg,image/png,image/webp';file.setAttribute('aria-label','Photograph of handwritten answer');file.hidden=true;
  const photo=make('img');photo.hidden=true;photo.alt='Local handwritten answer preview';
  const remove=make('button','Remove photo');remove.type='button';remove.hidden=true;
  const info=make('p');info.className='muted';info.setAttribute('role','status');
- details.append(summary,file,photo,remove);panel.append(details,info);reveal.parentElement.before(panel);
- const style=make('style');style.textContent='body.independent-exam-preview #response{box-sizing:border-box;width:100%;min-height:180px;font-size:16px}body.independent-exam-preview #reveal{width:100%;min-height:44px}body.independent-exam-preview .independent-photo{margin:12px 0}body.independent-exam-preview .independent-photo input{display:block;max-width:100%;margin:8px 0}body.independent-exam-preview .independent-photo img{max-width:100%;max-height:300px;object-fit:contain}body.independent-exam-preview .independent-photo summary{cursor:pointer;min-height:44px;display:flex;align-items:center}body.independent-exam-preview .independent-photo [hidden]{display:none!important}body.independent-exam-preview #mobileRevisionTabs button svg{width:20px;height:20px;vertical-align:middle;margin-right:5px}';
+ const actions=reveal.parentElement;actions.classList.add('independent-actions');
+ const photoActions=make('div');photoActions.className='independent-image-preview';photoActions.append(photo,remove);
+ panel.append(file,photoActions,info);actions.before(panel);actions.prepend(attach);attach.hidden=true;
+ const style=make('style');style.textContent=`
+ body.independent-exam-preview .practice{gap:10px;padding:12px 16px}
+ body.independent-exam-preview #written{margin:0}
+ body.independent-exam-preview #written label{display:block;margin:0 0 4px;font-size:.85rem}
+ body.independent-exam-preview #response{box-sizing:border-box;display:block;width:100%;min-height:120px;height:clamp(120px,16vh,160px);font-size:16px;margin:0}
+ body.independent-exam-preview .independent-actions{display:flex;align-items:stretch;gap:8px;flex-wrap:nowrap;margin-top:8px!important}
+ body.independent-exam-preview #reveal{flex:1;min-width:0;min-height:44px}
+ body.independent-exam-preview .independent-attach{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;white-space:nowrap}
+ body.independent-exam-preview .independent-photo{margin:0}
+ body.independent-exam-preview .independent-photo p{font-size:.8rem;margin:4px 0 0}
+ body.independent-exam-preview .independent-image-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ body.independent-exam-preview .independent-photo img{max-width:100%;max-height:200px;object-fit:contain}
+ body.independent-exam-preview .independent-photo [hidden],.independent-attach[hidden]{display:none!important}
+ body.independent-exam-preview #mobileRevisionTabs button svg{width:20px;height:20px;vertical-align:middle;margin-right:5px}
+ @media(max-width:480px){body.independent-exam-preview .practice{padding:10px;gap:8px}body.independent-exam-preview .independent-actions{gap:6px}body.independent-exam-preview .independent-attach{padding:8px}body.independent-exam-preview #reveal{padding:8px}}
+ `;
  document.head.append(style);
  const get=()=>drafts.get(current)||{text:'',photo:null};
  const update=patch=>{if(current)drafts.set(current,{...get(),...patch})};
- function sync(){const d=get();reveal.disabled=!d.text.trim()&&!d.photo;photo.hidden=remove.hidden=!d.photo;if(d.photo)photo.src=d.photo;else photo.removeAttribute('src')}
+ function sync(){const d=get();reveal.disabled=!d.text.trim()&&!d.photo;photo.hidden=remove.hidden=!d.photo;if(d.photo){photo.src=d.photo;attach.lastChild.textContent='Replace photo'}else{photo.removeAttribute('src');attach.lastChild.textContent='Attach photo'}}
  function icons(){
   for(const b of $('mobileRevisionTabs').querySelectorAll('button')){
    if(b.querySelector('svg'))continue;
@@ -57,15 +78,15 @@ export function createIndependentExamPreview({course}){
   photoVersion++;current=item?.id||null;lastItem=item;lastMode=mode;
   active=allowed&&(course==='H446'||outsideSchoolHours())&&mode==='exam'&&!!item;
   document.body.classList.toggle('independent-exam-preview',active);
-  panel.hidden=!active;
+  panel.hidden=!active;attach.hidden=!active;
   if(legacyMessage)legacyMessage.hidden=active;
   if(!active){label.textContent='Your answer (optional)';field.placeholder='Try answering before revealing the model answer.';$('practiceHeading').textContent='Practice';return}
   if(choicePanel)choicePanel.hidden=true;
   if(legacyRetry)legacyRetry.hidden=true;
   $('practiceHeading').textContent='Independent learning · Preview';
   label.textContent='Your answer';field.placeholder='Type your best answer here…';field.readOnly=false;field.value=get().text;
-  reveal.textContent='Save & continue';file.value='';details.open=!!get().photo;
-  info.textContent='Interface test only — answers and photographs are not sent to your teacher.';
+  reveal.textContent='Save & continue';file.value='';
+  info.textContent='Preview only — nothing is sent to your teacher.';
   $('answer').hidden=true;icons();sync();
  }
  async function enable(){

@@ -61,6 +61,14 @@ for(const engine of [chromium,webkit]){
   assert.equal(await frame.locator('#response').inputValue(),'Draft before signing in');
   assert.equal(await frame.locator('#response').evaluate(el=>el.dispatchEvent(new Event('paste',{bubbles:true,cancelable:true}))),false);
   assert.equal(await frame.locator('#reveal').textContent(),'Save & continue');
+  assert.ok(await frame.getByRole('button',{name:'Attach photo',exact:true}).isVisible());
+  const attach=await frame.getByRole('button',{name:'Attach photo',exact:true}).boundingBox(),save=await frame.locator('#reveal').boundingBox();
+  assert.ok(Math.abs(attach.y-save.y)<=2,'Attachment and save buttons share the same row');
+  await frame.locator('.independent-photo input[type=file]').setInputFiles({name:'test.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aW2kAAAAASUVORK5CYII=','base64')});
+  await frame.getByRole('button',{name:'Replace photo',exact:true}).waitFor();
+  await frame.getByRole('button',{name:'Remove photo',exact:true}).click();
+  await frame.getByRole('button',{name:'Attach photo',exact:true}).waitFor();
+
 
   await page.waitForFunction(()=>sessionStorage.getItem("rhs-computing-progress-pilot-v1")==="1");
   assert.equal(await frame.locator("#revisionAccountBar").isVisible(),false);assert.equal(await frame.locator("#questionCoverage").isVisible(),false);
