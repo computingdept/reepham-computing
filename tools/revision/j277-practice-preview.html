@@ -62,6 +62,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 import {createProgressFilter} from "../../assets/student-progress-filter.mjs";
 import {mountMobileRevision,enhanceMobileGuide} from "./revision-mobile.mjs";
 import {createRevisionSelfMark} from "./revision-self-mark.mjs";
+import {createIndependentExamPreview} from "./independent-exam-preview.mjs?v=20261230-live1";
 import {typedRecallRule} from "./typed-recall-marking.mjs";
 import {orderRecallRule,mountRecallOrder} from "./order-recall-marking.mjs";
 import {matchRecallRule,mountRecallMatch} from "./match-recall-marking.mjs";
@@ -580,6 +581,7 @@ function examQuestionPresentation(r){
  return fallback;
 }
 const selfMark=createRevisionSelfMark({course:"J277",form:$("attempt"),response:$("response"),reveal:$("reveal"),answer:$("answer")});
+const independentExam=createIndependentExamPreview({course:"J277"});
 let progressFilter=null;
 function show(targetId=null){
  const unit=practiceForSpecification(state.model,state.unit);
@@ -599,7 +601,7 @@ function show(targetId=null){
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
  const presentation=item?.kind==="exam"?examQuestionPresentation(r):null;
  setText("question",item?(presentation?presentation.prompt:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
- if(!item){if(progressFilter?.active&&state.unfilteredItems.length)setText("question","No activities match this filter. Choose All or another filter.");return;}
+ if(!item){if(progressFilter?.active&&state.unfilteredItems.length)setText("question","No activities match this filter. Choose All or another filter.");independentExam.render(null,state.mode);return;}
  if(item.kind==="recall"&&r.question_code){setText("code",r.question_code);$("code").hidden=false;}
  if(presentation?.code){setText("code",presentation.code);$("code").hidden=false;}
  if(presentation?.figure){addFigure($("questionFigure"),presentation.figure,"Question figure for "+item.id,()=>{if(state.items[state.position]===item)setText("question",r.rhs_question_text);});$("questionFigure").hidden=false;}
@@ -612,6 +614,7 @@ function show(targetId=null){
  if(order)state.orderActivity=mountRecallOrder($("options"),order);
  if(match)state.matchActivity=mountRecallMatch($("options"),match);
  $("reveal").hidden=!!options;$("reveal").disabled=false;$("reveal").textContent=typed||order||match?"Check answer":state.mode==="exam"?"I've attempted — reveal model answer":"Reveal answer";
+ independentExam.render(item,state.mode);
 }
 function markRecallChoice(){
  const item=state.items[state.position];
@@ -805,6 +808,7 @@ async function init(){
  $("progressReattempt").onclick=()=>{const item=state.items[state.position];if(item)show(item.id);};
  progressFilter=createProgressFilter({host:$("studentProgressFilter"),course:"J277",onFilterChange:()=>{state.position=0;show();},onDataChange:()=>{syncProgressNavigation();}});
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
+ await independentExam.enable();
  selectUnit();$("app").hidden=false;mountMobileRevision({getMode:()=>state.mode,setMode:mode});void progressFilter.refresh();
  setText("state","Revision ready");$("notice").hidden=true;
  }catch(err){$("notice").hidden=false;setText("notice","Unable to load current central revision sources: "+err.message+". The approved specification-led guide must be present at "+guidePath(state.unit)+". No legacy fallback is used.");}
