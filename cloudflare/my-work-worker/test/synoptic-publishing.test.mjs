@@ -8,7 +8,7 @@ import { buildSynopticCatalog, selectSynopticHomework, synopticBankPaths } from 
 
 const TOKEN = 'T.'+'b'.repeat(43);
 const PASSWORD_HASH=['pbkdf2-sha256','100000','b'.repeat(32),'a'.repeat(64)].join('$'), TOTP='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
-const STAFF_KEY='session:'+createHash('sha256').update('staff:v1:'+PASSWORD_HASH+':'+TOTP+':'+TOKEN).digest('hex');
+const STAFF_KEY='session:'+createHash('sha256').update('staff:password:v2:'+PASSWORD_HASH+':'+TOKEN).digest('hex');
 
 class SqliteD1 {
   constructor() { this.db = new DatabaseSync(':memory:'); this.db.exec('PRAGMA foreign_keys = ON; CREATE TABLE teacher_auth (id TEXT PRIMARY KEY, expires_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0)'); this.db.prepare('INSERT INTO teacher_auth VALUES (?, ?, 0)').run(STAFF_KEY,4102444800); }

@@ -49,7 +49,6 @@ img{width:150px;height:auto;display:block;margin:0 auto 24px}
 <form id="signIn" method="post">
 <div class="login-field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required></div>
 <div class="login-field"><label for="pin">4-digit PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" minlength="4" maxlength="4" required></div>
-<div class="login-field" id="otpField" hidden><label for="otp">Authenticator code</label><input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" disabled></div>
 <button class="action" type="submit" id="submit">Log in</button>
 <p class="notice" id="status" role="status" aria-live="polite"></p>
 <button class="action guest" type="button" id="backToChoices">Back</button>
@@ -64,8 +63,8 @@ const routes={Y10:'/j277-hub.html?year=10#lessons',Y11:'/j277-hub.html?year=11#l
 const form=document.getElementById('signIn'), button=document.getElementById('submit'), status=document.getElementById('status'), pin=document.getElementById('pin');
 let busy=false;
 const username=document.getElementById('username');
-const pinLabel=document.querySelector('label[for="pin"]'),otp=document.getElementById('otp'),otpField=document.getElementById('otpField');
-function credentialMode(){const teacher=username.value.trim().toLowerCase()==='teacher';pinLabel.textContent=teacher?'Password':'4-digit PIN';pin.inputMode=teacher?'text':'numeric';pin.maxLength=teacher?256:4;if(teacher){pin.removeAttribute('pattern');pin.removeAttribute('minlength')}else{pin.pattern='[0-9]{4}';pin.minLength=4}otpField.hidden=!teacher;otp.disabled=!teacher;otp.required=teacher;if(!teacher)otp.value=''}
+const pinLabel=document.querySelector('label[for="pin"]');
+function credentialMode(){const teacher=username.value.trim().toLowerCase()==='teacher';pinLabel.textContent=teacher?'Password':'4-digit PIN';pin.inputMode=teacher?'text':'numeric';pin.maxLength=teacher?256:4;if(teacher){pin.removeAttribute('pattern');pin.removeAttribute('minlength')}else{pin.pattern='[0-9]{4}';pin.minLength=4}}
 username.addEventListener('input',credentialMode);
 async function request(path,session='',body={}) {
  const response=await fetch(api+path,{method:'POST',cache:'no-store',headers:{'content-type':'application/json',...(session?{authorization:'Bearer '+session}:{})},body:JSON.stringify(body)});
@@ -92,8 +91,8 @@ function waiting(active){busy=active;button.disabled=active;button.textContent=a
 function message(error){status.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
 form.addEventListener('submit',async event=>{
  event.preventDefault();if(busy)return;waiting(true);status.textContent='';
- try { const result=await request('/v1/login','',{username:document.getElementById('username').value,password:pin.value,...(otp.disabled?{}:{otp:otp.value})});if(typeof result.session!=='string'||!result.session)throw new Error('No login session returned.');pin.value='';otp.value='';await route(result.session);}
- catch(error){pin.value='';otp.value='';message(error);waiting(false);}
+ try { const result=await request('/v1/login','',{username:document.getElementById('username').value,password:pin.value});if(typeof result.session!=='string'||!result.session)throw new Error('No login session returned.');pin.value='';await route(result.session);}
+ catch(error){pin.value='';message(error);waiting(false);}
 });
 const choices=document.getElementById('entranceChoices'), panel=document.getElementById('loginPanel'), open=document.getElementById('openLogin'), back=document.getElementById('backToChoices');
 function showLogin(){choices.hidden=true;panel.hidden=false;document.getElementById('username').focus();}
@@ -113,7 +112,7 @@ open.addEventListener('click',async event=>{
  try{await route(session);}
  catch(error){waiting(false);if(error.status===401||error.status===403){sessionStorage.removeItem(staffKey);sessionStorage.removeItem(key);showSessionChoice(false);entranceStatus.textContent='';showLogin();status.textContent='Your session has expired. Please log in again.';}else entranceStatus.textContent=error instanceof TypeError?'Connection problem. Please try again.':error.message;}
 });
-back.addEventListener('click',()=>{if(busy)return;pin.value='';otp.value='';status.textContent='';panel.hidden=true;choices.hidden=false;open.focus();});
+back.addEventListener('click',()=>{if(busy)return;pin.value='';status.textContent='';panel.hidden=true;choices.hidden=false;open.focus();});
 const existing=(sessionStorage.getItem(staffKey)||sessionStorage.getItem(key));
 if(existing&&homeVisit)showSessionChoice(true);
 else if(existing){waiting(true);route(existing).catch(error=>{if(error.status===401||error.status===403){sessionStorage.removeItem(staffKey);sessionStorage.removeItem(key)}waiting(false);});}

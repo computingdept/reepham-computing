@@ -4,7 +4,7 @@ import worker, { assignmentKey, isIndependentWorkTime, newPracticeCode, liveClas
 
 const TOKEN = 'T.'+'a'.repeat(43);
 const TEST_PASSWORD_HASH=['pbkdf2-sha256','100000','b'.repeat(32),'a'.repeat(64)].join('$'), TEST_TOTP='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
-const TEST_STAFF_KEY='session:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('staff:v1:'+TEST_PASSWORD_HASH+':'+TEST_TOTP+':'+TOKEN))),x=>x.toString(16).padStart(2,'0')).join('');
+const TEST_STAFF_KEY='session:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('staff:password:v2:'+TEST_PASSWORD_HASH+':'+TOKEN))),x=>x.toString(16).padStart(2,'0')).join('');
 const ORIGIN = 'https://rhsccs.org';
 
 function attemptStats(scores) {
