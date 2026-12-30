@@ -29,7 +29,16 @@ const token=()=> 'T.'+btoa(String.fromCharCode(...crypto.getRandomValues(new Uin
 const key=async (env,t)=>'session:'+await hash('staff:v1:'+env.TEACHER_PASSWORD_HASH+':'+env.TEACHER_TOTP_SECRET+':'+t);
 const response=(body,status=200)=>({body,status});
 export async function teacherSignIn(env,password,otp,now=nowSeconds()){
- if(!configured(env)||typeof password!=='string'||Array.from(password).length<11||password.length>256)return response({error:'Username or password not recognised'},401);
+ if(!configured(env)){
+  // Private Worker logs only. Never include credentials, credential lengths,
+  // user-supplied input, session identifiers, or pupil information.
+  console.warn('Teacher authentication configuration invalid', {
+   passwordFormatValid: typeof env.TEACHER_PASSWORD_HASH==='string'&&passwordFormat.test(env.TEACHER_PASSWORD_HASH),
+   authenticatorFormatValid: typeof env.TEACHER_TOTP_SECRET==='string'&&/^[A-Z2-7]{32}$/.test(env.TEACHER_TOTP_SECRET)
+  });
+  return response({error:'Teacher sign-in unavailable. Contact the administrator.'},503);
+ }
+ if(typeof password!=='string'||Array.from(password).length<11||password.length>256)return response({error:'Username or password not recognised'},401);
  // Reserve an attempt atomically; five attempts per 15-minute window for this one account.
  const count=await env.DB.prepare("INSERT INTO teacher_auth (id, expires_at, attempts) VALUES ('login', ?, 1) ON CONFLICT(id) DO UPDATE SET attempts=CASE WHEN expires_at<=? THEN 1 ELSE MIN(attempts+1,6) END, expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END RETURNING attempts").bind(now+900,now,now).first();
  if(!count||count.attempts>5)return response({error:'Too many attempts. Please try again later.'},429);
