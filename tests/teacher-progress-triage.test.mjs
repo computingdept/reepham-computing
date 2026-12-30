@@ -1,0 +1,9 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {triage} from '../assets/teacher-progress-triage.mjs';
+const r=(id,mark,kind='auto',maxMark=1)=>({questionId:id,kind,status:'marked',mark,maxMark,specificationRefs:['1.1.1']});
+const lab=id=>({questionId:id,kind:'codelab',status:'verified'});
+const report=(...records)=>({records});
+test('missing or sparse evidence is grey even when a single result is wrong',()=>{assert.equal(triage(report()).id,'grey');assert.equal(triage(report(r('a',0))).id,'grey');assert.equal(triage(report(lab('l1'),lab('l2'))).id,'grey')});
+test('red requires two distinct repeatedly incorrect items and breadth',()=>{const a=report(r('a',0),r('a',0),r('b',0),r('b',0),r('c',1),r('d',1),r('e',1));assert.equal(triage(a).id,'red');assert.equal(triage(a).recurring,2);a.records.push(r('a',1));assert.equal(triage(a).id,'amber');assert.equal(triage(a).improved,1)});
+test('amber identifies mixed marked evidence without treating missing exam or lab data as failure',()=>{assert.equal(triage(report(...Array.from({length:5},(_,i)=>r(String(i),i===0?0:1)))).id,'amber');assert.equal(triage(report(...Array.from({length:5},(_,i)=>r(String(i),1)))).id,'grey')});
+test('green requires multiple positive evidence types, without claiming mastery',()=>{const a=report(...Array.from({length:5},(_,i)=>r(String(i),1)),r('ex1',3,'self_marks',4),r('ex2',4,'self_marks',4),lab('l1'),lab('l2'));assert.equal(triage(a).id,'green');a.records.push(r('0',0));assert.equal(triage(a).id,'amber')});
+test('unmarked and self-checked work does not count as verified or failed',()=>{const a=report({questionId:'x',kind:'auto',status:'reviewed',mark:0,maxMark:1},{questionId:'l',kind:'codelab',status:'self_checked'});assert.equal(triage(a).id,'grey');assert.equal(triage(a).autoCount,0);assert.equal(triage(a).verifiedCount,0)});
