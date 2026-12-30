@@ -270,9 +270,6 @@ function allowedOrigin(request, env) {
 
 function cohortIsValid(value) { return ['Y10', 'Y11', 'Y12', 'Y13'].includes(value); }
 function codeIsValid(value) { return typeof value === 'string' && CODE_PATTERN.test(value); }
-function teacherIsValid(request, env) {
-  return compareSecrets(request.headers.get('authorization')?.replace(/^Bearer\s+/i, ''), env.TEACHER_TOKEN);
-}
 
 async function learner(env, code) {
   return env.DB.prepare('SELECT code, cohort FROM practice_codes WHERE code = ? AND enabled = 1').bind(code).first();
@@ -718,12 +715,12 @@ async function pilotResults(request, env) {
   })) });
 }
 
-async function assignmentAccess(env, student, key, teacherOverride) {
+async function assignmentAccess(env, student, key) {
   const group = await env.DB.prepare('SELECT assignment_key FROM assignments WHERE assignment_key = ? AND cohort = ? AND active = 1').bind(key, student.cohort).first();
   const individual = group ? null : await env.DB.prepare('SELECT assignment_key FROM student_assignments WHERE assignment_key = ? AND code = ? AND active = 1').bind(key, student.code).first();
   if (group || individual) {
     if (isClasswork(key) && await liveClasswork(env, student, key)) return true;
-    if (!isClasswork(key) && (isIndependentWorkTime() || teacherOverride)) return true;
+    if (!isClasswork(key) && (isIndependentWorkTime())) return true;
   }
   try {
     const sets = await env.DB.prepare(`SELECT s.kind, s.active, s.created_at AS createdAt,
@@ -733,7 +730,7 @@ async function assignmentAccess(env, student, key, teacherOverride) {
         AND (s.scope = 'cohort' OR s.target_code = ?)`)
       .bind(key, student.cohort, student.code).all();
     return sets.results.some(set => workSetIsCurrent(set) &&
-      (set.kind === 'classwork' || isIndependentWorkTime() || teacherOverride));
+      (set.kind === 'classwork' || isIndependentWorkTime()));
   } catch (error) {
     if (missingWorkSets(error)) return false;
     throw error;
@@ -806,7 +803,7 @@ async function handle(request, env) {
     const student = code === undefined ? await sessionLearner(request, env)
       : codeIsValid(code) ? await learner(env, code) : null;
     if (!student) return respond({ error: 'Practice code not recognised' }, 404);
-    const outsideLesson = isIndependentWorkTime() || teacherIsValid(request, env);
+    const outsideLesson = isIndependentWorkTime();
     const assigned = await work(env, student.code, student.cohort);
     const visible = [];
     let expiredClasswork = false;
@@ -853,7 +850,7 @@ async function handle(request, env) {
     if (!key.startsWith(student.cohort.slice(1) + '|')) return code === undefined
       ? respond({ error: 'Activity does not match your year group' }, 403)
       : respond({ error: 'Practice code not recognised' }, 404);
-    if (!(await assignmentAccess(env, student, key, teacherIsValid(request, env))))
+    if (!(await assignmentAccess(env, student, key)))
       return respond({ error: 'This activity is not currently available. Check its classwork period or homework hours and deadline.' }, 403);
     const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM attempts WHERE code = ? AND level NOT LIKE 'q-%' AND created_at > datetime('now', '-1 minute')").bind(student.code).first();
     if (Number(recent?.n || 0) >= 8) return respond({ error: 'Please wait before submitting more attempts' }, 429);
@@ -879,7 +876,7 @@ async function handle(request, env) {
       return respond({ error: 'Invalid question attempt' }, 400);
     }
     if (!key.startsWith(student.cohort.slice(1) + '|')) return respond({ error: 'Activity does not match your year group' }, 403);
-    if (!(await assignmentAccess(env, student, key, teacherIsValid(request, env))))
+    if (!(await assignmentAccess(env, student, key)))
       return respond({ error: 'This activity is not currently available. Check its classwork period or homework hours and deadline.' }, 403);
     const previous = await env.DB.prepare('SELECT attempt_id FROM attempts WHERE attempt_id = ? AND code = ?')
       .bind(attemptId, student.code).first();
@@ -896,13 +893,10 @@ async function handle(request, env) {
 
   if (path.startsWith('/v1/teacher/')) {
     const bearer=request.headers.get('authorization')?.replace(/^Bearer\s+/i,'')||'';
-    if (path === '/v1/teacher/session' && request.method === 'POST')
-      return await teacherSession(env,bearer) ? respond({role:'teacher'}) : respond({error:'Teacher access required'},401);
-    // The new session is read-only and may never be used for administrative writes.
-    if (!teacherIsValid(request, env)) {
-      const readOnly=request.method==='POST'&&['/v1/teacher/revision-progress','/v1/teacher/student-progress'].includes(path);
-      if (!readOnly||!await teacherSession(env,bearer)) return respond({error:'Teacher access required'},401);
-    }
+    // All staff operations use the one authenticated, revocable MFA session.
+    // No raw TEACHER_TOKEN fallback, including when a credential is missing.
+    if (!await teacherSession(env,bearer)) return respond({error:'Teacher access required'},401);
+    if (path === '/v1/teacher/session' && request.method === 'POST') return respond({role:'teacher'});
     if (path === '/v1/teacher/revision-progress' && request.method === 'POST') {
       const { username: rawUsername } = await jsonBody(request);
       const username = normalizeUsername(rawUsername);

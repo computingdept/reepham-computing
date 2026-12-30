@@ -197,13 +197,10 @@
 
     <section class="panel" aria-labelledby="access-title">
       <h2 id="access-title">Teacher access</h2>
-      <p class="sub">Use your existing teacher token. It is held in this page only while it is open and is never saved here.</p>
+      <p class="sub">Use your signed-in Synergy Computing teacher account.</p>
       <form class="connection" id="connect-form">
-        <div class="field">
-          <label for="token">Teacher token</label>
-          <input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="Paste your private teacher token">
-        </div>
-        <button type="submit" class="button" id="connect">Connect</button>
+        <button type="submit" class="button" id="connect">Open teacher tools</button>
+        <a class="button secondary" href="/synergy-computing-entrance.html">Shared login</a>
         <a class="button secondary" href="/my-work-teacher-progress-demo.html">Preview with demo data</a>
         <button type="button" class="button secondary" id="disconnect" hidden>Disconnect</button>
       </form>
@@ -761,7 +758,7 @@
     }
 
     function reviewBundle() {
-      if (!teacherToken) return status('bundle-status', 'Connect using your teacher token first.', 'error');
+      if (!teacherToken) return status('bundle-status', 'Sign in to Synergy Computing as teacher first.', 'error');
       const title = $('bundle-title').value.trim();
       const items = bundleActivities();
       const scope = bundleScope();
@@ -1061,7 +1058,7 @@
     }
 
     async function request(path, options = {}) {
-      if (!teacherToken) throw new Error('Connect using your teacher token first.');
+      if (!teacherToken) throw new Error('Sign in to Synergy Computing as teacher first.');
       const response = await fetch(API + path, {
         method: options.method || 'GET',
         cache: 'no-store',
@@ -1083,7 +1080,6 @@
     function disconnect(message = 'Not connected.') {
       teacherToken = '';
       clearRevisionProgress();
-      $('token').value = '';
       $('username').value = '';
       $('pupil-progress').textContent = 'Connect again to check pupil progress.';
       cancelReview();
@@ -1094,8 +1090,6 @@
       $('workspace').hidden = true;
       $('disconnect').hidden = true;
       $('connect').hidden = false;
-      $('token').disabled = false;
-      $('token').required = true;
       status('connection-status', message);
     }
 
@@ -1515,27 +1509,24 @@
     }
 
     async function connect(event) {
-      event.preventDefault();
+      event?.preventDefault();
       if (loading) return;
-      const provided = $('token').value.trim();
-      if (!provided) return;
+      const provided = sessionStorage.getItem('rhs-computing-teacher-session-v1') || '';
+      if (!/^T\.[A-Za-z0-9_-]{43}$/.test(provided)) { status('connection-status', 'Sign in through the shared login first.', 'error'); return; }
       teacherToken = provided;
       loading = true;
       $('connect').disabled = true;
       status('connection-status', 'Checking teacher access…');
       try {
         await loadProgress();
-        $('token').value = '';
-        $('token').disabled = true;
-        $('token').required = false;
-        $('connect').hidden = true;
+          $('connect').hidden = true;
         $('disconnect').hidden = false;
         $('workspace').hidden = false;
         selectTeacherTab('set');
         status('connection-status', 'Connected. Teacher access verified.', 'good');
       } catch (error) {
-        disconnect(error.status === 401 ? 'Teacher token not recognised. Please try again.' : error.message);
-        status('connection-status', error.status === 401 ? 'Teacher token not recognised. Please try again.' : error.message, 'error');
+        disconnect(error.status === 401 ? 'Teacher session expired. Sign in again.' : error.message);
+        status('connection-status', error.status === 401 ? 'Teacher session expired. Sign in again.' : error.message, 'error');
       } finally {
         loading = false;
         $('connect').disabled = false;
@@ -1694,7 +1685,7 @@
     renderScope();
     renderBundleRules();
     showRosterCount();
-    initialise();
+    initialise().then(() => { if (sessionStorage.getItem('rhs-computing-teacher-session-v1') && !$('connect').disabled) void connect(); });
   })();
   </script>
 </body>
