@@ -101,6 +101,10 @@ for(const engine of [chromium,webkit]){
    const sent=await loginRequest;assert.equal(sent.postDataJSON().otp,undefined);
    await page.waitForURL(/learning-hub\.html/);
    assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),"T."+"A".repeat(43));
+   await page.locator(".home-work-links a[href='/teacher-dashboard.html']").waitFor({state:"visible"});
+   assert.equal(await page.locator(".home-work-links .my-work-link").isVisible(),false);
+   assert.equal(await page.locator(".gateway-staff").isVisible(),false);
+   assert.equal(await page.locator(".home-work-links [aria-label='Signed in as teacher']").isVisible(),true);
    await page.evaluate(()=>sessionStorage.removeItem("rhs-computing-teacher-session-v1"));
   }
  });

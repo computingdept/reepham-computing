@@ -185,11 +185,22 @@ function mount(host,{back=false}={}){
  const login=element("button","Log in");login.type="button";labelledIcon(login,"Log in","account");login.onclick=()=>signedIn()?logout(login):open();const progress=element("a","My Progress");progress.target="_top";progress.hidden=true;
  const state=element("span");state.className="computing-login-notice";state.setAttribute("role","status");
  const canShowStaffProgress=!host.matches(".signal-wrap,.navwrap,.mobile-lesson-copy");
- nav.append(login,progress,state);host.append(nav);
- let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){labelledIcon(progress,"Progress","progress");progress.href="/teacher-dashboard.html";progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
+ const isLearningHub=host.matches(".home-work-links")&&document.body.classList.contains("learning-hub");
+ const identity=element("span","Teacher");identity.hidden=true;identity.setAttribute("aria-label","Signed in as teacher");
+ const myWork=isLearningHub?host.querySelector(".my-work-link"):null;
+ function hubRole(teacher){
+  if(!isLearningHub)return;
+  identity.hidden=!teacher;
+  if(myWork){myWork.hidden=teacher;myWork.style.display=teacher?"none":""}
+  const preview=document.querySelector(".gateway-staff");if(preview)preview.hidden=teacher;
+ }
+ if(isLearningHub){nav.setAttribute("aria-label","Account");host.setAttribute("aria-label","Account");nav.append(identity,progress,login,state)}
+ else nav.append(login,progress,state);
+ host.append(nav);
+ let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");hubRole(false);if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){hubRole(true);labelledIcon(progress,"Progress","progress");progress.href="/teacher-dashboard.html";progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
  window.addEventListener("computing-session-changed",()=>{render();if(valid(session()))state.textContent="Signed in — your place is unchanged."});
  window.addEventListener("storage",e=>{if(e.key===KEY||e.key===STAFF||e.key===null)render()});
- window.addEventListener("pageshow",render);render();
+ window.addEventListener("pageshow",render);if(isLearningHub)window.addEventListener("hashchange",render);render();
 }
 window.ComputingLearnerLogin={open,mount,mountCourse,accountIcon,pilotEnabled};
 if(!document.querySelector("link[data-computing-login]")){const css=element("link");css.rel="stylesheet";css.href="/assets/learner-login.css?v=20261229-teacher1";css.dataset.computingLogin="1";document.head.append(css)}
