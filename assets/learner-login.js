@@ -75,6 +75,12 @@ function courseForPath(){
  if(p.includes("j277")||p.startsWith("/exercise/paper")||p.startsWith("/exercise/coding-lab/"))return "j277";
  return cohort==="Y12"||cohort==="Y13"?"h446":cohort?"j277":"";
 }
+function teacherProgressHref(){
+ const c=courseForPath(),y=new URLSearchParams(location.search).get("year")||document.body?.dataset.year;
+ if(c)return "/"+c+"-hub.html?year="+(c==="h446"?(y==="13"?"13":"12"):(y==="11"?"11":"10"))+"#teacherprogress";
+ try{const last=sessionStorage.getItem("rhs-teacher-progress-course");if(/^\/(j277-hub\.html\?year=1[01]|h446-hub\.html\?year=1[23])#teacherprogress$/.test(last||""))return last}catch{}
+ return "/j277-hub.html?year=10#teacherprogress";
+}
 function progressHref(){
  const c=courseForPath();if(!c)return "/learning-hub.html";
  const url=new URL("/"+c+"-hub.html",location.origin);
@@ -151,15 +157,24 @@ function mountCourse(host){
  }
  let progress=tabs.querySelector("#myProgressTab"),nativeProgress=!!progress;
  if(!progress){progress=element("a");progress.className="tab computing-icon-tab";progress.hidden=true;labelledIcon(progress,"Progress","progress");tabs.append(progress)}
- const dashboard=nativeProgress?element("a"):progress;if(nativeProgress){dashboard.className="tab computing-icon-tab";dashboard.hidden=true;labelledIcon(dashboard,"Progress","progress");progress.after(dashboard)}
+ const nativeTeacher=tabs.querySelector("#teacherProgressTab");
+ const dashboard=nativeTeacher||(nativeProgress?element("a"):progress);
+ if(nativeProgress){dashboard.classList.add("computing-icon-tab");dashboard.hidden=true;labelledIcon(dashboard,"Progress","progress");if(!nativeTeacher)progress.after(dashboard)}
+ if(nativeTeacher)nativeTeacher.addEventListener("click",()=>{try{sessionStorage.setItem("rhs-teacher-progress-course",teacherProgressHref())}catch{}});
+ function hideTeacherPanel(){if(nativeTeacher&&nativeTeacher.getAttribute("aria-selected")==="true"){window.openTab("lessons");history.replaceState(null,"","#lessons")}}
  const button=element("button");button.type="button";button.className="rhsc-session-control computing-shared-account";host.append(button);button.onclick=()=>signedIn()?logout(button):open();
  let serial=0;
  async function render(){
   const run=++serial,active=signedIn();labelledIcon(button,active?"Log out":"Log in",active?"logout":"account");
   dashboard.hidden=true;if(!nativeProgress){progress.hidden=true;progress.removeAttribute("href")}
   for(const a of host.querySelectorAll("a[href]"))contextLink(a);
-  if(!active)return;
-  if(staffValid(staff())){if(await verifiedStaff()&&run===serial){dashboard.href="/teacher-dashboard.html";if(nativeProgress)progress.hidden=true;dashboard.hidden=false;showYear()}else if(run===serial&&!staffValid(staff()))labelledIcon(button,"Log in","account");return;}
+  if(!active){hideTeacherPanel();return}
+  if(staffValid(staff())){if(await verifiedStaff()&&run===serial){
+   if(!nativeTeacher)dashboard.href=teacherProgressHref();
+   if(nativeProgress)progress.hidden=true;dashboard.hidden=false;showYear();
+   if(nativeTeacher){try{sessionStorage.setItem("rhs-teacher-progress-course",teacherProgressHref())}catch{}if(location.hash==="#teacherprogress"&&nativeTeacher.getAttribute("aria-selected")!=="true")nativeTeacher.click()}
+  }else if(run===serial){hideTeacherPanel();if(!staffValid(staff()))labelledIcon(button,"Log in","account")}return;}
+  hideTeacherPanel();
   const bearer=session();
   try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch(e){if([401,403].includes(e.status)&&session()===bearer){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);notify();return}}
   if(run!==serial||session()!==bearer)return;
@@ -197,7 +212,7 @@ function mount(host,{back=false}={}){
  if(isLearningHub){nav.setAttribute("aria-label","Account");host.setAttribute("aria-label","Account");nav.append(identity,progress,login,state)}
  else nav.append(login,progress,state);
  host.append(nav);
- let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");hubRole(false);if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){hubRole(true);labelledIcon(progress,"Progress","progress");progress.href="/teacher-dashboard.html";progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
+ let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");hubRole(false);if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){hubRole(true);labelledIcon(progress,"Progress","progress");progress.href=teacherProgressHref();progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
  window.addEventListener("computing-session-changed",()=>{render();if(valid(session()))state.textContent="Signed in — your place is unchanged."});
  window.addEventListener("storage",e=>{if(e.key===KEY||e.key===STAFF||e.key===null)render()});
  window.addEventListener("pageshow",render);if(isLearningHub)window.addEventListener("hashchange",render);render();

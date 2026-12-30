@@ -35,3 +35,23 @@ test('old unsalted password hash and ten-character password are denied',async()=
 test('configuration diagnostic exposes no credential values to caller or logs',async()=>{const env=fixture();const original=console.warn;const logs=[];console.warn=(...args)=>logs.push(args);try{const bad={...env,TEACHER_PASSWORD_HASH:'invalid-fixture-secret'};const result=await teacherSignIn(bad,password,1000);assert.equal(result.status,503);assert.deepEqual(result.body,{error:'Teacher sign-in unavailable. Contact the administrator.'});assert.deepEqual(logs,[['Teacher authentication configuration invalid',{passwordFormatValid:false}]]);assert.ok(!JSON.stringify(logs).includes(bad.TEACHER_PASSWORD_HASH));}finally{console.warn=original}});
 
 test('password-only login succeeds without any authenticator secret',async()=>{const env=fixture();assert.equal((await teacherSignIn(env,password,1000)).status,200)});
+
+test('automatic cohort reports are restricted to the existing two approved accounts',async()=>{
+ const env=fixture(),codes=['P-AAAAAAAAAA','P-BBBBBBBBBB'],extra='P-CCCCCCCCCC';
+ env.REVISION_PROGRESS_PILOT_CODES=codes.join(',');
+ const students=new Map([[codes[0],{code:codes[0],cohort:'Y11'}],[codes[1],{code:codes[1],cohort:'Y12'}],[extra,{code:extra,cohort:'Y11'}]]);
+ const original=env.DB.prepare.bind(env.DB),lookups=[];
+ env.DB.prepare=sql=>{
+  if(sql.includes('FROM practice_codes p')&&sql.includes('EXISTS (SELECT 1 FROM login_profiles'))return {bind(code){lookups.push(code);return {first:async()=>students.get(code)||null}}};
+  if(sql.includes('FROM revision_progress_attempts'))return {bind(){return {all:async()=>({results:[]})}}};
+  return original(sql);
+ };
+ const login=await teacherSignIn(env,password),token=login.body.session;
+ const call=(cohort,bearer=token)=>worker.fetch(new Request('https://example.test/v1/teacher/cohort-progress',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+bearer},body:JSON.stringify({cohort})}),env);
+ assert.equal((await call('Y11','Q'.repeat(43))).status,401);assert.equal((await call('Y9')).status,400);
+ let res=await call('Y11');assert.equal(res.status,200);let data=await res.json();assert.equal(data.reports.length,1);assert.equal(data.reports[0].username,'Pilot student 1');assert.equal(data.reports[0].course,'J277');assert.ok(!JSON.stringify(data).includes(codes[0]));assert.ok(!lookups.includes(extra));
+ res=await call('Y12');data=await res.json();assert.equal(data.reports[0].username,'Pilot student 2');
+ assert.deepEqual((await (await call('Y10')).json()).reports,[]);
+ students.delete(codes[0]);assert.deepEqual((await (await call('Y11')).json()).reports,[]);
+ env.REVISION_PROGRESS_PILOT_CODES=codes[0];assert.equal((await call('Y11')).status,403);
+});

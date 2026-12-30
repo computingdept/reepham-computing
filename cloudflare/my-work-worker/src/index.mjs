@@ -897,6 +897,21 @@ async function handle(request, env) {
     // No raw TEACHER_TOKEN fallback, including when a credential is missing.
     if (!await teacherSession(env,bearer)) return respond({error:'Teacher access required'},401);
     if (path === '/v1/teacher/session' && request.method === 'POST') return respond({role:'teacher'});
+    // Existing pilot allowlist only; never return login keys or raw practice codes.
+    if (path === '/v1/teacher/cohort-progress' && request.method === 'POST') {
+      const {cohort} = await jsonBody(request);
+      if (!['Y10','Y11','Y12','Y13'].includes(cohort)) return respond({error:'Choose a valid year group'},400);
+      const codes = typeof env.REVISION_PROGRESS_PILOT_CODES === 'string' ? env.REVISION_PROGRESS_PILOT_CODES.split(',').map(x=>x.trim()).sort() : [];
+      if (!pilotAllowed({code:codes[0],cohort},env.REVISION_PROGRESS_PILOT_CODES)) return respond({error:'Progress pilot not configured'},403);
+      const reports=[];
+      for (const [index,code] of codes.entries()) {
+        const student=await env.DB.prepare(`SELECT p.code,p.cohort FROM practice_codes p
+          WHERE p.code=? AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)`).bind(code).first();
+        if (student?.cohort!==cohort || !pilotAllowed(student,env.REVISION_PROGRESS_PILOT_CODES)) continue;
+        reports.push({username:'Pilot student '+(index+1),cohort,...await revisionProgress(env.DB,student,{teacherView:true})});
+      }
+      return respond({cohort,reports,pilotOnly:true});
+    }
     if (path === '/v1/teacher/revision-progress' && request.method === 'POST') {
       const { username: rawUsername } = await jsonBody(request);
       const username = normalizeUsername(rawUsername);

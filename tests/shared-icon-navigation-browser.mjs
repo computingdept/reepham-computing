@@ -18,6 +18,7 @@ for(const engine of [chromium,webkit]){
   const path=new URL(req.url()).pathname;
   if(path==="/v1/logout")return route.fulfill({headers,json:{ok:true}});
   if(path==="/v1/login"){const teacher=req.postDataJSON()?.username==="teacher";return route.fulfill({headers,json:teacher?{session:"T."+"A".repeat(43),role:"teacher"}:{session:"Q".repeat(43)}})}
+  if(path==="/v1/teacher/cohort-progress")return route.fulfill({headers,json:{cohort:req.postDataJSON()?.cohort,reports:[],pilotOnly:true}});
   if(path==="/v1/teacher/session")return route.fulfill(req.headers().authorization==="Bearer T."+"A".repeat(43)?{headers,json:{role:"teacher"}}:{status:401,headers,json:{error:"Denied"}});
   if(path==="/v1/learner/overview")return route.fulfill({headers,json:{cohort}});
   if(path==="/v1/learner/revision-progress"&&req.method()==="GET")return route.fulfill(allowed?{headers,json:{course:course.toUpperCase(),progress:[]}}:{status:403,headers,json:{error:"Pilot not available"}});
@@ -72,11 +73,19 @@ for(const engine of [chromium,webkit]){
   assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),0);
   await page.getByRole("button",{name:"Log in",exact:true}).click();
   const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("teacher");await dialog.getByLabel("Password",{exact:true}).fill("Fixture!123");assert.equal(await dialog.getByLabel("Authenticator code",{exact:true}).count(),0);await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
-  await page.locator("header.topbar .course-nav a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),1);
+  await page.locator("#teacherProgressTab").waitFor({state:"visible"});assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),1);
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-my-work-learner-session-v1")),null);
   await headerCheck("header.topbar");
-  await page.goto(origin+lab);await page.locator(".computing-lab-bar .course-nav a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});assert.equal(await page.locator(".computing-lab-bar .course-nav .tab[aria-label=Progress]").count(),1);await headerCheck(".computing-lab-bar");
+  await page.locator("#teacherProgressTab").click();await page.locator("#teacherprogress.active").waitFor({state:"visible"});
+  await page.getByText("No approved pilot accounts in this year group.",{exact:true}).waitFor();
+  const nextYear=course==="j277"?"11":"13";
+  await page.locator('.year-btn[data-year="'+nextYear+'"]').click();
+  await page.getByRole("heading",{name:"Year "+nextYear+" · Progress"}).waitFor();
+  assert.equal(await page.locator("#teacherprogress.active").isVisible(),true);
+  assert.equal(new URL(page.url()).hash,"#teacherprogress");
+  await page.locator('.course-nav .tab[data-tab="lessons"]').click();await page.locator("#lessons.active").waitFor({state:"visible"});
+  await page.goto(origin+lab);await page.locator(".computing-lab-bar .course-nav a[aria-label=Progress][href*='#teacherprogress']").waitFor({state:"visible"});assert.equal(await page.locator(".computing-lab-bar .course-nav .tab[aria-label=Progress]").count(),1);await headerCheck(".computing-lab-bar");
   await page.getByRole("button",{name:"Log out",exact:true}).click();await page.waitForURL(/synergy-computing-entrance\.html/);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),null);
  });
@@ -101,7 +110,7 @@ for(const engine of [chromium,webkit]){
    const sent=await loginRequest;assert.equal(sent.postDataJSON().otp,undefined);
    await page.waitForURL(/learning-hub\.html/);
    assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),"T."+"A".repeat(43));
-   await page.locator(".home-work-links a[href='/teacher-dashboard.html']").waitFor({state:"visible"});
+   await page.locator(".home-work-links a[href*='#teacherprogress']").waitFor({state:"visible"});
    assert.equal(await page.locator(".home-work-links .my-work-link").isVisible(),false);
    assert.equal(await page.locator(".gateway-staff").isVisible(),false);
    assert.equal(await page.locator(".home-work-links [aria-label='Signed in as teacher']").isVisible(),true);

@@ -14,7 +14,7 @@ const CLASSES=['Y10','Y11','Y12','Y13'];
     }
     const fraction=(a,b)=>b>0?a+'/'+b:'—';
     const achievement=s=>s.examMaximum?s.examEarned+'/'+s.examMaximum+' ('+Math.round(100*s.examEarned/s.examMaximum)+'%)':'—';
-    function renderRevisionReport(container,report,model){
+    export function renderRevisionReport(container,report,model){
       const summary=model.summariseReport(report),s=summary.total,totals=report.inventory.totals;
       const section=progressNode('section',undefined,'pupil-progress');
       section.append(progressNode('h3',report.username+' · Year '+report.cohort.slice(1)+' · '+report.course));
