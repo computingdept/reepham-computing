@@ -151,15 +151,15 @@ function mountCourse(host){
  }
  let progress=tabs.querySelector("#myProgressTab"),nativeProgress=!!progress;
  if(!progress){progress=element("a");progress.className="tab computing-icon-tab";progress.hidden=true;labelledIcon(progress,"Progress","progress");tabs.append(progress)}
- const dashboard=element("a");dashboard.className="tab computing-icon-tab";dashboard.href="/teacher-dashboard.html";dashboard.hidden=true;labelledIcon(dashboard,"Progress","progress");progress.after(dashboard);
+ const dashboard=nativeProgress?element("a"):progress;if(nativeProgress){dashboard.className="tab computing-icon-tab";dashboard.hidden=true;labelledIcon(dashboard,"Progress","progress");progress.after(dashboard)}
  const button=element("button");button.type="button";button.className="rhsc-session-control computing-shared-account";host.append(button);button.onclick=()=>signedIn()?logout(button):open();
  let serial=0;
  async function render(){
   const run=++serial,active=signedIn();labelledIcon(button,active?"Log out":"Log in",active?"logout":"account");
-  dashboard.hidden=true;if(!nativeProgress)progress.hidden=true;
+  dashboard.hidden=true;if(!nativeProgress){progress.hidden=true;progress.removeAttribute("href")}
   for(const a of host.querySelectorAll("a[href]"))contextLink(a);
   if(!active)return;
-  if(staffValid(staff())){if(await verifiedStaff()&&run===serial){dashboard.hidden=false;progress.hidden=true;showYear()}else if(run===serial&&!staffValid(staff()))labelledIcon(button,"Log in","account");return;}
+  if(staffValid(staff())){if(await verifiedStaff()&&run===serial){dashboard.href="/teacher-dashboard.html";if(nativeProgress)progress.hidden=true;dashboard.hidden=false;showYear()}else if(run===serial&&!staffValid(staff()))labelledIcon(button,"Log in","account");return;}
   const bearer=session();
   try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch(e){if([401,403].includes(e.status)&&session()===bearer){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);notify();return}}
   if(run!==serial||session()!==bearer)return;
@@ -184,9 +184,9 @@ function mount(host,{back=false}={}){
  if(back){const a=element("a","← Learning Hub"),c=courseForPath();const url=new URL(c?"/"+c+"-hub.html":"/learning-hub.html",location.origin);if(c)url.hash="revisionhub";try{const parent=new URL(document.referrer);if(parent.origin===location.origin&&parent.pathname===url.pathname&&parent.searchParams.has("year"))url.searchParams.set("year",parent.searchParams.get("year"))}catch{}if(new URLSearchParams(location.search).get("progressPilot")==="1")url.searchParams.set("progressPilot","1");a.href=url.pathname+url.search+url.hash;a.target="_top";labelledIcon(a,"Learning Hub","home");nav.append(a)}
  const login=element("button","Log in");login.type="button";labelledIcon(login,"Log in","account");login.onclick=()=>signedIn()?logout(login):open();const progress=element("a","My Progress");progress.target="_top";progress.hidden=true;
  const state=element("span");state.className="computing-login-notice";state.setAttribute("role","status");
- const teacherLink=element("a");teacherLink.href="/teacher-dashboard.html";teacherLink.target="_top";teacherLink.hidden=true;labelledIcon(teacherLink,"Progress","progress");if(!host.matches(".signal-wrap,.navwrap,.mobile-lesson-copy"))nav.append(teacherLink);
+ const canShowStaffProgress=!host.matches(".signal-wrap,.navwrap,.mobile-lesson-copy");
  nav.append(login,progress,state);host.append(nav);
- let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;teacherLink.hidden=true;if(staffValid(staff())){if(await verifiedStaff()&&run===serial)teacherLink.hidden=false;else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
+ let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){labelledIcon(progress,"Progress","progress");progress.href="/teacher-dashboard.html";progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
  window.addEventListener("computing-session-changed",()=>{render();if(valid(session()))state.textContent="Signed in — your place is unchanged."});
  window.addEventListener("storage",e=>{if(e.key===KEY||e.key===STAFF||e.key===null)render()});
  window.addEventListener("pageshow",render);render();

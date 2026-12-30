@@ -69,14 +69,14 @@ for(const engine of [chromium,webkit]){
  await check("teacher",async()=>{
   await page.evaluate(sessionKey=>{sessionStorage.removeItem(sessionKey);sessionStorage.removeItem("rhs-computing-progress-pilot-v1")},key);
   await page.goto(origin+"/"+course+"-hub.html");
-  assert.equal(await page.locator("a[aria-label=Progress][href='/teacher-dashboard.html']").isVisible(),false);
+  assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),0);
   await page.getByRole("button",{name:"Log in",exact:true}).click();
   const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("teacher");await dialog.getByLabel("Password",{exact:true}).fill("fixture-only-strong-password-1234567890");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
-  await page.locator("a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});
+  await page.locator("header.topbar .course-nav a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});assert.equal(await page.locator("header.topbar .course-nav .tab[aria-label=Progress]:visible").count(),1);
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-my-work-learner-session-v1")),null);
   await headerCheck("header.topbar");
-  await page.goto(origin+lab);await page.locator("a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});await headerCheck(".computing-lab-bar");
+  await page.goto(origin+lab);await page.locator(".computing-lab-bar .course-nav a[aria-label=Progress][href='/teacher-dashboard.html']").waitFor({state:"visible"});assert.equal(await page.locator(".computing-lab-bar .course-nav .tab[aria-label=Progress]").count(),1);await headerCheck(".computing-lab-bar");
   await page.getByRole("button",{name:"Log out",exact:true}).click();await page.waitForURL(/synergy-computing-entrance\.html/);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),null);
  });
