@@ -29,8 +29,8 @@ function paint(){
  if(loading||errorMessage){const p=node('p',errorMessage||'Loading approved pilot records…','sub');p.setAttribute('role','status');root.append(p);return}
  if(loadedYear!==y)return;
  if(mode==='Homework'){
-  root.append(node('h3','Core + Responsive homework'),node('p','Recommendations and automatic assignment are not enabled in this pilot. Existing staff tools remain available.'));
-  for(const [label,href] of [['Assignment manager','/my-work-teacher-assign-pilot.html'],['Synoptic homework','/synoptic-homework-builder.html']]){const a=node('a',label,'tp-link');a.href=href;root.append(a,document.createTextNode(' '))}
+  const preview=node('section');root.append(preview);
+  void import('./teacher-homework-preview.mjs?v=20261230-1').then(module=>{if(preview.isConnected)void module.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports})}).catch(()=>{if(preview.isConnected)preview.textContent='Homework preview unavailable. Reload Progress.'});
   return;
  }
  if(!reports.length){root.append(node('p','No approved pilot accounts in this year group.'));return}
