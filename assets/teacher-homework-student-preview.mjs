@@ -29,7 +29,12 @@ export function projectHomeworkGuide(raw,course,ref){
   exam[0].remove();
  }
  doc.body.classList.remove('show-sources');
- doc.getElementById('sources')?.parentElement?.remove();
+ const sourceToggle=doc.getElementById('sources');
+ if(sourceToggle){
+  const wrapper=sourceToggle.parentElement;
+  if(wrapper?.tagName==='P'&&wrapper.childElementCount===1&&wrapper.textContent.trim()===sourceToggle.textContent.trim())wrapper.hidden=true;
+  sourceToggle.hidden=true;
+ }
  for(const p of main.querySelectorAll(':scope > p'))if(/Teacher review|Teacher-review draft/i.test(p.textContent))p.hidden=true;
  for(const detail of main.querySelectorAll('details')){
   const label=detail.querySelector(':scope > summary')?.textContent.trim()||'';
