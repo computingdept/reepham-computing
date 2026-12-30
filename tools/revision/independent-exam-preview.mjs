@@ -55,7 +55,7 @@ export function createIndependentExamPreview({course}){
  },true);
  function render(item,mode){
   photoVersion++;current=item?.id||null;
-  active=allowed&&outsideSchoolHours()&&mode==='exam'&&!!item;
+  active=allowed&&(course==='H446'||outsideSchoolHours())&&mode==='exam'&&!!item;
   document.body.classList.toggle('independent-exam-preview',active);
   panel.hidden=!active;
   if(legacyMessage)legacyMessage.hidden=active;
