@@ -16,7 +16,7 @@ export function buildPool(index,registry,course){
   if(meta[1]==='self_marks'&&(item.kind!=='exam'||r.visual_status!=='not_required'||r.rhs_visual_question_svg||r.rhs_visual_answer_svg||Number(r.marks)!==meta[2]))continue;
   const text=meta[1]==='auto'?r.question:r.rhs_question_text;
   if(!text?.trim()||!Number.isInteger(meta[2])||meta[2]<1)continue;
-  pool.push({id:item.id,course,kind:meta[1],marks:meta[2],refs:[...new Set(meta[3])],text,answer:meta[1]==='auto'?(r.answer||''):(r.model_student_answer||''),minutes:estimateMinutes(meta[1],meta[2]),review:item.review||r.validation_status||''});
+  pool.push({id:item.id,course,kind:meta[1],marks:meta[2],refs:[...new Set(meta[3])],text,answer:meta[1]==='auto'?(r.answer||''):(r.model_student_answer||''),markScheme:meta[1]==='self_marks'?(r.rhs_verified_marking_rule||''):'',minutes:estimateMinutes(meta[1],meta[2]),review:item.review||r.validation_status||''});
  }
  return pool.sort((a,b)=>a.id.localeCompare(b.id));
 }

@@ -29,8 +29,10 @@ function paint(){
  if(loading||errorMessage){const p=node('p',errorMessage||'Loading approved pilot records…','sub');p.setAttribute('role','status');root.append(p);return}
  if(loadedYear!==y)return;
  if(mode==='Homework'){
-  const preview=node('section');root.append(preview);
-  void import('./teacher-homework-preview.mjs?v=20261231-select1').then(module=>{if(preview.isConnected)void module.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports})}).catch(()=>{if(preview.isConnected)preview.textContent='Homework preview unavailable. Reload Progress.'});
+  const sub=node('div',undefined,'tp-tabs'),preview=node('section');root.append(sub,preview);
+  const plan=node('button','Set homework'),mark=node('button','Mark written homework');plan.type=mark.type='button';sub.append(plan,mark);
+  let view=0;const choose=async value=>{const run=++view,bearer=token();preview.replaceChildren();plan.setAttribute('aria-pressed',String(value==='plan'));mark.setAttribute('aria-pressed',String(value==='mark'));if(value==='mark'){try{const m=await import('./homework-written-responses.mjs?v=1');if(preview.isConnected&&run===view&&token()===bearer)await m.mountHomeworkMarking(preview,{course:Number(y)<=11?'J277':'H446',year:y,bearer,isCurrent:()=>run===view&&isOpen()&&year()===y});}catch{if(preview.isConnected&&run===view)preview.textContent='Marking unavailable.'}}else{try{const m=await import('./teacher-homework-preview.mjs?v=20261231-written1');if(preview.isConnected&&run===view)await m.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports});}catch{if(preview.isConnected&&run===view)preview.textContent='Homework preview unavailable.'}}};
+  plan.onclick=()=>void choose('plan');mark.onclick=()=>void choose('mark');void choose('plan');
   return;
  }
  if(!reports.length){root.append(node('p','No approved pilot accounts in this year group.'));return}

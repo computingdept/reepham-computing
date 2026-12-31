@@ -1,5 +1,5 @@
 import {selectedQuestions} from './teacher-homework-preview-model.mjs?v=3';
-// Assignment delivery only. No responses, photographs or marks are submitted here.
+// Assignment delivery and entry to the separately gated written response pilot.
 const API='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
 const STAFF='rhs-computing-teacher-session-v1',STUDENT='rhs-my-work-learner-session-v1';
 const token=key=>sessionStorage.getItem(key)||'';
@@ -68,7 +68,8 @@ export async function loadAssignedHomework(host,{course,bearer,isCurrent=()=>tru
   for(const a of data.assignments){
    const row=el('section',undefined,'mp-card');
    const exam=[...a.core,...a.responsive].filter(x=>x.kind==='teacher_marked').length;
-   row.append(el('strong',a.title),el('p','Due '+a.dueDate.split('-').reverse().join('/')+' · '+a.core.length+' Core · '+a.responsive.length+' Responsive'),el('small',exam+' teacher-marked question'+(exam===1?'':'s')+' · Answer submission is not enabled yet.'));
+   row.append(el('strong',a.title),el('p','Due '+a.dueDate.split('-').reverse().join('/')+' · '+a.core.length+' Core · '+a.responsive.length+' Responsive'),el('small',exam+' teacher-marked question'+(exam===1?'':'s')+' · Written response pilot; Quick Recall not yet enabled.'));
+   if(exam){const open=el('button','Open written homework');open.type='button';const responseHost=el('section');open.onclick=async()=>{if(!isCurrent()||token(STUDENT)!==bearer)return;open.disabled=true;try{const m=await import('./homework-written-responses.mjs?v=1');if(isCurrent()&&row.isConnected&&token(STUDENT)===bearer)await m.mountWrittenHomework(responseHost,{course,bearer,assignmentId:a.id,isCurrent});}catch{if(responseHost.isConnected)responseHost.textContent='Written homework unavailable.'}finally{if(open.isConnected)open.disabled=false}};row.append(open,responseHost);}
    host.append(row);
   }
  }catch{/* Disabled or unavailable homework never blocks existing My Progress. */}
