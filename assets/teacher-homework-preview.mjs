@@ -1,7 +1,7 @@
 import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=3';
 import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-responsive2';
-import {planPreview,replacementOptions,replacePlanQuestion,selectedQuestions,setQuestionIncluded} from './teacher-homework-preview-model.mjs?v=3';
-import {loadHomeworkPool as load} from './homework-question-pool.mjs?v=1';
+import {planPreview,replacementOptions,replacePlanQuestion,selectedQuestions,setQuestionIncluded} from './teacher-homework-preview-model.mjs?v=5';
+import {loadHomeworkPool as load} from './homework-question-pool.mjs?v=2';
 import {specificationSections} from '../tools/revision/j277-specification-sections.mjs';
 import {h446RevisionConfig} from '../tools/revision/h446-practice-read-model.mjs';
 const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};

@@ -1,6 +1,6 @@
-// Assigned written answers only. No photos, automatic recall marks or local
+// Assigned homework. No photos or local
 // answer storage. A response is confirmed by the server before it is locked.
-import {loadHomeworkPool} from './homework-question-pool.mjs?v=1';
+import {loadHomeworkPool} from './homework-question-pool.mjs?v=2';
 const API='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
 const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 const button=(label,fn)=>{const b=n('button',label);b.type='button';b.onclick=fn;return b};
@@ -11,11 +11,11 @@ async function request(path,bearer,body){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
  try{
   const r=await fetch(API+path,{method:body?'POST':'GET',cache:'no-store',headers:{authorization:'Bearer '+bearer,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:ctrl.signal});
-  if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(r.status===404?'Written homework is not available in this pilot yet.':r.status===401?'Sign in again.':d.error||'Homework service unavailable.');}
+  if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(r.status===404?'Homework responses are not available in this pilot yet.':r.status===401?'Sign in again.':d.error||'Homework service unavailable.');}
   return await r.json();
  }finally{clearTimeout(timer)}
 }
-function source(pool,item){return pool.find(q=>q.id===item.questionId&&q.kind==='self_marks'&&q.marks===item.maxMark)}
+function source(pool,item){return pool.find(q=>q.id===item.questionId&&q.kind===(item.kind==='auto'?'auto':'self_marks')&&q.marks===item.maxMark)}
 function answerResources(host,q){
  if(!q)return;
  const d=n('details');d.append(n('summary','Model answer and mark scheme'),n('h4','Model answer'),n('p',q.answer||'Unavailable'),n('h4','Mark scheme'),n('p',q.markScheme||'Unavailable'));host.append(d);
@@ -25,28 +25,51 @@ function textArea(value,max){const t=n('textarea');t.rows=6;t.maxLength=max;t.va
 export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCurrent=()=>true,loadPool=loadHomeworkPool}){
  const active=()=>current(host,learnerKey,bearer,isCurrent);
  if(!active())return;
- host.replaceChildren(n('p','Loading written homework…'));
+ host.replaceChildren(n('p','Loading homework…'));
  let data,pool;
- try{data=await request(path+'?assignmentId='+encodeURIComponent(assignmentId),bearer);if(!active())return;if(data.typedExamOnly!==true||data.assignment?.id!==assignmentId||!Array.isArray(data.responses))throw Error('Unexpected homework response.');pool=await loadPool(course)}
+ try{data=await request(path+'?assignmentId='+encodeURIComponent(assignmentId),bearer);if(!active())return;if((data.typedExamOnly!==true&&data.quickRecallEnabled!==true)||data.assignment?.id!==assignmentId||!Array.isArray(data.responses))throw Error('Unexpected homework response.');pool=await loadPool(course)}
  catch(e){if(active())host.replaceChildren(n('p',e.message));return}
  if(!active())return;
- const a=data.assignment,items=[...a.core.map(q=>({...q,part:'Core'})),...a.responsive.map(q=>({...q,part:'Responsive'}))].filter(q=>q.kind==='teacher_marked');
+ const a=data.assignment,items=[...a.core.map(q=>({...q,part:'Core'})),...a.responsive.map(q=>({...q,part:'Responsive'}))].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled===true&&q.kind==='auto'));
  const responses=new Map(data.responses.map(r=>[r.questionId,r]));
  let index=items.findIndex(q=>!['submitted','marked'].includes(responses.get(q.questionId)?.status));if(index<0)index=0;
  let busy=false,dirty=false;
  const confirmLeave=()=>!dirty||window.confirm('Discard unsaved changes to this answer?');
+ function paintRecall(item,q,saved,select){
+  if(saved?.status==='marked'){
+   host.append(n('p','Your answer: '+saved.answer),n('p','Quick Recall mark: '+saved.mark+'/1'),n('p',saved.feedback||''));
+   if(index+1<items.length)host.append(button('Next question',()=>{index++;dirty=false;paint()}));
+   return;
+  }
+  if(!q.recall){host.append(n('p','This question has no reviewed automatic marking rule.'));return}
+  const choice=q.recall.format==='choice',answer=choice?n('select'):n('input');
+  if(choice){const empty=n('option','Choose your answer');empty.value='';answer.append(empty);for(const v of q.recall.options){const o=n('option',v);o.value=v;answer.append(o)}}
+  else{answer.type='text';answer.maxLength=3000;for(const event of ['paste','cut','drop'])answer.addEventListener(event,e=>e.preventDefault())}
+  const status=n('p');status.setAttribute('role','status');
+  const submit=button('Check answer',async()=>{
+   if(!active()||busy||!answer.value.trim())return;
+   const body={assignmentId,questionId:item.questionId,answer:answer.value,action:'submit',version:saved?.version||0};
+   busy=true;answer.disabled=select.disabled=submit.disabled=true;status.textContent='Checking…';
+   try{const d=await request(path,bearer,body);if(!active())return;const r=d.response;
+    if(r?.questionId!==item.questionId||r.answer!==body.answer||r.status!=='marked'||![0,1].includes(r.mark)||r.version!==body.version+1)throw Error('Unable to confirm answer. Retry the same answer.');
+    responses.set(item.questionId,r);busy=false;dirty=false;paint();
+   }catch(e){if(active()){busy=false;answer.disabled=select.disabled=false;submit.disabled=!answer.value.trim();status.textContent=e.message}}
+  });
+  submit.disabled=true;answer.oninput=answer.onchange=()=>{dirty=true;submit.disabled=!answer.value.trim()};host.append(inputLabel('Your Quick Recall answer',answer),submit,status);
+ }
  function paint(){
   if(!active())return;
-  host.replaceChildren(n('h3',a.title),n('p','Written Exam Practice · due '+a.dueDate.split('-').reverse().join('/')));
+  host.replaceChildren(n('h3',a.title),n('p','Assigned homework · due '+a.dueDate.split('-').reverse().join('/')));
   const count=items.filter(q=>['submitted','marked'].includes(responses.get(q.questionId)?.status)).length;
-  host.append(n('p',count+' of '+items.length+' written answers submitted. Quick Recall is not yet enabled.'));
-  if(!items.length){host.append(n('p','No written questions in this assignment.'));return}
+  host.append(n('p',count+' of '+items.length+' answers submitted.'+(data.quickRecallEnabled?'':' Quick Recall is not yet enabled.')));
+  if(!items.length){host.append(n('p','No available questions in this assignment.'));return}
   const select=n('select');items.forEach((q,i)=>{const o=n('option',(i+1)+'. '+q.part+' · '+q.maxMark+' marks · '+(responses.get(q.questionId)?.status||'not started'));o.value=String(i);select.append(o)});select.value=String(index);
   select.onchange=()=>{if(busy||!confirmLeave()){select.value=String(index);return}index=Number(select.value);dirty=false;paint()};
   host.append(inputLabel('Question',select));
   const item=items[index],q=source(pool,item),saved=responses.get(item.questionId);
   if(!q){host.append(n('p','This question is unavailable in the current written homework bank. No response can be entered.'));return}
-  host.append(n('h4',item.part+' · '+item.maxMark+' marks'),n('p',q.text,'hw-question'));
+  host.append(n('h4',item.part+' · '+(item.kind==='auto'?'Quick Recall · 1 mark':item.maxMark+' marks')),n('p',q.text,'hw-question'));
+  if(item.kind==='auto'){paintRecall(item,q,saved,select);return}
   const locked=['submitted','marked'].includes(saved?.status),answer=textArea(saved?.answer,3000);
   answer.readOnly=locked;host.append(inputLabel(locked?'Submitted original answer':'Your answer',answer));
   if(locked){
@@ -83,14 +106,14 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
  host.replaceChildren(n('p','Loading submitted written answers…'));
  const cohort='Y'+year;
  let data,pool;
- try{data=await request(staffPath+'?cohort='+cohort,bearer);if(!active())return;if(data.cohort!==cohort||data.typedExamOnly!==true||!Array.isArray(data.students))throw Error('Unexpected homework report.');pool=await loadPool(course)}
+ try{data=await request(staffPath+'?cohort='+cohort,bearer);if(!active())return;if(data.cohort!==cohort||(data.typedExamOnly!==true&&data.quickRecallEnabled!==true)||!Array.isArray(data.students))throw Error('Unexpected homework report.');pool=await loadPool(course)}
  catch(e){if(active())host.replaceChildren(n('p',e.message));return}
  if(!active())return;
  host.replaceChildren(n('h3','Mark homework · Year '+year));
  const totals=n('p');host.append(totals);
  function summary(){
-  const all=data.students.flatMap(s=>s.assignments.flatMap(a=>[...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked').map(q=>a.responses.find(r=>r.questionId===q.questionId))));
-  totals.textContent=all.filter(r=>r?.status==='submitted').length+' awaiting marking · '+all.filter(r=>r?.status==='marked').length+' marked · '+all.filter(r=>!r||r.status==='draft').length+' not submitted. Written answers only.';
+  const all=data.students.flatMap(s=>s.assignments.flatMap(a=>[...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled&&q.kind==='auto')).map(q=>a.responses.find(r=>r.questionId===q.questionId))));
+  totals.textContent=all.filter(r=>r?.status==='submitted').length+' awaiting marking · '+all.filter(r=>r?.status==='marked').length+' marked · '+all.filter(r=>!r||r.status==='draft').length+' not submitted.'+(data.quickRecallEnabled?'':' Written answers only.');
  }
  summary();
  for(const student of data.students){
@@ -98,13 +121,14 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   if(!student.assignments.length)block.append(n('p','No assigned homework.'));
   for(const a of student.assignments){
    const group=n('details');group.append(n('summary',a.title+' · due '+a.dueDate.split('-').reverse().join('/')));block.append(group);
-   for(const item of [...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked')){
+   for(const item of [...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled&&q.kind==='auto'))){
     const q=source(pool,item),row=n('section');group.append(row);
     let saved=a.responses.find(r=>r.questionId===item.questionId),busy=false;
     function draw(){
      row.replaceChildren(n('h4',item.maxMark+' marks'),n('p',q?.text||'Question unavailable in current bank.'));
      if(!saved||saved.status==='draft'){row.append(n('p','Not submitted'));return}
      row.append(n('h4','Original submitted answer'),n('p',saved.answer));
+     if(item.kind==='auto'){row.append(n('p','Automatically marked: '+saved.mark+'/1'),n('p',saved.feedback||''));return}
      answerResources(row,q);
      if(!q?.markScheme){row.append(n('p','Mark scheme unavailable; marking disabled.'));return}
      const form=n('form'),mark=n('input');mark.type='number';mark.min='0';mark.max=String(item.maxMark);mark.step='1';mark.required=true;mark.value=saved.mark??'';

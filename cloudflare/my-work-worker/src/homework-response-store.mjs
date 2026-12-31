@@ -1,7 +1,9 @@
-// Typed assigned-homework response pilot. No independent Revision writes,
+// Assigned homework response pilot. No independent Revision writes,
 // photo storage, client-supplied marks or implicit migrations.
 import {pilotAllowed,courseFor} from './revision-progress.mjs';
 import {learnerHomework} from './homework-assignment-store.mjs';
+import {homeworkRecallRecords} from './homework-recall-records.mjs';
+import {homeworkRecallRule} from '../../../tools/revision/homework-recall-rule.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x);
 const qid=x=>typeof x==='string'&&x.length>0&&x.length<=150;
 const version=x=>Number.isSafeInteger(x)&&x>=0;
@@ -32,7 +34,7 @@ export async function learnerResponses(db,student,secret,assignmentId){
  const a=await assigned(db,student,secret,assignmentId);
  if(!a)return fail(404,'Homework not available.');
  const allowed=new Set([...a.core,...a.responsive].map(q=>q.questionId));
- return {status:200,assignment:a,responses:(await rows(db,student,a.id)).filter(r=>allowed.has(r.questionId)),typedExamOnly:true};
+ return {status:200,assignment:a,responses:(await rows(db,student,a.id)).filter(r=>allowed.has(r.questionId)),typedExamOnly:false,quickRecallEnabled:true};
 }
 export async function saveLearnerResponse(db,student,secret,body){
  if(!exact(body,['assignmentId','questionId','answer','action','version'])||!uuid(body.assignmentId)||!qid(body.questionId)||typeof body.answer!=='string'||body.answer.length>3000||!['save','submit'].includes(body.action)||!version(body.version)||(body.action==='submit'&&!body.answer.trim()))return fail(400,'Enter a valid response of up to 3000 characters.');
@@ -41,24 +43,31 @@ export async function saveLearnerResponse(db,student,secret,body){
  if(!a)return fail(404,'Homework not available.');
  const item=[...a.core,...a.responsive].find(q=>q.questionId===questionId);
  if(!item)return fail(404,'Question not assigned to this account.');
- if(item.kind!=='teacher_marked')return fail(409,'Quick Recall submission is not enabled yet.');
- const next=action==='submit'?'submitted':'draft';
+ const auto=item.kind==='auto';
+ if(!auto&&item.kind!=='teacher_marked')return fail(409,'Question type unavailable.');
+ if(auto&&action!=='submit')return fail(400,'Submit a Quick Recall answer directly.');
+ const record=auto?homeworkRecallRecords[questionId]:null;
+ const rule=auto&&record?.course===courseFor(student.cohort)&&item.maxMark===1?homeworkRecallRule(record):null;
+ if(auto&&(!rule||!rule.valid(answer)))return fail(400,'Choose a valid answer to an available Quick Recall question.');
+ const next=auto?'marked':action==='submit'?'submitted':'draft';
  const old=await read(db,student,a.id,questionId);
  const same=r=>r&&r.status===next&&r.answer===answer&&r.version===expected+1;
  if(same(old))return {status:200,response:old,duplicate:true};
  if(old&&old.status!=='draft')return fail(409,'Original answer already submitted and locked.');
  if((old?.version??0)!==expected)return conflict();
  const now=new Date().toISOString();
+ const mark=auto?Number(rule.check(answer)):null;
+ const feedback=auto?[mark?'Correct.':'Incorrect. Correct answer: '+rule.expected,record.explanation||record.correction].filter(Boolean).join(' ').slice(0,2000):'';
  let result;
  if(!old){
   result=await db.prepare(`INSERT INTO homework_pilot_responses
-   (assignment_id,code,question_id,answer,max_mark,status,version,submitted_at,created_at,updated_at)
-   VALUES (?,?,?,?,?,?,1,?,?,?) ON CONFLICT(assignment_id,code,question_id) DO NOTHING`)
-   .bind(a.id,student.code,questionId,answer,item.maxMark,next,next==='submitted'?now:null,now,now).run();
+   (assignment_id,code,question_id,answer,max_mark,status,version,submitted_at,created_at,updated_at,mark,feedback,marked_at)
+   VALUES (?,?,?,?,?,?,1,?,?,?,?,?,?) ON CONFLICT(assignment_id,code,question_id) DO NOTHING`)
+   .bind(a.id,student.code,questionId,answer,item.maxMark,next,next==='draft'?null:now,now,now,mark,feedback,auto?now:null).run();
  }else{
-  result=await db.prepare(`UPDATE homework_pilot_responses SET answer=?,status=?,version=version+1,submitted_at=?,updated_at=?
+  result=await db.prepare(`UPDATE homework_pilot_responses SET answer=?,status=?,version=version+1,submitted_at=?,updated_at=?,mark=?,feedback=?,marked_at=?
    WHERE assignment_id=? AND code=? AND question_id=? AND status='draft' AND version=?`)
-   .bind(answer,next,next==='submitted'?now:null,now,a.id,student.code,questionId,expected).run();
+   .bind(answer,next,next==='draft'?null:now,now,mark,feedback,auto?now:null,a.id,student.code,questionId,expected).run();
  }
  const saved=await read(db,student,a.id,questionId);
  if(!same(saved))return conflict();
@@ -78,7 +87,7 @@ export async function teacherResponses(db,roster,secret,cohort){
   }
   students.push({username:student.username,assignments});
  }
- return {status:200,cohort,students,typedExamOnly:true};
+ return {status:200,cohort,students,typedExamOnly:false,quickRecallEnabled:true};
 }
 export async function markTeacherResponse(db,roster,secret,body){
  if(!exact(body,['cohort','username','assignmentId','questionId','version','mark','feedback'])||!courseFor(body.cohort)||typeof body.username!=='string'||!uuid(body.assignmentId)||!qid(body.questionId)||!version(body.version)||!Number.isInteger(body.mark)||body.mark<0||typeof body.feedback!=='string'||body.feedback.length>2000)return fail(400,'Enter a valid mark and feedback.');

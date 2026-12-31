@@ -44,7 +44,7 @@ test('recipient, year, question, and auto-mark boundaries; draft text private fr
  assert.equal((await learnerResponses(db,out,secret,id)).status,404);
  assert.equal((await learnerResponses(db,{...a,cohort:'Y10'},secret,id)).status,404);
  assert.equal((await saveLearnerResponse(db,b,secret,payload())).status,404);
- assert.equal((await saveLearnerResponse(db,a,secret,payload(auto))).status,409);
+ assert.equal((await saveLearnerResponse(db,a,secret,payload(auto))).status,400);
  assert.equal((await saveLearnerResponse(db,a,secret,payload('unassigned'))).status,404);
  assert.equal((await saveLearnerResponse(db,a,secret,payload(exam,0,'save','x'.repeat(3001)))).status,400);
  await saveLearnerResponse(db,a,secret,payload());
@@ -82,5 +82,22 @@ test('disabled response endpoint and missing migration cannot silently create ta
  const response=await worker.fetch(new Request('https://example.invalid/v1/learner/homework-responses'),{DB:db,HOMEWORK_ASSIGNMENT_PILOT:'1'});
  assert.equal(response.status,404);
  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name='homework_pilot_responses'").get().n,0);
+ }finally{sqlite.close()}
+});
+
+test('Quick Recall is marked on the server, locked, isolated, and retry-safe',async()=>{
+ const {db,sqlite,roster}=await fixture();
+ try{
+  assert.equal((await saveLearnerResponse(db,a,secret,payload(auto,0,'submit','invented option'))).status,400);
+  assert.equal((await saveLearnerResponse(db,a,secret,{...payload(auto,0,'submit','Compiler or interpreter'),mark:1})).status,400);
+  const correct=await saveLearnerResponse(db,a,secret,payload(auto,0,'submit','Compiler or interpreter'));
+  assert.equal(correct.response.status,'marked');assert.equal(correct.response.mark,1);assert.ok(correct.response.markedAt);
+  assert.equal((await saveLearnerResponse(db,a,secret,payload(auto,0,'submit','Compiler or interpreter'))).duplicate,true);
+  assert.equal((await saveLearnerResponse(db,a,secret,payload(auto,1,'submit','Code editor'))).status,409);
+  assert.equal((await saveLearnerResponse(db,b,secret,payload(auto,0,'submit','Code editor'))).response.mark,0);
+  assert.equal((await learnerResponses(db,a,secret,id)).responses[0].mark,1);
+  assert.equal((await learnerResponses(db,b,secret,id)).responses[0].mark,0);
+  assert.equal((await markTeacherResponse(db,roster,secret,{cohort:'Y11',username:'Pilot student 1',assignmentId:id,questionId:auto,version:1,mark:0,feedback:''})).status,404);
+  assert.equal(count(sqlite),2);
  }finally{sqlite.close()}
 });

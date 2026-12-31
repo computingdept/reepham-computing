@@ -1,3 +1,4 @@
+import {homeworkRecallRule} from '../tools/revision/homework-recall-rule.mjs';
 // Read-only, deterministic homework candidate selection. Original questions remain in the banks.
 // Minutes are provisional planning estimates, not observed completion time or requirements.
 export function estimateMinutes(kind,marks){
@@ -14,9 +15,11 @@ export function buildPool(index,registry,course){
   const hasData=s=>!!s&&s.trim()!==''&&s.trim()!=='[]'&&s.trim()!=='{}'&&s.trim()!=='null';
   if(meta[1]==='auto'&&(item.kind!=='recall'||r.question_code||hasData(r.question_resources_json)||hasData(r.worked_answer_json)||!['true_false','mcq','constructed_response','authored_fallback'].includes(r.format)))continue;
   if(meta[1]==='self_marks'&&(item.kind!=='exam'||r.visual_status!=='not_required'||r.rhs_visual_question_svg||r.rhs_visual_answer_svg||Number(r.marks)!==meta[2]))continue;
+  const rule=meta[1]==='auto'?homeworkRecallRule(r):null;
+  if(meta[1]==='auto'&&!rule)continue;
   const text=meta[1]==='auto'?r.question:r.rhs_question_text;
   if(!text?.trim()||!Number.isInteger(meta[2])||meta[2]<1)continue;
-  pool.push({id:item.id,course,kind:meta[1],marks:meta[2],refs:[...new Set(meta[3])],text,answer:meta[1]==='auto'?(r.answer||''):(r.model_student_answer||''),markScheme:meta[1]==='self_marks'?(r.rhs_verified_marking_rule||''):'',minutes:estimateMinutes(meta[1],meta[2]),review:item.review||r.validation_status||''});
+  pool.push({id:item.id,course,kind:meta[1],marks:meta[2],refs:[...new Set(meta[3])],text,answer:meta[1]==='auto'?(r.answer||''):(r.model_student_answer||''),recall:rule?{format:rule.format,options:rule.options}:null,markScheme:meta[1]==='self_marks'?(r.rhs_verified_marking_rule||''):'',minutes:estimateMinutes(meta[1],meta[2]),review:item.review||r.validation_status||''});
  }
  return pool.sort((a,b)=>a.id.localeCompare(b.id));
 }

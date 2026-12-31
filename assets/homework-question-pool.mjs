@@ -1,4 +1,4 @@
-import {buildPool} from './teacher-homework-preview-model.mjs?v=4';
+import {buildPool} from './teacher-homework-preview-model.mjs?v=5';
 import {revisionProgressCatalogue} from '../cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
 import {specificationSections} from '../tools/revision/j277-specification-sections.mjs';
 import {h446RevisionConfig,createRevisionPracticeIndex as h446Index} from '../tools/revision/h446-practice-read-model.mjs';

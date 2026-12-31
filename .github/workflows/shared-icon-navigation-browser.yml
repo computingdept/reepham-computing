@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/revision/build-homework-recall.mjs --check
       - run: node --test cloudflare/my-work-worker/test/revision-progress.test.mjs cloudflare/my-work-worker/test/homework-assignment-validation.test.mjs cloudflare/my-work-worker/test/homework-assignment-store.test.mjs cloudflare/my-work-worker/test/homework-response-store.test.mjs cloudflare/my-work-worker/test/teacher-auth.test.mjs cloudflare/my-work-worker/test/index.test.mjs cloudflare/my-work-worker/test/synoptic-publishing.test.mjs cloudflare/my-work-worker/test/synoptic-builder.test.mjs tests/teacher-progress-triage.test.mjs tests/teacher-homework-preview.test.mjs
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1

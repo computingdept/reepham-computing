@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {parseCurriculumCsv} from '../../data/database/curriculum-csv.mjs';
+import {revisionProgressCatalogue} from '../../cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
+import {projectRecallRecords} from './homework-recall-projection.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const rows=['../../data/database/do_now.csv','../../data/database/revision_retrieval.csv'].flatMap(p=>parseCurriculumCsv(read(p),['question_id','course','format','question','answer']));
+const projection=projectRecallRecords(rows,revisionProgressCatalogue);
+const generated="// Generated from data/database/do_now.csv and revision_retrieval.csv; run tools/revision/build-homework-recall.mjs. Do not hand edit.\n"+'export const homeworkRecallRecords=Object.freeze('+JSON.stringify(projection)+');\n';
+const file=new URL('../../cloudflare/my-work-worker/src/homework-recall-records.mjs',import.meta.url);
+if(process.argv.includes('--check')){if(readFileSync(file,'utf8')!==generated)throw Error('Homework recall projection stale; regenerate from central records.');}else writeFileSync(file,generated);
+console.log('Homework recall source projection: '+Object.keys(projection).length+' registered records');
