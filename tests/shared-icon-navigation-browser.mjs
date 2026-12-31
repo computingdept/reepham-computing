@@ -57,7 +57,8 @@ for(const engine of [chromium,webkit]){
   assert.equal(await frame.locator('#practiceHeading').textContent(),'Practice');
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);await page.getByRole("button",{name:"Log in",exact:true}).click();const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("fixture");await dialog.getByLabel("4-digit PIN").fill("1234");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
   await page.locator("#myProgressTab").waitFor({state:"visible"});
-  await frame.getByRole('heading',{name:'Independent learning · Preview',exact:true}).waitFor();
+  await frame.locator('body.independent-exam-preview #reveal').waitFor({state:'visible'});
+  assert.equal(await frame.locator('#practiceHeading').textContent(),'Independent learning · Preview');
   assert.equal(await frame.locator('#response').inputValue(),'Draft before signing in');
   assert.equal(await frame.locator('#response').evaluate(el=>el.dispatchEvent(new Event('paste',{bubbles:true,cancelable:true}))),false);
   assert.equal(await frame.locator('#reveal').textContent(),'Save & continue');

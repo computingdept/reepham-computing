@@ -4,13 +4,19 @@ const origin="http://127.0.0.1:8765";
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:1600,height:900}});
- let count=0;
+ let count=0,expectedCount=0;
  try{
-  for(const [course,expected] of [["j277",11],["h446",24]]){
+  for(const course of ["j277","h446"]){
    await page.goto(origin+"/tools/revision/"+course+"-practice-preview.html",{waitUntil:"networkidle"});
    await page.waitForFunction(()=>!document.getElementById("app").hidden,null,{timeout:30000});
    const units=await page.locator("#unit option").evaluateAll(options=>options.map(o=>o.value));
-   assert.equal(units.length,expected);
+   const expected=await page.evaluate(async course=>{
+    const m=course==='j277'?await import('/tools/revision/j277-specification-sections.mjs'):await import('/tools/revision/h446-practice-read-model.mjs');
+    return (course==='j277'?m.specificationSections:m.h446RevisionConfig.sections).map(s=>s.id);
+   },course);
+   assert.ok(expected.length>= (course==='j277'?26:24),'Unexpected reduction in specification coverage');
+   assert.deepEqual(units,expected,course+' specification coverage');
+   expectedCount+=expected.length;
    for(const unit of units){
     await page.goto(origin+"/tools/revision/"+course+"-practice-preview.html?unit="+unit,{waitUntil:"networkidle"});
     await page.waitForFunction(()=>!document.getElementById("app").hidden,null,{timeout:30000});
@@ -38,6 +44,6 @@ const origin="http://127.0.0.1:8765";
     console.log("PASS "+course+" "+unit);count++;
    }
   }
-  assert.equal(count,35);
+  assert.equal(count,expectedCount);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
