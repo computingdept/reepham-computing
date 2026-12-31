@@ -49,13 +49,13 @@ function progressIcon(name){
 }
 const groupStyles=el('style');
 groupStyles.textContent=`
-#myprogress{padding-top:12px}
-#myprogress .mp-heading{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 12px;min-height:44px}
-#myprogress .mp-heading h2{margin:0;font-size:23px;line-height:1.2;padding:0}
-#myprogress .mp-heading>.mp-homework{justify-self:end;width:max-content;max-width:100%;margin:0}
-#myprogress .mp-heading>.mp-homework[open]{grid-column:1/-1;width:100%}
-#myprogress .mp-heading:has(>.mp-homework[open]) h2{min-height:44px;display:flex;align-items:center;padding-right:125px}
-#myprogress .mp-heading>.mp-homework[open]>.mp-homework-summary{position:absolute;right:0;top:0;margin:0;min-height:44px}
+#myprogress{padding-top:4px}
+#myprogress .mp-heading{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:0 8px;margin:0 0 6px;min-height:36px}
+#myprogress .mp-heading>h2{grid-area:1/1/2/2;align-self:center;margin:0;font-size:21px;line-height:1.15;padding:0;min-width:0}
+#myprogress .mp-heading>.mp-homework{grid-area:1/2/2/3;display:block;align-self:center;justify-self:end;width:auto;max-width:100%;margin:0;padding:0}
+#myprogress .mp-heading>.mp-homework[open]{grid-area:2/1/3/3;width:100%;margin-top:6px}
+#myprogress .mp-heading:has(>.mp-homework[open])>h2{min-height:36px;display:flex;align-items:center;padding-right:0}
+#myprogress .mp-heading>.mp-homework[open]>.mp-homework-summary{position:absolute;right:0;top:0;margin:0;min-height:36px}
 #myprogress .mp-topic-details{margin:0;border-bottom:1px solid #e4ebe7;min-width:0}
 #myprogress .mp-topic-details:last-child{border-bottom:0}
 #myprogress .mp-topic-details>.mp-topic{border:0;cursor:pointer;list-style:none}
@@ -68,7 +68,7 @@ groupStyles.textContent=`
 
 #myprogress #myProgressStatus{margin:0 0 8px;font-size:13px}
 #myprogress #myProgressStatus:empty{display:none}
-#myprogress #myProgressContent{display:grid;gap:12px;min-width:0}
+#myprogress #myProgressContent{display:grid;gap:10px;min-width:0}
 #myprogress #myProgressContent>section{margin:0;padding:0;min-width:0}
 #myprogress #myProgressContent h3{font-size:15px;line-height:1.3;margin:0 0 6px}
 #myprogress .mp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -112,7 +112,7 @@ groupStyles.textContent=`
 #myprogress .mp-paper-legend{font-size:11px;color:#47564e;margin:5px 0 0;line-height:1.35}
 #myprogress #myProgressContent>.mp-homework{justify-self:end;width:max-content;max-width:100%;margin:0}
 #myprogress #myProgressContent>.mp-homework[open]{width:100%}
-#myprogress .mp-homework-summary{cursor:pointer;color:#245c48;font-size:13px;font-weight:700;padding:12px 10px;min-height:44px;box-sizing:border-box;border:1px solid #d3e1da;border-radius:7px;background:#f7faf8}
+#myprogress .mp-homework-summary{cursor:pointer;color:#245c48;font-size:13px;font-weight:700;padding:8px 10px;min-height:36px;box-sizing:border-box;border:1px solid #d3e1da;border-radius:7px;background:#f7faf8}
 #myprogress .mp-homework[open]>.mp-homework-summary{width:max-content;margin-left:auto;margin-bottom:8px}
 #myprogress .mp-homework-summary:focus-visible{outline:2px solid #176b65;outline-offset:2px}
 @media(max-width:760px){#myprogress .mp-paper-grid{grid-template-columns:minmax(0,1fr);gap:9px}}
@@ -135,8 +135,11 @@ groupStyles.textContent=`
 #myprogress .mp-more summary{cursor:pointer;min-height:44px;box-sizing:border-box;padding:12px 0}
 #myprogress .mp-more p{margin:0 0 8px}
 @media(max-width:600px){
- #myprogress{padding-top:8px}
- #myprogress .mp-heading h2{font-size:20px} #myprogress .mp-heading{margin-bottom:8px}
+ #myprogress{padding-top:4px}
+ #myprogress .mp-heading{min-height:44px;margin-bottom:6px}
+ #myprogress .mp-heading>h2{font-size:20px}
+ #myprogress .mp-homework-summary,#myprogress .mp-heading>.mp-homework[open]>.mp-homework-summary{min-height:44px;padding:12px 10px}
+ #myprogress .mp-heading:has(>.mp-homework[open])>h2{min-height:44px}
  #myprogress #myProgressContent{gap:10px}
  #myprogress .mp-cards{gap:5px}
  #myprogress .mp-card.mp-achievement{padding:8px 4px}
@@ -209,7 +212,8 @@ function render(data){
  const topics=el('section');topics.append(el('h3','Topic progress'),groups);topics.append(el('p',course==='J277'?'Latest Revision marks · — means not marked yet. Select a topic to practise.':'Latest Revision marks · — means not marked yet. Expand a topic to practise a specification point.','mp-paper-legend'));
  const more=el('details',undefined,'mp-more');more.append(el('summary','More about my results'),el('p',summary.attempts+' recorded attempts (excludes review-only events).'),el('p',summary.possible?summary.earned+' / '+summary.possible+' marks across marked activities.':'No marked attempts yet.'),el('p','Scores use your latest auto-marked and self-marked Revision results. Completing an activity does not necessarily mean you have mastered the topic. Activities linked to more than one topic may appear in multiple groups, but are counted only once in your overall results.'));
  root.replaceChildren(achievements,topics,actions,more);
- status.textContent=data.progress.length?'':'Start with Revision or CodeLab to build your progress.';
+ if(!data.progress.length)more.append(el('p','Start with Revision or CodeLab to build your progress.'));
+ status.textContent='';
 
 }
 function valid(data){
