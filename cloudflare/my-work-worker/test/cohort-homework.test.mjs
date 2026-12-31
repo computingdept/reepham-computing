@@ -55,3 +55,22 @@ test('100 recipients per year, all four years, SQLite and bounded D1 statements'
  assert.equal(sql.prepare('SELECT count(*) n FROM homework_pilot_recipients').get().n,400);
  }finally{sql.close()}
 });
+
+test('named roster reuses existing usernames only when their registration hashes match',async()=>{
+ const sql=new DatabaseSync(':memory:');
+ try{
+ sql.exec('CREATE TABLE practice_codes(code TEXT PRIMARY KEY,cohort TEXT,enabled INT); CREATE TABLE login_profiles(code TEXT,username_key TEXT);');
+ const entries=[{code:code(0),username:'fixture-one'},{code:code(1),username:'fixture-two'},{code:code(2),username:'fixture-three'}];
+ for(const e of entries){
+  sql.prepare('INSERT INTO practice_codes VALUES(?,?,1)').run(e.code,'Y10');
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rhs-my-work-login:v1:'+(e.username==='fixture-three'?'different-user':e.username)));
+  sql.prepare('INSERT INTO login_profiles VALUES(?,?)').run(e.code,[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join(''));
+ }
+ const config='cohort:'+JSON.stringify({Y10:entries,Y11:[],Y12:[],Y13:[]});
+ const db={prepare(q){return {bind:(...args)=>({all:async()=>({results:sql.prepare(q).all(...args)})})}}};
+ const roster=await homeworkPilotRoster(db,config);
+ assert.deepEqual(roster.map(r=>r.username),['fixture-one','fixture-two']);
+ assert.equal(pilotEntries('cohort:'+JSON.stringify({Y10:[entries[0],{...entries[1],username:entries[0].username}],Y11:[],Y12:[],Y13:[]})).length,0);
+ assert.equal(pilotEntries('cohort:'+JSON.stringify({Y10:[entries[0],entries[1].code],Y11:[],Y12:[],Y13:[]})).length,0);
+ }finally{sql.close()}
+});

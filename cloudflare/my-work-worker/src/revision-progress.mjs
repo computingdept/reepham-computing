@@ -24,7 +24,11 @@ export function pilotEntries(secret){
   try{
    const data=JSON.parse(value);
    if(!data||Object.keys(data).length!==4||!pilotCohorts.every(y=>Array.isArray(data[y])&&(expanded?data[y].length<=MAX_COHORT_RECIPIENTS:data[y].length===2)))return [];
-   const rows=pilotCohorts.flatMap(cohort=>data[cohort].map(code=>({code,cohort})));
+   const values=pilotCohorts.flatMap(cohort=>data[cohort]);
+   const named=expanded&&values.length>0&&values.every(v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===2&&Object.hasOwn(v,'code')&&typeof v.username==='string'&&/^[a-z0-9][a-z0-9._-]{2,39}$/.test(v.username));
+   if(named&&new Set(values.map(v=>v.username)).size!==values.length)return [];
+   if(!named&&!values.every(v=>typeof v==='string'))return [];
+   const rows=pilotCohorts.flatMap(cohort=>data[cohort].map(value=>named?{code:value.code,username:value.username,cohort}:{code:value,cohort}));
    if(!rows.every(r=>validPilotCode(r.code))||new Set(rows.map(r=>r.code)).size!==rows.length||!rows.length)return [];
    return rows.sort((a,b)=>a.code.localeCompare(b.code));
   }catch{return []}

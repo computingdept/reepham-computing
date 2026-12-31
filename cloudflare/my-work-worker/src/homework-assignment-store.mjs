@@ -3,15 +3,23 @@ import {pilotAllowed,pilotEntries,courseFor,cohortMode} from './revision-progres
 import {validateHomeworkAssignment} from './homework-assignment-validation.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export async function homeworkPilotRoster(db,secret){
- const codes=pilotEntries(secret).map(x=>x.code);
+ const entries=pilotEntries(secret),codes=entries.map(x=>x.code);
  if(!codes.length)return [];
  const roster=[];
  if(cohortMode(secret)){
+  const named=entries.every(x=>typeof x.username==='string'),byCode=new Map(entries.map(x=>[x.code,x]));
   for(let i=0;i<codes.length;i+=50){
    const chunk=codes.slice(i,i+50);
-   const rows=await db.prepare("SELECT p.code,p.cohort FROM practice_codes p WHERE p.code IN ("+chunk.map(()=>'?').join(',')+") AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)").bind(...chunk).all();
+   const query=named?"SELECT p.code,p.cohort,l.username_key FROM practice_codes p JOIN login_profiles l ON l.code=p.code WHERE p.code IN ("+chunk.map(()=>'?').join(',')+") AND p.enabled=1":"SELECT p.code,p.cohort FROM practice_codes p WHERE p.code IN ("+chunk.map(()=>'?').join(',')+") AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)";
+   const rows=await db.prepare(query).bind(...chunk).all();
    for(const p of rows.results){
     if(!pilotAllowed(p,secret))continue;
+    if(named){
+     const username=byCode.get(p.code).username;
+     const expected=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rhs-my-work-login:v1:'+username));
+     if([...new Uint8Array(expected)].map(x=>x.toString(16).padStart(2,'0')).join('')!==p.username_key)continue;
+     roster.push({code:p.code,cohort:p.cohort,username});continue;
+    }
     const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rhs-progress-alias:v1:'+p.code));
     const alias=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
     roster.push({...p,username:'Student '+alias});
