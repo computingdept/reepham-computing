@@ -64,13 +64,17 @@ export async function loadAssignedHomework(host,{course,bearer,isCurrent=()=>tru
   const data=await request('/learner/homework-assignments',bearer);
   if(!isCurrent()||!host.isConnected||token(STUDENT)!==bearer)return;
   if(data.course!==course||!Array.isArray(data.assignments)||data.assignments.some(a=>!a||!uuid.test(a.id)||typeof a.title!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(a.dueDate)||!Array.isArray(a.core)||!Array.isArray(a.responsive)||![...a.core,...a.responsive].every(validItem)))return;
-  host.replaceChildren(el('h3','Your assigned homework'));
+  host.replaceChildren(el('h3','My homework'));
   if(!data.assignments.length){host.append(el('p','No homework has been assigned yet.'));return}
   for(const a of data.assignments){
-   const row=el('section',undefined,'mp-card');
+   const row=el('section',undefined,'mp-homework-row');
    const exam=[...a.core,...a.responsive].filter(x=>x.kind==='teacher_marked').length;
-   row.append(el('strong',a.title),el('p','Due '+a.dueDate.split('-').reverse().join('/')+' · '+a.core.length+' Core · '+a.responsive.length+' Responsive'),el('small',exam+' teacher-marked question'+(exam===1?'':'s')+' · Homework response pilot.'));
-   if(a.core.length||a.responsive.length){const open=el('button','Open homework');open.type='button';const responseHost=el('section');open.onclick=async()=>{if(!isCurrent()||token(STUDENT)!==bearer)return;open.disabled=true;try{const m=await import('./homework-written-responses.mjs?v=2');if(isCurrent()&&row.isConnected&&token(STUDENT)===bearer)await m.mountWrittenHomework(responseHost,{course,bearer,assignmentId:a.id,isCurrent});}catch{if(responseHost.isConnected)responseHost.textContent='Written homework unavailable.'}finally{if(open.isConnected)open.disabled=false}};row.append(open,responseHost);}
+   const top=el('div',undefined,'mp-homework-top');
+   const due=new Date(a.dueDate+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+   top.append(el('strong',a.title,'mp-homework-title'),el('span','Due '+due,'mp-due'));
+   const total=a.core.length+a.responsive.length;
+   row.append(top,el('p',total+' question'+(total===1?'':'s')+' · '+a.core.length+' Core + '+a.responsive.length+' Responsive','mp-homework-meta'),el('small',exam+' written question'+(exam===1?'':'s')+' for your teacher to mark.','mp-homework-meta'));
+   if(a.core.length||a.responsive.length){const open=el('button','Open homework →','mp-homework-open');open.type='button';const responseHost=el('section');open.onclick=async()=>{if(!isCurrent()||token(STUDENT)!==bearer)return;open.disabled=true;try{const m=await import('./homework-written-responses.mjs?v=2');if(isCurrent()&&row.isConnected&&token(STUDENT)===bearer)await m.mountWrittenHomework(responseHost,{course,bearer,assignmentId:a.id,isCurrent});}catch{if(responseHost.isConnected)responseHost.textContent='Written homework unavailable.'}finally{if(open.isConnected)open.disabled=false}};row.append(open,responseHost);}
    host.append(row);
   }
  }catch{/* Disabled or unavailable homework never blocks existing My Progress. */}
