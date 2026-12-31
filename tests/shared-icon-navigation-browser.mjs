@@ -57,24 +57,18 @@ for(const engine of [chromium,webkit]){
   assert.equal(await frame.locator('#practiceHeading').textContent(),'Practice');
   assert.equal(await page.locator("#myProgressTab").isVisible(),false);await page.getByRole("button",{name:"Log in",exact:true}).click();const dialog=page.getByRole("dialog");await dialog.getByLabel("Username").fill("fixture");await dialog.getByLabel("4-digit PIN").fill("1234");await dialog.getByRole("button",{name:"Log in",exact:true}).click();await dialog.waitFor({state:"hidden"});
   await page.locator("#myProgressTab").waitFor({state:"visible"});
-  await frame.locator('body.independent-exam-preview #reveal').waitFor({state:'visible'});
-  assert.equal(await frame.locator('#practiceHeading').textContent(),'Independent learning · Preview');
+  assert.equal(await frame.locator('#practiceHeading').textContent(),'Practice');
   assert.equal(await frame.locator('#response').inputValue(),'Draft before signing in');
-  assert.equal(await frame.locator('#response').evaluate(el=>el.dispatchEvent(new Event('paste',{bubbles:true,cancelable:true}))),false);
-  assert.equal(await frame.locator('#reveal').textContent(),'Save & continue');
-  assert.ok(await frame.getByRole('button',{name:'Attach photo',exact:true}).isVisible());
-  const attach=await frame.getByRole('button',{name:'Attach photo',exact:true}).boundingBox(),save=await frame.locator('#reveal').boundingBox();
-  assert.ok(Math.abs(attach.y-save.y)<=2,'Attachment and save buttons share the same row');
-  await frame.locator('.independent-photo input[type=file]').setInputFiles({name:'test.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aW2kAAAAASUVORK5CYII=','base64')});
-  await frame.getByRole('button',{name:'Replace photo',exact:true}).waitFor();
-  await frame.getByRole('button',{name:'Remove photo',exact:true}).click();
-  await frame.getByRole('button',{name:'Attach photo',exact:true}).waitFor();
-  await frame.locator('.independent-photo input[type=file]').setInputFiles({name:'test.mp4',mimeType:'video/mp4',buffer:Buffer.from('test video')});
-  await frame.getByText('Choose a photograph, not a video or document.',{exact:true}).waitFor();
-  assert.equal(await frame.locator('.independent-photo img').isVisible(),false);
+  assert.equal(await frame.locator('.independent-photo').count(),0,'No photo attachment in independent Revision');
+  assert.equal(await frame.locator('#reveal').textContent(),"I've attempted — reveal model answer");
+  await frame.locator('#reveal').click();
+  assert.ok(await frame.locator('#answer').isVisible(),'Normal self-marking model answer remains available');
   if(width===390&&course==='j277'){
    const result=await page.evaluate(async()=>{
     const {compressHandwrittenPhoto}=await import('/tools/revision/independent-exam-preview.mjs?v=20261230-photo1');
+    let videoRejected=false;try{await compressHandwrittenPhoto(new File(['video'],'test.mp4',{type:'video/mp4'}))}catch(e){videoRejected=e.message==='Choose a photograph, not a video or document.'}
+    if(!videoRejected)throw Error('Video was not rejected by the reusable photo compressor');
+
     const c=document.createElement('canvas');c.width=4096;c.height=2160;const ctx=c.getContext('2d'),data=ctx.createImageData(c.width,c.height);
     let seed=12345;for(let i=0;i<data.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data.data[i]=seed>>>24;data.data[i+1]=(seed>>>16)&255;data.data[i+2]=(seed>>>8)&255;data.data[i+3]=255}ctx.putImageData(data,0,0);
     const source=await new Promise(resolve=>c.toBlob(resolve,'image/png'));c.width=c.height=1;

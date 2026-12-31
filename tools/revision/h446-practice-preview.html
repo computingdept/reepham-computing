@@ -59,7 +59,6 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <script type="module">
 import {mountMobileRevision,enhanceMobileGuide} from "./revision-mobile.mjs";
 import {createRevisionSelfMark} from "./revision-self-mark.mjs";
-import {createIndependentExamPreview} from "./independent-exam-preview.mjs?v=20261230-photo1";
 import {typedRecallRule} from "./typed-recall-marking.mjs";
 import {orderRecallRule,mountRecallOrder} from "./order-recall-marking.mjs";
 import {matchRecallRule,mountRecallMatch} from "./match-recall-marking.mjs";
@@ -1947,7 +1946,6 @@ function showSpecialistExam(item,p){
  paragraph(p.after);
 }
 const selfMark=createRevisionSelfMark({course:"H446",form:$("attempt"),response:$("response"),reveal:$("reveal"),answer:$("answer")});
-const independentExam=createIndependentExamPreview({course:"H446"});
 function show(){
  const unit=state.model.byUnit[state.unit];
  const modes=partitionRevisionPractice(unit,eligible,automaticRecall);
@@ -1962,7 +1960,7 @@ function show(){
  setText("held",([ ...unit.recall, ...unit.exam ].length-modes.recall.length-modes.exam.length)+" candidates withheld here (resource/renderer, review hold or incomplete source). All remain in the central bank.");
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
  setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):(state.mode==="recall"?"No automatically marked questions available for this topic.":"No written practice questions available for this topic."));
- if(!item){independentExam.render(null,state.mode);return;}
+ if(!item){return;}
  if(item.kind==="recall"&&specialistPracticeIds.has(item.id)){
   const model=workedModel(r);
   if(!model)throw Error("Reviewed specialist prompt unavailable");
@@ -1984,7 +1982,6 @@ function show(){
  if(order)state.orderActivity=mountRecallOrder($("options"),order);
  if(match)state.matchActivity=mountRecallMatch($("options"),match);
  $("reveal").hidden=!!options;$("reveal").disabled=false;$("reveal").textContent=typed||order||match?"Check answer":state.mode==="exam"?"I've attempted — reveal model answer":"Reveal answer";
- independentExam.render(item,state.mode);
 }
 function markRecallChoice(){
  const item=state.items[state.position];
@@ -2155,7 +2152,6 @@ async function init(){
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);$("options").addEventListener("change",markRecallChoice);
  $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
- await independentExam.enable();
  selectUnit();$("app").hidden=false;mountMobileRevision({getMode:()=>state.mode,setMode:mode});
  setText("state","Revision ready");$("notice").hidden=true;
  }catch(err){$("notice").hidden=false;setText("notice","Unable to load current central revision sources: "+err.message+". The approved specification-led guide must be present at "+guidePath(state.unit)+". No legacy fallback is used.");}
