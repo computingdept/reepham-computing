@@ -1,0 +1,103 @@
+// Typed assigned-homework response pilot. No independent Revision writes,
+// photo storage, client-supplied marks or implicit migrations.
+import {pilotAllowed,courseFor} from './revision-progress.mjs';
+import {learnerHomework} from './homework-assignment-store.mjs';
+const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x);
+const qid=x=>typeof x==='string'&&x.length>0&&x.length<=150;
+const version=x=>Number.isSafeInteger(x)&&x>=0;
+const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const fail=(status,error)=>({status,error});
+const conflict=()=>fail(409,'The saved response has changed. Reload it before continuing.');
+const fields='question_id AS questionId,answer,max_mark AS maxMark,status,mark,feedback,version,updated_at AS updatedAt,submitted_at AS submittedAt,marked_at AS markedAt';
+const changes=r=>Number(r.meta?.changes??r.changes??0);
+async function assigned(db,student,secret,id){
+ if(!pilotAllowed(student,secret)||!uuid(id))return null;
+ const row=await db.prepare(`SELECT a.id,a.title,a.due_date AS dueDate,a.core_json,r.responsive_json
+ FROM homework_pilot_recipients r JOIN homework_pilot_assignments a ON a.id=r.assignment_id
+ WHERE r.code=? AND a.id=? AND a.cohort=? AND a.course=?`).bind(student.code,id,student.cohort,courseFor(student.cohort)).first();
+ if(!row)return null;
+ return {id:row.id,title:row.title,dueDate:row.dueDate,core:JSON.parse(row.core_json),responsive:JSON.parse(row.responsive_json)};
+}
+async function read(db,student,id,questionId){
+ return db.prepare('SELECT '+fields+' FROM homework_pilot_responses WHERE assignment_id=? AND code=? AND question_id=?').bind(id,student.code,questionId).first();
+}
+async function rows(db,student,id){
+ return (await db.prepare('SELECT '+fields+' FROM homework_pilot_responses WHERE assignment_id=? AND code=? ORDER BY question_id').bind(id,student.code).all()).results;
+}
+export async function responseStoreReady(db){
+ await db.prepare('SELECT version FROM homework_pilot_responses LIMIT 0').all();
+}
+export async function learnerResponses(db,student,secret,assignmentId){
+ if(!uuid(assignmentId))return fail(400,'Choose a valid homework assignment.');
+ const a=await assigned(db,student,secret,assignmentId);
+ if(!a)return fail(404,'Homework not available.');
+ const allowed=new Set([...a.core,...a.responsive].map(q=>q.questionId));
+ return {status:200,assignment:a,responses:(await rows(db,student,a.id)).filter(r=>allowed.has(r.questionId)),typedExamOnly:true};
+}
+export async function saveLearnerResponse(db,student,secret,body){
+ if(!exact(body,['assignmentId','questionId','answer','action','version'])||!uuid(body.assignmentId)||!qid(body.questionId)||typeof body.answer!=='string'||body.answer.length>3000||!['save','submit'].includes(body.action)||!version(body.version)||(body.action==='submit'&&!body.answer.trim()))return fail(400,'Enter a valid response of up to 3000 characters.');
+ const {assignmentId,questionId,answer,action,version:expected}=body;
+ const a=await assigned(db,student,secret,assignmentId);
+ if(!a)return fail(404,'Homework not available.');
+ const item=[...a.core,...a.responsive].find(q=>q.questionId===questionId);
+ if(!item)return fail(404,'Question not assigned to this account.');
+ if(item.kind!=='teacher_marked')return fail(409,'Quick Recall submission is not enabled yet.');
+ const next=action==='submit'?'submitted':'draft';
+ const old=await read(db,student,a.id,questionId);
+ const same=r=>r&&r.status===next&&r.answer===answer&&r.version===expected+1;
+ if(same(old))return {status:200,response:old,duplicate:true};
+ if(old&&old.status!=='draft')return fail(409,'Original answer already submitted and locked.');
+ if((old?.version??0)!==expected)return conflict();
+ const now=new Date().toISOString();
+ let result;
+ if(!old){
+  result=await db.prepare(`INSERT INTO homework_pilot_responses
+   (assignment_id,code,question_id,answer,max_mark,status,version,submitted_at,created_at,updated_at)
+   VALUES (?,?,?,?,?,?,1,?,?,?) ON CONFLICT(assignment_id,code,question_id) DO NOTHING`)
+   .bind(a.id,student.code,questionId,answer,item.maxMark,next,next==='submitted'?now:null,now,now).run();
+ }else{
+  result=await db.prepare(`UPDATE homework_pilot_responses SET answer=?,status=?,version=version+1,submitted_at=?,updated_at=?
+   WHERE assignment_id=? AND code=? AND question_id=? AND status='draft' AND version=?`)
+   .bind(answer,next,next==='submitted'?now:null,now,a.id,student.code,questionId,expected).run();
+ }
+ const saved=await read(db,student,a.id,questionId);
+ if(!same(saved))return conflict();
+ return {status:200,response:saved,duplicate:changes(result)!==1};
+}
+export async function teacherResponses(db,roster,secret,cohort){
+ if(!courseFor(cohort))return fail(400,'Choose a valid year group.');
+ const students=[];
+ for(const student of roster.filter(p=>p.cohort===cohort&&pilotAllowed(p,secret))){
+  const data=await learnerHomework(db,student,secret);
+  const assignments=[];
+  for(const a of data.assignments){
+   const eligible=new Set([...a.core,...a.responsive].map(q=>q.questionId));
+   // Draft text remains private to the learner. Staff see submitted work only.
+   const responses=(await rows(db,student,a.id)).filter(r=>eligible.has(r.questionId)).map(r=>r.status==='draft'?{questionId:r.questionId,status:'draft'}:r);
+   assignments.push({...a,responses});
+  }
+  students.push({username:student.username,assignments});
+ }
+ return {status:200,cohort,students,typedExamOnly:true};
+}
+export async function markTeacherResponse(db,roster,secret,body){
+ if(!exact(body,['cohort','username','assignmentId','questionId','version','mark','feedback'])||!courseFor(body.cohort)||typeof body.username!=='string'||!uuid(body.assignmentId)||!qid(body.questionId)||!version(body.version)||!Number.isInteger(body.mark)||body.mark<0||typeof body.feedback!=='string'||body.feedback.length>2000)return fail(400,'Enter a valid mark and feedback.');
+ const student=roster.find(p=>p.username===body.username&&p.cohort===body.cohort&&pilotAllowed(p,secret));
+ if(!student)return fail(404,'Pilot recipient not available.');
+ const a=await assigned(db,student,secret,body.assignmentId);
+ const item=a&&[...a.core,...a.responsive].find(q=>q.questionId===body.questionId);
+ if(!item||item.kind!=='teacher_marked')return fail(404,'Written question not assigned to this account.');
+ if(body.mark>item.maxMark)return fail(400,'Mark exceeds the question tariff.');
+ const old=await read(db,student,a.id,body.questionId);
+ if(!old||old.status==='draft')return fail(409,'Wait until the original answer has been submitted.');
+ const same=r=>r&&r.status==='marked'&&r.mark===body.mark&&r.feedback===body.feedback&&r.version===body.version+1;
+ if(same(old))return {status:200,response:old,duplicate:true};
+ if(old.version!==body.version)return conflict();
+ const now=new Date().toISOString();
+ const result=await db.prepare(`UPDATE homework_pilot_responses SET status='marked',mark=?,feedback=?,marked_at=?,updated_at=?,version=version+1
+ WHERE assignment_id=? AND code=? AND question_id=? AND status IN ('submitted','marked') AND version=?`)
+ .bind(body.mark,body.feedback,now,now,a.id,student.code,body.questionId,body.version).run();
+ const saved=await read(db,student,a.id,body.questionId);
+ if(!same(saved))return conflict();
+ return {status:200,response:saved,duplicate:changes(result)!==1};
+}
