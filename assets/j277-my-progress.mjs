@@ -1,3 +1,4 @@
+import {loadAssignedHomework} from './homework-assignment-delivery.mjs?v=1';
 import {j277RevisionConfig} from '../tools/revision/j277-revision-config.mjs';
 const course=document.getElementById('myprogress')?.dataset.course==='H446'?'H446':'J277';
 const config=course==='H446'?(await import('../tools/revision/h446-practice-read-model.mjs')).h446RevisionConfig:j277RevisionConfig;
@@ -110,6 +111,8 @@ async function refresh({open=false}={}){
   if(run!==generation)return;
   if(token()!==bearer||!valid(data))throw Error('Invalid or changed session');
   render(data);setVisible(true);
+  const homework=el('section');root.prepend(homework);
+  void loadAssignedHomework(homework,{course,bearer,isCurrent:()=>run===generation});
   if(open){window.openTab('myprogress');history.replaceState(null,'','#myprogress');}
  }catch{if(run===generation){root.replaceChildren();setVisible(false);status.textContent='';}}
  finally{clearTimeout(timer);}

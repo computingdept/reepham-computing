@@ -1,3 +1,4 @@
+import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=1';
 import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-responsive2';
 import {buildPool,planPreview} from './teacher-homework-preview-model.mjs?v=1';
 import {revisionProgressCatalogue} from '../cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
@@ -23,7 +24,7 @@ function renderItems(target,part,title){
  if(part.items.length)target.append(list);else target.append(n('p','No suitable questions in the selected taught content.','sub'));
 }
 export async function mountHomeworkPreview(host,{course,year,reports}){
- host.replaceChildren(n('h3','Core + Responsive homework'),n('p','Read-only preview. Existing question IDs only. Nothing is assigned, saved or published.','sub'));
+ host.replaceChildren(n('h3','Core + Responsive homework'),n('p','Review an existing-question homework plan before assigning it to approved pilot students.','sub'));
  const state=n('p','Loading the existing question bank…','sub');state.setAttribute('role','status');host.append(state);
  let pool;try{pool=await load(course)}catch(error){if(host.isConnected)state.textContent=error.message;return}
  if(!host.isConnected)return;
@@ -57,7 +58,8 @@ export async function mountHomeworkPreview(host,{course,year,reports}){
    output.append(n('h3','Individual Responsive recommendations'));
    if(!result.students.length)output.append(n('p','No approved pilot accounts in this year group. Core preview only.'));
    for(const student of result.students){const section=n('section',undefined,'tp-rag tp-rag-grey');renderItems(section,student.responsive,student.username);output.append(section)}
-   output.append(n('p','No assignment has been created. Check the original resources, teaching coverage, difficulty and timing before any future approval.','sub'));
+   const delivery=n('section');output.append(delivery);
+   void mountAssignHomework(delivery,{result,year,coreTopic:select.value,taughtTopics:[...form.querySelectorAll('input[name=taught]:checked')].map(x=>x.value),plannerForm:form});
   }catch(error){output.append(n('p',error.message))}
  });
 }
