@@ -74,7 +74,7 @@ export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,r
 // with any recipient's Responsive plan or repeat within the selected part.
 export function replacementOptions(result,studentIndex,itemIndex){
  const part=studentIndex===null?result.core:result.students[studentIndex]?.responsive;
- const item=part?.items[itemIndex];if(!item)return [];
+ const item=part?.items[itemIndex];if(!item||(part.excludedIds||[]).includes(item.id))return [];
  const used=new Set(part.items.map(x=>x.id));
  if(studentIndex===null){for(const student of result.students)for(const x of student.responsive.items)used.add(x.id);}
  else for(const x of result.core.items)used.add(x.id);
@@ -85,5 +85,22 @@ export function replacePlanQuestion(result,studentIndex,itemIndex,id){
  if(!candidate)return false;
  const part=studentIndex===null?result.core:result.students[studentIndex].responsive;
  part.items[itemIndex]=candidate;
+ return true;
+}
+
+// Keep excluded questions in the draft so teachers can restore them without
+// regenerating the plan. The actual assignment uses selectedQuestions only.
+export function selectedQuestions(part){
+ return part.items.filter(q=>!(part.excludedIds||[]).includes(q.id));
+}
+export function setQuestionIncluded(result,studentIndex,itemIndex,included){
+ const part=studentIndex===null?result.core:result.students[studentIndex]?.responsive;
+ const item=part?.items[itemIndex];if(!item)return false;
+ const ids=new Set(part.excludedIds||[]);
+ if(included)ids.delete(item.id);else ids.add(item.id);
+ part.excludedIds=[...ids];
+ part.minutes=selectedQuestions(part).reduce((total,q)=>total+q.minutes,0);
+ const budget=studentIndex===null?result.coreMinutes:result.responsiveMinutes;
+ part.shortfall=budget-part.minutes;
  return true;
 }

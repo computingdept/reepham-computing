@@ -1,3 +1,4 @@
+import {selectedQuestions} from './teacher-homework-preview-model.mjs?v=3';
 // Assignment delivery only. No responses, photographs or marks are submitted here.
 const API='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
 const STAFF='rhs-computing-teacher-session-v1',STUDENT='rhs-my-work-learner-session-v1';
@@ -13,40 +14,45 @@ async function request(path,bearer,{method='GET',body}={}){
   return await res.json();
  }finally{clearTimeout(timer)}
 }
-export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopics,plannerForm,defaultTitle='',onAssigned=()=>{}}){
+export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopics,plannerForm,defaultTitle='',onAssigned=()=>{},onPendingChange=()=>{}}){
  const bearer=token(STAFF),status=el('p','Checking assignment availability…','sub');status.setAttribute('role','status');host.append(status);
  if(!/^T\.[A-Za-z0-9_-]{43}$/.test(bearer)){status.textContent='Teacher sign-in required.';return;}
  try{const ready=await request('/teacher/homework-assignments',bearer);if(ready.enabled!==true||ready.pilotOnly!==true)throw Error('Disabled');}
  catch{if(host.isConnected)status.textContent='Assignment delivery is not enabled. Nothing has been assigned.';return}
  if(!host.isConnected||token(STAFF)!==bearer)return;
- if(!result.core.items.length||!result.students.length||result.students.some(s=>!s.responsive.items.length)){status.textContent='Add previously taught topics until every recipient has both Core and Responsive questions.';return}
- status.textContent='Review the questions and deadline before assigning to the listed pilot students.';
+ const canAssign=()=>selectedQuestions(result.core).length>0&&result.students.length>0&&result.students.every(s=>selectedQuestions(s.responsive).length>0);
  const form=el('form'),title=el('input'),due=el('input'),titleLabel=el('label','Homework title '),dueLabel=el('label','Due date ');
  title.required=true;title.minLength=3;title.maxLength=90;title.type='text';title.value=defaultTitle;titleLabel.append(title);
  due.type='date';due.required=true;due.min=localDate();dueLabel.append(due);
  const button=el('button','Assign homework');button.type='submit';
  const review=el('input');review.type='checkbox';review.required=true;const reviewLabel=el('label');reviewLabel.append(review,document.createTextNode(' I have reviewed the selected questions, recipients and estimated time.'));
  form.append(titleLabel,el('div'),dueLabel,el('div'),reviewLabel,el('div'),button);host.append(form);
- let pending=false,requestId=crypto.randomUUID(),lastPayload=null;
+ let pending=false,assigned=false,requestId=crypto.randomUUID(),lastPayload=null;
+ const sync=()=>{
+  if(pending||assigned)return;
+  review.checked=false;button.disabled=!canAssign();
+  status.textContent=canAssign()?'Review the selected questions and deadline before assigning to the listed pilot students.':'Select at least one Core question and one Responsive question for every recipient before assigning.';
+ };
+ host.addEventListener('homework-plan-changed',sync);sync();
  form.addEventListener('submit',async e=>{
-  e.preventDefault();if(pending||token(STAFF)!==bearer||!form.reportValidity())return;
-  const input={cohort:'Y'+year,title:title.value.trim(),dueDate:due.value,coreTopic,taughtTopics,coreMinutes:result.coreMinutes,responsiveMinutes:result.responsiveMinutes,coreQuestionIds:result.core.items.map(x=>x.id),students:result.students.map(s=>({username:s.username,responsiveQuestionIds:s.responsive.items.map(x=>x.id)}))};
+  e.preventDefault();if(pending||assigned||!canAssign()||token(STAFF)!==bearer||!form.reportValidity())return;
+  const input={cohort:'Y'+year,title:title.value.trim(),dueDate:due.value,coreTopic,taughtTopics,coreMinutes:result.coreMinutes,responsiveMinutes:result.responsiveMinutes,coreQuestionIds:selectedQuestions(result.core).map(x=>x.id),students:result.students.map(s=>({username:s.username,responsiveQuestionIds:selectedQuestions(s.responsive).map(x=>x.id)}))};
   const payload=JSON.stringify(input);
   if(lastPayload!==null&&lastPayload!==payload)requestId=crypto.randomUUID();
   lastPayload=payload;
-  pending=true;const controls=[...form.querySelectorAll('input,button'),...plannerForm.querySelectorAll('input,select,button')];const previouslyDisabled=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);
+  pending=true;onPendingChange(true);const controls=[...form.querySelectorAll('input,button'),...plannerForm.querySelectorAll('input,select,button')];const previouslyDisabled=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);
   status.textContent='Assigning homework…';
   try{
    const r=await request('/teacher/homework-assignments',bearer,{method:'POST',body:{requestId,...input}});
    if(r.id!==requestId||r.recipientCount!==input.students.length)throw Error('Unable to confirm the assignment. Retry the same plan.');
    if(!host.isConnected||token(STAFF)!==bearer)return;
    status.textContent='Assigned to '+r.recipientCount+' pilot student'+(r.recipientCount===1?'':'s')+'. Available in My Progress.';
-   form.replaceChildren();pending=false;
+   form.replaceChildren();pending=false;assigned=true;onPendingChange(false);
    controls.forEach((x,i)=>{if(plannerForm.contains(x))x.disabled=previouslyDisabled[i]});onAssigned();
   }catch(error){
    if(!host.isConnected||token(STAFF)!==bearer)return;
    status.textContent=(error.message||'Unable to confirm assignment.')+' Retry the same plan if necessary.';
-   pending=false;controls.forEach((x,i)=>x.disabled=previouslyDisabled[i]);
+   pending=false;onPendingChange(false);controls.forEach((x,i)=>x.disabled=previouslyDisabled[i]);
   }
  });
 }

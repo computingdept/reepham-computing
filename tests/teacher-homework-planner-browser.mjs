@@ -4,11 +4,14 @@ const origin='http://127.0.0.1:8765',fixture=origin+'/__homework_planner_test__'
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch();try{
  for(const course of ['J277','H446']){
-  const page=await browser.newPage({viewport:{width:390,height:844}}),posts=[];
+  const page=await browser.newPage({viewport:{width:390,height:844}}),posts=[];let payload=null;
+  const api='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1/teacher/homework-assignments';
+  await page.route(api,async route=>{const req=route.request(),headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,content-type'};if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});if(req.method()==='POST'){payload=req.postDataJSON();return route.fulfill({status:201,headers,json:{id:payload.requestId,recipientCount:payload.students.length}})}return route.fulfill({headers,json:{enabled:true,pilotOnly:true}})});
   page.on('request',r=>{if(r.method()==='POST')posts.push(r.url())});
   await page.route(fixture,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><main id="host"></main>'}));
   await page.goto(fixture);
   const mount=()=>page.evaluate(async course=>{
+   sessionStorage.setItem('rhs-computing-teacher-session-v1','T.'+'a'.repeat(43));
    const {mountHomeworkPreview}=await import('/assets/teacher-homework-preview.mjs');
    const topic='1.1.1',prior='1.1.2';
    const pool=[...Array.from({length:40},(_,i)=>({id:'core-'+i,course,kind:'auto',marks:1,refs:[topic],text:'Core prompt '+i,answer:'Core answer '+i,minutes:1,review:'declared_pending_review'})),...Array.from({length:20},(_,i)=>({id:'prior-'+i,course,kind:'auto',marks:1,refs:[prior],text:'Prior prompt '+i,answer:'Prior answer '+i,minutes:1}))];
@@ -27,15 +30,32 @@ for(const engine of [chromium,webkit]){
   assert.equal(await page.getByText('declared_pending_review',{exact:false}).count(),0);
   assert.ok(await page.getByText('1 question repeatedly missed in previous marked work.',{exact:true}).isVisible());
   await core.locator('summary').first().click();
+  assert.equal(await page.getByText('Source review pending',{exact:false}).count(),0);
+  const include=core.locator('input[data-homework-include="0"]');assert.equal(await include.isChecked(),true);
+  await include.uncheck();assert.equal(await include.isChecked(),false);
+  assert.ok(await page.getByText('24 questions selected · 24 of 25 estimated minutes',{exact:true}).isVisible());
+  await include.check();assert.equal(await include.isChecked(),true);
   const first=core.locator('ol > li').first();
   const old=await first.locator('.hw-question').first().textContent();
   await first.getByText('Replace this question',{exact:true}).click();
   await first.locator('[data-replacement]').first().click();
   assert.notEqual(await core.locator('ol > li').first().locator('.hw-question').first().textContent(),old);
+  const excluded=await core.locator('ol > li').first().locator('.hw-question').first().textContent();
+  await core.locator('input[data-homework-include="0"]').uncheck();
+  const responsive=page.locator('details[data-homework-part=responsive]');await responsive.locator('summary').first().click();
+  const excludedResponsive=await responsive.locator('ol > li').first().locator('.hw-question').first().textContent();
+  await responsive.locator('input[data-homework-include="0"]').uncheck();
+  await page.getByLabel('Due date').fill('2099-01-08');
+  await page.getByLabel('I have reviewed the selected questions, recipients and estimated time.').check();
+  await page.getByRole('button',{name:'Assign homework',exact:true}).click();
+  await page.getByText('Assigned to 1 pilot student. Available in My Progress.').waitFor();
+  const idFor=text=>text.toLowerCase().replace(' prompt ','-');
+  assert.equal(payload.coreQuestionIds.length,24);assert.equal(payload.students[0].responsiveQuestionIds.length,14);
+  assert.ok(!payload.coreQuestionIds.includes(idFor(excluded)));assert.ok(!payload.students[0].responsiveQuestionIds.includes(idFor(excludedResponsive)));
   await page.reload();await mount();
   assert.equal(await page.locator('input[name=taught][value="1.1.2"]').isChecked(),true);
   assert.equal(await page.locator('input[name=taught][value="1.1.1"]').isChecked(),true);
-  assert.deepEqual(posts,[]);console.log('PASS simplified homework planner',engine.name(),course);await page.close();
+  assert.deepEqual(posts,[api]);console.log('PASS simplified homework planner',engine.name(),course);await page.close();
  }
  }finally{await browser.close()}
 }

@@ -30,7 +30,7 @@ function paint(){
  if(loadedYear!==y)return;
  if(mode==='Homework'){
   const preview=node('section');root.append(preview);
-  void import('./teacher-homework-preview.mjs?v=20261231-simple1').then(module=>{if(preview.isConnected)void module.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports})}).catch(()=>{if(preview.isConnected)preview.textContent='Homework preview unavailable. Reload Progress.'});
+  void import('./teacher-homework-preview.mjs?v=20261231-select1').then(module=>{if(preview.isConnected)void module.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports})}).catch(()=>{if(preview.isConnected)preview.textContent='Homework preview unavailable. Reload Progress.'});
   return;
  }
  if(!reports.length){root.append(node('p','No approved pilot accounts in this year group.'));return}

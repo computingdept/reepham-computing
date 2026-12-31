@@ -1,6 +1,6 @@
-import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=2';
+import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=3';
 import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-responsive2';
-import {buildPool,planPreview,replacementOptions,replacePlanQuestion} from './teacher-homework-preview-model.mjs?v=2';
+import {buildPool,planPreview,replacementOptions,replacePlanQuestion,selectedQuestions,setQuestionIncluded} from './teacher-homework-preview-model.mjs?v=3';
 import {revisionProgressCatalogue} from '../cloudflare/my-work-worker/src/revision-progress-catalogue.mjs';
 import {specificationSections} from '../tools/revision/j277-specification-sections.mjs';
 import {h446RevisionConfig,createRevisionPracticeIndex as h446Index} from '../tools/revision/h446-practice-read-model.mjs';
@@ -21,30 +21,34 @@ const plural=(count,word)=>count+' '+word+(count===1?'':'s');
 function showQuestion(target,item){
  target.append(n('p',item.text,'hw-question'));
  if(item.answer){const answer=n('details');answer.append(n('summary','Show answer'),n('p',item.answer));target.append(answer);}
- if(/pending|candidate/i.test(item.review||''))target.append(n('p','Source review pending — check the question and answer before use.','sub'));
 }
 function renderPart(target,result,studentIndex,onEdit,isAssigned){
  const student=studentIndex===null?null:result.students[studentIndex];
  const part=student?student.responsive:result.core;
  const budget=student?result.responsiveMinutes:result.coreMinutes;
+ const selected=selectedQuestions(part),selectedIds=new Set(selected.map(x=>x.id));
  const wasOpen=target.querySelector('details[data-homework-part]')?.open||false;
  target.replaceChildren(n('h4',student?student.username:'Core homework · Same for everyone'),
-  n('p',plural(part.items.length,'question')+' · '+part.minutes+' of '+budget+' estimated minutes'));
- const recall=part.items.filter(x=>x.kind==='auto').length;
- if(part.items.length)target.append(n('p',plural(recall,'Quick Recall question')+' · '+plural(part.items.length-recall,'Exam Practice question'),'sub'));
+  n('p',plural(selected.length,'question')+' selected · '+part.minutes+' of '+budget+' estimated minutes'));
+ const recall=selected.filter(x=>x.kind==='auto').length;
+ if(selected.length)target.append(n('p',plural(recall,'Quick Recall question')+' · '+plural(selected.length-recall,'Exam Practice question'),'sub'));
  if(student){
   if(student.repeated)target.append(n('p',plural(student.repeated,'question')+' repeatedly missed in previous marked work.'));
-  const reasons=new Map();for(const x of part.items)if(x.reason)reasons.set(x.reason,(reasons.get(x.reason)||0)+1);
+  const reasons=new Map();for(const x of selected)if(x.reason)reasons.set(x.reason,(reasons.get(x.reason)||0)+1);
   if(reasons.size){const explanation=n('ul');for(const [reason,count] of reasons)explanation.append(n('li',count+' · '+reason));target.append(explanation)}
   else if(!student.repeated)target.append(n('p','No question recommendations within the current selection.','sub'));
  }
- if(part.shortfall)target.append(n('p',part.shortfall+' minutes still to fill. '+(student?'Choose more previously taught topics. Core questions are not repeated.':'Review the available Core questions.'),'sub'));
+ if(part.shortfall)target.append(n('p',part.shortfall+' minutes below the planned allocation. '+(part.excludedIds?.length?'Re-tick questions or keep the shorter plan.':student?'Choose more previously taught topics. Core questions are not repeated.':'Review the available Core questions.'),'sub'));
  if(!part.items.length)return;
  const review=n('details');review.dataset.homeworkPart=student?'responsive':'core';review.open=wasOpen;
- review.append(n('summary','Review questions ('+part.items.length+')'));
+ review.append(n('summary','Review questions ('+selected.length+' of '+part.items.length+' selected)'));
  const list=n('ol');
  for(const [i,item] of part.items.entries()){
-  const li=n('li');li.append(n('strong',(item.kind==='auto'?'Quick Recall':'Exam Practice · '+plural(item.marks,'mark'))+' · '+item.minutes+' min'));
+  const li=n('li'),label=n('label'),check=n('input');check.type='checkbox';check.checked=selectedIds.has(item.id);check.disabled=isAssigned();check.dataset.homeworkInclude=String(i);
+  check.setAttribute('aria-label','Include question '+(i+1));
+  label.append(check,document.createTextNode(' Include question '+(i+1)+' · '),n('strong',(item.kind==='auto'?'Quick Recall':'Exam Practice · '+plural(item.marks,'mark'))+' · '+item.minutes+' min'));li.append(label);
+  check.addEventListener('change',()=>{if(isAssigned()){check.checked=selectedIds.has(item.id);return}if(setQuestionIncluded(result,studentIndex,i,check.checked)){onEdit();target.querySelector('input[data-homework-include="'+i+'"]')?.focus()}});
+  if(!check.checked)li.append(n('p','Excluded from this homework.','sub'));
   if(student&&item.reason)li.append(n('p',item.reason,'sub'));
   showQuestion(li,item);
   const options=isAssigned()?[]:replacementOptions(result,studentIndex,i);
@@ -107,29 +111,29 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
    for(const c of form.querySelectorAll('input[name=taught]'))c.checked=confirmedTopics.includes(c.value);
    updateTopicSummary();try{localStorage.setItem(storageKey,JSON.stringify(confirmedTopics))}catch{}
    const topic=topics.find(t=>t.id===coreTopic);
-   review.append(n('h4','2. Review your homework plan'),n('p',topic.id+' · '+topic.title),n('p','Estimated times are approximate. Review questions and answers before assigning; source-review warnings are shown where relevant.','sub'));
+   review.append(n('h4','2. Review your homework plan'),n('p',topic.id+' · '+topic.title),n('p','Estimated times are approximate. Untick any unwanted questions; only selected questions will be assigned.','sub'));
    const coreView=n('section',undefined,'tp-rag tp-rag-grey');review.append(coreView);
    const studentViews=[];
    review.append(n('h4','Responsive homework · Personalised for each student'));
    if(!result.students.length)review.append(n('p','No approved pilot accounts in this year group. Core preview only.'));
    for(const student of result.students){const section=n('section',undefined,'tp-rag tp-rag-grey');studentViews.push(section);review.append(section)}
    const studentView=n('section'),open=n('button','Preview student exam screen');open.type='button';
-   let assigned=false;
-   const isAssigned=()=>assigned;
+   let assigned=false,pending=false;
+   const isAssigned=()=>assigned||pending;
    const render=()=>{
     renderPart(coreView,result,null,onEdit,isAssigned);
     studentViews.forEach((view,i)=>renderPart(view,result,i,onEdit,isAssigned));
-    open.disabled=!result.core.items.some(x=>x.kind==='self_marks');
+    open.disabled=!selectedQuestions(result.core).some(x=>x.kind==='self_marks');
    };
    function onEdit(){
-    const check=delivery.querySelector('input[type=checkbox]');if(check)check.checked=false;
     studentView.replaceChildren();render();
+    assignHost.dispatchEvent(new Event('homework-plan-changed'));
    }
-   open.addEventListener('click',()=>{const sample=result.core.items.filter(x=>x.kind==='self_marks');if(sample.length){mountStudentPreview(studentView,{course,items:sample});studentView.scrollIntoView({block:'start'})}});
+   open.addEventListener('click',()=>{const sample=selectedQuestions(result.core).filter(x=>x.kind==='self_marks');if(sample.length){mountStudentPreview(studentView,{course,items:sample});studentView.scrollIntoView({block:'start'})}});
    review.append(open,studentView);render();
    delivery.append(n('h4','3. Set the deadline and assign'));
    const assignHost=n('section');delivery.append(assignHost);
-   void mountAssignHomework(assignHost,{result,year,coreTopic,taughtTopics:confirmedTopics,plannerForm:planningArea,defaultTitle:(topic.title+' · Year '+year).slice(0,90),onAssigned:()=>{assigned=true;render()}});
+   void mountAssignHomework(assignHost,{result,year,coreTopic,taughtTopics:confirmedTopics,plannerForm:planningArea,defaultTitle:(topic.title+' · Year '+year).slice(0,90),onPendingChange:value=>{pending=value},onAssigned:()=>{assigned=true;render()}});
   }catch(error){review.append(n('p',error.message))}
  });
 }

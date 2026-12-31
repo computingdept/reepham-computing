@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {buildPool,planPreview,replacementOptions,replacePlanQuestion} from '../assets/teacher-homework-preview-model.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {buildPool,planPreview,replacementOptions,replacePlanQuestion,selectedQuestions,setQuestionIncluded} from '../assets/teacher-homework-preview-model.mjs';
 const topic='1.1.1',prior='1.1.2',unseen='1.1.3';
 const item=(id,ref=topic,course='J277',kind='auto')=>({id,course,kind,marks:kind==='auto'?1:4,refs:[ref],text:'Fixture prompt',minutes:kind==='auto'?1:6});
 const pool=[...Array.from({length:35},(_,i)=>item('core-'+String(i).padStart(2,'0'))),...Array.from({length:15},(_,i)=>item('prior-'+i,prior)),item('core-exam',topic,'J277','self_marks'),item('untaught',unseen),item('other',topic,'H446'),{...item('mixed'),refs:[topic,unseen]}];
@@ -40,4 +40,23 @@ test('replacement remains taught, same type and duration, and never duplicates a
  assert.ok(available.every(x=>!result.core.items.some(q=>q.id===x.id)&&!responsive.items.some(q=>q.id===x.id)));
  assert.equal(replacePlanQuestion(result,0,0,result.core.items[0].id),false);
  assert.equal(result.students[0].repeated,1);
+});
+
+test('teacher can exclude and restore Core and individual Responsive questions without replacing them',()=>{
+ const result=planPreview({pool,course:'J277',coreTopic:topic,taughtTopics:[prior],coreMinutes:25,responsiveMinutes:15,reports});
+ for(const index of [null,0]){
+  const part=index===null?result.core:result.students[index].responsive;
+  const old=part.items[0],minutes=part.minutes,length=part.items.length,shortfall=part.shortfall;
+  assert.equal(setQuestionIncluded(result,index,0,false),true);
+  assert.equal(selectedQuestions(part).length,length-1);
+  assert.equal(part.items.length,length);
+  assert.ok(!selectedQuestions(part).some(x=>x.id===old.id));
+  assert.equal(part.minutes,minutes-old.minutes);
+  assert.equal(part.shortfall,shortfall+old.minutes);
+  assert.equal(replacementOptions(result,index,0).length,0);
+  assert.equal(setQuestionIncluded(result,index,0,true),true);
+  assert.equal(selectedQuestions(part)[0].id,old.id);
+  assert.equal(part.minutes,minutes);
+ }
+ assert.equal(result.students[1].responsive.minutes,15);
 });
