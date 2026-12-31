@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pilotAllowed,validateRevisionAttempt} from '../src/revision-progress.mjs';
+import {pilotAllowed,pilotEntries,validateRevisionAttempt} from '../src/revision-progress.mjs';
 import {revisionProgressCatalogue} from '../src/revision-progress-catalogue.mjs';
 const j={code:'P-AAAAAAAAAA',cohort:'Y11'},h={code:'P-BBBBBBBBBB',cohort:'Y12'};
 const secret=j.code+','+h.code;
@@ -80,3 +80,15 @@ test('all connected independent specialist IDs accept only their permitted statu
 test('targeted revision questions use original J277 specification and mark limits',()=>{const entries=Object.entries({"J277-R-1.1.2-001":["J277","auto",1,["1.1.2"]],"J277-R-1.1.2-002":["J277","auto",1,["1.1.2"]],"J277-R-1.1.2-003":["J277","auto",1,["1.1.2"]],"J277-R-1.2.5-001":["J277","auto",1,["1.2.5"]],"J277-R-1.2.5-002":["J277","auto",1,["1.2.5"]],"J277-R-1.2.5-003":["J277","auto",1,["1.2.5"]],"J277-R-1.5.2-001":["J277","auto",1,["1.5.2"]],"J277-R-1.5.2-002":["J277","auto",1,["1.5.2"]],"J277-R-1.5.2-003":["J277","auto",1,["1.5.2"]],"J277-R-2.5.2-001":["J277","auto",1,["2.5.2"]],"J277-R-2.5.2-002":["J277","auto",1,["2.5.2"]],"J277-R-2.5.2-003":["J277","auto",1,["2.5.2"]],"J277-R-2.5.2-004":["J277","self_marks",3,["2.5.2"]]});for(const [id,expected] of entries){assert.deepEqual(revisionProgressCatalogue[id],expected);const body={questionId:id,attemptId,status:'marked',mark:expected[2]};assert.ok(validateRevisionAttempt(j,body));assert.equal(validateRevisionAttempt(h,body),null);assert.equal(validateRevisionAttempt(j,{...body,mark:expected[2]+1}),null);}});
 
 test('H446 targeted revision questions preserve course and mark limits',()=>{const entries=Object.entries({"H446-R-1.5.2-001":["H446","auto",1,["1.5.2"]],"H446-R-1.5.2-002":["H446","auto",1,["1.5.2"]],"H446-R-1.5.2-003":["H446","auto",1,["1.5.2"]],"H446-R-2.1.2-001":["H446","auto",1,["2.1.2"]],"H446-R-2.1.2-002":["H446","auto",1,["2.1.2"]],"H446-R-2.1.2-003":["H446","auto",1,["2.1.2"]],"H446-R-2.1.3-001":["H446","auto",1,["2.1.3"]],"H446-R-2.1.3-002":["H446","auto",1,["2.1.3"]],"H446-R-2.1.4-001":["H446","auto",1,["2.1.4"]],"H446-R-2.1.4-002":["H446","auto",1,["2.1.4"]],"H446-R-2.1.4-003":["H446","auto",1,["2.1.4"]],"H446-R-2.1.5-001":["H446","auto",1,["2.1.5"]],"H446-R-2.1.5-002":["H446","auto",1,["2.1.5"]],"H446-R-1.5.2-004":["H446","self_marks",3,["1.5.2"]],"H446-R-2.1.4-004":["H446","self_marks",3,["2.1.4"]]});for(const [id,expected] of entries){assert.deepEqual(revisionProgressCatalogue[id],expected);const body={questionId:id,attemptId,status:'marked',mark:expected[2]};assert.ok(validateRevisionAttempt(h,body));assert.equal(validateRevisionAttempt(j,body),null);assert.equal(validateRevisionAttempt(h,{...body,mark:expected[2]+1}),null);}});
+
+test('expanded pilot is restricted to two explicitly assigned codes per year',()=>{
+ const mapping={Y10:['P-AAAAAAAAAA','P-BBBBBBBBBB'],Y11:['P-CCCCCCCCCC','P-DDDDDDDDDD'],Y12:['P-EEEEEEEEEE','P-FFFFFFFFFF'],Y13:['P-GGGGGGGGGG','P-HHHHHHHHHH']};
+ const configured=JSON.stringify(mapping);
+ assert.equal(pilotEntries(configured).length,8);
+ for(const [cohort,codes] of Object.entries(mapping))for(const code of codes){
+  assert.ok(pilotAllowed({code,cohort},configured));
+  for(const other of Object.keys(mapping).filter(y=>y!==cohort))assert.equal(pilotAllowed({code,cohort:other},configured),false);
+ }
+ assert.equal(pilotAllowed({code:'P-JJJJJJJJJJ',cohort:'Y10'},configured),false);
+ for(const invalid of [JSON.stringify({...mapping,Y10:[mapping.Y10[0]]}),JSON.stringify({...mapping,Y10:[mapping.Y10[0],mapping.Y11[0]]}),JSON.stringify({...mapping,Y13:['bad','P-HHHHHHHHHH']}),Object.values(mapping).flat().join(','),'{bad'])assert.deepEqual(pilotEntries(invalid),[]);
+});

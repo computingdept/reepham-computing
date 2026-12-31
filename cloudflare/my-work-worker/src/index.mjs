@@ -1,7 +1,7 @@
 // Cloudflare Workers + D1 backend for RHS Computing's code-only practice pilot.
 // No pupil names, email addresses, or school identifiers are accepted or stored.
 
-import {pilotAllowed,validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './revision-progress.mjs';
+import {pilotAllowed,pilotEntries,validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './revision-progress.mjs';
 import {isTeacherToken,teacherSignIn,teacherSession,teacherSignOut} from './teacher-auth.mjs';
 import {homeworkPilotRoster,assignmentStoreReady,issueHomework,learnerHomework} from './homework-assignment-store.mjs';
 
@@ -918,8 +918,8 @@ async function handle(request, env) {
     if (path === '/v1/teacher/cohort-progress' && request.method === 'POST') {
       const {cohort} = await jsonBody(request);
       if (!['Y10','Y11','Y12','Y13'].includes(cohort)) return respond({error:'Choose a valid year group'},400);
-      const codes = typeof env.REVISION_PROGRESS_PILOT_CODES === 'string' ? env.REVISION_PROGRESS_PILOT_CODES.split(',').map(x=>x.trim()).sort() : [];
-      if (!pilotAllowed({code:codes[0],cohort},env.REVISION_PROGRESS_PILOT_CODES)) return respond({error:'Progress pilot not configured'},403);
+      const codes = pilotEntries(env.REVISION_PROGRESS_PILOT_CODES).map(x=>x.code);
+      if (!codes.length) return respond({error:'Progress pilot not configured'},403);
       const reports=[];
       for (const [index,code] of codes.entries()) {
         const student=await env.DB.prepare(`SELECT p.code,p.cohort FROM practice_codes p

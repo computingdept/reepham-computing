@@ -35,3 +35,19 @@ test('missing schema fails closed and outsiders cannot receive assignments',asyn
  const f=fixture(false);try{await assert.rejects(assignmentStoreReady(f.db),/no such table/);assert.equal(f.sqlite.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name LIKE 'homework_pilot_%'").get().n,0)}finally{f.sqlite.close()}
  const g=fixture();try{const roster=await homeworkPilotRoster(g.db,secret);const result=await issueHomework(g.db,{...body,students:[{username:'Outsider',responsiveQuestionIds:ids('1.1.3').slice(0,1)}]},{roster,pilotSecret:secret,today:'2026-12-31'});assert.equal(result.status,400);assert.equal(g.sqlite.prepare('SELECT count(*) AS n FROM homework_pilot_assignments').get().n,0)}finally{g.sqlite.close()}
 });
+
+test('expanded pilot roster preserves two accounts per cohort and rejects cohort mismatches',async()=>{
+ const sqlite=new DatabaseSync(':memory:');
+ try{
+  sqlite.exec('CREATE TABLE practice_codes(code TEXT PRIMARY KEY,cohort TEXT,enabled INT); CREATE TABLE login_profiles(code TEXT);');
+  const mapping={Y10:['P-AAAAAAAAAA','P-BBBBBBBBBB'],Y11:['P-CCCCCCCCCC','P-DDDDDDDDDD'],Y12:['P-EEEEEEEEEE','P-FFFFFFFFFF'],Y13:['P-GGGGGGGGGG','P-HHHHHHHHHH']};
+  for(const [cohort,codes] of Object.entries(mapping))for(const code of codes){sqlite.prepare('INSERT INTO practice_codes VALUES(?,?,1)').run(code,cohort);sqlite.prepare('INSERT INTO login_profiles VALUES(?)').run(code)}
+  const db={prepare(sql){return {bind:(...args)=>({first:async()=>sqlite.prepare(sql).get(...args)||null})}}};
+  const configured=JSON.stringify(mapping);
+  const roster=await homeworkPilotRoster(db,configured);
+  assert.equal(roster.length,8);
+  for(const cohort of Object.keys(mapping))assert.equal(roster.filter(r=>r.cohort===cohort).length,2);
+  sqlite.prepare('UPDATE practice_codes SET cohort=? WHERE code=?').run('Y11',mapping.Y10[0]);
+  assert.equal((await homeworkPilotRoster(db,configured)).length,7);
+ }finally{sqlite.close()}
+});

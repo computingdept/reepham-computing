@@ -6,13 +6,27 @@ import {webProgressCatalogue} from './web-progress-catalogue.mjs';
 import {mazeProgressCatalogue} from './maze-progress-catalogue.mjs';
 const activityCatalogue=Object.freeze({...revisionProgressCatalogue,...codeLabProgressCatalogue,...sqlProgressCatalogue,...lmcProgressCatalogue,...webProgressCatalogue,...mazeProgressCatalogue});
 
-// This pilot is disabled unless exactly two existing practice codes are configured
-// privately as a Cloudflare secret. Cohort and identity come from the session.
-export function pilotAllowed(student, secret) {
-  const codes = typeof secret === 'string' ? secret.split(',').map(x=>x.trim()) : [];
-  return codes.length === 2 && new Set(codes).size === 2 &&
-    codes.every(x=>/^P-[A-HJ-NP-Z2-9]{10}$/.test(x)) &&
-    Boolean(student && codes.includes(student.code) && courseFor(student.cohort));
+// Legacy two-code pilot remains supported. The expanded pilot requires exactly
+// two distinct codes per year, with cohort binding enforced on every request.
+const pilotCohorts=['Y10','Y11','Y12','Y13'];
+const validPilotCode=x=>typeof x==='string'&&/^P-[A-HJ-NP-Z2-9]{10}$/.test(x);
+export function pilotEntries(secret){
+ if(typeof secret!=='string')return [];
+ const value=secret.trim();
+ if(value.startsWith('{')){
+  try{
+   const data=JSON.parse(value);
+   if(!data||Object.keys(data).length!==4||!pilotCohorts.every(y=>Array.isArray(data[y])&&data[y].length===2))return [];
+   const rows=pilotCohorts.flatMap(cohort=>data[cohort].map(code=>({code,cohort})));
+   if(!rows.every(r=>validPilotCode(r.code))||new Set(rows.map(r=>r.code)).size!==8)return [];
+   return rows.sort((a,b)=>a.code.localeCompare(b.code));
+  }catch{return []}
+ }
+ const codes=value.split(',').map(x=>x.trim());
+ return codes.length===2&&new Set(codes).size===2&&codes.every(validPilotCode)?codes.sort().map(code=>({code,cohort:null})):[];
+}
+export function pilotAllowed(student,secret){
+ return Boolean(student&&courseFor(student.cohort)&&pilotEntries(secret).some(r=>r.code===student.code&&(!r.cohort||r.cohort===student.cohort)));
 }
 export function courseFor(cohort) {
   return ['Y10','Y11'].includes(cohort) ? 'J277' : ['Y12','Y13'].includes(cohort) ? 'H446' : null;

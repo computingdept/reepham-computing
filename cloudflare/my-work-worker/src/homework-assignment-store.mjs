@@ -1,10 +1,10 @@
 // Disabled-by-default assignment pilot; no implicit migrations.
-import {pilotAllowed,courseFor} from './revision-progress.mjs';
+import {pilotAllowed,pilotEntries,courseFor} from './revision-progress.mjs';
 import {validateHomeworkAssignment} from './homework-assignment-validation.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export async function homeworkPilotRoster(db,secret){
- const codes=typeof secret==='string'?secret.split(',').map(x=>x.trim()).sort():[];
- if(!pilotAllowed({code:codes[0],cohort:'Y11'},secret))return [];
+ const codes=pilotEntries(secret).map(x=>x.code);
+ if(!codes.length)return [];
  const roster=[];
  for(const [i,code] of codes.entries()){
   const p=await db.prepare("SELECT p.code,p.cohort FROM practice_codes p WHERE p.code=? AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)").bind(code).first();
