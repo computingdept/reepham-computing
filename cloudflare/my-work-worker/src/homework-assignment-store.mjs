@@ -1,11 +1,25 @@
 // Disabled-by-default assignment pilot; no implicit migrations.
-import {pilotAllowed,pilotEntries,courseFor} from './revision-progress.mjs';
+import {pilotAllowed,pilotEntries,courseFor,cohortMode} from './revision-progress.mjs';
 import {validateHomeworkAssignment} from './homework-assignment-validation.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export async function homeworkPilotRoster(db,secret){
  const codes=pilotEntries(secret).map(x=>x.code);
  if(!codes.length)return [];
  const roster=[];
+ if(cohortMode(secret)){
+  for(let i=0;i<codes.length;i+=50){
+   const chunk=codes.slice(i,i+50);
+   const rows=await db.prepare("SELECT p.code,p.cohort FROM practice_codes p WHERE p.code IN ("+chunk.map(()=>'?').join(',')+") AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)").bind(...chunk).all();
+   for(const p of rows.results){
+    if(!pilotAllowed(p,secret))continue;
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rhs-progress-alias:v1:'+p.code));
+    const alias=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
+    roster.push({...p,username:'Student '+alias});
+   }
+  }
+  if(new Set(roster.map(p=>p.username)).size!==roster.length)throw Error('Ambiguous cohort roster');
+  return roster.sort((a,b)=>a.username.localeCompare(b.username));
+ }
  for(const [i,code] of codes.entries()){
   const p=await db.prepare("SELECT p.code,p.cohort FROM practice_codes p WHERE p.code=? AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)").bind(code).first();
   if(pilotAllowed(p,secret))roster.push({...p,username:'Pilot student '+(i+1)});
@@ -32,9 +46,14 @@ export async function issueHomework(db,body,{roster,pilotSecret,today}){
   return identical?{status:200,id,recipientCount:recipients.length,duplicate:true}:{status:409,error:'This request ID already belongs to a different plan.'};
  };
  const old=await existing();if(old)return old;
+ const insertRecipients=[];
+ for(let i=0;i<recipients.length;i+=30){
+  const chunk=recipients.slice(i,i+30);
+  insertRecipients.push(db.prepare('INSERT INTO homework_pilot_recipients(assignment_id,code,responsive_json) VALUES '+chunk.map(()=>'(?,?,?)').join(',')).bind(...chunk.flatMap(r=>[id,r.code,r.responsive])));
+ }
  try{await db.batch([
   db.prepare('INSERT INTO homework_pilot_assignments(id,cohort,course,title,due_date,core_json) VALUES(?,?,?,?,?,?)').bind(id,a.cohort,a.course,a.title,a.dueDate,core),
-  ...recipients.map(r=>db.prepare('INSERT INTO homework_pilot_recipients(assignment_id,code,responsive_json) VALUES(?,?,?)').bind(id,r.code,r.responsive))
+  ...insertRecipients
  ])}catch(e){const retry=await existing();if(retry)return retry;throw e}
  return {status:201,id,recipientCount:recipients.length,duplicate:false};
 }

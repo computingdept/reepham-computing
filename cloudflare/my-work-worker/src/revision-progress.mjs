@@ -10,15 +10,22 @@ const activityCatalogue=Object.freeze({...revisionProgressCatalogue,...codeLabPr
 // two distinct codes per year, with cohort binding enforced on every request.
 const pilotCohorts=['Y10','Y11','Y12','Y13'];
 const validPilotCode=x=>typeof x==='string'&&/^P-[A-HJ-NP-Z2-9]{10}$/.test(x);
+export const MAX_COHORT_RECIPIENTS=100;
+export const cohortMode=secret=>typeof secret==='string'&&secret.startsWith('cohort:');
+export function progressRosterSecret(env){
+ return env.PROGRESS_COHORT_ROLLOUT==='1'?'cohort:'+String(env.REVISION_PROGRESS_COHORT_CODES||''):env.REVISION_PROGRESS_PILOT_CODES;
+}
 export function pilotEntries(secret){
  if(typeof secret!=='string')return [];
- const value=secret.trim();
+ const expanded=cohortMode(secret);
+ const value=expanded?secret.slice(7).trim():secret.trim();
+ if(expanded&&!value.startsWith('{'))return [];
  if(value.startsWith('{')){
   try{
    const data=JSON.parse(value);
-   if(!data||Object.keys(data).length!==4||!pilotCohorts.every(y=>Array.isArray(data[y])&&data[y].length===2))return [];
+   if(!data||Object.keys(data).length!==4||!pilotCohorts.every(y=>Array.isArray(data[y])&&(expanded?data[y].length<=MAX_COHORT_RECIPIENTS:data[y].length===2)))return [];
    const rows=pilotCohorts.flatMap(cohort=>data[cohort].map(code=>({code,cohort})));
-   if(!rows.every(r=>validPilotCode(r.code))||new Set(rows.map(r=>r.code)).size!==8)return [];
+   if(!rows.every(r=>validPilotCode(r.code))||new Set(rows.map(r=>r.code)).size!==rows.length||!rows.length)return [];
    return rows.sort((a,b)=>a.code.localeCompare(b.code));
   }catch{return []}
  }
@@ -134,4 +141,41 @@ export async function revisionProgress(db,student,{teacherView=false}={}) {
   const records=timed.results.filter(row=>Object.hasOwn(activityCatalogue,row.questionId)&&
     activityCatalogue[row.questionId][0]===course).map(row=>({...row,specificationRefs:activityCatalogue[row.questionId][3]}));
   return {course,progress,records,timings:records.filter(row=>row.attemptSeconds!==null),inventory:progressInventory(course)};
+}
+
+ // Bulk reports are server-resolved, with at most 51 bind parameters per query.
+export async function cohortRevisionProgress(db,roster,cohort){
+ const course=courseFor(cohort),students=roster.filter(s=>s.cohort===cohort);
+ const inventory=progressInventory(course),reports=new Map(students.map(s=>[s.code,{username:s.username,cohort,course,progress:[],records:[],timings:[],inventory}]));
+ for(let i=0;i<students.length;i+=50){
+  const codes=students.slice(i,i+50).map(s=>s.code),marks=codes.map(()=>'?').join(',');
+  const result=await db.prepare(`WITH ranked AS (
+    SELECT code,question_id,marking_kind,mark,max_mark,status,created_at,
+      ROW_NUMBER() OVER(PARTITION BY code,question_id ORDER BY rowid DESC) AS recency,
+      SUM(CASE WHEN status<>'reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY code,question_id) AS attempts,
+      SUM(CASE WHEN status='reviewed' THEN 1 ELSE 0 END) OVER(PARTITION BY code,question_id) AS reviews,
+      SUM(CASE WHEN status IN ('marked','self_checked','trace_checked','verified') THEN 1 ELSE 0 END) OVER(PARTITION BY code,question_id) AS completions,
+      MAX(mark) OVER(PARTITION BY code,question_id) AS best_mark,
+      FIRST_VALUE(mark) OVER(PARTITION BY code,question_id ORDER BY CASE WHEN status='marked' THEN 0 ELSE 1 END,rowid DESC) AS latest_mark,
+      MAX(CASE WHEN status<>'reviewed' THEN created_at END) OVER(PARTITION BY code,question_id) AS last_attempt
+    FROM revision_progress_attempts WHERE code IN (${marks}) AND course=?
+  )
+  SELECT code,question_id AS questionId,marking_kind AS kind,latest_mark AS latestMark,
+    max_mark AS maxMark,status,attempts,reviews,completions,best_mark AS bestMark,last_attempt AS lastAttempt,created_at AS lastActivity
+    FROM ranked WHERE recency=1 ORDER BY question_id`).bind(...codes,course).all();
+  const timed=await db.prepare(`SELECT code,question_id AS questionId,marking_kind AS kind,status,
+    mark,max_mark AS maxMark,attempt_seconds AS attemptSeconds,created_at AS recordedAt
+    FROM revision_progress_attempts WHERE code IN (${marks}) AND course=?
+    ORDER BY rowid`).bind(...codes,course).all();
+  for(const [items,key] of [[result.results,'progress'],[timed.results,'records']]){
+   for(const {code,...row} of items){
+    const report=reports.get(code);
+    if(!report||!Object.hasOwn(activityCatalogue,row.questionId)||activityCatalogue[row.questionId][0]!==course)continue;
+    const record={...row,specificationRefs:activityCatalogue[row.questionId][3]};
+    report[key].push(record);
+    if(key==='records'&&record.attemptSeconds!==null)report.timings.push(record);
+   }
+  }
+ }
+ return [...reports.values()];
 }

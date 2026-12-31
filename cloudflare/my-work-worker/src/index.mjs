@@ -1,7 +1,7 @@
 // Cloudflare Workers + D1 backend for RHS Computing's code-only practice pilot.
 // No pupil names, email addresses, or school identifiers are accepted or stored.
 
-import {pilotAllowed,pilotEntries,validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './revision-progress.mjs';
+import {pilotAllowed,pilotEntries,validateRevisionAttempt,saveRevisionAttempt,revisionProgress,progressRosterSecret,cohortMode,cohortRevisionProgress} from './revision-progress.mjs';
 import {isTeacherToken,teacherSignIn,teacherSession,teacherSignOut} from './teacher-auth.mjs';
 import {homeworkPilotRoster,assignmentStoreReady,issueHomework,learnerHomework} from './homework-assignment-store.mjs';
 import {responseStoreReady,learnerResponses,saveLearnerResponse,teacherResponses,markTeacherResponse} from './homework-response-store.mjs';
@@ -758,7 +758,7 @@ async function handle(request, env) {
   if (path === '/v1/learner/revision-progress' && (request.method === 'GET' || request.method === 'POST')) {
     const student = await sessionLearner(request, env);
     if (!student) return respond({ error: 'Please sign in to My Work.' }, 401);
-    if (!pilotAllowed(student, env.REVISION_PROGRESS_PILOT_CODES)) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
+    if (!pilotAllowed(student, progressRosterSecret(env))) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
     if (request.method === 'GET') return respond(await revisionProgress(env.DB, student));
     const attempt = validateRevisionAttempt(student, await jsonBody(request));
     if (!attempt) return respond({ error: 'Invalid Revision result for your course.' }, 400);
@@ -770,19 +770,19 @@ async function handle(request, env) {
     if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Homework response pilot unavailable'},404);
     const student=await sessionLearner(request,env);
     if(!student)return respond({error:'Please sign in'},401);
-    if(!pilotAllowed(student,env.REVISION_PROGRESS_PILOT_CODES))return respond({error:'Homework response pilot unavailable'},403);
+    if(!pilotAllowed(student,progressRosterSecret(env)))return respond({error:'Homework response pilot unavailable'},403);
     await responseStoreReady(env.DB);
     const result=request.method==='GET'
-      ?await learnerResponses(env.DB,student,env.REVISION_PROGRESS_PILOT_CODES,url.searchParams.get('assignmentId'))
-      :await saveLearnerResponse(env.DB,student,env.REVISION_PROGRESS_PILOT_CODES,await jsonBody(request));
+      ?await learnerResponses(env.DB,student,progressRosterSecret(env),url.searchParams.get('assignmentId'))
+      :await saveLearnerResponse(env.DB,student,progressRosterSecret(env),await jsonBody(request));
     const {status,...payload}=result;return respond(payload,status);
   }
   if (path === '/v1/learner/homework-assignments' && request.method === 'GET') {
     if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1')return respond({error:'Homework pilot unavailable'},404);
     const student=await sessionLearner(request,env);
     if(!student)return respond({error:'Please sign in'},401);
-    if(!pilotAllowed(student,env.REVISION_PROGRESS_PILOT_CODES))return respond({error:'Homework pilot unavailable'},403);
-    return respond(await learnerHomework(env.DB,student,env.REVISION_PROGRESS_PILOT_CODES));
+    if(!pilotAllowed(student,progressRosterSecret(env)))return respond({error:'Homework pilot unavailable'},403);
+    return respond(await learnerHomework(env.DB,student,progressRosterSecret(env)));
   }
   if (path === '/v1/learner/overview' && request.method === 'POST') {
     const student = await sessionLearner(request, env);
@@ -920,33 +920,37 @@ async function handle(request, env) {
     if(path==='/v1/teacher/homework-responses'&&['GET','POST'].includes(request.method)){
       if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Homework response pilot unavailable'},404);
       await responseStoreReady(env.DB);
-      const roster=await homeworkPilotRoster(env.DB,env.REVISION_PROGRESS_PILOT_CODES);
+      const roster=await homeworkPilotRoster(env.DB,progressRosterSecret(env));
       if(!roster.length)return respond({error:'Homework pilot not configured'},403);
       const result=request.method==='GET'
-        ?await teacherResponses(env.DB,roster,env.REVISION_PROGRESS_PILOT_CODES,url.searchParams.get('cohort'))
-        :await markTeacherResponse(env.DB,roster,env.REVISION_PROGRESS_PILOT_CODES,await jsonBody(request));
+        ?await teacherResponses(env.DB,roster,progressRosterSecret(env),url.searchParams.get('cohort'))
+        :await markTeacherResponse(env.DB,roster,progressRosterSecret(env),await jsonBody(request));
       const {status,...payload}=result;return respond(payload,status);
     }
     if(path==='/v1/teacher/homework-assignments'&&['GET','POST'].includes(request.method)){
       if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1')return respond({error:'Homework pilot unavailable'},404);
       await assignmentStoreReady(env.DB);
-      const roster=await homeworkPilotRoster(env.DB,env.REVISION_PROGRESS_PILOT_CODES);
+      const roster=await homeworkPilotRoster(env.DB,progressRosterSecret(env));
       if(!roster.length)return respond({error:'Homework pilot not configured'},403);
-      if(request.method==='GET')return respond({enabled:true,pilotOnly:true});
-      const result=await issueHomework(env.DB,await jsonBody(request),{roster,pilotSecret:env.REVISION_PROGRESS_PILOT_CODES,today:ukToday()});
+      if(request.method==='GET')return respond({enabled:true,pilotOnly:!cohortMode(progressRosterSecret(env))});
+      const result=await issueHomework(env.DB,await jsonBody(request,cohortMode(progressRosterSecret(env))?1_048_576:MAX_BODY),{roster,pilotSecret:progressRosterSecret(env),today:ukToday()});
       const {status,...payload}=result;return respond(payload,status);
     }
     // Existing pilot allowlist only; never return login keys or raw practice codes.
     if (path === '/v1/teacher/cohort-progress' && request.method === 'POST') {
       const {cohort} = await jsonBody(request);
       if (!['Y10','Y11','Y12','Y13'].includes(cohort)) return respond({error:'Choose a valid year group'},400);
-      const codes = pilotEntries(env.REVISION_PROGRESS_PILOT_CODES).map(x=>x.code);
+      const codes = pilotEntries(progressRosterSecret(env)).map(x=>x.code);
       if (!codes.length) return respond({error:'Progress pilot not configured'},403);
+      if(cohortMode(progressRosterSecret(env))){
+        const roster=await homeworkPilotRoster(env.DB,progressRosterSecret(env));
+        return respond({cohort,reports:await cohortRevisionProgress(env.DB,roster,cohort),pilotOnly:false});
+      }
       const reports=[];
       for (const [index,code] of codes.entries()) {
         const student=await env.DB.prepare(`SELECT p.code,p.cohort FROM practice_codes p
           WHERE p.code=? AND p.enabled=1 AND EXISTS (SELECT 1 FROM login_profiles l WHERE l.code=p.code)`).bind(code).first();
-        if (student?.cohort!==cohort || !pilotAllowed(student,env.REVISION_PROGRESS_PILOT_CODES)) continue;
+        if (student?.cohort!==cohort || !pilotAllowed(student,progressRosterSecret(env))) continue;
         reports.push({username:'Pilot student '+(index+1),cohort,...await revisionProgress(env.DB,student,{teacherView:true})});
       }
       return respond({cohort,reports,pilotOnly:true});
@@ -958,7 +962,7 @@ async function handle(request, env) {
       const student = await env.DB.prepare(`SELECT p.code, p.cohort FROM login_profiles l
         JOIN practice_codes p ON p.code = l.code WHERE l.username_key = ? AND p.enabled = 1`)
         .bind(await usernameKey(username)).first();
-      if (!pilotAllowed(student, env.REVISION_PROGRESS_PILOT_CODES)) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
+      if (!pilotAllowed(student, progressRosterSecret(env))) return respond({ error: 'Revision progress pilot unavailable for this account.' }, 403);
       return respond({ username, cohort: student.cohort, ...await revisionProgress(env.DB, student,{teacherView:true}) });
     }
     if (path === '/v1/teacher/synoptic/used' && request.method === 'GET') {

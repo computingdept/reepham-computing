@@ -17,7 +17,8 @@ async function request(path,bearer,{method='GET',body}={}){
 export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopics,plannerForm,defaultTitle='',onAssigned=()=>{},onPendingChange=()=>{}}){
  const bearer=token(STAFF),status=el('p','Checking assignment availability…','sub');status.setAttribute('role','status');host.append(status);
  if(!/^T\.[A-Za-z0-9_-]{43}$/.test(bearer)){status.textContent='Teacher sign-in required.';return;}
- try{const ready=await request('/teacher/homework-assignments',bearer);if(ready.enabled!==true||ready.pilotOnly!==true)throw Error('Disabled');}
+ let pilotOnly=true;
+ try{const ready=await request('/teacher/homework-assignments',bearer);if(ready.enabled!==true||typeof ready.pilotOnly!=='boolean')throw Error('Disabled');pilotOnly=ready.pilotOnly;}
  catch{if(host.isConnected)status.textContent='Assignment delivery is not enabled. Nothing has been assigned.';return}
  if(!host.isConnected||token(STAFF)!==bearer)return;
  const canAssign=()=>selectedQuestions(result.core).length>0&&result.students.length>0&&result.students.every(s=>selectedQuestions(s.responsive).length>0);
@@ -31,7 +32,7 @@ export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopi
  const sync=()=>{
   if(pending||assigned)return;
   review.checked=false;button.disabled=!canAssign();
-  status.textContent=canAssign()?'Review the selected questions and deadline before assigning to the listed pilot students.':'Select at least one Core question and one Responsive question for every recipient before assigning.';
+  status.textContent=canAssign()?(pilotOnly?'Review the selected questions and deadline before assigning to the listed pilot students.':'Review the selected questions and deadline before assigning to the listed students.'):'Select at least one Core question and one Responsive question for every recipient before assigning.';
  };
  host.addEventListener('homework-plan-changed',sync);sync();
  form.addEventListener('submit',async e=>{
@@ -46,7 +47,7 @@ export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopi
    const r=await request('/teacher/homework-assignments',bearer,{method:'POST',body:{requestId,...input}});
    if(r.id!==requestId||r.recipientCount!==input.students.length)throw Error('Unable to confirm the assignment. Retry the same plan.');
    if(!host.isConnected||token(STAFF)!==bearer)return;
-   status.textContent='Assigned to '+r.recipientCount+' pilot student'+(r.recipientCount===1?'':'s')+'. Available in My Progress.';
+   status.textContent='Assigned to '+r.recipientCount+(pilotOnly?' pilot student':' student')+(r.recipientCount===1?'':'s')+'. Available in My Progress.';
    form.replaceChildren();pending=false;assigned=true;onPendingChange(false);
    controls.forEach((x,i)=>{if(plannerForm.contains(x))x.disabled=previouslyDisabled[i]});onAssigned();
   }catch(error){

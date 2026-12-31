@@ -1,6 +1,6 @@
 // Assigned homework response pilot. No independent Revision writes,
 // photo storage, client-supplied marks or implicit migrations.
-import {pilotAllowed,courseFor} from './revision-progress.mjs';
+import {pilotAllowed,courseFor,cohortMode} from './revision-progress.mjs';
 import {learnerHomework} from './homework-assignment-store.mjs';
 import {homeworkRecallRecords} from './homework-recall-records.mjs';
 import {homeworkRecallRule} from '../../../tools/revision/homework-recall-rule.mjs';
@@ -75,6 +75,30 @@ export async function saveLearnerResponse(db,student,secret,body){
 }
 export async function teacherResponses(db,roster,secret,cohort){
  if(!courseFor(cohort))return fail(400,'Choose a valid year group.');
+ if(cohortMode(secret)){
+  const eligible=roster.filter(p=>p.cohort===cohort&&pilotAllowed(p,secret));
+  const byCode=new Map(eligible.map(p=>[p.code,{username:p.username,assignments:[]}]));
+  for(let i=0;i<eligible.length;i+=50){
+   const codes=eligible.slice(i,i+50).map(p=>p.code),marks=codes.map(()=>'?').join(',');
+   const scope=`WITH ranked AS (SELECT r.code,a.id,a.title,a.due_date AS dueDate,a.created_at AS createdAt,a.core_json,r.responsive_json,
+    ROW_NUMBER() OVER(PARTITION BY r.code ORDER BY a.created_at DESC,a.id) AS rank
+    FROM homework_pilot_recipients r JOIN homework_pilot_assignments a ON a.id=r.assignment_id
+    WHERE r.code IN (${marks}) AND a.cohort=? AND a.course=?)`;
+   const args=[...codes,cohort,courseFor(cohort)];
+   const assignments=await db.prepare(scope+' SELECT * FROM ranked WHERE rank<=100 ORDER BY code,rank').bind(...args).all();
+   const responses=await db.prepare(scope+' SELECT s.code,s.assignment_id,'+fields+' FROM homework_pilot_responses s JOIN ranked r ON r.code=s.code AND r.id=s.assignment_id WHERE r.rank<=100 ORDER BY s.question_id').bind(...args).all();
+   const map=new Map();
+   for(const a of assignments.results){
+    const assignment={id:a.id,title:a.title,dueDate:a.dueDate,createdAt:a.createdAt,core:JSON.parse(a.core_json),responsive:JSON.parse(a.responsive_json),responses:[]};
+    byCode.get(a.code).assignments.push(assignment);map.set(a.code+'|'+a.id,assignment);
+   }
+   for(const {code,assignment_id,...r} of responses.results){
+    const a=map.get(code+'|'+assignment_id);
+    if(a&&[...a.core,...a.responsive].some(q=>q.questionId===r.questionId))a.responses.push(r.status==='draft'?{questionId:r.questionId,status:'draft'}:r);
+   }
+  }
+  return {status:200,cohort,students:[...byCode.values()],typedExamOnly:false,quickRecallEnabled:true};
+ }
  const students=[];
  for(const student of roster.filter(p=>p.cohort===cohort&&pilotAllowed(p,secret))){
   const data=await learnerHomework(db,student,secret);

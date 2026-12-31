@@ -1,4 +1,4 @@
-import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=3';
+import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=20261231-cohort1';
 import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-responsive2';
 import {planPreview,replacementOptions,replacePlanQuestion,selectedQuestions,setQuestionIncluded} from './teacher-homework-preview-model.mjs?v=5';
 import {loadHomeworkPool as load} from './homework-question-pool.mjs?v=2';
@@ -67,7 +67,7 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
  const state=n('p','Loading questions…','sub');state.setAttribute('role','status');host.append(state);
  let pool;try{pool=await loadPool(course)}catch(error){if(host.isConnected)state.textContent=error.message;return}
  if(!host.isConnected)return;
- state.textContent='Pilot only · Online Revision questions. Printed CodeLab, specialist figures and NEA are separate.';
+ state.textContent='Online Revision questions. Printed CodeLab, specialist figures and NEA are separate.';
  const topics=(course==='J277'?specificationSections:h446RevisionConfig.sections).filter(s=>pool.some(p=>p.refs.includes(s.id)));
  const valid=new Set(topics.map(t=>t.id)),storageKey='rhs-teacher-homework-taught-v1:'+course+':Y'+year;
  const saved=new Set(storedTopics(storageKey,valid));

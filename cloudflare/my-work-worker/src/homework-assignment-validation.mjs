@@ -1,7 +1,7 @@
 // Validation for assigned Core + Responsive Revision homework only.
 // No persistence, schema changes, live endpoint or changes to independent Revision.
 import {revisionProgressCatalogue} from './revision-progress-catalogue.mjs';
-import {pilotAllowed,courseFor} from './revision-progress.mjs';
+import {pilotAllowed,courseFor,cohortMode,MAX_COHORT_RECIPIENTS} from './revision-progress.mjs';
 const spec=s=>typeof s==='string'&&/^[12]\.\d\.\d$/.test(s);
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const exact=(obj,keys)=>plain(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
@@ -20,7 +20,7 @@ export function validateHomeworkAssignment(body,{roster,pilotSecret,today,catalo
  if(!course||typeof title!=='string'||title.trim().length<3||title.trim().length>90||!date(dueDate)||dueDate<today)return fail('Choose a valid year, title and deadline.');
  if(!Number.isInteger(coreMinutes)||!Number.isInteger(responsiveMinutes)||coreMinutes<1||responsiveMinutes<1||(course==='J277'?(coreMinutes!==25||responsiveMinutes!==15):coreMinutes+responsiveMinutes>300))return fail('Invalid homework time allocation.');
  if(!spec(coreTopic)||!uniqueList(taughtTopics,100)||!taughtTopics.every(spec))return fail('Confirm taught specification points.');
- if(!Array.isArray(roster)||!Array.isArray(students)||students.length<1||students.length>2)return fail('Choose approved pilot students.');
+ if(!Array.isArray(roster)||!Array.isArray(students)||students.length<1||students.length>(cohortMode(pilotSecret)?MAX_COHORT_RECIPIENTS:2))return fail('Choose approved pilot students.');
  const eligible=roster.filter(p=>p?.cohort===cohort&&pilotAllowed(p,pilotSecret)&&typeof p.username==='string');
  const targets=new Map(eligible.map(p=>[p.username,p]));
  if(targets.size!==eligible.length||new Set(eligible.map(p=>p.code)).size!==eligible.length)return fail('Pilot roster is ambiguous.');
