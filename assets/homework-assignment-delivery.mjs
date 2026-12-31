@@ -64,7 +64,7 @@ export async function loadAssignedHomework(host,{course,bearer,isCurrent=()=>tru
   const data=await request('/learner/homework-assignments',bearer);
   if(!isCurrent()||!host.isConnected||token(STUDENT)!==bearer)return;
   if(data.course!==course||!Array.isArray(data.assignments)||data.assignments.some(a=>!a||!uuid.test(a.id)||typeof a.title!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(a.dueDate)||!Array.isArray(a.core)||!Array.isArray(a.responsive)||![...a.core,...a.responsive].every(validItem)))return;
-  host.replaceChildren(el('h3','Homework'));
+  host.replaceChildren(host.tagName==='DETAILS'?el('summary','Homework ('+data.assignments.length+')','mp-homework-summary'):el('h3','Homework'));
   if(!data.assignments.length){host.append(el('p','No homework has been assigned yet.'));return}
   for(const a of data.assignments){
    const row=el('section',undefined,'mp-homework-row');

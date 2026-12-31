@@ -1,4 +1,4 @@
-import {loadAssignedHomework} from './homework-assignment-delivery.mjs?v=7';
+import {loadAssignedHomework} from './homework-assignment-delivery.mjs?v=8';
 import {j277RevisionConfig} from '../tools/revision/j277-revision-config.mjs';
 const course=document.getElementById('myprogress')?.dataset.course==='H446'?'H446':'J277';
 const config=course==='H446'?(await import('../tools/revision/h446-practice-read-model.mjs')).h446RevisionConfig:j277RevisionConfig;
@@ -74,6 +74,33 @@ groupStyles.textContent=`
 #myprogress .mp-homework-response{grid-column:1/-1;min-width:0;margin:0}
 #myprogress .mp-homework-response:empty{display:none}
 #myprogress .mp-groups{display:grid;gap:5px}
+#myprogress .mp-paper-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#myprogress .mp-paper{border:1px solid #d3e1da;border-radius:10px;background:#fff;min-width:0;overflow:hidden;margin:0;padding:0}
+#myprogress .mp-paper-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#edf5f0;border-bottom:1px solid #d3e1da}
+#myprogress .mp-paper-title{display:grid;gap:2px;min-width:0}
+#myprogress .mp-paper-title strong{font-size:17px;line-height:1.2}
+#myprogress .mp-paper-title small{font-size:12px;color:#405d50}
+#myprogress .mp-paper-score{font-size:22px;font-weight:750;color:#246b55;white-space:nowrap;font-variant-numeric:tabular-nums}
+#myprogress .mp-paper-topics{display:grid}
+#myprogress .mp-topic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:9px 12px;border-bottom:1px solid #e4ebe7;min-width:0}
+#myprogress .mp-topic:last-child{border-bottom:0}
+#myprogress .mp-topic a{font-size:13px;font-weight:650;color:#164e3f;line-height:1.3;overflow-wrap:anywhere;text-decoration:none}
+#myprogress .mp-topic a:hover{text-decoration:underline}
+#myprogress .mp-topic a:focus-visible{outline:2px solid #176b65;outline-offset:2px}
+#myprogress .mp-topic-score{font-size:14px;font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#19382e}
+#myprogress .mp-topic-track{grid-column:1/-1;height:6px;background:#e6ebe8;border-radius:5px;overflow:hidden}
+#myprogress .mp-topic-fill{display:block;height:100%;border-radius:5px;background:#39816c}
+#myprogress .mp-topic-fill[data-band="middle"]{background:#b68b35}
+#myprogress .mp-topic-fill[data-band="lower"]{background:#bd7046}
+#myprogress .mp-topic-counts{grid-column:1/-1;font-size:11px;color:#47564e}
+#myprogress .mp-paper-legend{font-size:11px;color:#47564e;margin:5px 0 0;line-height:1.35}
+#myprogress #myProgressContent>.mp-homework{justify-self:end;width:max-content;max-width:100%;margin:0}
+#myprogress #myProgressContent>.mp-homework[open]{width:100%}
+#myprogress .mp-homework-summary{cursor:pointer;color:#245c48;font-size:13px;font-weight:700;padding:7px 10px;min-height:36px;box-sizing:border-box;border:1px solid #d3e1da;border-radius:7px;background:#f7faf8}
+#myprogress .mp-homework[open]>.mp-homework-summary{width:max-content;margin-left:auto;margin-bottom:8px}
+#myprogress .mp-homework-summary:focus-visible{outline:2px solid #176b65;outline-offset:2px}
+@media(max-width:760px){#myprogress .mp-paper-grid{grid-template-columns:minmax(0,1fr);gap:9px}}
+
 #myprogress .mp-group{border:1px solid #d3e1da;border-radius:8px;background:#fff;min-width:0}
 #myprogress .mp-group-summary{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 10px;padding:8px 10px;min-height:44px;box-sizing:border-box;cursor:pointer;line-height:1.25;list-style:none}
 #myprogress .mp-group-summary::-webkit-details-marker{display:none}
@@ -122,8 +149,25 @@ function render(data){
  ]){
   const card=el('div',undefined,'mp-card mp-achievement');card.append(el('strong',String(value)),el('span',name));cards.append(card);
  }
- const groups=el('div',undefined,'mp-groups');
+ const groups=el('div',undefined,course==='J277'?'mp-groups mp-paper-grid':'mp-groups');
  for(const group of groupsFor(data.progress,config.sections,course)){
+  if(course==='J277'){
+   const paper=el('article',undefined,'mp-paper'),head=el('div',undefined,'mp-paper-head'),title=el('div',undefined,'mp-paper-title');
+   title.append(el('strong','Paper '+group.id),el('small',group.id==='1'?'Computer systems':'Algorithms and programming'));
+   const score=el('span',group.mark===null?'—':group.mark+'%','mp-paper-score');score.setAttribute('aria-label',group.mark===null?'No marked results':group.mark+'% latest Revision marks');
+   head.append(title,score);paper.append(head);
+   const list=el('div',undefined,'mp-paper-topics');
+   for(const topic of group.topics){
+    const row=el('div',undefined,'mp-topic'),a=el('a',topic.id+' '+topic.title);
+    a.href=revisionPath+'?unit='+encodeURIComponent(topic.id)+'&progressPilot=1';
+    a.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();const frame=document.getElementById('computingRevisionFrame');frame.src=a.href;window.openTab('revisionhub');history.replaceState(null,'','#revisionhub');});
+    const mark=el('span',topic.mark===null?'—':topic.mark+'%','mp-topic-score');mark.setAttribute('aria-label',topic.mark===null?'No marked results':topic.mark+'% latest Revision marks');
+    const track=el('div',undefined,'mp-topic-track');track.setAttribute('aria-hidden','true');
+    if(topic.mark!==null){const fill=el('span',undefined,'mp-topic-fill');fill.style.width=topic.mark+'%';fill.dataset.band=topic.mark>=75?'upper':topic.mark>=60?'middle':'lower';track.append(fill);}
+    row.append(a,mark,track,el('span',topic.revision+' Revision · '+topic.lab+' CodeLab completed','mp-topic-counts'));list.append(row);
+   }
+   paper.append(list);groups.append(paper);continue;
+  }
   const details=el('details',undefined,'mp-group');
   const disclosure=el('summary',undefined,'mp-group-summary');
   const label=el('span',course==='J277'?'Paper '+group.id+' · '+(group.id==='1'?'Computer systems':'Algorithms and programming'):group.id+' '+group.title,'mp-group-label');
@@ -156,7 +200,7 @@ function render(data){
  revision.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();window.openTab('revisionhub');history.replaceState(null,'','#revisionhub');});
  const lab=el('a',undefined,'mp-action');lab.href=labPath+'?progressPilot=1';lab.append(progressIcon('code'),el('span','Practise CodeLab'));actions.append(revision,lab);
  const achievements=el('section');achievements.setAttribute('aria-label','My achievements');achievements.append(cards);
- const topics=el('section');topics.append(el('h3','Topic progress'),groups);
+ const topics=el('section');topics.append(el('h3','Topic progress'),groups);if(course==='J277')topics.append(el('p','Latest Revision marks · — means not marked yet. Select a topic to practise.','mp-paper-legend'));
  const more=el('details',undefined,'mp-more');more.append(el('summary','More about my results'),el('p',summary.attempts+' recorded attempts (excludes review-only events).'),el('p',summary.possible?summary.earned+' / '+summary.possible+' marks across marked activities.':'No marked attempts yet.'),el('p','Scores use your latest auto-marked and self-marked Revision results. Completing an activity does not necessarily mean you have mastered the topic. Activities linked to more than one topic may appear in multiple groups, but are counted only once in your overall results.'));
  root.replaceChildren(achievements,topics,actions,more);
  status.textContent=data.progress.length?'':'Start with Revision or CodeLab to build your progress.';
@@ -177,7 +221,7 @@ async function refresh({open=false}={}){
   if(run!==generation)return;
   if(token()!==bearer||!valid(data))throw Error('Invalid or changed session');
   render(data);setVisible(true);
-  const homework=el('section',undefined,'mp-homework');root.prepend(homework);
+  const homework=el('details',undefined,'mp-homework');homework.append(el('summary','Homework','mp-homework-summary'));root.prepend(homework);
   void loadAssignedHomework(homework,{course,bearer,isCurrent:()=>run===generation});
   if(open){window.openTab('myprogress');history.replaceState(null,'','#myprogress');}
  }catch{if(run===generation){root.replaceChildren();setVisible(false);status.textContent='';}}
