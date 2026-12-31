@@ -202,17 +202,23 @@ function mount(host,{back=false}={}){
  const canShowStaffProgress=!host.matches(".signal-wrap,.navwrap,.mobile-lesson-copy");
  const isLearningHub=host.matches(".home-work-links")&&document.body.classList.contains("learning-hub");
  const identity=element("span","Teacher");identity.hidden=true;identity.setAttribute("aria-label","Signed in as teacher");
- const myWork=isLearningHub?host.querySelector(".my-work-link"):null;
+ if(isLearningHub)host.querySelector(".my-work-link")?.remove();
  function hubRole(teacher){
   if(!isLearningHub)return;
   identity.hidden=!teacher;
-  if(myWork){myWork.hidden=teacher;myWork.style.display=teacher?"none":""}
   const preview=document.querySelector(".gateway-staff");if(preview)preview.hidden=teacher;
  }
  if(isLearningHub){nav.setAttribute("aria-label","Account");host.setAttribute("aria-label","Account");nav.append(identity,progress,login,state)}
  else nav.append(login,progress,state);
  host.append(nav);
- let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");hubRole(false);if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){hubRole(true);labelledIcon(progress,"Progress","progress");progress.href=teacherProgressHref();progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(active&&await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,"Progress","progress");progress.href=progressHref();progress.hidden=false;}}
+ let serial=0;async function render(){const run=++serial,active=signedIn();labelledIcon(login,active?"Log out":"Log in",active?"logout":"account");progress.hidden=true;progress.removeAttribute("href");hubRole(false);if(staffValid(staff())){if(await verifiedStaff()&&run===serial&&canShowStaffProgress){hubRole(true);labelledIcon(progress,"Progress","progress");progress.href=teacherProgressHref();progress.hidden=false;}else if(run===serial&&!staffValid(staff()))labelledIcon(login,"Log in","account");return;}if(!active)return;
+  if(isLearningHub){
+   const bearer=session();cohort="";
+   try{const data=await request("/v1/learner/overview",{},bearer);if(run!==serial||session()!==bearer)return;if(!["Y10","Y11","Y12","Y13"].includes(data.cohort))return;cohort=data.cohort;}
+   catch(e){if(run===serial&&session()===bearer&&[401,403].includes(e.status)){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);labelledIcon(login,"Log in","account");}return;}
+  }
+  if(await canViewProgress()&&run===serial&&valid(session())){labelledIcon(progress,isLearningHub?"My Progress":"Progress","progress");progress.href=progressHref();progress.hidden=false;}
+ }
  window.addEventListener("computing-session-changed",()=>{render();if(valid(session()))state.textContent="Signed in — your place is unchanged."});
  window.addEventListener("storage",e=>{if(e.key===KEY||e.key===STAFF||e.key===null)render()});
  window.addEventListener("pageshow",render);if(isLearningHub)window.addEventListener("hashchange",render);render();

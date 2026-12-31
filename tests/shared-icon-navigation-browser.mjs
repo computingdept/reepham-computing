@@ -126,6 +126,35 @@ for(const engine of [chromium,webkit]){
   await page.getByRole("button",{name:"Log out",exact:true}).click();await page.waitForURL(/synergy-computing-entrance\.html/);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),null);
  });
+ await check("learning-hub-account",async()=>{
+  allowed=true;
+  await page.goto(origin+"/learning-hub.html");
+  const nav=page.locator(".home-work-links");
+  await nav.getByRole("button",{name:"Log in",exact:true}).waitFor();
+  assert.equal(await nav.locator('a[href*="my-work.html"]').count(),0);
+  assert.equal(await nav.locator("a:visible").count(),0);
+  assert.equal(await page.locator(".gateway-grid .gateway-card").count(),4);
+  await nav.getByRole("button",{name:"Log in",exact:true}).click();
+  const dialog=page.getByRole("dialog");
+  await dialog.getByLabel("Username").fill("fixture");
+  await dialog.getByLabel("4-digit PIN").fill("1234");
+  await dialog.getByRole("button",{name:"Log in",exact:true}).click();
+  await dialog.waitFor({state:"hidden"});
+  const progress=nav.getByRole("link",{name:"My Progress",exact:true});
+  await progress.waitFor();
+  await page.reload();
+  await progress.waitFor();
+  const target=new URL(await progress.getAttribute("href"),origin);
+  assert.equal(target.pathname,"/"+course+"-hub.html");
+  assert.equal(target.searchParams.get("year"),cohort.slice(1));
+  assert.equal(target.hash,"#myprogress");
+  assert.equal(await nav.locator('a[href*="my-work.html"]').count(),0);
+  await nav.getByRole("button",{name:"Log out",exact:true}).click();
+  await page.waitForURL(/synergy-computing-entrance\.html/);
+  await page.goto(origin+"/learning-hub.html");
+  await nav.getByRole("button",{name:"Log in",exact:true}).waitFor();
+  assert.equal(await nav.locator("a:visible").count(),0);
+ });
  await check("public-entrance",async()=>{
   for(const entrance of ["/","/synergy-computing-entrance.html"]){
    await page.goto(origin+entrance);
@@ -148,7 +177,7 @@ for(const engine of [chromium,webkit]){
    await page.waitForURL(/learning-hub\.html/);
    assert.equal(await page.evaluate(()=>sessionStorage.getItem("rhs-computing-teacher-session-v1")),"T."+"A".repeat(43));
    await page.locator(".home-work-links a[href*='#teacherprogress']").waitFor({state:"visible"});
-   assert.equal(await page.locator(".home-work-links .my-work-link").isVisible(),false);
+   assert.equal(await page.locator(".home-work-links .my-work-link").count(),0);
    assert.equal(await page.locator(".gateway-staff").isVisible(),false);
    assert.equal(await page.locator(".home-work-links [aria-label='Signed in as teacher']").isVisible(),true);
    await page.evaluate(()=>sessionStorage.removeItem("rhs-computing-teacher-session-v1"));
