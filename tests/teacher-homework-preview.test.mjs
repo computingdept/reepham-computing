@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {buildPool,planPreview} from '../assets/teacher-homework-preview-model.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {buildPool,planPreview,replacementOptions,replacePlanQuestion} from '../assets/teacher-homework-preview-model.mjs';
 const topic='1.1.1',prior='1.1.2',unseen='1.1.3';
 const item=(id,ref=topic,course='J277',kind='auto')=>({id,course,kind,marks:kind==='auto'?1:4,refs:[ref],text:'Fixture prompt',minutes:kind==='auto'?1:6});
 const pool=[...Array.from({length:35},(_,i)=>item('core-'+String(i).padStart(2,'0'))),...Array.from({length:15},(_,i)=>item('prior-'+i,prior)),item('core-exam',topic,'J277','self_marks'),item('untaught',unseen),item('other',topic,'H446'),{...item('mixed'),refs:[topic,unseen]}];
@@ -25,4 +25,19 @@ test('original source text only and registered IDs; reject holds and figures',()
  const index={byUnit:{a:{recall:[recall,held,{...recall,id:'missing'}],exam:[exam]},b:{recall:[recall],exam:[]}}};
  const registry={a:['J277','auto',1,[topic]],b:['J277','self_marks',4,[topic]],c:['J277','auto',1,[topic]]};
  const result=buildPool(index,registry,'J277');assert.deepEqual(result.map(x=>x.id),['a']);assert.equal(result[0].text,'Original question?');
+});
+
+test('replacement remains taught, same type and duration, and never duplicates any recipient Core',()=>{
+ const result=planPreview({pool,course:'J277',coreTopic:topic,taughtTopics:[prior],coreMinutes:25,responsiveMinutes:15,reports});
+ const before=result.core.minutes;const options=replacementOptions(result,null,1);
+ assert.ok(options.length>0);assert.ok(options.every(x=>x.kind===result.core.items[1].kind&&x.minutes===result.core.items[1].minutes&&x.refs.every(s=>s===topic||s===prior)&&!result.students.some(student=>student.responsive.items.some(q=>q.id===x.id))));
+ assert.equal(replacePlanQuestion(result,null,1,'untaught'),false);
+ assert.equal(replacePlanQuestion(result,null,1,options[0].id),true);
+ assert.equal(result.core.minutes,before);
+ assert.equal(result.core.items[1].id,options[0].id);
+ const responsive=result.students[0].responsive;
+ const available=replacementOptions(result,0,0);
+ assert.ok(available.every(x=>!result.core.items.some(q=>q.id===x.id)&&!responsive.items.some(q=>q.id===x.id)));
+ assert.equal(replacePlanQuestion(result,0,0,result.core.items[0].id),false);
+ assert.equal(result.students[0].repeated,1);
 });

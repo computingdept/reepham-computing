@@ -16,7 +16,7 @@ function clear(){seq++;controller?.abort();controller=null;reports=[];loadedYear
 const pct=v=>v===null?'—':v+'%';
 function paint(){
  root.replaceChildren();const y=year(),cohort='Y'+y;
- root.append(node('h2','Year '+y+' · Progress'),node('p','Teacher · Read-only evidence from the two approved pilot accounts. Not a complete class roster.','sub'));
+ root.append(node('h2','Year '+y+' · Progress'),node('p',mode==='Homework'?'Teacher · Homework pilot only. Not a complete class roster.':'Teacher · Read-only evidence from the two approved pilot accounts. Not a complete class roster.','sub'));
  const years=node('div',undefined,'tp-years');years.setAttribute('role','group');years.setAttribute('aria-label','Select progress year group');
  for(const choice of ['10','11','12','13']){
   const b=node('button','Y'+choice);b.type='button';b.setAttribute('aria-label','Progress Year '+choice);b.setAttribute('aria-pressed',String(choice===y));
@@ -30,7 +30,7 @@ function paint(){
  if(loadedYear!==y)return;
  if(mode==='Homework'){
   const preview=node('section');root.append(preview);
-  void import('./teacher-homework-preview.mjs?v=20261231-delivery1').then(module=>{if(preview.isConnected)void module.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports})}).catch(()=>{if(preview.isConnected)preview.textContent='Homework preview unavailable. Reload Progress.'});
+  void import('./teacher-homework-preview.mjs?v=20261231-simple1').then(module=>{if(preview.isConnected)void module.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports})}).catch(()=>{if(preview.isConnected)preview.textContent='Homework preview unavailable. Reload Progress.'});
   return;
  }
  if(!reports.length){root.append(node('p','No approved pilot accounts in this year group.'));return}

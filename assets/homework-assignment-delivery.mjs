@@ -13,16 +13,16 @@ async function request(path,bearer,{method='GET',body}={}){
   return await res.json();
  }finally{clearTimeout(timer)}
 }
-export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopics,plannerForm}){
+export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopics,plannerForm,defaultTitle='',onAssigned=()=>{}}){
  const bearer=token(STAFF),status=el('p','Checking assignment availability…','sub');status.setAttribute('role','status');host.append(status);
  if(!/^T\.[A-Za-z0-9_-]{43}$/.test(bearer)){status.textContent='Teacher sign-in required.';return;}
  try{const ready=await request('/teacher/homework-assignments',bearer);if(ready.enabled!==true||ready.pilotOnly!==true)throw Error('Disabled');}
  catch{if(host.isConnected)status.textContent='Assignment delivery is not enabled. Nothing has been assigned.';return}
  if(!host.isConnected||token(STAFF)!==bearer)return;
- if(!result.core.items.length||!result.students.length||result.students.some(s=>!s.responsive.items.length)){status.textContent='Choose a plan with Core and Responsive questions for each recipient.';return}
+ if(!result.core.items.length||!result.students.length||result.students.some(s=>!s.responsive.items.length)){status.textContent='Add previously taught topics until every recipient has both Core and Responsive questions.';return}
  status.textContent='Review the questions and deadline before assigning to the listed pilot students.';
  const form=el('form'),title=el('input'),due=el('input'),titleLabel=el('label','Homework title '),dueLabel=el('label','Due date ');
- title.required=true;title.minLength=3;title.maxLength=90;title.type='text';titleLabel.append(title);
+ title.required=true;title.minLength=3;title.maxLength=90;title.type='text';title.value=defaultTitle;titleLabel.append(title);
  due.type='date';due.required=true;due.min=localDate();dueLabel.append(due);
  const button=el('button','Assign homework');button.type='submit';
  const review=el('input');review.type='checkbox';review.required=true;const reviewLabel=el('label');reviewLabel.append(review,document.createTextNode(' I have reviewed the selected questions, recipients and estimated time.'));
@@ -42,7 +42,7 @@ export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopi
    if(!host.isConnected||token(STAFF)!==bearer)return;
    status.textContent='Assigned to '+r.recipientCount+' pilot student'+(r.recipientCount===1?'':'s')+'. Available in My Progress.';
    form.replaceChildren();pending=false;
-   controls.forEach((x,i)=>{if(plannerForm.contains(x))x.disabled=previouslyDisabled[i]});
+   controls.forEach((x,i)=>{if(plannerForm.contains(x))x.disabled=previouslyDisabled[i]});onAssigned();
   }catch(error){
    if(!host.isConnected||token(STAFF)!==bearer)return;
    status.textContent=(error.message||'Unable to confirm assignment.')+' Retry the same plan if necessary.';

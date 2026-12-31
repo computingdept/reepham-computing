@@ -16,7 +16,7 @@ export function buildPool(index,registry,course){
   if(meta[1]==='self_marks'&&(item.kind!=='exam'||r.visual_status!=='not_required'||r.rhs_visual_question_svg||r.rhs_visual_answer_svg||Number(r.marks)!==meta[2]))continue;
   const text=meta[1]==='auto'?r.question:r.rhs_question_text;
   if(!text?.trim()||!Number.isInteger(meta[2])||meta[2]<1)continue;
-  pool.push({id:item.id,course,kind:meta[1],marks:meta[2],refs:[...new Set(meta[3])],text,minutes:estimateMinutes(meta[1],meta[2]),review:item.review||r.validation_status||''});
+  pool.push({id:item.id,course,kind:meta[1],marks:meta[2],refs:[...new Set(meta[3])],text,answer:meta[1]==='auto'?(r.answer||''):(r.model_student_answer||''),minutes:estimateMinutes(meta[1],meta[2]),review:item.review||r.validation_status||''});
  }
  return pool.sort((a,b)=>a.id.localeCompare(b.id));
 }
@@ -47,6 +47,7 @@ export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,r
  const exams=corePool.filter(c=>c.kind==='self_marks').sort((a,b)=>a.minutes-b.minutes||a.id.localeCompare(b.id));
  const recall=corePool.filter(c=>c.kind==='auto');
  const core=fill([...exams.slice(0,1),...recall.slice(0,Math.floor(coreMinutes/3)),...exams.slice(1),...recall.slice(Math.floor(coreMinutes/3))],coreMinutes);
+ core.candidates=corePool;
  const shared=new Set(core.items.map(x=>x.id));
  const students=reports.filter(r=>r.course===course).map(report=>{
   const {histories,topics}=history(report);
@@ -60,9 +61,29 @@ export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,r
    const reason=recurring?'Retry a repeatedly missed question':weak?'Revisit a question with a recorded error':topicWeak?'Practise a specification point with recorded errors':!rows.length&&secure?'New practice on previously successful content':!rows.length?'Gather evidence on teacher-confirmed taught content':'Spaced revisit of an existing marked question';
    return {...c,value,reason};
   };
-  const candidates=eligible.filter(c=>!shared.has(c.id)).map(score).sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id));
-  const responsive=fill(candidates,responsiveMinutes);
-  return {username:report.username,responsive};
+  const candidates=eligible.map(score).sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id));
+  const responsive=fill(candidates.filter(c=>!shared.has(c.id)),responsiveMinutes);
+  responsive.candidates=candidates;
+  const repeated=[...histories.values()].filter(rows=>rows.length>=2&&rows.slice(-2).every(r=>r.mark<r.maxMark)).length;
+  return {username:report.username,responsive,repeated};
  });
  return {course,core,students,coreMinutes,responsiveMinutes};
+}
+
+// A replacement preserves the kind and estimated duration, and cannot overlap Core
+// with any recipient's Responsive plan or repeat within the selected part.
+export function replacementOptions(result,studentIndex,itemIndex){
+ const part=studentIndex===null?result.core:result.students[studentIndex]?.responsive;
+ const item=part?.items[itemIndex];if(!item)return [];
+ const used=new Set(part.items.map(x=>x.id));
+ if(studentIndex===null){for(const student of result.students)for(const x of student.responsive.items)used.add(x.id);}
+ else for(const x of result.core.items)used.add(x.id);
+ return (part.candidates||[]).filter(x=>!used.has(x.id)&&x.kind===item.kind&&x.minutes===item.minutes);
+}
+export function replacePlanQuestion(result,studentIndex,itemIndex,id){
+ const candidate=replacementOptions(result,studentIndex,itemIndex).find(x=>x.id===id);
+ if(!candidate)return false;
+ const part=studentIndex===null?result.core:result.students[studentIndex].responsive;
+ part.items[itemIndex]=candidate;
+ return true;
 }
