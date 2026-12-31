@@ -3,6 +3,7 @@
 
 import {pilotAllowed,validateRevisionAttempt,saveRevisionAttempt,revisionProgress} from './revision-progress.mjs';
 import {isTeacherToken,teacherSignIn,teacherSession,teacherSignOut} from './teacher-auth.mjs';
+import {homeworkPilotRoster,assignmentStoreReady,issueHomework,learnerHomework} from './homework-assignment-store.mjs';
 
 const CODE_PATTERN = /^P-[A-HJ-NP-Z2-9]{10}$/;
 const ITEM_PATTERN = /^(j277|h446)-(?:skill|practice)-[a-z0-9-]{1,80}$/;
@@ -764,6 +765,13 @@ async function handle(request, env) {
     return result ? respond(result) : respond({ error: 'Attempt identifier already used for a different result.' }, 409);
   }
 
+  if (path === '/v1/learner/homework-assignments' && request.method === 'GET') {
+    if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1')return respond({error:'Homework pilot unavailable'},404);
+    const student=await sessionLearner(request,env);
+    if(!student)return respond({error:'Please sign in'},401);
+    if(!pilotAllowed(student,env.REVISION_PROGRESS_PILOT_CODES))return respond({error:'Homework pilot unavailable'},403);
+    return respond(await learnerHomework(env.DB,student,env.REVISION_PROGRESS_PILOT_CODES));
+  }
   if (path === '/v1/learner/overview' && request.method === 'POST') {
     const student = await sessionLearner(request, env);
     if (!student) return respond({ error: 'Please sign in to My Work.' }, 401);
@@ -897,6 +905,15 @@ async function handle(request, env) {
     // No raw TEACHER_TOKEN fallback, including when a credential is missing.
     if (!await teacherSession(env,bearer)) return respond({error:'Teacher access required'},401);
     if (path === '/v1/teacher/session' && request.method === 'POST') return respond({role:'teacher'});
+    if(path==='/v1/teacher/homework-assignments'&&['GET','POST'].includes(request.method)){
+      if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1')return respond({error:'Homework pilot unavailable'},404);
+      await assignmentStoreReady(env.DB);
+      const roster=await homeworkPilotRoster(env.DB,env.REVISION_PROGRESS_PILOT_CODES);
+      if(!roster.length)return respond({error:'Homework pilot not configured'},403);
+      if(request.method==='GET')return respond({enabled:true,pilotOnly:true});
+      const result=await issueHomework(env.DB,await jsonBody(request),{roster,pilotSecret:env.REVISION_PROGRESS_PILOT_CODES,today:ukToday()});
+      const {status,...payload}=result;return respond(payload,status);
+    }
     // Existing pilot allowlist only; never return login keys or raw practice codes.
     if (path === '/v1/teacher/cohort-progress' && request.method === 'POST') {
       const {cohort} = await jsonBody(request);
