@@ -19,7 +19,7 @@ test('H446 teacher-controlled allocation within 300 minutes',()=>{
  assert.equal(planPreview({pool,course:'H446',coreTopic:topic,coreMinutes:60,responsiveMinutes:30,reports:[]}).coreMinutes,60);
 });
 test('original source text only and registered IDs; reject holds and figures',()=>{
- const recall={id:'a',kind:'recall',flags:[],record:{format:'mcq',question:'Original question?',question_resources_json:'[]'}};
+ const recall={id:'a',kind:'recall',flags:[],record:{format:'mcq',question:'Original question?',answer:'Correct',correct_option:'A',options_json:'["Correct","Wrong 1","Wrong 2","Wrong 3"]',question_resources_json:'[]'}};
  const exam={id:'b',kind:'exam',flags:[],record:{rhs_question_text:'Original exam',visual_status:'requires_source_figure_review',marks:'4'}};
  const held={...recall,id:'c',flags:['revision_hold']};
  const index={byUnit:{a:{recall:[recall,held,{...recall,id:'missing'}],exam:[exam]},b:{recall:[recall],exam:[]}}};
