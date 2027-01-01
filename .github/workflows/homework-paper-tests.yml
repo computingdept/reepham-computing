@@ -1,0 +1,23 @@
+name: Homework paper tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/my-work-worker/src/homework-paper-store.mjs'
+      - 'cloudflare/my-work-worker/src/homework-response-store.mjs'
+      - 'cloudflare/my-work-worker/proposed-migrations/homework-paper.sql'
+      - 'cloudflare/my-work-worker/test/homework-paper-store.test.mjs'
+      - '.github/workflows/homework-paper-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test cloudflare/my-work-worker/test/homework-paper-store.test.mjs cloudflare/my-work-worker/test/homework-response-store.test.mjs
