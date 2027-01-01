@@ -51,11 +51,23 @@ const style=node('style');style.textContent='#teacherProgressTab[hidden]{display
 #teacherprogress .tp-priority p{margin:4px 0;font-size:12px}
 #teacherprogress .tp-compact-details{font-size:12px;margin:8px 0}
 #teacherprogress .tp-student-profile{min-width:0;padding:10px;border:1px solid #d3e1da;border-radius:9px;margin:3px 0 9px;background:#f8faf9}
-#teacherprogress .tp-student-profile .tp-paper{margin:6px 0 8px}
-#teacherprogress .tp-student-profile th{background:#f2f6f4;font-size:12px;white-space:nowrap}
-#teacherprogress .tp-student-profile td{font-size:13px;padding:5px 8px}
+#teacherprogress .tp-student-profile .tp-paper{margin:0;min-width:0}
+#teacherprogress .tp-student-profile .tp-paper-grid{gap:8px;margin:6px 0 8px}
+#teacherprogress .tp-student-profile .tp-paper-head{padding:7px 10px}
+#teacherprogress .tp-student-profile .tp-paper-head small{display:block;line-height:1.3}
+#teacherprogress .tp-student-profile .tp-paper-grid table{table-layout:fixed}
+#teacherprogress .tp-student-profile .tp-paper-grid :is(th,td):first-child{width:57%;overflow-wrap:anywhere}
+#teacherprogress .tp-student-profile .tp-paper-grid :is(th,td):not(:first-child){width:14.333%;white-space:normal;overflow-wrap:anywhere}
+#teacherprogress .tp-student-profile .tp-paper-grid .tp-subspec>td{width:auto}
+#teacherprogress .tp-student-profile .tp-paper-grid .tp-subspec table :is(th,td):first-child{width:46%}
+#teacherprogress .tp-student-profile .tp-paper-grid .tp-subspec table :is(th,td):not(:first-child){width:18%}
+#teacherprogress .tp-student-profile .tp-paper-grid .tp-topic-toggle{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+#teacherprogress .tp-student-profile>p.sub{margin:6px 0 0;font-size:11px;font-weight:400;line-height:1.4}
+@media(max-width:900px){#teacherprogress .tp-student-profile .tp-paper-grid{grid-template-columns:minmax(0,1fr)}}
+#teacherprogress .tp-student-profile th{background:#f2f6f4;font-size:11px;padding:6px 5px;white-space:nowrap}
+#teacherprogress .tp-student-profile td{font-size:12px;padding:3px 5px}
 #teacherprogress .tp-student-profile :is(th,td):not(:first-child){text-align:right}
-#teacherprogress .tp-student-profile button.tp-topic-toggle,#teacherprogress .tp-student-profile button.tp-activity-link{display:inline-block;width:auto;border:0;padding:6px 2px;border-radius:4px;background:transparent;color:#164e3f;min-height:32px;font-size:13px;text-align:left;font-weight:650}
+#teacherprogress .tp-student-profile button.tp-topic-toggle,#teacherprogress .tp-student-profile button.tp-activity-link{display:inline-block;width:auto;border:0;padding:6px 2px;border-radius:4px;background:transparent;color:#164e3f;min-height:32px;font-size:12px;text-align:left;font-weight:650}
 #teacherprogress .tp-student-profile button.tp-activity-link{text-align:right;min-width:32px;text-decoration:underline}
 #teacherprogress .tp-student-profile button:is(.tp-topic-toggle,.tp-activity-link):hover{background:#e8f2ed}
 #teacherprogress .tp-student-profile .tp-score-green{color:#247043;font-weight:700}
@@ -111,6 +123,7 @@ function studentProfile(report,result){
   }
   title.focus({preventScroll:true});activity.scrollIntoView({block:'nearest'});
  }
+ const paperGrid=node('div',undefined,'tp-paper-grid');
  function activityCell(tr,spec,kind,label,value){const td=tr.insertCell(),b=node('button',String(value),'tp-activity-link');b.type='button';b.setAttribute('aria-label',spec.id+' '+label+': '+value+' — view records');b.onclick=()=>showActivity(spec,kind,label);td.append(b)}
  for(const id of ['1','2']){
   const paper=node('article',undefined,'tp-paper'),heading=node('div',undefined,'tp-paper-head');heading.append(node('strong',(course==='J277'?'Paper ':'Component ')+id),node('small',id==='1'?'Computer systems':'Algorithms and programming'));paper.append(heading);
@@ -127,9 +140,9 @@ function studentProfile(report,result){
     td.append(sub);
    };
   }
-  const wrap=node('div',undefined,'results-scroll');wrap.append(t);paper.append(wrap);host.append(paper);
+  const wrap=node('div',undefined,'results-scroll');wrap.append(t);paper.append(wrap);paperGrid.append(paper);
  }
- host.append(node('p','Revision = completed activities; score = latest recorded marks; Recall = correct / marked; Exam = self-awarded marks / maximum. — means no marked evidence. Multi-mapped activities can appear in more than one topic.','sub'),activity);
+ host.append(paperGrid,node('p','Revision = completed activities; score = latest recorded marks; Recall = correct / marked; Exam = self-awarded marks / maximum. — means no marked evidence. Multi-mapped activities can appear in more than one topic.','sub'),activity);
  return host;
 }
 
