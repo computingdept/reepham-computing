@@ -22,10 +22,10 @@ export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopi
  catch{if(host.isConnected)status.textContent='Assignment delivery is not enabled. Nothing has been assigned.';return}
  if(!host.isConnected||token(STAFF)!==bearer)return;
  const canAssign=()=>selectedQuestions(result.core).length>0&&result.students.length>0&&result.students.every(s=>selectedQuestions(s.responsive).length>0);
- const form=el('form'),title=el('input'),due=el('input'),titleLabel=el('label','Homework title '),dueLabel=el('label','Due date ');
+ const form=el('form'),title=el('input'),due=el('input'),titleLabel=el('label','Homework name '),dueLabel=el('label','Deadline ');
  title.required=true;title.minLength=3;title.maxLength=90;title.type='text';title.value=defaultTitle;titleLabel.append(title);
  due.type='date';due.required=true;due.min=localDate();dueLabel.append(due);
- const button=el('button','Assign homework');button.type='submit';
+ const button=el('button','Assign to '+result.students.length+' students');button.type='submit';
  const review=el('input');review.type='checkbox';review.required=true;const reviewLabel=el('label');reviewLabel.append(review,document.createTextNode(' I have reviewed the selected questions, recipients and estimated time.'));
  form.append(titleLabel,el('div'),dueLabel,el('div'),reviewLabel,el('div'),button);host.append(form);
  let pending=false,assigned=false,requestId=crypto.randomUUID(),lastPayload=null;
@@ -41,13 +41,13 @@ export async function mountAssignHomework(host,{result,year,coreTopic,taughtTopi
   const payload=JSON.stringify(input);
   if(lastPayload!==null&&lastPayload!==payload)requestId=crypto.randomUUID();
   lastPayload=payload;
-  pending=true;onPendingChange(true);const controls=[...form.querySelectorAll('input,button'),...plannerForm.querySelectorAll('input,select,button')];const previouslyDisabled=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);
+  pending=true;onPendingChange(true);const controls=[...new Set([...form.querySelectorAll('input,button'),...plannerForm.querySelectorAll('input,select,button')])];const previouslyDisabled=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);
   status.textContent='Assigning homework…';
   try{
    const r=await request('/teacher/homework-assignments',bearer,{method:'POST',body:{requestId,...input}});
    if(r.id!==requestId||r.recipientCount!==input.students.length)throw Error('Unable to confirm the assignment. Retry the same plan.');
    if(!host.isConnected||token(STAFF)!==bearer)return;
-   status.textContent='Assigned to '+r.recipientCount+(pilotOnly?' pilot student':' student')+(r.recipientCount===1?'':'s')+'. Available in My Progress.';
+   status.textContent='Assigned: '+input.title+' · Due '+input.dueDate.split('-').reverse().join('/')+' · '+r.recipientCount+(pilotOnly?' pilot student':' student')+(r.recipientCount===1?'':'s')+'. Available in My Progress.';
    form.replaceChildren();pending=false;assigned=true;onPendingChange(false);
    controls.forEach((x,i)=>{if(plannerForm.contains(x))x.disabled=previouslyDisabled[i]});onAssigned();
   }catch(error){

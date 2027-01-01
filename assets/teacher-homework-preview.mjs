@@ -1,4 +1,4 @@
-import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=20261231-cohort1';
+import {mountAssignHomework} from './homework-assignment-delivery.mjs?v=20270101-ux3';
 import {mountStudentPreview} from './teacher-homework-student-preview.mjs?v=20261230-responsive2';
 import {planPreview,replacementOptions,replacePlanQuestion,selectedQuestions,setQuestionIncluded} from './teacher-homework-preview-model.mjs?v=5';
 import {loadHomeworkPool as load} from './homework-question-pool.mjs?v=2';
@@ -11,7 +11,7 @@ function showQuestion(target,item){
  target.append(n('p',item.text,'hw-question'));
  if(item.answer){const answer=n('details');answer.append(n('summary','Show answer'),n('p',item.answer));target.append(answer);}
 }
-function renderPart(target,result,studentIndex,onEdit,isAssigned){
+function renderPart(target,result,studentIndex,onEdit,isAssigned,showQuestions=true){
  const student=studentIndex===null?null:result.students[studentIndex];
  const part=student?student.responsive:result.core;
  const budget=student?result.responsiveMinutes:result.coreMinutes;
@@ -29,7 +29,7 @@ function renderPart(target,result,studentIndex,onEdit,isAssigned){
   else if(!student.repeated)target.append(n('p','No question recommendations within the current selection.','sub'));
  }
  if(part.shortfall)target.append(n('p',part.shortfall+' min below target. '+(part.excludedIds?.length?'Re-tick questions or keep the shorter plan.':student?'More previously taught topics may help.':'Review the available questions.'),'hw-plan-shortfall'));
- if(!part.items.length)return;
+ if(!showQuestions||!part.items.length)return;
  const review=n('details',undefined,'hw-plan-questions');review.dataset.homeworkPart=student?'responsive':'core';review.open=wasOpen;
  review.append(n('summary','Review questions ('+selected.length+' of '+part.items.length+' selected)'));
  const list=n('ol',undefined,'hw-plan-question-list');
@@ -115,7 +115,15 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
 #teacherprogress .hw-planner .hw-assignment-host form>button{grid-column:1/-1;justify-self:start;min-height:44px;background:#215846;color:white;font-weight:700}
 #teacherprogress .hw-planner button:disabled{opacity:.55;cursor:not-allowed}
 #teacherprogress .hw-planner :is(button,input,select,summary):focus-visible{outline:2px solid #176b65;outline-offset:2px}
-#teacherprogress .hw-planner .hw-preview-extra{margin:0}
+#teacherprogress .hw-planner .hw-preview-button{justify-self:start;font-size:13px;min-height:38px;background:#fff;color:#215846}
+#teacherprogress .hw-planner .hw-preview-dialog{position:fixed;inset:0;margin:auto;width:min(900px,calc(100vw - 32px));max-width:none;max-height:min(85dvh,850px);border:1px solid #d3e1da;border-radius:14px;background:#fff;color:#20332b;padding:0;overflow:hidden;box-shadow:0 16px 60px #162b2333}
+#teacherprogress .hw-planner .hw-preview-dialog[open]{display:flex;flex-direction:column}
+#teacherprogress .hw-planner .hw-preview-dialog::backdrop{background:rgba(20,38,30,.38)}
+#teacherprogress .hw-planner .hw-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #dce5e0;background:#f6f9f7;flex:none}
+#teacherprogress .hw-planner .hw-dialog-head h3{font-size:16px;margin:0}
+#teacherprogress .hw-planner .hw-dialog-head button{min-height:40px;flex:none}
+#teacherprogress .hw-planner .hw-dialog-body{padding:12px 16px;overflow:auto;min-height:0;overscroll-behavior:contain}
+@media(max-width:600px){#teacherprogress .hw-planner .hw-preview-dialog{width:calc(100vw - 16px);max-height:92dvh}#teacherprogress .hw-planner .hw-preview-button{min-height:44px}}
 @media(max-width:700px){#teacherprogress .hw-planner .hw-plan-grid,#teacherprogress .hw-planner .hw-assignment-host form{grid-template-columns:minmax(0,1fr)}#teacherprogress .hw-planner .hw-step{padding:9px}#teacherprogress .hw-planner .hw-primary{min-height:44px}}
  `;
  const header=n('div',undefined,'hw-planner-head');header.append(n('h3','Set homework'),n('span',reports.length+' students · '+(course==='J277'?'40 min weekly':'5 hours weekly'),'sub'));host.replaceChildren(style,header);
@@ -148,7 +156,7 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
  }else budgetRow.append(n('span','Core: 25 min'),n('span','Responsive: 15 min'));
  form.append(budgetRow);
  const submit=n('button','Generate homework plan','hw-primary');submit.type='submit';const formHint=n('p','','sub');formHint.setAttribute('role','status');form.append(submit,formHint);
- const review=n('section',undefined,'hw-step'),delivery=n('section',undefined,'hw-step');planningArea.append(form,review);host.append(planningArea,delivery);
+ const review=n('section',undefined,'hw-step'),delivery=n('section',undefined,'hw-step');planningArea.append(form,delivery,review);host.append(planningArea);
  form.addEventListener('change',()=>{updateTopicSummary();const hadPlan=review.childElementCount>0;review.replaceChildren();delivery.replaceChildren();if(hadPlan)formHint.textContent='Choices updated. Generate the homework plan again.'});
  form.addEventListener('submit',e=>{
   e.preventDefault();formHint.textContent='';review.replaceChildren();delivery.replaceChildren();confirmed.open=false;
@@ -160,21 +168,33 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
    for(const c of form.querySelectorAll('input[name=taught]'))c.checked=confirmedTopics.includes(c.value);
    updateTopicSummary();try{localStorage.setItem(storageKey,JSON.stringify(confirmedTopics))}catch{}
    const topic=topics.find(t=>t.id===coreTopic);
-   review.append(n('h4','2. Review homework plan'),n('p',topic.id+' · '+topic.title,'sub'));
+   review.append(n('h4','Homework plan'),n('p',topic.id+' · '+topic.title+' · Review questions in a separate window.','sub'));
    const grid=n('div',undefined,'hw-plan-grid'),coreCard=n('section',undefined,'hw-plan-card'),responsiveCard=n('section',undefined,'hw-plan-card');
-   const coreView=n('div',undefined,'hw-part-content');
-   coreCard.append(n('h4','Core'),n('p','Same questions for everyone','sub'),coreView);
-   const responsiveSummary=n('div',undefined,'hw-part-content'),studentList=n('details'),studentListLabel=n('summary');
-   const list=n('div',undefined,'hw-student-list');studentList.append(studentListLabel,list);
-   responsiveCard.append(n('h4','Responsive'),n('p','Personalised practice · '+result.responsiveMinutes+' min per student','sub'),responsiveSummary,studentList);
+   function previewDialog(title,buttonLabel){
+    const dialog=n('dialog',undefined,'hw-preview-dialog'),head=n('div',undefined,'hw-dialog-head'),body=n('div',undefined,'hw-dialog-body'),close=n('button','Close');
+    dialog.setAttribute('aria-label',title);close.type='button';close.onclick=()=>dialog.close();head.append(n('h3',title),close);dialog.append(head,body);
+    const trigger=n('button',buttonLabel,'hw-preview-button');trigger.type='button';
+    trigger.onclick=()=>{if(!dialog.open)dialog.showModal()};
+    dialog.addEventListener('close',()=>{if(trigger.isConnected)trigger.focus({preventScroll:true})});
+    return {dialog,body,trigger};
+   }
+   const corePreview=previewDialog('Core homework · Review questions','Preview questions');
+   const coreView=n('div',undefined,'hw-part-content'),coreQuestions=n('div',undefined,'hw-part-content');corePreview.body.append(coreQuestions);
+   coreCard.append(n('h4','Core'),n('p','Same questions for everyone','sub'),coreView,corePreview.trigger);
+   corePreview.trigger.addEventListener('click',()=>{const details=coreQuestions.querySelector('details[data-homework-part]');if(details)details.open=true});
+   const responsiveSummary=n('div',undefined,'hw-part-content'),responsivePreview=previewDialog('Responsive homework · Review by student','Preview by student');
+   const list=n('div',undefined,'hw-student-list');responsivePreview.body.append(list);
+   responsiveCard.append(n('h4','Responsive'),n('p','Personalised practice · '+result.responsiveMinutes+' min per student','sub'),responsiveSummary,responsivePreview.trigger);
    const studentViews=[],studentLabels=[];
    for(const student of result.students){const item=n('details'),label=n('summary'),section=n('div',undefined,'hw-part-content');studentViews.push(section);studentLabels.push(label);item.append(label,section);list.append(item)}
    grid.append(coreCard,responsiveCard);review.append(grid);
-   const studentView=n('section'),open=n('button','Preview student exam screen');open.type='button';
+   const examPreview=previewDialog('Student exam screen · Preview only','Preview student exam screen');
+   const studentView=examPreview.body,open=examPreview.trigger;
    let assigned=false,pending=false;
    const isAssigned=()=>assigned||pending;
    const render=()=>{
-    renderPart(coreView,result,null,onEdit,isAssigned);
+    renderPart(coreView,result,null,onEdit,isAssigned,false);
+    renderPart(coreQuestions,result,null,onEdit,isAssigned);
     studentViews.forEach((view,i)=>{renderPart(view,result,i,onEdit,isAssigned);const st=result.students[i];studentLabels[i].textContent=st.username+' · '+st.responsive.minutes+' min · '+plural(selectedQuestions(st.responsive).length,'question')});
     const ready=result.students.filter(st=>selectedQuestions(st.responsive).length>0).length;
     const short=result.students.filter(st=>st.responsive.shortfall>0).length;
@@ -189,16 +209,17 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
     }else if(result.students.length){
      responsiveSummary.append(n('p','Questions ready for every student.','hw-ready-note'));
     }
-    studentListLabel.textContent='Review by student ('+result.students.length+')';
+    responsivePreview.trigger.textContent='Preview by student ('+result.students.length+')';
+    corePreview.trigger.disabled=!result.core.items.length;
     open.disabled=!selectedQuestions(result.core).some(x=>x.kind==='self_marks');
    };
    function onEdit(){
     studentView.replaceChildren();render();
     assignHost.dispatchEvent(new Event('homework-plan-changed'));
    }
-   open.addEventListener('click',()=>{const sample=selectedQuestions(result.core).filter(x=>x.kind==='self_marks');if(sample.length){mountStudentPreview(studentView,{course,items:sample});studentView.scrollIntoView({block:'start'})}});
-   const extra=n('details',undefined,'hw-preview-extra');extra.append(n('summary','Preview student exam screen'),open,studentView);review.append(extra);render();
-   delivery.append(n('h4','3. Set deadline and assign to '+result.students.length+' students'));
+   open.addEventListener('click',()=>{const sample=selectedQuestions(result.core).filter(x=>x.kind==='self_marks');if(sample.length)mountStudentPreview(studentView,{course,items:sample})});
+   review.append(open,corePreview.dialog,responsivePreview.dialog,examPreview.dialog);render();
+   delivery.append(n('h4','2. Name, deadline and assignment'));
    const assignHost=n('section',undefined,'hw-assignment-host');delivery.append(assignHost);
    void mountAssignHomework(assignHost,{result,year,coreTopic,taughtTopics:confirmedTopics,plannerForm:planningArea,defaultTitle:(topic.title+' · Year '+year).slice(0,90),onPendingChange:value=>{pending=value},onAssigned:()=>{assigned=true;render()}});
   }catch(error){review.append(n('p',error.message))}
