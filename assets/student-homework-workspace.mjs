@@ -6,7 +6,7 @@ const bearer=sessionStorage.getItem(key)||'';
 const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 const button=(label,fn,cls)=>{const b=n('button',label,cls);b.type='button';b.onclick=fn;return b};
 const safeYear=course==='J277'?(['10','11'].includes(year)?year:'10'):course==='H446'?(['12','13'].includes(year)?year:'12'):'';
-if(safeYear)back.href='/'+course.toLowerCase()+'-hub.html?year='+safeYear+'#myprogress';
+if(safeYear)back.href='/'+course.toLowerCase()+'-hub.html?year='+safeYear+'#myhomework';
 let canLeave=()=>true,hasUnsaved=()=>false,allowExit=false,guideVersion=0,loadedRef=null,built=false,navButtons=[],prev,next,numberMenu,numberGrid,heading,subtitle,completed,fill,questionTitle,questionHost,guideStatus,guideFrame,layout,guideTab,questionTab,finishButton,finishHost,nav,tabs;
 const active=()=>root.isConnected&&sessionStorage.getItem(key)===bearer;
 function setView(view){layout.dataset.view=view;guideTab.setAttribute('aria-pressed',String(view==='guide'));questionTab.setAttribute('aria-pressed',String(view==='question'))}
@@ -73,7 +73,7 @@ const workspace={
 back.addEventListener('click',async e=>{e.preventDefault();if(await canLeave()){allowExit=true;location.assign(back.href)}});
 window.addEventListener('beforeunload',e=>{if(!allowExit&&hasUnsaved()){e.preventDefault();e.returnValue=''}});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-window.addEventListener('storage',e=>{if(e.key===key&&!active()){guideVersion++;root.replaceChildren(n('p','Your session has ended. Return to My Progress and sign in.'))}});
+window.addEventListener('storage',e=>{if(e.key===key&&!active()){guideVersion++;root.replaceChildren(n('p','Your session has ended. Return to Homework and sign in.'))}});
 if(!safeYear||!/^[-_A-Za-z0-9]{43}$/.test(bearer)||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(assignmentId||'')){
- root.replaceChildren(n('p','Open an assigned homework from My Progress while signed in.'));
+ root.replaceChildren(n('p','Open an assigned homework from Homework while signed in.'));
 }else void mountWrittenHomework(root,{course,bearer,assignmentId,isCurrent:active,workspace});

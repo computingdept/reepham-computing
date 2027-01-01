@@ -301,3 +301,10 @@ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls
  html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .tab.computing-icon-tab,
  body[data-computing-nav] .computing-lab-bar .course-nav .tabs .tab.computing-icon-tab{width:64px!important;min-width:64px!important;flex:0 0 64px!important}
 }
+
+/* Homework adds one student-only destination to the existing shared header. */
+body[data-computing-nav] .course-nav .homework-nav-count{position:absolute;top:1px;right:1px;min-width:15px;height:15px;padding:0 3px;border-radius:9px;background:#a63b35;color:white;font:700 10px/15px system-ui,sans-serif;pointer-events:none}
+@media(max-width:760px),(max-width:900px) and (pointer:coarse){
+ body[data-computing-nav] .course-nav .tabs:has(#myHomeworkTab:not([hidden])) .tab.computing-icon-tab{flex:1 1 0!important;min-width:0!important;width:auto!important;padding:0 1px!important}
+ body[data-computing-nav] .course-nav .tabs:has(#myHomeworkTab:not([hidden])) .computing-account-label{font-size:9px!important}
+}
