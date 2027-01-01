@@ -46,9 +46,9 @@ img{width:150px;height:auto;display:block;margin:0 auto 24px}
 <p class="notice" id="entranceStatus" role="status" aria-live="polite"></p>
 </div>
 <div id="loginPanel" hidden>
-<form id="signIn" method="post">
+<form id="signIn" method="post" autocomplete="on">
 <div class="login-field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required></div>
-<div class="login-field"><label for="pin">4-digit PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" minlength="4" maxlength="4" required></div>
+<div class="login-field"><label for="pin">4-digit PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4}" minlength="4" maxlength="4" required></div>
 <button class="action" type="submit" id="submit">Log in</button>
 <p class="notice" id="status" role="status" aria-live="polite"></p>
 <button class="action guest" type="button" id="backToChoices">Back</button>
@@ -66,6 +66,9 @@ const username=document.getElementById('username');
 const pinLabel=document.querySelector('label[for="pin"]');
 function credentialMode(){const teacher=username.value.trim().toLowerCase()==='teacher';pinLabel.textContent=teacher?'Password':'4-digit PIN';pin.inputMode=teacher?'text':'numeric';pin.maxLength=teacher?256:4;if(teacher){pin.removeAttribute('pattern');pin.removeAttribute('minlength')}else{pin.pattern='[0-9]{4}';pin.minLength=4}}
 username.addEventListener('input',credentialMode);
+username.addEventListener('change',credentialMode);
+pin.addEventListener('focus',credentialMode);
+window.addEventListener('pageshow',credentialMode);
 async function request(path,session='',body={}) {
  const response=await fetch(api+path,{method:'POST',cache:'no-store',headers:{'content-type':'application/json',...(session?{authorization:'Bearer '+session}:{})},body:JSON.stringify(body)});
  const data=await response.json().catch(()=>({}));

@@ -29,11 +29,13 @@ function makeDialog(){
  dialog=element("dialog");dialog.className="computing-login-dialog";dialog.setAttribute("aria-labelledby","computing-login-title");
  const title=element("h2","Log in to Synergy Computing");title.id="computing-login-title";
  const note=element("p","Stay on this page and keep your work. Signing in does not submit or save earlier answers.");
- form=element("form");form.autocomplete="off";
+ form=element("form");form.method="post";form.autocomplete="on";
  const ul=element("label","Username");username=element("input");username.name="username";username.autocomplete="username";username.required=true;username.maxLength=40;username.autocapitalize="none";username.spellcheck=false;ul.append(username);
- const pl=element("label","4-digit PIN");pin=element("input");pin.name="pin";pin.type="password";pin.inputMode="numeric";pin.pattern="[0-9]{4}";pin.maxLength=4;pin.required=true;pin.autocomplete="off";pl.append(pin);
+ const pl=element("label","4-digit PIN");pin=element("input");pin.name="pin";pin.type="password";pin.inputMode="numeric";pin.pattern="[0-9]{4}";pin.maxLength=4;pin.required=true;pin.autocomplete="current-password";pl.append(pin);
  function credentialMode(){const teacher=username.value.trim().toLowerCase()==="teacher";pl.firstChild.nodeValue=teacher?"Password":"4-digit PIN";pin.inputMode=teacher?"text":"numeric";pin.maxLength=teacher?256:4;if(teacher)pin.removeAttribute("pattern");else pin.pattern="[0-9]{4}";}
  username.addEventListener("input",credentialMode);
+ username.addEventListener("change",credentialMode);
+ pin.addEventListener("focus",credentialMode);
  status=element("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const actions=element("div");actions.className="computing-login-actions";
  submit=element("button","Log in");submit.type="submit";cancel=element("button","Cancel");cancel.type="button";
