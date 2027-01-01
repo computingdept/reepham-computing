@@ -83,7 +83,7 @@ for(const engine of [chromium,webkit]){
 
   await page.waitForFunction(()=>sessionStorage.getItem("rhs-computing-progress-pilot-v1")==="1");
   assert.equal(await frame.locator("#revisionAccountBar").isVisible(),false);assert.equal(await frame.locator("#questionCoverage").isVisible(),false);
-  await headerCheck("header.topbar");assert.equal(await page.locator(".course-nav .tab:visible").count(),5);
+  await headerCheck("header.topbar");assert.equal(await page.locator(".course-nav .tab:visible").count(),6);
   await page.screenshot({path:out+"/"+base+"-hub.png"});
  });
  await check("standalone",async()=>{
