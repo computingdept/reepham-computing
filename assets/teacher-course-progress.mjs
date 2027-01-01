@@ -2,32 +2,78 @@
 import * as model from './my-work-revision-report.mjs';
 import {renderRevisionReport} from './my-work-teacher-progress-view.mjs';
 import {groups,triage} from './teacher-progress-triage.mjs?v=20261230-1';
+import {j277RevisionConfig} from '../tools/revision/j277-revision-config.mjs';
+import {specificationSections} from '../tools/revision/j277-specification-sections.mjs';
+import {h446RevisionConfig} from '../tools/revision/h446-practice-read-model.mjs';
 const panel=document.getElementById('teacherprogress'),root=document.getElementById('teacher-progress-content'),tab=document.getElementById('teacherProgressTab');
 const KEY='rhs-computing-teacher-session-v1',API='https://rhsccs-my-work-api.jeromedthompson.workers.dev';
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const year=()=>document.querySelector('.year-btn[aria-pressed="true"]')?.dataset.year||new URLSearchParams(location.search).get('year')||(location.pathname.includes('h446')?'12':'10');
 const token=()=>sessionStorage.getItem(KEY)||'';
-const style=node('style');style.textContent='#teacherProgressTab[hidden]{display:none!important}#teacherprogress{padding:18px;max-width:1100px;margin-inline:auto}#teacherprogress .tp-tabs,#teacherprogress .score-line{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#teacherprogress button,#teacherprogress .tp-link{border:1px solid #b7cbc1;background:white;color:#245e4c;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none}#teacherprogress button[aria-pressed=true]{background:#245e4c;color:white}#teacherprogress .score-line span{border:1px solid #dce5e0;background:white;border-radius:6px;padding:12px;min-width:130px}#teacherprogress .score-line strong{display:block;font-size:22px}#teacherprogress .results-scroll{overflow:auto}#teacherprogress table{border-collapse:collapse;width:100%;font-size:13px}#teacherprogress th,#teacherprogress td{padding:8px;text-align:left;border-bottom:1px solid #dce5e0}#teacherprogress .sub{color:#52665b;font-size:13px}#teacherprogress details{margin:12px 0}#teacherprogress summary{cursor:pointer}';style.textContent+='#teacherprogress .tp-years{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}#teacherprogress .tp-rag{border:1px solid #dce5e0;border-left:4px solid var(--rag);border-radius:6px;padding:12px;margin:10px 0;background:#fff}#teacherprogress .tp-rag h3{margin:0 0 6px;color:var(--rag)}#teacherprogress .tp-rag-list{display:grid;gap:6px}#teacherprogress .tp-rag-list button{text-align:left;width:100%;display:grid;gap:4px;color:inherit}#teacherprogress .tp-rag-list small{font-size:13px;color:#52665b}#teacherprogress .tp-rag-red{--rag:#a32222}#teacherprogress .tp-rag-amber{--rag:#946000}#teacherprogress .tp-rag-green{--rag:#247043}#teacherprogress .tp-rag-grey{--rag:#636b68}#teacherprogress .tp-rag-list button:focus-visible{outline:2px solid #176b65;outline-offset:2px}';document.head.append(style);
+const style=node('style');style.textContent='#teacherProgressTab[hidden]{display:none!important}#teacherprogress{padding:18px;max-width:1100px;margin-inline:auto}#teacherprogress .tp-tabs,#teacherprogress .score-line{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#teacherprogress button,#teacherprogress .tp-link{border:1px solid #b7cbc1;background:white;color:#245e4c;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none}#teacherprogress button[aria-pressed=true]{background:#245e4c;color:white}#teacherprogress .score-line span{border:1px solid #dce5e0;background:white;border-radius:6px;padding:12px;min-width:130px}#teacherprogress .score-line strong{display:block;font-size:22px}#teacherprogress .results-scroll{overflow:auto}#teacherprogress table{border-collapse:collapse;width:100%;font-size:13px}#teacherprogress th,#teacherprogress td{padding:8px;text-align:left;border-bottom:1px solid #dce5e0}#teacherprogress .sub{color:#52665b;font-size:13px}#teacherprogress details{margin:12px 0}#teacherprogress summary{cursor:pointer}';style.textContent+='#teacherprogress .tp-years{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}#teacherprogress .tp-rag{border:1px solid #dce5e0;border-left:4px solid var(--rag);border-radius:6px;padding:12px;margin:10px 0;background:#fff}#teacherprogress .tp-rag h3{margin:0 0 6px;color:var(--rag)}#teacherprogress .tp-rag-list{display:grid;gap:6px}#teacherprogress .tp-rag-list button{text-align:left;width:100%;display:grid;gap:4px;color:inherit}#teacherprogress .tp-rag-list small{font-size:13px;color:#52665b}#teacherprogress .tp-rag-red{--rag:#a32222}#teacherprogress .tp-rag-amber{--rag:#946000}#teacherprogress .tp-rag-green{--rag:#247043}#teacherprogress .tp-rag-grey{--rag:#636b68}#teacherprogress .tp-rag-list button:focus-visible{outline:2px solid #176b65;outline-offset:2px}';style.textContent+=`
+#teacherprogress{padding-top:6px}
+#teacherprogress #teacher-progress-content>.tp-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#teacherprogress .tp-header h2{margin:0;font-size:21px;line-height:1.2}
+#teacherprogress .tp-header .sub{margin:0;font-weight:500}
+#teacherprogress .tp-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#teacherprogress .tp-toolbar :is(.tp-years,.tp-tabs){display:flex;gap:3px;flex-wrap:wrap;margin:0;padding:3px;background:#e9efec;border-radius:9px}
+#teacherprogress .tp-toolbar button{border:1px solid transparent;border-radius:7px;background:transparent;color:#40554b;padding:7px 12px;font-size:13px;font-weight:650;min-height:36px}
+#teacherprogress .tp-toolbar button[aria-pressed=true]{background:white;color:#164e3f;border-color:#d2dfd7;box-shadow:0 1px 3px #20332b12}
+#teacherprogress .tp-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#teacherprogress .tp-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 5px;border:1px solid #dce5e0;border-radius:9px;min-width:0;text-align:center;background:#fff;color:#20332b}
+#teacherprogress .tp-stat strong{font-size:25px;line-height:1;color:var(--rag);font-variant-numeric:tabular-nums}
+#teacherprogress .tp-stat span{font-size:12px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+#teacherprogress .tp-stat[aria-pressed=true]{background:#f3f7f4;color:#20332b;border-color:var(--rag);box-shadow:inset 0 -3px var(--rag)}
+#teacherprogress .tp-overview-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+#teacherprogress .tp-overview-title h3{font-size:15px;margin:0}
+#teacherprogress .tp-paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#teacherprogress .tp-paper{border:1px solid #d3e1da;border-radius:9px;min-width:0;overflow:hidden;background:white;margin:0;padding:0}
+#teacherprogress .tp-paper-head{padding:9px 12px;background:#e8f2ed;border-bottom:1px solid #d3e1da}
+#teacherprogress .tp-paper-head strong{display:block;font-size:15px}
+#teacherprogress .tp-paper-head small{font-size:12px;color:#405d50}
+#teacherprogress button.tp-spec-row{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:4px 8px;border:0;border-bottom:1px solid #e4ebe7;border-radius:0;width:100%;min-width:0;background:white;text-align:left;padding:10px 12px;font-size:13px;color:#19382e}
+#teacherprogress button.tp-spec-row:last-child{border-bottom:0}
+#teacherprogress button.tp-spec-row:hover{background:#f3f7f4}
+#teacherprogress .tp-spec-row strong{overflow-wrap:anywhere;line-height:1.3}
+#teacherprogress .tp-spec-row small{font-size:11px;color:#52665b;text-align:right;white-space:nowrap}
+#teacherprogress .tp-spec-row .tp-chevron{font-size:18px;color:#52665b}
+#teacherprogress .tp-evidence-bar{grid-column:1/-1;height:4px;background:#e6ebe8;border-radius:5px;overflow:hidden}
+#teacherprogress .tp-evidence-bar span{display:block;background:#39816c;height:100%;border-radius:5px}
+#teacherprogress .tp-zoom{border:1px solid #d3e1da;border-radius:9px;padding:12px;margin:0}
+#teacherprogress .tp-zoom h3{font-size:17px;margin:4px 0 8px}
+#teacherprogress .tp-zoom .tp-tabs{margin:8px 0}
+#teacherprogress .tp-zoom .tp-tabs button,#teacherprogress .tp-zoom .tp-link{font-size:13px}
+#teacherprogress .tp-zoom .sub{margin:5px 0 8px}
+#teacherprogress .tp-priority{margin:12px 0 0;padding:0}
+#teacherprogress .tp-priority .tp-rag-list{gap:4px}
+#teacherprogress .tp-priority .tp-rag-list button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-color:#d3e1da;font-size:13px}
+#teacherprogress .tp-priority .tp-rag-list button small{flex:1}
+#teacherprogress .tp-priority p{margin:4px 0;font-size:12px}
+#teacherprogress .tp-compact-details{font-size:12px;margin:8px 0}
+@media(max-width:760px){#teacherprogress .tp-paper-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#teacherprogress{padding:6px 10px}#teacherprogress .tp-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#teacherprogress .tp-toolbar button{min-height:44px;padding:7px 9px}#teacherprogress .tp-priority .tp-rag-list button{flex-wrap:wrap}#teacherprogress button.tp-spec-row{min-height:44px}}
+`;document.head.append(style);
 let pilotOnly=true;
-let seq=0,controller=null,reports=[],mode='Trends',loadedYear='',selected='',loading=false,errorMessage='';
+let seq=0,controller=null,reports=[],mode='Trends',loadedYear='',selected='',loading=false,errorMessage='',statusFilter='red',specFocus='';
 try{const saved=sessionStorage.getItem('rhs-teacher-progress-view');if(['Trends','Individuals','Homework'].includes(saved))mode=saved}catch{}
 function setMode(value){mode=value;try{sessionStorage.setItem('rhs-teacher-progress-view',value)}catch{}}
 const isOpen=()=>panel.classList.contains('active')&&!tab.hidden&&!document.hidden;
-function clear(){seq++;controller?.abort();controller=null;reports=[];loadedYear='';loading=false;selected='';errorMessage='';root.replaceChildren()}
+function clear(){seq++;controller?.abort();controller=null;reports=[];loadedYear='';loading=false;selected='';statusFilter='red';specFocus='';errorMessage='';root.replaceChildren()}
 const pct=v=>v===null?'—':v+'%';
 function paint(){
  root.replaceChildren();const y=year(),cohort='Y'+y;
- root.append(node('h2','Year '+y+' · Progress'),node('p',pilotOnly?(mode==='Homework'?'Teacher · Homework pilot only. Not a complete class roster.':'Teacher · Read-only evidence from approved pilot accounts. Not a complete class roster.'):'Teacher · Approved cohort accounts','sub'));
+ const header=node('div',undefined,'tp-header');header.append(node('h2','Year '+y+' · Teacher Progress'),node('p',loadedYear===y?reports.length+' students'+(pilotOnly?' · Pilot accounts only':''):'','sub'));root.append(header);
+ const toolbar=node('div',undefined,'tp-toolbar');root.append(toolbar);
  const years=node('div',undefined,'tp-years');years.setAttribute('role','group');years.setAttribute('aria-label','Select progress year group');
  for(const choice of ['10','11','12','13']){
   const b=node('button','Y'+choice);b.type='button';b.setAttribute('aria-label','Progress Year '+choice);b.setAttribute('aria-pressed',String(choice===y));
   b.onclick=()=>{if(choice===year())return;const sameCourse=(Number(choice)<=11)===(Number(year())<=11);if(sameCourse){document.querySelector('.year-btn[data-year="'+choice+'"]').click()}else{location.assign((Number(choice)<=11?'/j277-hub.html':'/h446-hub.html')+'?year='+choice+'#teacherprogress')}};years.append(b)
  }
- root.append(years);
+ toolbar.append(years);
  const controls=node('div',undefined,'tp-tabs');
- for(const label of ['Trends','Individuals','Homework']){const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(mode===label));b.onclick=()=>{setMode(label);paint()};controls.append(b)}
- root.append(controls);
- if(loading||errorMessage){const p=node('p',errorMessage||'Loading approved pilot records…','sub');p.setAttribute('role','status');root.append(p);return}
+ for(const label of ['Trends','Individuals','Homework']){const b=node('button',({Trends:'Next Steps',Individuals:'Students',Homework:'Homework'})[label]);b.type='button';b.setAttribute('aria-pressed',String(mode===label));b.onclick=()=>{setMode(label);paint()};controls.append(b)}
+ toolbar.append(controls);
+ if(loading||errorMessage){const p=node('p',errorMessage||'Loading student progress…','sub');p.setAttribute('role','status');root.append(p);return}
  if(loadedYear!==y)return;
  if(mode==='Homework'){
   const sub=node('div',undefined,'tp-tabs'),preview=node('section');root.append(sub,preview);
@@ -36,9 +82,9 @@ function paint(){
   plan.onclick=()=>void choose('plan');mark.onclick=()=>void choose('mark');void choose('plan');
   return;
  }
- if(!reports.length){root.append(node('p','No approved pilot accounts in this year group.'));return}
+ if(!reports.length){root.append(node('p','No approved accounts in this year group.'));return}
  if(mode==='Individuals'){
-  const label=node('label','Anonymous pilot account '),select=node('select');
+  const label=node('label','Student '),select=node('select');
   for(const r of reports){const option=node('option',r.username);option.value=r.username;select.append(option)}
   select.value=reports.some(r=>r.username===selected)?selected:reports[0].username;selected=select.value;label.append(select);root.append(label);
   select.onchange=()=>{selected=select.value;paint()};
@@ -50,21 +96,86 @@ function paint(){
   const details=node('details');details.append(node('summary','Detailed marks, coverage and recorded timings'));renderRevisionReport(details,report,model);root.append(details);return;
  }
  const o=model.cohortOverview(reports,cohort),classified=reports.map(report=>({report,result:triage(report)}));
- root.append(node('h3','Students requiring attention'),node('p','Provisional evidence-based categories for teacher review. Not grades or a complete class assessment.','sub'));
+ const statusCards=node('div',undefined,'tp-summary-grid');
+ const statusLabels={red:'Intervene',amber:'Monitor',green:'Good progress',grey:'Insufficient evidence'};
  for(const g of groups){
   const members=classified.filter(x=>x.result.id===g.id);
-  const block=node('section',undefined,'tp-rag tp-rag-'+g.id);block.dataset.status=g.id;
-  block.append(node('h3',g.label+' ('+members.length+')'),node('p',g.detail,'sub'));
-  if(!members.length)block.append(node('p','No pilot accounts in this category.','sub'));
-  else{const list=node('div',undefined,'tp-rag-list');for(const {report,result} of members){const b=node('button');b.type='button';b.append(node('strong',report.username),node('small',result.reason));b.onclick=()=>{selected=report.username;setMode('Individuals');paint()};list.append(b)}block.append(list)}
-  root.append(block);
+  const b=node('button',undefined,'tp-stat tp-rag-'+g.id);b.type='button';b.setAttribute('aria-pressed',String(statusFilter===g.id));b.title=g.detail;
+  b.append(node('strong',String(members.length)),node('span',statusLabels[g.id]));
+  b.onclick=()=>{statusFilter=g.id;paint()};statusCards.append(b);
  }
- const next=node('section');next.append(node('h3','Priority next steps'));
+ root.append(statusCards);
+ const course=Number(y)<=11?'J277':'H446';
+ const points=course==='J277'?specificationSections:h446RevisionConfig.sections;
+ const hTitles={'1.1':'Components of a computer','1.2':'Software and software development','1.3':'Exchanging data','1.4':'Data types, data structures and algorithms','1.5':'Legal, moral, cultural and ethical issues','2.1':'Elements of computational thinking','2.2':'Problem solving and programming','2.3':'Algorithms'};
+ const topics=course==='J277'?j277RevisionConfig.sections:Object.entries(hTitles).map(([id,title])=>({id,title}));
+ const allSpecs=[...topics,...points];
+ // Presentation-only grouping of actual latest marked records. No new attainment thresholds.
+ // Deduplicate by question within each student and specification scope.
+ function evidence(spec){
+  const match=ref=>ref===spec||ref.startsWith(spec+'.');
+  return reports.map(report=>{
+   const latest=new Map();
+   for(const r of report.records){
+    if(r.status!=='marked'||!['auto','self_marks'].includes(r.kind)||!Number.isInteger(r.mark)||!Number.isInteger(r.maxMark)||r.maxMark<=0||r.mark<0||r.mark>r.maxMark||!(r.specificationRefs||[]).some(match))continue;
+    latest.set(r.questionId,r);
+   }
+   const rows=[...latest.values()],recall=rows.filter(r=>r.kind==='auto'),exam=rows.filter(r=>r.kind==='self_marks');
+   return {report,recallN:recall.length,recallCorrect:recall.filter(r=>r.mark===r.maxMark).length,examMark:exam.reduce((n,r)=>n+r.mark,0),examMax:exam.reduce((n,r)=>n+r.maxMark,0),marked:rows.length,errors:recall.filter(r=>r.mark<r.maxMark)};
+  }).filter(r=>r.marked>0);
+ }
+ const specArea=node('section'),specHead=node('div',undefined,'tp-overview-title');specArea.className='tp-priority';
+ specHead.append(node('h3','Specification overview'),node('span','Students with marked evidence','sub'));specArea.append(specHead);
+ function specRow(item){
+  const n=evidence(item.id).length,b=node('button',undefined,'tp-spec-row');b.type='button';
+  b.append(node('strong',item.id+' '+item.title),node('small',n+'/'+reports.length+' students'),node('span','›','tp-chevron'));
+  const track=node('div',undefined,'tp-evidence-bar'),fill=node('span');track.setAttribute('aria-hidden','true');fill.style.width=(reports.length?100*n/reports.length:0)+'%';track.append(fill);b.append(track);
+  b.onclick=()=>{specFocus=item.id;paint();root.querySelector('.tp-zoom h3')?.focus()};return b;
+ }
+ if(!specFocus||!allSpecs.some(t=>t.id===specFocus)){
+  const paperGrid=node('div',undefined,'tp-paper-grid');
+  for(const id of ['1','2']){
+   const card=node('article',undefined,'tp-paper'),head=node('div',undefined,'tp-paper-head');
+   head.append(node('strong',(course==='J277'?'Paper ':'Component ')+id),node('small',id==='1'?'Computer systems':'Algorithms and programming'));card.append(head);
+   for(const item of topics.filter(t=>t.id.startsWith(id+'.')))card.append(specRow(item));paperGrid.append(card);
+  }
+  specArea.append(paperGrid);
+ }else{
+  const item=allSpecs.find(t=>t.id===specFocus),children=points.filter(p=>p.id.startsWith(item.id+'.'));
+  const zoom=node('section',undefined,'tp-zoom'),back=node('button','‹ '+(children.length?'All topics':'Back to topic'));back.type='button';back.onclick=()=>{specFocus=children.length?'':item.id.split('.').slice(0,2).join('.');paint()};
+  const title=node('h3',item.id+' '+item.title);title.tabIndex=-1;zoom.append(back,title);
+  const rows=evidence(item.id);
+  zoom.append(node('p',rows.length+'/'+reports.length+' students with marked evidence. Missing evidence is not a zero score.','sub'));
+  if(children.length){for(const child of children)zoom.append(specRow(child));}
+  else{
+   const actions=node('div',undefined,'tp-tabs'),rev=node('a','Open Revision','tp-link');rev.href='/tools/revision/'+course.toLowerCase()+'-practice-preview.html?unit='+encodeURIComponent(item.id);rev.target='_blank';rev.rel='noopener';
+   const homework=node('button','Plan homework');homework.type='button';homework.onclick=()=>{setMode('Homework');paint()};actions.append(rev,homework);zoom.append(actions);
+   if(!rows.length)zoom.append(node('p','No marked work for this point yet.','sub'));
+   else{
+    const table=node('table'),head=table.createTHead().insertRow();for(const label of ['Student','Recall correct','Exam self-marked','Review']){const th=node('th',label);th.scope='col';head.append(th)}
+    const body=table.createTBody();
+    for(const row of rows){
+     const tr=body.insertRow();tr.insertCell().textContent=row.report.username;tr.insertCell().textContent=row.recallN?row.recallCorrect+'/'+row.recallN:'—';tr.insertCell().textContent=row.examMax?row.examMark+'/'+row.examMax:'—';const review=node('button','Review');review.type='button';review.onclick=()=>{selected=row.report.username;setMode('Individuals');paint()};tr.insertCell().append(review);
+    }
+    const wrap=node('div',undefined,'results-scroll');wrap.append(table);zoom.append(wrap);
+    const missed=new Map();for(const r of rows)for(const q of r.errors)missed.set(q.questionId,(missed.get(q.questionId)||0)+1);
+    if(missed.size){const errors=node('details');errors.append(node('summary','Incorrect latest Recall items ('+missed.size+')'));const ul=node('ul');for(const [id,count] of [...missed].sort((a,b)=>b[1]-a[1]))ul.append(node('li',id+' · '+count+' student'+(count===1?'':'s')));errors.append(ul);zoom.append(errors);}
+   }
+  }
+  specArea.append(zoom);
+ }
+ root.append(specArea);
+ const priority=node('section',undefined,'tp-priority'),priorityHead=node('div',undefined,'tp-overview-title');
+ const group=groups.find(g=>g.id===statusFilter),members=classified.filter(x=>x.result.id===statusFilter);
+ priorityHead.append(node('h3',statusLabels[statusFilter]+' ('+members.length+')'));priority.append(priorityHead);
+ if(!members.length)priority.append(node('p','No students in this category.','sub'));
+ else{const list=node('div',undefined,'tp-rag-list');for(const {report,result} of members){const b=node('button');b.type='button';b.append(node('strong',report.username),node('small',result.reason),node('span','Review ›'));b.onclick=()=>{selected=report.username;setMode('Individuals');paint()};list.append(b)}priority.append(list)}
+ root.append(priority);
+ const next=node('details',undefined,'tp-compact-details');next.append(node('summary','Priority next steps'));
  const candidates=classified.filter(x=>['red','amber'].includes(x.result.id)).sort((a,b)=>groups.findIndex(g=>g.id===a.result.id)-groups.findIndex(g=>g.id===b.result.id));
  if(!candidates.length)next.append(node('p','No observed pattern currently prioritised for intervention; continue gathering evidence.','sub'));
- else{const list=node('ul');for(const {report,result} of candidates.slice(0,3))list.append(node('li',report.username+': '+result.next+(result.priority.length?' Focus: '+result.priority.map(p=>p.spec).join(', ')+'.':'')));next.append(list)}
- root.append(next);
- const details=node('details');details.append(node('summary','Recorded evidence and specification detail'));
+ else{const list=node('ul');for(const {report,result} of candidates.slice(0,3))list.append(node('li',report.username+': '+result.next+(result.priority.length?' Focus: '+result.priority.map(p=>p.spec).join(', ')+'.':'')));next.append(list)}root.append(next);
+ const details=node('details',undefined,'tp-compact-details');details.append(node('summary','Recorded evidence and specification detail'));
  const cards=node('div',undefined,'score-line');
  for(const [label,value] of [[pilotOnly?'Pilot accounts':'Approved accounts',reports.length],['Accounts with attempts',o.active],['Mean latest Recall',pct(o.recallMean)],['Mean self-awarded exam mark',pct(o.examMean)],['CodeLab completions',o.codeCompleted]]){const card=node('span',label);card.append(node('strong',String(value)));cards.append(card)}
  details.append(cards);
@@ -72,7 +183,7 @@ function paint(){
  if(gaps.length){const ul=node('ul');for(const r of gaps)ul.append(node('li',r.spec+' · '+r.studentsWithMarks+' account(s) with marked evidence; recall '+(r.recallAttempted?r.recallCorrect+'/'+r.recallAttempted:'—')+'; exam '+(r.examMaximum?r.examEarned+'/'+r.examMaximum:'—')));details.append(ul)}
  details.append(node('p','Self-awarded marks and recorded CodeLab completions are not proof of independent mastery. Homework completion is not available to this pilot report.','sub'));
  root.append(details);
- const rules=node('details');rules.append(node('summary','How the provisional categories work'),node('p','Red: at least five marked recall questions and at least two distinct recall questions still incorrect on their last two marked attempts. Green: at least five marked recall questions, two self-marked exam questions, two automatically verified CodeLab challenges, at least 80% latest recall and 70% self-awarded exam marks, no unresolved recurring recall errors or decline on repeated marked items. Amber: at least five recall or three exam questions with observed errors or decline, not meeting red or green. Grey: all other evidence patterns, including missing or sparse evidence. These pilot thresholds are provisional, not grade boundaries or automatic intervention decisions.'));root.append(rules);
+ const rules=node('details',undefined,'tp-compact-details');rules.append(node('summary','How the provisional categories work'),node('p','Red: at least five marked recall questions and at least two distinct recall questions still incorrect on their last two marked attempts. Green: at least five marked recall questions, two self-marked exam questions, two automatically verified CodeLab challenges, at least 80% latest recall and 70% self-awarded exam marks, no unresolved recurring recall errors or decline on repeated marked items. Amber: at least five recall or three exam questions with observed errors or decline, not meeting red or green. Grey: all other evidence patterns, including missing or sparse evidence. These pilot thresholds are provisional, not grade boundaries or automatic intervention decisions.'));root.append(rules);
 }
 async function load(){
  if(!isOpen()){clear();return}
