@@ -8,6 +8,8 @@ on:
       - 'assets/student-homework-workspace.*'
       - 'homework.html'
       - 'tests/homework-paper-browser.mjs'
+      - 'tests/homework-typed-ux-browser.mjs'
+      - 'cloudflare/my-work-worker/test/homework-walkthrough-pool.mjs'
       - '.github/workflows/homework-paper-browser.yml'
   workflow_dispatch:
 permissions:
@@ -29,4 +31,6 @@ jobs:
           PID=$!
           trap 'kill "$PID" || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node cloudflare/my-work-worker/test/homework-walkthrough-pool.mjs
+          node tests/homework-typed-ux-browser.mjs
           node tests/homework-paper-browser.mjs

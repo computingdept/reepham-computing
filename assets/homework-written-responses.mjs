@@ -181,7 +181,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   finishOpen=false;
   const count=items.filter(q=>['submitted','marked'].includes(responses.get(q.questionId)?.status)).length;
   const item=items[index],q=item?source(pool,item):null,saved=item?responses.get(item.questionId):null;
-  const canGo=next=>next>=0&&next<items.length&&(!workspace||(!recallComplete()?items[next].kind==='auto':transitionAccepted&&items[next].kind==='teacher_marked'));
+  const canGo=next=>next>=0&&next<items.length&&(!workspace||((!recallComplete()?items[next].kind==='auto':transitionAccepted&&items[next].kind==='teacher_marked')&&(submitted(items[next])||next===items.findIndex(q=>!submitted(q)))));
   const goTo=async next=>{const from=index;if(busy||reading||!Number.isInteger(next)||!canGo(next)||(next===index&&!finishOpen))return false;if(dirty&&saveCurrent){if(!await saveCurrent())return false}else if(!await confirmLeave())return false;if(busy||reading||index!==from||!active())return false;index=next;dirty=false;paint();return true};
   let select;
   if(workspace){

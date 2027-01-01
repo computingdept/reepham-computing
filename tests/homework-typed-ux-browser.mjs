@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+const origin='http://127.0.0.1:8765',api='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
+const id='12345678-abcd-4abc-8abc-123456789abc',learner='b'.repeat(43);
+const auto={questionId:'r',kind:'auto',maxMark:1},auto2={questionId:'r2',kind:'auto',maxMark:1},exam={questionId:'e',kind:'teacher_marked',maxMark:3},exam2={questionId:'e2',kind:'teacher_marked',maxMark:2};
+const assignment={id,title:'Synthetic typed homework',dueDate:'2099-01-08',core:[exam,auto],responsive:[exam2,auto2]};
+const pool=[...['r','r2'].map(id=>({id,kind:'auto',marks:1,text:'Recall '+id,recall:{format:'choice',options:['True','False']}})),...[[exam,3],[exam2,2]].map(([q,marks])=>({id:q.questionId,kind:'self_marks',marks,text:'Exam '+q.questionId,answer:'Model '+q.questionId,markScheme:'Mark scheme '+q.questionId}))];
+for(const engine of [chromium,webkit]){
+ const browser=await engine.launch();
+ try{for(const width of [390,1280]){
+  const page=await browser.newPage({viewport:{width,height:844},hasTouch:width<500,isMobile:width<500});
+  page.setDefaultTimeout(30000);
+  let state={enabled:true,mode:null,answered:[],version:0,submittedAt:null,photoCount:0},responses=[],attempts=0;
+  await page.addInitScript(token=>sessionStorage.setItem('rhs-my-work-learner-session-v1',token),learner);
+  await page.route('**/assets/homework-question-pool.mjs*',r=>r.fulfill({contentType:'text/javascript',body:'export async function loadHomeworkPool(){return '+JSON.stringify(pool)+'}'}));
+  await page.route(api+'/**',async route=>{
+   const req=route.request(),u=new URL(req.url()),headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,content-type'};
+   const reply=(json,status=200)=>route.fulfill({status,headers,json});
+   if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+   assert.equal(req.headers().authorization,'Bearer '+learner);
+   if(req.method()==='GET')return reply(u.pathname.endsWith('/homework-paper')?state:{assignment,quickRecallEnabled:true,responses});
+   const body=req.postDataJSON();assert.equal(body.assignmentId,id);
+   if(u.pathname.endsWith('/homework-paper')){assert.equal(body.action,'choose');assert.equal(body.mode,'typed');assert.equal(responses.filter(r=>r.status==='marked').length,2);state={...state,mode:'typed',version:1};return reply(state)}
+   const old=responses.find(r=>r.questionId===body.questionId);
+   assert.equal(body.version,old?.version||0);
+   const quick=body.questionId.startsWith('r');
+   if(!quick&&body.action==='submit'&&attempts++===0)return reply({error:'Simulated save failure'},503);
+   const response={questionId:body.questionId,answer:body.answer,status:quick?'marked':body.action==='save'?'draft':'submitted',version:body.version+1,...(quick?{mark:1,feedback:'Correct.'}:{})};
+   responses=responses.filter(r=>r.questionId!==response.questionId);responses.push(response);return reply({response});
+  });
+  await page.goto(origin+'/homework.html?course=J277&year=10&assignmentId='+id);
+  await page.getByText('Recall r',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('button',{name:'Type my answers'}).count(),0);
+  await page.getByLabel('Your Quick Recall answer').selectOption('True');
+  await page.getByText('Quick Recall mark: 1/1',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Next ›',exact:true}).click();
+  await page.getByText('Recall r2',{exact:true}).waitFor();
+  await page.getByLabel('Your Quick Recall answer').selectOption('True');
+  await page.getByText('Quick Recall complete',{exact:true}).waitFor();
+  await page.getByText('2 / 2 marks · 2 / 2 submitted',{exact:true}).waitFor();
+  const cards=await page.locator('.hw-method-card').all();
+  const a=await cards[0].boundingBox(),b=await cards[1].boundingBox();
+  assert.ok(width<500?b.y>a.y:Math.abs(a.y-b.y)<3,'responsive method cards');
+  await page.getByRole('button',{name:'Type my answers'}).click();
+  await page.getByText('Exam e',{exact:true}).waitFor();
+  assert.equal(await page.getByText('Model answer and mark scheme',{exact:true}).count(),0);
+  await page.getByLabel('Your answer',{exact:true}).fill('My own answer');
+  await page.getByRole('button',{name:'Save draft'}).click();
+  await page.getByText('Saved draft.',{exact:true}).waitFor();
+  await page.reload();
+  await page.getByLabel('Your answer',{exact:true}).waitFor();
+  assert.equal(await page.getByLabel('Your answer',{exact:true}).inputValue(),'My own answer');
+  await page.getByRole('button',{name:'Next ›',exact:true}).click();
+  await page.getByText(/Simulated save failure.*Your answer remains/).waitFor();
+  assert.equal(await page.getByText('Model answer and mark scheme',{exact:true}).count(),0);
+  await page.getByRole('button',{name:'Next ›',exact:true}).click();
+  await page.getByLabel('Submitted original answer',{exact:true}).waitFor();
+  assert.ok(await page.getByLabel('Submitted original answer',{exact:true}).evaluate(el=>el.readOnly));
+  await page.getByText('Model e',{exact:true}).waitFor();
+  assert.equal(await page.locator('dialog[open]').count(),0);
+  await page.getByRole('button',{name:'Next ›',exact:true}).click();
+  await page.getByText('Exam e2',{exact:true}).waitFor();
+  await page.getByLabel('Your answer',{exact:true}).fill('Final original answer');
+  await page.getByRole('button',{name:'Finish homework ›',exact:true}).click();
+  await page.getByRole('heading',{name:'Homework complete!'}).waitFor();
+  await page.getByText('4 / 4 submitted',{exact:true}).first().waitFor();
+  assert.ok(await page.getByRole('link',{name:'Return to Homework'}).isVisible());
+  assert.ok(await page.getByText('Model e2',{exact:true}).isVisible());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal overflow');
+  await page.reload();await page.getByRole('heading',{name:'Homework complete!'}).waitFor();
+  assert.equal(await page.locator('textarea').count(),0);
+  console.log('PASS typed homework UX',engine.name(),width);await page.close();
+ }}finally{await browser.close()}
+}
