@@ -27,11 +27,11 @@ function sync(state){
  if(state.segment){
   const shape=JSON.stringify(opts.map(o=>[o.value,o.text]));
   if(shape!==state.shape){
-   state.shape=shape;state.segments.replaceChildren();state.buttons=opts.map(o=>{const b=node('button','sx-segment',o.text);b.type='button';b.addEventListener('click',()=>selectValue(state,o));state.segments.append(b);return b});
+   state.shape=shape;state.segments.replaceChildren();state.buttons=opts.map(o=>{const b=node('button','sx-segment',o.text);b.type='button';b.addEventListener('click',()=>{const current=options(state.select).find(item=>item.value===o.value);if(current)selectValue(state,current)});state.segments.append(b);return b});
   }
   state.buttons.forEach((b,i)=>{b.disabled=s.disabled||disabled(opts[i]);b.setAttribute('aria-pressed',String(opts[i].value===s.value))});
  }else{
-  const selected=s.selectedOptions[0];state.current.textContent=selected?.text||'Choose…';state.trigger.title=selected?.text||state.label;state.trigger.disabled=s.disabled||!opts.length;
+  const selected=s.selectedOptions[0];state.current.textContent=selected?.text||'Choose…';state.trigger.title=selected?.text||state.label;state.trigger.setAttribute('aria-label',state.label+(selected?': '+selected.text:''));state.trigger.disabled=s.disabled||!opts.length;
   if(active===state)renderOptions(state,state.search?.value||'');
  }
 }
@@ -97,7 +97,7 @@ function enhance(s){
   trigger.addEventListener('click',()=>open(state));trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(state)}});
   menu.addEventListener('keydown',e=>{
    if(e.key==='Escape'){e.preventDefault();close(state);return}
-   if(e.key==='Tab'){close(state,false);return}
+   if(e.key==='Tab'){close(state,true);return}
    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key)||((e.key==='Home'||e.key==='End')&&e.target===state.search))return;
    const buttons=[...state.list.querySelectorAll('button:not(:disabled)')];if(!buttons.length)return;e.preventDefault();const i=buttons.indexOf(document.activeElement);buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:e.key==='ArrowDown'?Math.min(buttons.length-1,i+1):Math.max(0,i-1)].focus();
   });
