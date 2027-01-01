@@ -80,7 +80,13 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
 #teacherprogress .hw-planner .hw-taught{margin:0;border:1px solid #dce5e0;border-radius:8px;padding:8px 10px}
 #teacherprogress .hw-planner summary{font-size:13px;font-weight:650;color:#245e4c;cursor:pointer;padding:5px 0}
 #teacherprogress .hw-planner .hw-checklist{display:grid;gap:4px;max-height:240px;overflow:auto;padding-top:6px;font-size:13px}
-#teacherprogress .hw-planner .hw-checklist label{display:flex;align-items:flex-start;gap:6px}
+#teacherprogress .hw-planner .hw-checklist label{display:flex;align-items:flex-start;gap:6px;padding:4px 0}
+#teacherprogress .hw-planner .hw-taught-group{display:grid;gap:3px;min-width:0}
+#teacherprogress .hw-planner .hw-taught-group>strong{font-size:12px;background:#e8f2ed;padding:6px 8px;border-radius:5px}
+#teacherprogress .hw-planner .hw-responsive-help{display:grid;gap:6px;border:1px solid #ded1b4;background:#fffaf0;padding:9px;border-radius:7px}
+#teacherprogress .hw-planner .hw-responsive-help strong{color:#795918;font-size:13px}
+#teacherprogress .hw-planner .hw-responsive-help button{justify-self:start;font-size:13px;min-height:40px}
+#teacherprogress .hw-planner .hw-ready-note{color:#215846;font-size:12px;font-weight:650}
 #teacherprogress .hw-planner .hw-budget{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#40554b}
 #teacherprogress .hw-planner .hw-budget .hw-field{max-width:150px;flex:1}
 #teacherprogress .hw-planner .hw-primary{justify-self:start;background:#215846;color:#fff;border-color:#215846;font-weight:700;min-height:40px}
@@ -120,28 +126,32 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
  const topics=(course==='J277'?specificationSections:h446RevisionConfig.sections).filter(s=>pool.some(p=>p.refs.includes(s.id)));
  const valid=new Set(topics.map(t=>t.id)),storageKey='rhs-teacher-homework-taught-v1:'+course+':Y'+year;
  const saved=new Set(storedTopics(storageKey,valid));
- const planningArea=n('section',undefined,'hw-planning-area'),form=n('form',undefined,'hw-step'),label=n('label','Recently taught topic','hw-field'),select=n('select');select.required=true;
- form.append(n('h4','1. Choose taught content'));
+ const planningArea=n('section',undefined,'hw-planning-area'),form=n('form',undefined,'hw-step'),label=n('label','Core · Recently taught topic','hw-field'),select=n('select');select.required=true;
+ form.append(n('h4','1. Choose taught content'),n('p','Choose one Core topic and previously taught topics for automatic Responsive practice.','sub'));
  const first=n('option','Choose a topic');first.value='';select.append(first);
  for(const t of topics){const o=n('option',t.id+' · '+t.title);o.value=t.id;select.append(o)}
  label.append(select);form.append(label);
  const confirmed=n('details',undefined,'hw-taught'),topicSummary=n('summary');confirmed.append(topicSummary);
  const checklist=n('div',undefined,'hw-checklist');
- for(const t of topics){const l=n('label'),c=n('input');c.type='checkbox';c.value=t.id;c.name='taught';c.checked=saved.has(t.id);l.append(c,document.createTextNode(' '+t.id+' · '+t.title));checklist.append(l)}
+ for(const paper of ['1','2']){
+  const list=n('section',undefined,'hw-taught-group');list.append(n('strong',(course==='J277'?'Paper ':'Component ')+paper+' · '+(paper==='1'?'Computer systems':'Algorithms and programming')));
+  for(const t of topics.filter(t=>t.id.startsWith(paper+'.'))){const l=n('label'),c=n('input');c.type='checkbox';c.value=t.id;c.name='taught';c.checked=saved.has(t.id);l.append(c,document.createTextNode(' '+t.id+' · '+t.title));list.append(l)}
+  checklist.append(list);
+ }
  const taught=()=>[...form.querySelectorAll('input[name=taught]:checked')].map(x=>x.value);
- const updateTopicSummary=()=>{topicSummary.textContent='Previously taught topics ('+taught().length+' confirmed)'};
- confirmed.append(n('p','Select only topics already taught. These choices are remembered for this year group on this browser when you preview homework.','sub'),checklist);form.append(confirmed);updateTopicSummary();
+ const updateTopicSummary=()=>{topicSummary.textContent='Responsive · Previously taught topics ('+taught().length+' selected)'};
+ confirmed.append(n('p','Tick topics the class has already studied. We automatically choose questions for each student without repeating Core questions. Your choices are remembered for this year group when you generate a plan.','sub'),checklist);form.append(confirmed);updateTopicSummary();if(!saved.size)confirmed.open=true;
  const budgetRow=n('div',undefined,'hw-budget');let core,responsive;
  if(course==='H446'){
   form.append(n('p','Choose online Revision time within the 300-minute weekly expectation. Other independent work and Year 12 NEA use the remainder.','sub'));
   for(const [name,store] of [['Core minutes','core'],['Responsive minutes','responsive']]){const l=n('label',name,'hw-field'),x=n('input');x.type='number';x.min='1';x.max='299';x.required=true;l.append(x);budgetRow.append(l);if(store==='core')core=x;else responsive=x}
  }else budgetRow.append(n('span','Core: 25 min'),n('span','Responsive: 15 min'));
  form.append(budgetRow);
- const submit=n('button','Generate homework plan','hw-primary');submit.type='submit';form.append(submit);
+ const submit=n('button','Generate homework plan','hw-primary');submit.type='submit';const formHint=n('p','','sub');formHint.setAttribute('role','status');form.append(submit,formHint);
  const review=n('section',undefined,'hw-step'),delivery=n('section',undefined,'hw-step');planningArea.append(form,review);host.append(planningArea,delivery);
- form.addEventListener('change',()=>{updateTopicSummary();review.replaceChildren();delivery.replaceChildren()});
+ form.addEventListener('change',()=>{updateTopicSummary();const hadPlan=review.childElementCount>0;review.replaceChildren();delivery.replaceChildren();if(hadPlan)formHint.textContent='Choices updated. Generate the homework plan again.'});
  form.addEventListener('submit',e=>{
-  e.preventDefault();review.replaceChildren();delivery.replaceChildren();
+  e.preventDefault();formHint.textContent='';review.replaceChildren();delivery.replaceChildren();confirmed.open=false;
   try{
    const coreMinutes=course==='J277'?25:Number(core.value),responsiveMinutes=course==='J277'?15:Number(responsive.value);
    const coreTopic=select.value;
@@ -171,8 +181,14 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
     const minutes=result.students.map(st=>st.responsive.minutes);
     responsiveSummary.replaceChildren(n('strong',ready+' / '+result.students.length+' students with questions'));
     if(minutes.length)responsiveSummary.append(n('p','Estimated '+Math.min(...minutes)+(Math.min(...minutes)===Math.max(...minutes)?'':'–'+Math.max(...minutes))+' min per student','sub'));
-    if(short)responsiveSummary.append(n('p',short+' student'+(short===1?'':'s')+' below target time','hw-plan-shortfall'));
-    if(ready<result.students.length)responsiveSummary.append(n('p','Select more previously taught topics before assigning.','hw-plan-shortfall'));
+    if(short&&ready>0)responsiveSummary.append(n('p',short+' student'+(short===1?'':'s')+' below target time','hw-plan-shortfall'));
+    if(ready<result.students.length){
+     const help=n('div',undefined,'hw-responsive-help');
+     help.append(n('strong','More taught topics needed'),n('p','Responsive questions are chosen automatically from the taught topics. Add more topics, then generate the plan again.','sub'));
+     const choose=n('button','Choose previously taught topics');choose.type='button';choose.disabled=isAssigned();choose.onclick=()=>{if(isAssigned())return;confirmed.open=true;confirmed.scrollIntoView({block:'center',behavior:'smooth'});topicSummary.focus({preventScroll:true})};help.append(choose);responsiveSummary.append(help);
+    }else if(result.students.length){
+     responsiveSummary.append(n('p','Questions ready for every student.','hw-ready-note'));
+    }
     studentListLabel.textContent='Review by student ('+result.students.length+')';
     open.disabled=!selectedQuestions(result.core).some(x=>x.kind==='self_marks');
    };
