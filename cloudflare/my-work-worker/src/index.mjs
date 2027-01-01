@@ -6,6 +6,7 @@ import {isTeacherToken,teacherSignIn,teacherSession,teacherSignOut} from './teac
 import {homeworkPilotRoster,assignmentStoreReady,issueHomework,learnerHomework} from './homework-assignment-store.mjs';
 import {responseStoreReady,learnerResponses,saveLearnerResponse,teacherResponses,markTeacherResponse} from './homework-response-store.mjs';
 
+import {paperStoreReady,paperState,changePaper,paperPhotos,purgeExpiredPaperPhotos} from './homework-paper-store.mjs';
 const CODE_PATTERN = /^P-[A-HJ-NP-Z2-9]{10}$/;
 const ITEM_PATTERN = /^(j277|h446)-(?:skill|practice)-[a-z0-9-]{1,80}$/;
 const ASSIGNMENT_PATTERN = /^(10|11|12|13)\|(j277|h446)-(?:skill|practice)-[a-z0-9-]{1,80}\|(both)?$/;
@@ -766,6 +767,14 @@ async function handle(request, env) {
     return result ? respond(result) : respond({ error: 'Attempt identifier already used for a different result.' }, 409);
   }
 
+  if(path==='/v1/learner/homework-paper'&&['GET','POST'].includes(request.method)){
+    if(env.HOMEWORK_PHOTO_PILOT!=='1'||env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Paper homework unavailable'},404);
+    const student=await sessionLearner(request,env);if(!student)return respond({error:'Please sign in'},401);
+    if(!pilotAllowed(student,progressRosterSecret(env)))return respond({error:'Homework unavailable'},403);
+    await paperStoreReady(env.DB);
+    const result=request.method==='GET'?await paperState(env.DB,student,progressRosterSecret(env),url.searchParams.get('assignmentId')):await changePaper(env.DB,student,progressRosterSecret(env),await jsonBody(request,1_500_000));
+    const {status,...payload}=result;return respond(payload,status);
+  }
   if(path==='/v1/learner/homework-responses'&&['GET','POST'].includes(request.method)){
     if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Homework response pilot unavailable'},404);
     const student=await sessionLearner(request,env);
@@ -917,6 +926,15 @@ async function handle(request, env) {
     // No raw TEACHER_TOKEN fallback, including when a credential is missing.
     if (!await teacherSession(env,bearer)) return respond({error:'Teacher access required'},401);
     if (path === '/v1/teacher/session' && request.method === 'POST') return respond({role:'teacher'});
+    if(path==='/v1/teacher/homework-photos'&&request.method==='GET'){
+      if(env.HOMEWORK_PHOTO_PILOT!=='1'||env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Paper homework unavailable'},404);
+      const roster=await homeworkPilotRoster(env.DB,progressRosterSecret(env));
+      const student=roster.find(p=>p.username===url.searchParams.get('username')&&p.cohort===url.searchParams.get('cohort')&&pilotAllowed(p,progressRosterSecret(env)));
+      if(!student)return respond({error:'Homework recipient unavailable'},404);
+      await paperStoreReady(env.DB);
+      const result=await paperPhotos(env.DB,student,progressRosterSecret(env),url.searchParams.get('assignmentId'));
+      const {status,...payload}=result;return respond(payload,status);
+    }
     if(path==='/v1/teacher/homework-responses'&&['GET','POST'].includes(request.method)){
       if(env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Homework response pilot unavailable'},404);
       await responseStoreReady(env.DB);
@@ -1289,6 +1307,9 @@ async function handle(request, env) {
 }
 
 export default {
+  async scheduled(event,env,ctx) {
+    if(env.HOMEWORK_PHOTO_RETENTION==='1'&&env.DB)ctx.waitUntil(purgeExpiredPaperPhotos(env.DB));
+  },
   async fetch(request, env) {
     const origin = allowedOrigin(request, env);
     if (origin === false) return respond({ error: 'Origin not permitted' }, 403);
