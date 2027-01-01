@@ -1,4 +1,5 @@
 // Read-only assigned homework dashboard. Uses existing authenticated endpoints.
+import {paintHomeworkBadge} from './homework-nav-count.mjs?v=1';
 const API='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1',KEY='rhs-my-work-learner-session-v1';
 const host=document.getElementById('studentHomeworkContent'),tab=document.getElementById('myHomeworkTab');
 const course=document.getElementById('myprogress')?.dataset.course==='H446'?'H446':'J277';
@@ -26,7 +27,7 @@ function render(){
   const card=el('article',undefined,'sh-card'),meta=el('div',undefined,'sh-meta'),status=el('span',finished?'Submitted':!Number.isInteger(count)?'Assigned':count>0?'In progress':'Not started','sh-status');
   status.dataset.state=finished?'done':count>0?'started':'new';
   const due=el('span','Due '+new Date(a.dueDate+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}));
-  if(!finished&&a.dueDate<today()){due.textContent+=' · overdue';due.className='sh-overdue'}
+  if(Number.isInteger(count)&&!finished&&a.dueDate<today()){due.textContent+=' · overdue';due.className='sh-overdue'}
   meta.append(status,due);card.append(meta,el('h3',a.title));
   if(Number.isInteger(count)){const progress=el('progress');progress.max=Math.max(1,total);progress.value=count;progress.setAttribute('aria-label',count+' of '+total+' questions submitted');card.append(progress,el('p',count+' of '+total+' questions submitted','sh-muted'))}
   else card.append(el('p',total+' questions · '+(d?'Progress unavailable':'Checking progress…'),'sh-muted'));
@@ -41,14 +42,12 @@ function render(){
   if(complete.children.length){done.append(el('summary','Previous homework ('+complete.children.length+')'),complete);host.append(done)}
   if(shown<assignments.length){const more=el('button','Show more homework','sh-more');more.type='button';more.disabled=pending;more.onclick=()=>void extend();host.append(more)}
  }
- tab.querySelector('.homework-nav-count')?.remove();
- if(!unknown&&shown===assignments.length&&pendingCount){const badge=el('span',String(pendingCount),'homework-nav-count');badge.setAttribute('aria-hidden','true');tab.append(badge)}
- tab.title=!unknown&&shown===assignments.length?'Homework · '+pendingCount+' to do':'Homework';tab.setAttribute('aria-label',tab.title);
+ paintHomeworkBadge(tab,assignments,details);
 }
 async function fetchDetails(run,bearer,from,to,signal){
  const queue=assignments.slice(from,to);
  async function worker(){while(queue.length&&current(run,bearer)){
-  const a=queue.shift();try{const data=await get('/learner/homework-responses?assignmentId='+encodeURIComponent(a.id),bearer,signal);
+  const a=queue.shift();if(Number.isInteger(details.get(a.id)?.count))continue;try{const data=await get('/learner/homework-responses?assignmentId='+encodeURIComponent(a.id),bearer,signal);
    if(data.assignment?.id!==a.id||!Array.isArray(data.responses))throw Error('Invalid data');
    const ids=new Set([...a.core,...a.responsive].map(q=>q.questionId));
    const count=new Set(data.responses.filter(r=>ids.has(r.questionId)&&['submitted','marked'].includes(r.status)).map(r=>r.questionId)).size;
@@ -74,7 +73,7 @@ async function refresh({force=false}={}){
   if(!current(run,bearer))return;
   if(data.course!==course||!Array.isArray(data.assignments))throw Error('Unexpected homework response.');
   assignments=data.assignments.filter(a=>a&&uuid.test(a.id)&&typeof a.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.dueDate)&&Array.isArray(a.core)&&Array.isArray(a.responsive)&&[...a.core,...a.responsive].every(q=>q&&typeof q.questionId==='string'));
-  shown=Math.min(8,assignments.length);render();await fetchDetails(run,bearer,0,shown,signal);
+  shown=Math.min(8,assignments.length);render();await fetchDetails(run,bearer,0,assignments.length,signal);
   if(current(run,bearer)){pending=false;render()}
  }catch{if(current(run,bearer)){pending=false;loadedBearer='';host.replaceChildren(el('h2','My Homework'),el('p','Homework could not be loaded. Please try again.'));const retry=el('button','Retry','sh-more');retry.onclick=()=>void refresh({force:true});host.append(retry)}}
  finally{clearTimeout(timer)}

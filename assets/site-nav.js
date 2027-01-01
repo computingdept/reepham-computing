@@ -348,7 +348,7 @@
       }
     };
     if(window.ComputingLearnerLogin){attach();return;}
-    const script=document.createElement('script');script.src='/assets/learner-login.js?v=20270101-homeworknav1';script.addEventListener('load',attach,{once:true});document.head.append(script);
+    const script=document.createElement('script');script.src='/assets/learner-login.js?v=20270101-compactmenus1';script.addEventListener('load',attach,{once:true});document.head.append(script);
   }
   function ready(){init();positionCorners();enablePdfPrintViewer();enableSharedListening();enableInPlaceLogin();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});

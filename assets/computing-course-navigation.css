@@ -303,8 +303,31 @@ body[data-computing-nav] :is(.synergy-course-controls,.computing-course-controls
 }
 
 /* Homework adds one student-only destination to the existing shared header. */
-body[data-computing-nav] .course-nav .homework-nav-count{position:absolute;top:1px;right:1px;min-width:15px;height:15px;padding:0 3px;border-radius:9px;background:#a63b35;color:white;font:700 10px/15px system-ui,sans-serif;pointer-events:none}
+body[data-computing-nav] .course-nav .homework-nav-count{position:absolute;top:1px;right:1px;min-width:15px;height:15px;padding:0 3px;border-radius:9px;background:#215846;color:white;font:700 10px/15px system-ui,sans-serif;pointer-events:none}
 @media(max-width:760px),(max-width:900px) and (pointer:coarse){
  body[data-computing-nav] .course-nav .tabs:has(#myHomeworkTab:not([hidden])) .tab.computing-icon-tab{flex:1 1 0!important;min-width:0!important;width:auto!important;padding:0 1px!important}
  body[data-computing-nav] .course-nav .tabs:has(#myHomeworkTab:not([hidden])) .computing-account-label{font-size:9px!important}
+}
+
+/* Compact shared course navigation: existing links live in two disclosure menus. */
+body[data-computing-nav] .course-nav .homework-nav-count[data-overdue="true"]{background:#a63b35}
+body[data-computing-nav] .course-nav .tabs>.computing-icon-tab,
+body[data-computing-nav] .computing-shared-account{color:#215846!important}
+body[data-computing-nav] .computing-shared-account[data-signed-in="false"]{color:#68736d!important}
+body[data-computing-nav] .course-nav .tabs>.computing-icon-tab:is([aria-selected="true"],[aria-current="page"],[data-active="true"],[aria-expanded="true"]),
+body[data-computing-nav] .computing-shared-account:is([data-active="true"],[aria-expanded="true"]){background:#e5f2eb!important;color:#215846!important;border-radius:8px!important}
+body[data-computing-nav] .course-nav .tabs>.computing-course-menu{position:fixed!important;z-index:1000!important;display:grid!important;gap:3px;padding:6px;border:1px solid #d3e1da;border-radius:12px;background:white;box-shadow:0 8px 24px #19382e26;box-sizing:border-box;max-height:calc(100dvh - 110px);overflow-y:auto}
+body[data-computing-nav] .course-nav .tabs>.computing-course-menu[hidden]{display:none!important}
+body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .computing-course-menu>.tab.computing-menu-route,
+html.synergy-hub-preview body[data-computing-nav].course-hub .synergy-course-controls .course-nav .tabs .computing-course-menu>.tab.computing-menu-route,
+body[data-computing-nav] .computing-lab-bar .course-nav .tabs .computing-course-menu>.tab.computing-menu-route{
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;height:auto!important;min-height:44px!important;padding:8px 10px!important;gap:10px!important;border:0!important;border-radius:7px!important;text-align:left!important;color:#215846!important;background:white!important;font:650 14px/1.3 system-ui,sans-serif!important;text-decoration:none!important;margin:0!important
+}
+body[data-computing-nav] .course-nav .tabs .computing-course-menu>.tab.computing-menu-route[hidden]{display:none!important}
+body[data-computing-nav] .course-nav .tabs .computing-course-menu>.tab.computing-menu-route>.computing-account-label{display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;font:650 14px/1.3 system-ui,sans-serif!important;white-space:nowrap!important}
+body[data-computing-nav] .course-nav .tabs .computing-course-menu>.tab.computing-menu-route:is(:hover,:focus-visible,[aria-selected="true"],[aria-current="page"]){background:#e5f2eb!important}
+body[data-computing-nav] .course-nav .tabs .computing-course-menu>.tab.computing-menu-route:focus-visible::after{content:none}
+@media(max-width:760px),(max-width:900px) and (pointer:coarse){
+ body[data-computing-nav] .course-nav .tabs>.computing-icon-tab{flex:1 1 0!important;min-width:44px!important;width:auto!important}
+ body[data-computing-nav] .course-nav .tabs>.computing-icon-tab>.computing-account-label{font-size:11px!important}
 }

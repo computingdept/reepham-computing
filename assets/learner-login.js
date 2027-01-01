@@ -95,7 +95,7 @@ function accountIcon(kind="account"){
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","18");svg.setAttribute("height","18");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");
  const path=document.createElementNS(ns,"path");
- const courseIcons={lessons:"M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M8 7h7M8 11h7",revision:"M4 11a8 8 0 1 1 2 6M4 4v7h7M12 8v5l3 2",codelab:"m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",skills:"M9 3H4v6a3 3 0 1 1 0 6v5h5a3 3 0 1 1 6 0h5v-5a3 3 0 1 1 0-6V3h-5a3 3 0 1 1-6 0",homework:"M8 4H5v17h14V4h-3M8 2h8v5H8zM8 12l2 2 4-4M8 17h8",progress:"M3 3v18h18M8 16v-5m5 5V7m5 9V4",teacher:"M3 3h18v18H3zM3 9h18M10 9v12"};
+ const courseIcons={lessons:"M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M8 7h7M8 11h7",revision:"M4 11a8 8 0 1 1 2 6M4 4v7h7M12 8v5l3 2",codelab:"m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",skills:"M9 3H4v6a3 3 0 1 1 0 6v5h5a3 3 0 1 1 6 0h5v-5a3 3 0 1 1 0-6V3h-5a3 3 0 1 1-6 0",practice:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4",homework:"M8 4H5v17h14V4h-3M8 2h8v5H8zM8 12l2 2 4-4M8 17h8",progress:"M3 3v18h18M8 16v-5m5 5V7m5 9V4",teacher:"M3 3h18v18H3zM3 9h18M10 9v12"};
  path.setAttribute("d",courseIcons[kind]|| (kind==="home"?"m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7":kind==="logout"?"M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7":"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"));svg.append(path);return svg;
 }
 function labelledIcon(node,label,kind){
@@ -167,28 +167,71 @@ function mountCourse(host){
  if(nativeProgress){dashboard.classList.add("computing-icon-tab");dashboard.hidden=true;labelledIcon(dashboard,"Progress","progress");if(!nativeTeacher)progress.after(dashboard)}
  if(nativeTeacher)nativeTeacher.addEventListener("click",()=>{try{sessionStorage.setItem("rhs-teacher-progress-course",teacherProgressHref())}catch{}});
  function hideTeacherPanel(){if(nativeTeacher&&nativeTeacher.getAttribute("aria-selected")==="true"){window.openTab("lessons");history.replaceState(null,"","#lessons")}}
- const button=element("button");button.type="button";button.className="rhsc-session-control computing-shared-account";host.append(button);button.onclick=()=>signedIn()?logout(button):open();
+ // Group the original navigation nodes without changing their destinations or listeners.
+ const routes=[...tabs.querySelectorAll(".tab")].filter(t=>["Revision","CodeLab","Skills"].includes(t.getAttribute("aria-label")));
+ const practice=element("button");practice.type="button";practice.className="tab computing-icon-tab computing-practice-trigger";
+ labelledIcon(practice,"Practice","practice");
+ const practiceMenu=element("div");practiceMenu.className="computing-course-menu";practiceMenu.id="computing-practice-menu";practiceMenu.hidden=true;
+ routes[0]?.before(practice);tabs.append(practiceMenu);
+ for(const route of routes){route.classList.add("computing-menu-route");practiceMenu.append(route)}
+ const accountMenu=element("div");accountMenu.className="computing-course-menu";accountMenu.id="computing-account-menu";accountMenu.hidden=true;
+ tabs.append(accountMenu);
+ for(const route of new Set([progress,dashboard])){route.classList.add("computing-menu-route");accountMenu.append(route)}
+ const signout=element("button");signout.type="button";signout.className="tab computing-icon-tab computing-menu-route";labelledIcon(signout,"Log out","logout");accountMenu.append(signout);signout.onclick=()=>logout(signout);
+ const button=element("button");button.type="button";button.className="rhsc-session-control computing-shared-account";host.append(button);
+ let opened=null;
+ function closeMenus(restore=false){
+  if(!opened)return;const {trigger,menu}=opened;menu.hidden=true;trigger.setAttribute("aria-expanded","false");opened=null;if(restore)trigger.focus();
+ }
+ function place(trigger,menu){
+  const r=trigger.getBoundingClientRect(),w=Math.min(224,innerWidth-16);
+  menu.style.width=w+"px";menu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+"px";menu.style.top=(r.bottom+6)+"px";
+ }
+ function toggleMenu(trigger,menu,event){
+  if(opened?.menu===menu){closeMenus(true);return}
+  closeMenus();place(trigger,menu);menu.hidden=false;trigger.setAttribute("aria-expanded","true");opened={trigger,menu};
+  if(event?.detail===0)menu.querySelector(".computing-menu-route:not([hidden])")?.focus();
+ }
+ for(const [trigger,menu] of [[practice,practiceMenu],[button,accountMenu]]){
+  trigger.setAttribute("aria-controls",menu.id);trigger.setAttribute("aria-expanded","false");
+  menu.setAttribute("aria-label",trigger===practice?"Practice resources":"Account options");
+  menu.addEventListener("click",e=>{if(e.target.closest(".computing-menu-route"))closeMenus()});
+ }
+ practice.onclick=e=>toggleMenu(practice,practiceMenu,e);
+ button.onclick=e=>{if(!signedIn()){closeMenus();open()}else toggleMenu(button,accountMenu,e)};
+ document.addEventListener("pointerdown",e=>{if(opened&&!opened.menu.contains(e.target)&&!opened.trigger.contains(e.target))closeMenus()});
+ document.addEventListener("keydown",e=>{if(opened&&e.key==="Escape"){e.preventDefault();closeMenus(true)}});
+ window.addEventListener("resize",()=>{if(opened)place(opened.trigger,opened.menu)});
+ window.addEventListener("scroll",()=>{if(opened)place(opened.trigger,opened.menu)},{passive:true});
+ function activeMenus(){
+  const selected=t=>t.getAttribute("aria-selected")==="true"||t.getAttribute("aria-current")==="page";
+  practice.dataset.active=String(routes.some(selected));button.dataset.active=String([progress,dashboard].some(selected));
+ }
+ const navObserver=new MutationObserver(activeMenus);navObserver.observe(tabs,{subtree:true,attributes:true,attributeFilter:["aria-selected","aria-current","hidden"]});activeMenus();
+
  let serial=0;
  async function render(){
-  const run=++serial,active=signedIn();labelledIcon(button,active?"Log out":"Log in",active?"logout":"account");
+  const run=++serial,active=signedIn();closeMenus();labelledIcon(button,active?"Account":"Log in","account");button.dataset.signedIn=String(active);
   dashboard.hidden=true;if(!nativeProgress){progress.hidden=true;progress.removeAttribute("href")}
   for(const a of host.querySelectorAll("a[href]"))contextLink(a);
   if(!active){hideHomework();hideTeacherPanel();return}
   if(staffValid(staff())){hideHomework();if(await verifiedStaff()&&run===serial){
    if(!nativeTeacher)dashboard.href=teacherProgressHref();
+   labelledIcon(dashboard,"Teacher Progress","progress");
    if(nativeProgress)progress.hidden=true;dashboard.hidden=false;showYear();
    if(nativeTeacher){try{sessionStorage.setItem("rhs-teacher-progress-course",teacherProgressHref())}catch{}if(location.hash==="#teacherprogress"&&nativeTeacher.getAttribute("aria-selected")!=="true")nativeTeacher.click()}
-  }else if(run===serial){hideTeacherPanel();if(!staffValid(staff()))labelledIcon(button,"Log in","account")}return;}
+  }else if(run===serial){hideTeacherPanel();if(!staffValid(staff())){labelledIcon(button,"Log in","account");button.dataset.signedIn="false"}}return;}
   hideTeacherPanel();
   const bearer=session();
   try{const overview=await request("/v1/learner/overview",{},bearer);if(session()===bearer)cohort=overview.cohort||""}catch(e){if([401,403].includes(e.status)&&session()===bearer){sessionStorage.removeItem(KEY);sessionStorage.removeItem(PILOT);notify();return}}
   if(run!==serial||session()!==bearer)return;
   showYear();
   if(await canViewProgress()&&run===serial&&session()===bearer){
-   if(!nativeProgress){progress.href=progressHref();progress.hidden=false;}
+   labelledIcon(progress,"My Progress","progress");if(!nativeProgress){progress.href=progressHref();progress.hidden=false;}
    if(!nativeHomework)homework.href=progressHref().replace("#myprogress","#myhomework");
    homework.hidden=false;
    if(nativeHomework){window.dispatchEvent(new Event("computing-homework-ready"));if(location.hash==="#myhomework"&&homework.getAttribute("aria-selected")!=="true")homework.click()}
+   else void import("/assets/homework-nav-count.mjs?v=1").then(m=>m.refreshHomeworkBadge(homework,{course:courseForPath().toUpperCase(),bearer,isCurrent:()=>run===serial&&session()===bearer&&!homework.hidden})).catch(()=>{});
    for(const a of host.querySelectorAll("a[href]"))contextLink(a);
   }else if(run===serial){hideHomework()}
  }
