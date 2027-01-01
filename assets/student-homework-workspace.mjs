@@ -1,4 +1,4 @@
-import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-paper1';
+import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-paper2';
 import {guideURL,projectHomeworkGuide} from './teacher-homework-student-preview.mjs?v=20270101-workspace1';
 const root=document.getElementById('homework-workspace'),back=document.getElementById('hw-back'),params=new URLSearchParams(location.search);
 const course=params.get('course'),year=params.get('year'),assignmentId=params.get('assignmentId'),key='rhs-my-work-learner-session-v1';

@@ -1,5 +1,4 @@
-// Assigned homework. No photos or local
-// answer storage. A response is confirmed by the server before it is locked.
+// Assigned homework. No local answer storage. Typed and paper submissions are confirmed by the server before they are locked.
 import {mountPhotoPicker,renderSubmittedPhotos} from './homework-photo-picker.mjs?v=1';
 import {loadHomeworkPool} from './homework-question-pool.mjs?v=2';
 const API='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
@@ -94,8 +93,10 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
    });choose.className='hw-primary';buttons.push(choose);card.append(n('p',description),choose);host.append(card);
   }host.append(status);
  }
- function finish(){
-  if(!active()||paper?.mode!=='paper')return;
+ async function finish(){
+  if(!active()||busy||reading||paper?.mode!=='paper'||!await confirmLeave())return;
+  if(!active()||busy||reading)return;
+  dirty=false;
   finishOpen=true;workspace.showFinish();
   const box=workspace.finishHost;box.replaceChildren(n('h2','Finish homework'),n('p',recall.filter(submitted).length+' / '+recall.length+' Quick Recall completed'),n('p',written.filter(paperAnswered).length+' / '+written.length+' written answers ticked'));
   if(paper.submittedAt){box.append(n('p','Homework submitted · '+paper.photoCount+' photographs received. Your teacher can mark your work.'));return}
@@ -107,7 +108,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
    if(!active()||busy||reading)return;busy=true;sync();picker.render();message.textContent='Uploading photographs…';
    try{const result=await paperCall({action:'submit',version:paper.version,requestId,photos:[...photos]});if(!active())return;
     if(!result.submittedAt||!Array.isArray(result.responses)||result.photoCount!==photos.length)throw Error('Submission not confirmed. Reload to check before retrying.');
-    paper=result;for(const r of result.responses)responses.set(r.questionId,r);photos.length=0;busy=false;dirty=false;paint();finish();
+    paper=result;for(const r of result.responses)responses.set(r.questionId,r);photos.length=0;busy=false;dirty=false;paint();void finish();
    }catch(e){if(active()){busy=false;sync();picker.render();message.textContent=e.message+' Your photographs remain here.'}}
   });send.className='hw-primary';
   const sync=()=>{send.disabled=busy||reading||!readyPaper()||!photos.length;workspace.navigation.disabled=busy||reading};
