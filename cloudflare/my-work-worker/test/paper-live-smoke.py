@@ -93,6 +93,25 @@ def main():
         check(recall["status"]=="marked" and recall["mark"]==1,"Quick Recall marked")
         paper("submit",expected=(400,),**{**submission,"photos":[]})
         check(True,"no-photo submission rejected")
+        raw=base64.b64decode(photo)
+        # Preserve JPEG signature but exceed the server's encoded-size limit.
+        oversized=base64.b64encode(raw[:-2]+b"X"*140000+raw[-2:]).decode()
+        check(len(oversized)>180000,"oversized upload fixture")
+        invalid_cases=[
+            ("oversized JPEG", [oversized]),
+            ("PNG instead of compressed JPEG", [base64.b64encode(b"\\x89PNG\\r\\n\\x1a\\n"+b"test"*8).decode()]),
+            ("video instead of photograph", [base64.b64encode(b"\\x00\\x00\\x00\\x18ftypmp42"+b"test"*8).decode()]),
+            ("SVG instead of photograph", [base64.b64encode(b"<svg xmlns='http://www.w3.org/2000/svg'></svg>").decode()]),
+            ("corrupt JPEG", [base64.b64encode(raw[:-2]).decode()]),
+            ("invalid base64", ["not a valid photo!"]),
+            ("nine attachments", [photo]*9),
+            ("mixed valid and invalid attachments", [photo,"not a valid photo!"]),
+        ]
+        for label,images in invalid_cases:
+            paper("submit",expected=(400,),**{**submission,"photos":images})
+            check(True,label+" rejected")
+        check(state()["submittedAt"] is None and len(responses())==1,
+              "rejected uploads did not submit any written answers")
         sent=paper("submit",**submission)
         check(sent["photoCount"]==2 and bool(sent["submittedAt"]),"two photos and written evidence submitted")
         check(paper("submit",**submission)["photoCount"]==2,"retry safe")
