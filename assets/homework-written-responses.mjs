@@ -34,8 +34,8 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
  const responses=new Map(data.responses.map(r=>[r.questionId,r]));
  let index=items.findIndex(q=>!['submitted','marked'].includes(responses.get(q.questionId)?.status));if(index<0)index=0;
  let busy=false,dirty=false,target=host;
- const confirmLeave=()=>!dirty||window.confirm('Discard unsaved changes to this answer?');
- workspace?.setLeaveGuard(()=>!busy&&confirmLeave(),()=>busy||dirty);
+ const confirmLeave=()=>!dirty||(workspace?workspace.confirm({title:'Unsaved answer',message:'Your answer has not been saved. Leave this question and discard your changes?',accept:'Discard changes',cancel:'Keep working'}):window.confirm('Discard unsaved changes to this answer?'));
+ workspace?.setLeaveGuard(async()=>!busy&&await confirmLeave(),()=>busy||dirty);
  function paintRecall(item,q,saved,select){
   if(saved?.status==='marked'){
    target.append(n('p','Your answer: '+saved.answer),n('p','Quick Recall mark: '+saved.mark+'/1'),n('p',saved.feedback||''));
@@ -54,15 +54,24 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
    try{const d=await request(path,bearer,body);if(!active())return;const r=d.response;
     if(r?.questionId!==item.questionId||r.answer!==body.answer||r.status!=='marked'||![0,1].includes(r.mark)||r.version!==body.version+1)throw Error('Unable to confirm answer. Retry the same answer.');
     responses.set(item.questionId,r);busy=false;dirty=false;paint();
-   }catch(e){if(active()){busy=false;answer.disabled=select.disabled=false;submit.disabled=!answer.value.trim();status.textContent=e.message}}
+   }catch(e){if(active()){busy=false;answer.disabled=select.disabled=false;submit.disabled=!answer.value.trim();submit.hidden=false;status.textContent=e.message+' Your answer is still here. Please retry.'}}
   });
-  submit.disabled=true;answer.oninput=answer.onchange=()=>{dirty=true;submit.disabled=!answer.value.trim()};if(workspace)submit.className='hw-primary';target.append(inputLabel('Your Quick Recall answer',answer),submit,status);
+  submit.disabled=true;
+  const changed=()=>{dirty=Boolean(answer.value.trim());submit.disabled=!answer.value.trim()};
+  answer.oninput=changed;
+  answer.onchange=()=>{changed();if(workspace&&choice&&answer.value.trim()&&!busy)submit.click()};
+  if(workspace){
+   submit.className='hw-primary';
+   if(choice){submit.hidden=true;target.append(n('p','Choose an answer to check it automatically.','hw-recall-hint'))}
+   else answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!submit.disabled)submit.click()}});
+  }
+  target.append(inputLabel('Your Quick Recall answer',answer),submit,status);
  }
  function paint(){
   if(!active())return;
   const count=items.filter(q=>['submitted','marked'].includes(responses.get(q.questionId)?.status)).length;
   const item=items[index],q=item?source(pool,item):null,saved=item?responses.get(item.questionId):null;
-  const goTo=next=>{if(busy||!Number.isInteger(next)||next<0||next>=items.length||next===index||!confirmLeave())return false;index=next;dirty=false;paint();return true};
+  const goTo=async next=>{const from=index;if(busy||!Number.isInteger(next)||next<0||next>=items.length||next===index||!await confirmLeave())return false;if(busy||index!==from||!active())return false;index=next;dirty=false;paint();return true};
   let select;
   if(workspace){
    const view=workspace.render({assignment:a,items,responses,index,count,question:q,goTo});
@@ -71,7 +80,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
    target=host;host.replaceChildren(n('h3',a.title),n('p','Assigned homework · due '+a.dueDate.split('-').reverse().join('/')));
    target.append(n('p',count+' of '+items.length+' answers submitted.'+(data.quickRecallEnabled?'':' Quick Recall is not yet enabled.')));
    select=n('select');items.forEach((q,i)=>{const o=n('option',(i+1)+'. '+q.part+' · '+q.maxMark+' marks · '+(responses.get(q.questionId)?.status||'not started'));o.value=String(i);select.append(o)});select.value=String(index);
-   select.onchange=()=>{if(!goTo(Number(select.value)))select.value=String(index)};
+   select.onchange=async()=>{if(!await goTo(Number(select.value)))select.value=String(index)};
    if(items.length)target.append(inputLabel('Question',select));
   }
   if(!items.length){target.append(n('p','No available questions in this assignment.'));return}
@@ -90,8 +99,8 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   // Original independent answer policy: no paste, cut or drop in this field.
   for(const event of ['paste','cut','drop'])answer.addEventListener(event,e=>e.preventDefault());
   const msg=n('p',saved?'Saved draft.':'Not saved yet.');msg.setAttribute('role','status');
-  const save=button('Save draft',()=>send('save')),submit=button('Submit original answer',()=>{if(answer.value.trim()&&window.confirm('Submit and lock this original answer?'))void send('submit')});
-  const next=button('Next question',()=>{if(confirmLeave()){index++;dirty=false;paint()}});
+  const save=button('Save draft',()=>send('save')),submit=button('Submit original answer',async()=>{if(busy||!answer.value.trim())return;const ok=workspace?await workspace.confirm({title:'Submit your answer?',message:'Your original answer will be locked and sent to your teacher. You can review it afterwards.',accept:'Submit answer',cancel:'Keep editing'}):window.confirm('Submit and lock this original answer?');if(ok)void send('submit')});
+  const next=button('Next question',()=>{void goTo(index+1)});
   if(index+1>=items.length)next.hidden=true;
   const sync=()=>{save.disabled=busy;submit.disabled=busy||!answer.value.trim();select.disabled=busy;next.disabled=busy;answer.readOnly=busy};
   answer.oninput=()=>{dirty=true;msg.textContent='Unsaved changes';sync()};if(workspace){const controls=n('div',undefined,'hw-answer-actions');save.className='hw-secondary';submit.className='hw-primary';controls.append(save,submit);target.append(controls,msg)}else target.append(save,submit,next,msg);sync();

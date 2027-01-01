@@ -1,4 +1,4 @@
-import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-workspace1';
+import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-workspace2';
 import {guideURL,projectHomeworkGuide} from './teacher-homework-student-preview.mjs?v=20270101-workspace1';
 const root=document.getElementById('homework-workspace'),back=document.getElementById('hw-back'),params=new URLSearchParams(location.search);
 const course=params.get('course'),year=params.get('year'),assignmentId=params.get('assignmentId'),key='rhs-my-work-learner-session-v1';
@@ -34,7 +34,20 @@ async function loadGuide(ref,force=false){
   guideFrame.srcdoc=projectHomeworkGuide(raw,course,ref);guideFrame.title='Revision Guide · '+ref;guideFrame.hidden=false;guideStatus.hidden=true;
  }catch{if(active()&&run===guideVersion)guideStatus.replaceChildren(document.createTextNode('Revision Guide unavailable. '),button('Retry',()=>loadGuide(ref,true)))}
 }
+let confirmation=null;
+function confirmInApp({title,message,accept,cancel}){
+ if(confirmation)return Promise.resolve(false);
+ return new Promise(resolve=>{
+  const dialog=n('dialog',undefined,'hw-confirm-dialog'),heading=n('h2',title),description=n('p',message),actions=n('div',undefined,'hw-confirm-actions');
+  heading.id='hw-confirm-title';dialog.setAttribute('aria-labelledby',heading.id);
+  const keep=button(cancel,()=>dialog.close('cancel')),proceed=button(accept,()=>dialog.close('accept'),'hw-confirm-primary');
+  keep.autofocus=true;actions.append(keep,proceed);dialog.append(heading,description,actions);document.body.append(dialog);confirmation=dialog;
+  dialog.addEventListener('close',()=>{const ok=dialog.returnValue==='accept';dialog.remove();confirmation=null;resolve(ok)},{once:true});
+  try{dialog.showModal()}catch{dialog.remove();confirmation=null;resolve(false)}
+ });
+}
 const workspace={
+ confirm:confirmInApp,
  setLeaveGuard(check,unsaved){canLeave=check;hasUnsaved=unsaved},
  render({assignment,items,responses,index,count,question,goTo}){
   if(!built)build();
@@ -42,16 +55,16 @@ const workspace={
   questionTitle.textContent=items.length?'Question '+(index+1)+' of '+items.length+' ▾':'No questions';
   numberMenu.open=false;numberGrid.replaceChildren();navButtons=[prev,next];
   prev.dataset.unavailable=String(index<=0);next.dataset.unavailable=String(index+1>=items.length);
-  prev.onclick=()=>{if(goTo(index-1))setView('question')};next.onclick=()=>{if(goTo(index+1))setView('question')};
+  prev.onclick=async()=>{if(await goTo(index-1))setView('question')};next.onclick=async()=>{if(await goTo(index+1))setView('question')};
   items.forEach((item,i)=>{const state=responses.get(item.questionId)?.status||'not started',done=['submitted','marked'].includes(state);
-   const b=button(String(i+1),()=>{if(i===index||goTo(i)){numberMenu.open=false;setView('question')}});
+   const b=button(String(i+1),async()=>{if(i===index||await goTo(i)){numberMenu.open=false;setView('question')}});
    b.dataset.state=done?'done':state==='draft'?'draft':'new';b.setAttribute('aria-current',String(i===index));b.setAttribute('aria-label','Question '+(i+1)+' · '+item.part+' · '+state);numberGrid.append(b);navButtons.push(b);
   });navigation.disabled=false;questionHost.replaceChildren();
   void loadGuide(question?.refs?.find(r=>/^[12]\.\d\.\d$/.test(r))||'');
   return {questionHost,navigation};
  }
 };
-back.addEventListener('click',e=>{if(!canLeave()){e.preventDefault();return}allowExit=true});
+back.addEventListener('click',async e=>{e.preventDefault();if(await canLeave()){allowExit=true;location.assign(back.href)}});
 window.addEventListener('beforeunload',e=>{if(!allowExit&&hasUnsaved()){e.preventDefault();e.returnValue=''}});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 window.addEventListener('storage',e=>{if(e.key===key&&!active()){guideVersion++;root.replaceChildren(n('p','Your session has ended. Return to My Progress and sign in.'))}});
