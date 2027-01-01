@@ -7,7 +7,7 @@ const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined
 const button=(label,fn,cls)=>{const b=n('button',label,cls);b.type='button';b.onclick=fn;return b};
 const safeYear=course==='J277'?(['10','11'].includes(year)?year:'10'):course==='H446'?(['12','13'].includes(year)?year:'12'):'';
 if(safeYear)back.href='/'+course.toLowerCase()+'-hub.html?year='+safeYear+'#myprogress';
-let canLeave=()=>true,hasUnsaved=()=>false,allowExit=false,guideVersion=0,loadedRef='',built=false,navButtons=[],prev,next,numberMenu,numberGrid,heading,subtitle,completed,fill,questionTitle,questionHost,guideStatus,guideFrame,layout,guideTab,questionTab;
+let canLeave=()=>true,hasUnsaved=()=>false,allowExit=false,guideVersion=0,loadedRef=null,built=false,navButtons=[],prev,next,numberMenu,numberGrid,heading,subtitle,completed,fill,questionTitle,questionHost,guideStatus,guideFrame,layout,guideTab,questionTab;
 const active=()=>root.isConnected&&sessionStorage.getItem(key)===bearer;
 function setView(view){layout.dataset.view=view;guideTab.setAttribute('aria-pressed',String(view==='guide'));questionTab.setAttribute('aria-pressed',String(view==='question'))}
 const navigation={set disabled(value){for(const b of navButtons)b.disabled=Boolean(value)||b.dataset.unavailable==='true';if(value)numberMenu.open=false}};
