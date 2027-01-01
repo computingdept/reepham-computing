@@ -1,17 +1,18 @@
 // Assigned homework. No photos or local
 // answer storage. A response is confirmed by the server before it is locked.
+import {mountPhotoPicker,renderSubmittedPhotos} from './homework-photo-picker.mjs?v=1';
 import {loadHomeworkPool} from './homework-question-pool.mjs?v=2';
 const API='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
 const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 const button=(label,fn)=>{const b=n('button',label);b.type='button';b.onclick=fn;return b};
 const learnerKey='rhs-my-work-learner-session-v1',staffKey='rhs-computing-teacher-session-v1';
 const current=(host,key,bearer,isCurrent)=>host.isConnected&&sessionStorage.getItem(key)===bearer&&isCurrent();
-const path='/learner/homework-responses',staffPath='/teacher/homework-responses';
+const path='/learner/homework-responses',staffPath='/teacher/homework-responses',paperPath='/learner/homework-paper';
 async function request(path,bearer,body){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),path===paperPath&&body?.action==='submit'?45000:10000);
  try{
   const r=await fetch(API+path,{method:body?'POST':'GET',cache:'no-store',headers:{authorization:'Bearer '+bearer,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:ctrl.signal});
-  if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(r.status===404?'Homework responses are not available in this pilot yet.':r.status===401?'Sign in again.':d.error||'Homework service unavailable.');}
+  if(!r.ok){const d=await r.json().catch(()=>({}));const error=Error(r.status===404?'Homework feature is not available in this pilot yet.':r.status===401?'Sign in again.':d.error||'Homework service unavailable.');error.status=r.status;throw error;}
   return await r.json();
  }finally{clearTimeout(timer)}
 }
@@ -32,10 +33,26 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
  if(!active())return;
  const a=data.assignment,items=[...a.core.map(q=>({...q,part:'Core'})),...a.responsive.map(q=>({...q,part:'Responsive'}))].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled===true&&q.kind==='auto'));
  const responses=new Map(data.responses.map(r=>[r.questionId,r]));
+ let paper=null;
+ if(workspace&&items.some(q=>q.kind==='teacher_marked')){
+  try{paper=await request(paperPath+'?assignmentId='+encodeURIComponent(assignmentId),bearer)}
+  catch(e){if(e.status!==404){if(active())host.replaceChildren(n('p',e.message));return}}
+  if(!active())return;
+ }
+ const photos=[],requestId=crypto.randomUUID();let reading=false,finishOpen=false;
+ const written=items.filter(q=>q.kind==='teacher_marked'),recall=items.filter(q=>q.kind==='auto');
+ const submitted=q=>['submitted','marked'].includes(responses.get(q.questionId)?.status);
+ const paperAnswered=q=>paper?.answered?.includes(q.questionId);
+ const paperCall=body=>request(paperPath,bearer,{assignmentId,...body});
+ const readyPaper=()=>recall.every(submitted)&&written.every(paperAnswered);
  let index=items.findIndex(q=>!['submitted','marked'].includes(responses.get(q.questionId)?.status));if(index<0)index=0;
  let busy=false,dirty=false,target=host;
  const confirmLeave=()=>!dirty||(workspace?workspace.confirm({title:'Unsaved answer',message:'Your answer has not been saved. Leave this question and discard your changes?',accept:'Discard changes',cancel:'Keep working'}):window.confirm('Discard unsaved changes to this answer?'));
- workspace?.setLeaveGuard(async()=>!busy&&await confirmLeave(),()=>busy||dirty);
+ workspace?.setLeaveGuard(async()=>{
+  if(busy||reading)return false;
+  if(photos.length&&!paper?.submittedAt)return workspace.confirm({title:'Leave homework?',message:'Your question ticks are saved, but these photographs have not been submitted. You will need to attach them again.',accept:'Leave homework',cancel:'Keep working'});
+  return await confirmLeave();
+ },()=>busy||dirty||reading||Boolean(photos.length&&!paper?.submittedAt));
  function paintRecall(item,q,saved,select){
   if(saved?.status==='marked'){
    target.append(n('p','Your answer: '+saved.answer),n('p','Quick Recall mark: '+saved.mark+'/1'),n('p',saved.feedback||''));
@@ -67,14 +84,48 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   }
   target.append(inputLabel('Your Quick Recall answer',answer),submit,status);
  }
+ function chooseMethod(){
+  host.replaceChildren(n('h3',a.title),n('p','How will you complete your written answers?'),n('p','Quick Recall is always answered on screen. Choose one method for all written questions.'));
+  const status=n('p');status.setAttribute('role','status');
+  const buttons=[];
+  for(const [mode,label,description] of [['typed','Type my answers','Complete all written answers on screen.'],['paper','Write on paper','Label your answers and upload photographs together at the end.']]){
+   const card=n('section',undefined,'hw-method-card'),choose=button(label,async()=>{if(busy)return;busy=true;buttons.forEach(b=>b.disabled=true);
+    try{paper=await paperCall({action:'choose',mode});if(!active())return;busy=false;paint()}catch(e){if(active()){busy=false;buttons.forEach(b=>b.disabled=false);status.textContent=e.message}}
+   });choose.className='hw-primary';buttons.push(choose);card.append(n('p',description),choose);host.append(card);
+  }host.append(status);
+ }
+ function finish(){
+  if(!active()||paper?.mode!=='paper')return;
+  finishOpen=true;workspace.showFinish();
+  const box=workspace.finishHost;box.replaceChildren(n('h2','Finish homework'),n('p',recall.filter(submitted).length+' / '+recall.length+' Quick Recall completed'),n('p',written.filter(paperAnswered).length+' / '+written.length+' written answers ticked'));
+  if(paper.submittedAt){box.append(n('p','Homework submitted · '+paper.photoCount+' photographs received. Your teacher can mark your work.'));return}
+  box.append(n('h3','Upload handwritten answers'));
+  const pickerHost=n('div'),message=n('p');message.setAttribute('role','status');
+  const send=button('Submit homework',async()=>{
+   if(busy||reading||!readyPaper()||!photos.length)return;
+   if(!await workspace.confirm({title:'Submit paper homework?',message:'Check that your numbered answers are readable. Your photographs and written work will be locked and sent to your teacher.',accept:'Submit homework',cancel:'Keep checking'}))return;
+   if(!active()||busy||reading)return;busy=true;sync();picker.render();message.textContent='Uploading photographs…';
+   try{const result=await paperCall({action:'submit',version:paper.version,requestId,photos:[...photos]});if(!active())return;
+    if(!result.submittedAt||!Array.isArray(result.responses)||result.photoCount!==photos.length)throw Error('Submission not confirmed. Reload to check before retrying.');
+    paper=result;for(const r of result.responses)responses.set(r.questionId,r);photos.length=0;busy=false;dirty=false;paint();finish();
+   }catch(e){if(active()){busy=false;sync();picker.render();message.textContent=e.message+' Your photographs remain here.'}}
+  });send.className='hw-primary';
+  const sync=()=>{send.disabled=busy||reading||!readyPaper()||!photos.length;workspace.navigation.disabled=busy||reading};
+  const picker=mountPhotoPicker(pickerHost,{photos,onChange:sync,onBusy:value=>{reading=value;sync()},locked:()=>busy});
+  box.append(pickerHost,send,message);
+  if(!readyPaper())box.append(n('p','Complete all Quick Recall questions and tick every written answer before submitting.'));
+  sync();
+ }
  function paint(){
   if(!active())return;
+  if(paper?.enabled&&!paper.mode){chooseMethod();return}
+  finishOpen=false;
   const count=items.filter(q=>['submitted','marked'].includes(responses.get(q.questionId)?.status)).length;
   const item=items[index],q=item?source(pool,item):null,saved=item?responses.get(item.questionId):null;
-  const goTo=async next=>{const from=index;if(busy||!Number.isInteger(next)||next<0||next>=items.length||next===index||!await confirmLeave())return false;if(busy||index!==from||!active())return false;index=next;dirty=false;paint();return true};
+  const goTo=async next=>{const from=index;if(busy||reading||!Number.isInteger(next)||next<0||next>=items.length||(next===index&&!finishOpen)||!await confirmLeave())return false;if(busy||reading||index!==from||!active())return false;index=next;dirty=false;paint();return true};
   let select;
   if(workspace){
-   const view=workspace.render({assignment:a,items,responses,index,count,question:q,goTo});
+   const view=workspace.render({assignment:a,items,responses,index,count,question:q,goTo,paper,finish:paper?.mode==='paper'?finish:null});
    target=view.questionHost;select=view.navigation;
   }else{
    target=host;host.replaceChildren(n('h3',a.title),n('p','Assigned homework · due '+a.dueDate.split('-').reverse().join('/')));
@@ -87,6 +138,17 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   if(!q){target.append(n('p','This question is unavailable in the current written homework bank. No response can be entered.'));return}
   target.append(n(workspace?'p':'h4',item.part+' · '+(item.kind==='auto'?'Quick Recall · 1 mark':'Exam Practice · '+item.maxMark+' marks'),'hw-question-meta'),n('p',q.text,'hw-question'));
   if(item.kind==='auto'){paintRecall(item,q,saved,select);return}
+  if(paper?.mode==='paper'){
+   target.append(n('h3','Answer on paper'),n('p','Clearly label your answer Question '+(index+1)+'. Upload all photographs at the end.'));
+   if(submitted(item)){target.append(n('p',saved.status==='marked'?'Teacher mark: '+saved.mark+'/'+item.maxMark:'Submitted · awaiting teacher marking'));if(saved.feedback)target.append(n('p',saved.feedback));answerResources(target,q);return}
+   const tick=n('input');tick.type='checkbox';tick.checked=paperAnswered(item);const status=n('p');status.setAttribute('role','status');
+   const label=inputLabel('I have answered this question on paper',tick);label.className='hw-paper-tick';
+   tick.onchange=async()=>{if(busy)return;const checked=tick.checked;busy=true;tick.disabled=true;select.disabled=true;status.textContent='Saving…';
+    try{paper=await paperCall({action:'tick',questionId:item.questionId,checked,version:paper.version});if(active()){busy=false;paint()}}
+    catch(e){if(active()){busy=false;tick.checked=paperAnswered(item);tick.disabled=select.disabled=false;status.textContent=e.message}}
+   };
+   target.append(label,n('p','A tick is not a submission. Your photographs are required.','hw-recall-hint'),status);return;
+  }
   const locked=['submitted','marked'].includes(saved?.status),answer=textArea(saved?.answer,3000);
   answer.readOnly=locked;target.append(inputLabel(locked?'Submitted original answer':'Your answer',answer));
   if(locked){
@@ -138,6 +200,13 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   if(!student.assignments.length)block.append(n('p','No assigned homework.'));
   for(const a of student.assignments){
    const group=n('details');group.append(n('summary',a.title+' · due '+a.dueDate.split('-').reverse().join('/')));block.append(group);
+   if(a.responses.some(r=>r.answer==='Handwritten answer — see homework photographs.')){
+    const photoHost=n('div'),load=button('View submitted photographs',async()=>{load.disabled=true;photoHost.textContent='Loading photographs…';try{
+     const params=new URLSearchParams({cohort,username:student.username,assignmentId:a.id});
+     const result=await request('/teacher/homework-photos?'+params,bearer);if(active())renderSubmittedPhotos(photoHost,result);
+    }catch(e){if(active())photoHost.textContent=e.message}finally{if(active())load.disabled=false}});
+    group.append(load,photoHost);
+   }
    for(const item of [...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled&&q.kind==='auto'))){
     const q=source(pool,item),row=n('section');group.append(row);
     let saved=a.responses.find(r=>r.questionId===item.questionId),busy=false;

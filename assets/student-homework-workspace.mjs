@@ -1,4 +1,4 @@
-import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-workspace2';
+import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-paper1';
 import {guideURL,projectHomeworkGuide} from './teacher-homework-student-preview.mjs?v=20270101-workspace1';
 const root=document.getElementById('homework-workspace'),back=document.getElementById('hw-back'),params=new URLSearchParams(location.search);
 const course=params.get('course'),year=params.get('year'),assignmentId=params.get('assignmentId'),key='rhs-my-work-learner-session-v1';
@@ -7,21 +7,23 @@ const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined
 const button=(label,fn,cls)=>{const b=n('button',label,cls);b.type='button';b.onclick=fn;return b};
 const safeYear=course==='J277'?(['10','11'].includes(year)?year:'10'):course==='H446'?(['12','13'].includes(year)?year:'12'):'';
 if(safeYear)back.href='/'+course.toLowerCase()+'-hub.html?year='+safeYear+'#myprogress';
-let canLeave=()=>true,hasUnsaved=()=>false,allowExit=false,guideVersion=0,loadedRef=null,built=false,navButtons=[],prev,next,numberMenu,numberGrid,heading,subtitle,completed,fill,questionTitle,questionHost,guideStatus,guideFrame,layout,guideTab,questionTab;
+let canLeave=()=>true,hasUnsaved=()=>false,allowExit=false,guideVersion=0,loadedRef=null,built=false,navButtons=[],prev,next,numberMenu,numberGrid,heading,subtitle,completed,fill,questionTitle,questionHost,guideStatus,guideFrame,layout,guideTab,questionTab,finishButton,finishHost,nav,tabs;
 const active=()=>root.isConnected&&sessionStorage.getItem(key)===bearer;
 function setView(view){layout.dataset.view=view;guideTab.setAttribute('aria-pressed',String(view==='guide'));questionTab.setAttribute('aria-pressed',String(view==='question'))}
-const navigation={set disabled(value){for(const b of navButtons)b.disabled=Boolean(value)||b.dataset.unavailable==='true';if(value)numberMenu.open=false}};
+const navigation={set disabled(value){for(const b of navButtons)b.disabled=Boolean(value)||b.dataset.unavailable==='true';if(finishButton)finishButton.disabled=Boolean(value);if(value)numberMenu.open=false}};
 function build(){
  root.replaceChildren();
  const head=n('div',undefined,'hw-heading'),copy=n('div');heading=n('h1');subtitle=n('p');copy.append(heading,subtitle);completed=n('span',undefined,'hw-completed');head.append(copy,completed);
  const track=n('div',undefined,'hw-track');track.setAttribute('aria-hidden','true');fill=n('span',undefined,'hw-fill');track.append(fill);
- const nav=n('nav',undefined,'hw-nav');nav.setAttribute('aria-label','Homework questions');prev=button('‹ Previous',()=>{});next=button('Next ›',()=>{});numberMenu=n('details');questionTitle=n('summary');numberGrid=n('div',undefined,'hw-numbers');numberMenu.append(questionTitle,numberGrid);nav.append(prev,numberMenu,next);
- const tabs=n('div',undefined,'hw-mobile-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Homework view');guideTab=button('Revision Guide',()=>setView('guide'));questionTab=button('Question',()=>setView('question'));tabs.append(guideTab,questionTab);
+ nav=n('nav',undefined,'hw-nav');nav.setAttribute('aria-label','Homework questions');prev=button('‹ Previous',()=>{});next=button('Next ›',()=>{});numberMenu=n('details');questionTitle=n('summary');numberGrid=n('div',undefined,'hw-numbers');numberMenu.append(questionTitle,numberGrid);nav.append(prev,numberMenu,next);
+ tabs=n('div',undefined,'hw-mobile-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Homework view');guideTab=button('Revision Guide',()=>setView('guide'));questionTab=button('Question',()=>setView('question'));tabs.append(guideTab,questionTab);
  layout=n('div',undefined,'hw-layout');const guide=n('section',undefined,'hw-pane hw-guide-pane'),question=n('section',undefined,'hw-pane hw-question-pane');
  const guideBody=n('div',undefined,'hw-guide-body');guideStatus=n('p','Loading Revision Guide…','hw-guide-status');guideStatus.setAttribute('role','status');
  guideFrame=n('iframe');guideFrame.title='Revision Guide';guideFrame.setAttribute('sandbox','allow-scripts');guideFrame.hidden=true;guideBody.append(guideStatus,guideFrame);guide.append(n('h2','Revision Guide','hw-pane-title'),guideBody);
  questionHost=n('div',undefined,'hw-question-body');question.append(n('h2','Question','hw-pane-title'),questionHost);layout.append(guide,question);
- root.append(head,track,nav,tabs,layout);setView('question');built=true;
+ finishButton=button('Finish homework',()=>{},'hw-finish-button');finishButton.hidden=true;
+ finishHost=n('section',undefined,'hw-pane hw-finish-host');finishHost.hidden=true;
+ root.append(head,track,nav,finishButton,tabs,layout,finishHost);setView('question');built=true;
 }
 async function loadGuide(ref,force=false){
  if(ref===loadedRef&&!force)return;
@@ -48,17 +50,21 @@ function confirmInApp({title,message,accept,cancel}){
 }
 const workspace={
  confirm:confirmInApp,
+ navigation,
+ get finishHost(){return finishHost},
+ showFinish(){finishHost.hidden=false;layout.hidden=true;tabs.hidden=true;finishButton.hidden=true},
  setLeaveGuard(check,unsaved){canLeave=check;hasUnsaved=unsaved},
- render({assignment,items,responses,index,count,question,goTo}){
+ render({assignment,items,responses,index,count,question,goTo,paper,finish}){
   if(!built)build();
+  layout.hidden=false;tabs.hidden=false;finishHost.hidden=true;finishButton.hidden=!finish;finishButton.onclick=()=>finish?.();
   heading.textContent=assignment.title;document.title=assignment.title+' · Homework';subtitle.textContent='Homework · Due '+assignment.dueDate.split('-').reverse().join('/');completed.textContent=count+' / '+items.length+' submitted';fill.style.width=(items.length?100*count/items.length:0)+'%';
   questionTitle.textContent=items.length?'Question '+(index+1)+' of '+items.length+' ▾':'No questions';
   numberMenu.open=false;numberGrid.replaceChildren();navButtons=[prev,next];
-  prev.dataset.unavailable=String(index<=0);next.dataset.unavailable=String(index+1>=items.length);
-  prev.onclick=async()=>{if(await goTo(index-1))setView('question')};next.onclick=async()=>{if(await goTo(index+1))setView('question')};
-  items.forEach((item,i)=>{const state=responses.get(item.questionId)?.status||'not started',done=['submitted','marked'].includes(state);
-   const b=button(String(i+1),async()=>{if(i===index||await goTo(i)){numberMenu.open=false;setView('question')}});
-   b.dataset.state=done?'done':state==='draft'?'draft':'new';b.setAttribute('aria-current',String(i===index));b.setAttribute('aria-label','Question '+(i+1)+' · '+item.part+' · '+state);numberGrid.append(b);navButtons.push(b);
+  prev.dataset.unavailable=String(index<=0);next.dataset.unavailable=String(index+1>=items.length&&!finish);
+  prev.onclick=async()=>{if(await goTo(index-1))setView('question')};next.textContent=index+1>=items.length&&finish?'Finish ›':'Next ›';next.onclick=async()=>{if(index+1>=items.length&&finish){finish();return}if(await goTo(index+1))setView('question')};
+  items.forEach((item,i)=>{const state=responses.get(item.questionId)?.status||(paper?.answered?.includes(item.questionId)?'paper ticked':'not started'),done=['submitted','marked'].includes(state);
+   const b=button(String(i+1),async()=>{if(await goTo(i)||i===index){numberMenu.open=false;setView('question')}});
+   b.dataset.state=done?'done':['draft','paper ticked'].includes(state)?'draft':'new';b.setAttribute('aria-current',String(i===index));b.setAttribute('aria-label','Question '+(i+1)+' · '+item.part+' · '+state);numberGrid.append(b);navButtons.push(b);
   });navigation.disabled=false;questionHost.replaceChildren();
   void loadGuide(question?.refs?.find(r=>/^[12]\.\d\.\d$/.test(r))||'');
   return {questionHost,navigation};
