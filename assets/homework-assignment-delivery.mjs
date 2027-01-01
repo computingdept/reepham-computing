@@ -74,7 +74,13 @@ export async function loadAssignedHomework(host,{course,bearer,isCurrent=()=>tru
    top.append(el('strong',a.title,'mp-homework-title'),el('span','Due '+due,'mp-due'));
    const total=a.core.length+a.responsive.length;
    copy.append(top,el('p',total+' question'+(total===1?'':'s')+' · '+a.core.length+' Core + '+a.responsive.length+' Responsive','mp-homework-meta'));row.append(copy);
-   if(a.core.length||a.responsive.length){const open=el('button','Open','mp-homework-open');open.setAttribute('aria-label','Open homework: '+a.title);open.type='button';const responseHost=el('section',undefined,'mp-homework-response');open.onclick=async()=>{if(!isCurrent()||token(STUDENT)!==bearer)return;open.disabled=true;try{const m=await import('./homework-written-responses.mjs?v=2');if(isCurrent()&&row.isConnected&&token(STUDENT)===bearer)await m.mountWrittenHomework(responseHost,{course,bearer,assignmentId:a.id,isCurrent});}catch{if(responseHost.isConnected)responseHost.textContent='Written homework unavailable.'}finally{if(open.isConnected)open.disabled=false}};row.append(open,responseHost);}
+   if(a.core.length||a.responsive.length){
+    const open=el('button','Open','mp-homework-open');open.type='button';open.setAttribute('aria-label','Open homework: '+a.title);
+    open.onclick=()=>{if(!isCurrent()||token(STUDENT)!==bearer)return;
+     const year=document.querySelector('.year-btn[aria-pressed="true"]')?.dataset.year||new URLSearchParams(location.search).get('year')||(course==='J277'?'10':'12');
+     const url=new URL('/homework.html',location.origin);url.searchParams.set('course',course);url.searchParams.set('year',year);url.searchParams.set('assignmentId',a.id);location.assign(url.href);
+    };row.append(open);
+   }
    host.append(row);
   }
  }catch{/* Disabled or unavailable homework never blocks existing My Progress. */}

@@ -22,7 +22,7 @@ function answerResources(host,q){
 }
 function inputLabel(label,control){const l=n('label',label+' ');l.append(control);return l}
 function textArea(value,max){const t=n('textarea');t.rows=6;t.maxLength=max;t.value=value||'';t.style.width='100%';t.style.boxSizing='border-box';t.style.font='inherit';return t}
-export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCurrent=()=>true,loadPool=loadHomeworkPool}){
+export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCurrent=()=>true,loadPool=loadHomeworkPool,workspace=null}){
  const active=()=>current(host,learnerKey,bearer,isCurrent);
  if(!active())return;
  host.replaceChildren(n('p','Loading homework…'));
@@ -33,15 +33,16 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
  const a=data.assignment,items=[...a.core.map(q=>({...q,part:'Core'})),...a.responsive.map(q=>({...q,part:'Responsive'}))].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled===true&&q.kind==='auto'));
  const responses=new Map(data.responses.map(r=>[r.questionId,r]));
  let index=items.findIndex(q=>!['submitted','marked'].includes(responses.get(q.questionId)?.status));if(index<0)index=0;
- let busy=false,dirty=false;
+ let busy=false,dirty=false,target=host;
  const confirmLeave=()=>!dirty||window.confirm('Discard unsaved changes to this answer?');
+ workspace?.setLeaveGuard(()=>!busy&&confirmLeave(),()=>busy||dirty);
  function paintRecall(item,q,saved,select){
   if(saved?.status==='marked'){
-   host.append(n('p','Your answer: '+saved.answer),n('p','Quick Recall mark: '+saved.mark+'/1'),n('p',saved.feedback||''));
-   if(index+1<items.length)host.append(button('Next question',()=>{index++;dirty=false;paint()}));
+   target.append(n('p','Your answer: '+saved.answer),n('p','Quick Recall mark: '+saved.mark+'/1'),n('p',saved.feedback||''));
+   if(!workspace&&index+1<items.length)target.append(button('Next question',()=>{index++;dirty=false;paint()}));
    return;
   }
-  if(!q.recall){host.append(n('p','This question has no reviewed automatic marking rule.'));return}
+  if(!q.recall){target.append(n('p','This question has no reviewed automatic marking rule.'));return}
   const choice=q.recall.format==='choice',answer=choice?n('select'):n('input');
   if(choice){const empty=n('option','Choose your answer');empty.value='';answer.append(empty);for(const v of q.recall.options){const o=n('option',v);o.value=v;answer.append(o)}}
   else{answer.type='text';answer.maxLength=3000;for(const event of ['paste','cut','drop'])answer.addEventListener(event,e=>e.preventDefault())}
@@ -55,28 +56,35 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
     responses.set(item.questionId,r);busy=false;dirty=false;paint();
    }catch(e){if(active()){busy=false;answer.disabled=select.disabled=false;submit.disabled=!answer.value.trim();status.textContent=e.message}}
   });
-  submit.disabled=true;answer.oninput=answer.onchange=()=>{dirty=true;submit.disabled=!answer.value.trim()};host.append(inputLabel('Your Quick Recall answer',answer),submit,status);
+  submit.disabled=true;answer.oninput=answer.onchange=()=>{dirty=true;submit.disabled=!answer.value.trim()};if(workspace)submit.className='hw-primary';target.append(inputLabel('Your Quick Recall answer',answer),submit,status);
  }
  function paint(){
   if(!active())return;
-  host.replaceChildren(n('h3',a.title),n('p','Assigned homework · due '+a.dueDate.split('-').reverse().join('/')));
   const count=items.filter(q=>['submitted','marked'].includes(responses.get(q.questionId)?.status)).length;
-  host.append(n('p',count+' of '+items.length+' answers submitted.'+(data.quickRecallEnabled?'':' Quick Recall is not yet enabled.')));
-  if(!items.length){host.append(n('p','No available questions in this assignment.'));return}
-  const select=n('select');items.forEach((q,i)=>{const o=n('option',(i+1)+'. '+q.part+' · '+q.maxMark+' marks · '+(responses.get(q.questionId)?.status||'not started'));o.value=String(i);select.append(o)});select.value=String(index);
-  select.onchange=()=>{if(busy||!confirmLeave()){select.value=String(index);return}index=Number(select.value);dirty=false;paint()};
-  host.append(inputLabel('Question',select));
-  const item=items[index],q=source(pool,item),saved=responses.get(item.questionId);
-  if(!q){host.append(n('p','This question is unavailable in the current written homework bank. No response can be entered.'));return}
-  host.append(n('h4',item.part+' · '+(item.kind==='auto'?'Quick Recall · 1 mark':item.maxMark+' marks')),n('p',q.text,'hw-question'));
+  const item=items[index],q=item?source(pool,item):null,saved=item?responses.get(item.questionId):null;
+  const goTo=next=>{if(busy||!Number.isInteger(next)||next<0||next>=items.length||next===index||!confirmLeave())return false;index=next;dirty=false;paint();return true};
+  let select;
+  if(workspace){
+   const view=workspace.render({assignment:a,items,responses,index,count,question:q,goTo});
+   target=view.questionHost;select=view.navigation;
+  }else{
+   target=host;host.replaceChildren(n('h3',a.title),n('p','Assigned homework · due '+a.dueDate.split('-').reverse().join('/')));
+   target.append(n('p',count+' of '+items.length+' answers submitted.'+(data.quickRecallEnabled?'':' Quick Recall is not yet enabled.')));
+   select=n('select');items.forEach((q,i)=>{const o=n('option',(i+1)+'. '+q.part+' · '+q.maxMark+' marks · '+(responses.get(q.questionId)?.status||'not started'));o.value=String(i);select.append(o)});select.value=String(index);
+   select.onchange=()=>{if(!goTo(Number(select.value)))select.value=String(index)};
+   if(items.length)target.append(inputLabel('Question',select));
+  }
+  if(!items.length){target.append(n('p','No available questions in this assignment.'));return}
+  if(!q){target.append(n('p','This question is unavailable in the current written homework bank. No response can be entered.'));return}
+  target.append(n(workspace?'p':'h4',item.part+' · '+(item.kind==='auto'?'Quick Recall · 1 mark':'Exam Practice · '+item.maxMark+' marks'),'hw-question-meta'),n('p',q.text,'hw-question'));
   if(item.kind==='auto'){paintRecall(item,q,saved,select);return}
   const locked=['submitted','marked'].includes(saved?.status),answer=textArea(saved?.answer,3000);
-  answer.readOnly=locked;host.append(inputLabel(locked?'Submitted original answer':'Your answer',answer));
+  answer.readOnly=locked;target.append(inputLabel(locked?'Submitted original answer':'Your answer',answer));
   if(locked){
-   host.append(n('p',saved.status==='marked'?'Teacher mark: '+saved.mark+'/'+item.maxMark:'Submitted · awaiting teacher marking'));
-   if(saved.feedback)host.append(n('p',saved.feedback));
-   answerResources(host,q);
-   if(index+1<items.length)host.append(button('Next question',()=>{index++;dirty=false;paint()}));
+   target.append(n('p',saved.status==='marked'?'Teacher mark: '+saved.mark+'/'+item.maxMark:'Submitted · awaiting teacher marking'));
+   if(saved.feedback)target.append(n('p',saved.feedback));
+   answerResources(target,q);
+   if(!workspace&&index+1<items.length)target.append(button('Next question',()=>{index++;dirty=false;paint()}));
    return;
   }
   // Original independent answer policy: no paste, cut or drop in this field.
@@ -86,7 +94,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   const next=button('Next question',()=>{if(confirmLeave()){index++;dirty=false;paint()}});
   if(index+1>=items.length)next.hidden=true;
   const sync=()=>{save.disabled=busy;submit.disabled=busy||!answer.value.trim();select.disabled=busy;next.disabled=busy;answer.readOnly=busy};
-  answer.oninput=()=>{dirty=true;msg.textContent='Unsaved changes';sync()};host.append(save,submit,next,msg);sync();
+  answer.oninput=()=>{dirty=true;msg.textContent='Unsaved changes';sync()};if(workspace){const controls=n('div',undefined,'hw-answer-actions');save.className='hw-secondary';submit.className='hw-primary';controls.append(save,submit);target.append(controls,msg)}else target.append(save,submit,next,msg);sync();
   async function send(action){
    if(!active()||busy||(action==='submit'&&!answer.value.trim()))return;
    busy=true;sync();msg.textContent='Saving…';

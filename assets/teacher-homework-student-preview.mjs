@@ -3,7 +3,7 @@ import {enhanceMobileGuide} from '../tools/revision/revision-mobile.mjs';
 const n=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 function icon(label){return document.querySelector('.course-nav [aria-label="'+label+'"] svg')?.cloneNode(true)||null}
 function button(label,action){const b=n('button',label);b.type='button';b.addEventListener('click',action);return b}
-function guideURL(course,ref){
+export function guideURL(course,ref){
  if(!/^[12]\.\d\.\d$/.test(ref))throw Error('No mapped Revision Guide.');
  const unit=course==='J277'?ref.split('.').slice(0,2).join('.'):ref;
  return '/docs/audits/'+course.toLowerCase()+'-spec-led-'+unit+'.html'+(course==='J277'?'#spec-'+ref:'');

@@ -1,4 +1,4 @@
-import {loadAssignedHomework} from './homework-assignment-delivery.mjs?v=8';
+import {loadAssignedHomework} from './homework-assignment-delivery.mjs?v=20270101-workspace1';
 import {j277RevisionConfig} from '../tools/revision/j277-revision-config.mjs';
 const course=document.getElementById('myprogress')?.dataset.course==='H446'?'H446':'J277';
 const config=course==='H446'?(await import('../tools/revision/h446-practice-read-model.mjs')).h446RevisionConfig:j277RevisionConfig;
