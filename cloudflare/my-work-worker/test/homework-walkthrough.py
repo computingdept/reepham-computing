@@ -5,6 +5,7 @@ import getpass
 import json
 import pathlib
 import uuid
+import subprocess
 from importlib.util import spec_from_file_location, module_from_spec
 
 spec=spec_from_file_location("paper_live_smoke", pathlib.Path(__file__).with_name("paper-live-smoke.py"))
@@ -19,6 +20,12 @@ def main():
     username=input("Test student username: ").strip().lower()
     if not username or input("Confirm this is an authorised test account (type TEST): ").strip()!="TEST":
         print("Cancelled; nothing created.")
+        return
+    # Check the exact same browser-side pool as the teacher planner before any live writes.
+    try:
+        subprocess.run(['node', str(pathlib.Path(__file__).with_name('homework-walkthrough-pool.mjs'))], check=True)
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        print('Question-pool preflight failed. No assignments created. Node.js is required for this check.')
         return
     teacher=student=None
     manifest=None
@@ -36,11 +43,11 @@ def main():
         manifest.write_text(json.dumps({"test_only":True,"assignment_ids":[a for a,_ in plans],"username":username,"cohort":cohort},indent=2))
         for aid,label in plans:
             result=call("/teacher/homework-assignments",teacher,{
-                "requestId":aid,"cohort":cohort,"title":"TEST ONLY "+label+" "+stamp,
+                "requestId":aid,"cohort":cohort,"title":"TEST ONLY UX2 "+label+" "+stamp,
                 "dueDate":(dt.date.today()+dt.timedelta(days=7)).isoformat(),
                 "coreTopic":"2.5.2","taughtTopics":["2.5.2"],"coreMinutes":25,"responsiveMinutes":15,
                 "coreQuestionIds":["J277-R-2.5.2-001","J277-R-2.5.2-002","J277-R-2.5.2-003"],
-                "students":[{"username":username,"responsiveQuestionIds":["J277-R-2.5.2-004","RHS-J277-102"]}]
+                "students":[{"username":username,"responsiveQuestionIds":["J277-R-2.5.2-004","RHS-J277-204"]}]
             },expected=(200,201))
             check(result.get("id")==aid and result.get("recipientCount")==1,label+" assigned to one test account only")
             data=call("/learner/homework-responses?assignmentId="+aid,student)

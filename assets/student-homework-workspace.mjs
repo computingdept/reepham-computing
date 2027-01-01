@@ -1,4 +1,4 @@
-import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-paper2';
+import {mountWrittenHomework} from './homework-written-responses.mjs?v=20270101-ux2';
 import {guideURL,projectHomeworkGuide} from './teacher-homework-student-preview.mjs?v=20270101-workspace1';
 const root=document.getElementById('homework-workspace'),back=document.getElementById('hw-back'),params=new URLSearchParams(location.search);
 const course=params.get('course'),year=params.get('year'),assignmentId=params.get('assignmentId'),key='rhs-my-work-learner-session-v1';
@@ -52,19 +52,25 @@ const workspace={
  confirm:confirmInApp,
  navigation,
  get finishHost(){return finishHost},
+ returnLink(){const link=n('a','Return to Homework','hw-return');link.href=back.href;link.onclick=async e=>{e.preventDefault();if(await canLeave()){allowExit=true;location.assign(back.href)}};return link},
+ showPanel({assignment,count,total}){if(!built)build();this.setHeader(assignment,count,total);nav.hidden=tabs.hidden=layout.hidden=finishButton.hidden=true;finishHost.hidden=false;finishHost.replaceChildren();return finishHost},
+ setHeader(assignment,count,total){heading.textContent=assignment.title;document.title=assignment.title+' · Homework';subtitle.textContent='Homework · Due '+assignment.dueDate.split('-').reverse().join('/');completed.textContent=count+' / '+total+' submitted';fill.style.width=(total?100*count/total:0)+'%'},
+ showPaper(){nav.hidden=true;finishButton.hidden=true;layout.querySelector('.hw-question-pane .hw-pane-title').textContent='Exam Practice · Write on paper';setView('question')},
+ showGuide(ref){void loadGuide(ref);setView('guide')},
+ setNext(label,fn,enabled=true){next.textContent=label;next.onclick=fn;next.dataset.unavailable=String(!enabled);next.disabled=!enabled;next.classList.add('hw-nav-primary')},
  showFinish(){finishHost.hidden=false;layout.hidden=true;tabs.hidden=true;finishButton.hidden=true},
  setLeaveGuard(check,unsaved){canLeave=check;hasUnsaved=unsaved},
- render({assignment,items,responses,index,count,question,goTo,paper,finish}){
+ render({assignment,items,responses,index,count,question,goTo,paper,finish,canGo=()=>true,phase}){
   if(!built)build();
-  layout.hidden=false;tabs.hidden=false;finishHost.hidden=true;finishButton.hidden=!finish;finishButton.onclick=()=>finish?.();
-  heading.textContent=assignment.title;document.title=assignment.title+' · Homework';subtitle.textContent='Homework · Due '+assignment.dueDate.split('-').reverse().join('/');completed.textContent=count+' / '+items.length+' submitted';fill.style.width=(items.length?100*count/items.length:0)+'%';
+  layout.hidden=false;nav.hidden=false;tabs.hidden=false;finishHost.hidden=true;next.classList.remove('hw-nav-primary');layout.querySelector('.hw-question-pane .hw-pane-title').textContent=phase||'Question';finishButton.hidden=!finish;finishButton.onclick=()=>finish?.();
+  this.setHeader(assignment,count,items.length);
   questionTitle.textContent=items.length?'Question '+(index+1)+' of '+items.length+' ▾':'No questions';
   numberMenu.open=false;numberGrid.replaceChildren();navButtons=[prev,next];
-  prev.dataset.unavailable=String(index<=0);next.dataset.unavailable=String(index+1>=items.length&&!finish);
+  prev.dataset.unavailable=String(index<=0||!canGo(index-1));next.dataset.unavailable=String((index+1>=items.length&&!finish)||!canGo(index+1));
   prev.onclick=async()=>{if(await goTo(index-1))setView('question')};next.textContent=index+1>=items.length&&finish?'Finish ›':'Next ›';next.onclick=async()=>{if(index+1>=items.length&&finish){finish();return}if(await goTo(index+1))setView('question')};
   items.forEach((item,i)=>{const state=responses.get(item.questionId)?.status||(paper?.answered?.includes(item.questionId)?'paper ticked':'not started'),done=['submitted','marked'].includes(state);
    const b=button(String(i+1),async()=>{if(await goTo(i)||i===index){numberMenu.open=false;setView('question')}});
-   b.dataset.state=done?'done':['draft','paper ticked'].includes(state)?'draft':'new';b.setAttribute('aria-current',String(i===index));b.setAttribute('aria-label','Question '+(i+1)+' · '+item.part+' · '+state);numberGrid.append(b);navButtons.push(b);
+   b.dataset.unavailable=String(!canGo(i));b.dataset.state=done?'done':['draft','paper ticked'].includes(state)?'draft':'new';b.setAttribute('aria-current',String(i===index));b.setAttribute('aria-label','Question '+(i+1)+' · '+(item.kind==='auto'?'Quick Recall':'Exam Practice')+' · '+state);numberGrid.append(b);navButtons.push(b);
   });navigation.disabled=false;questionHost.replaceChildren();
   void loadGuide(question?.refs?.find(r=>/^[12]\.\d\.\d$/.test(r))||'');
   return {questionHost,navigation};

@@ -27,3 +27,18 @@
 .hw-photo-card{margin:0;border:1px solid var(--line);padding:8px;border-radius:8px;min-width:0}.hw-photo-card img{width:100%;height:140px;object-fit:contain;background:#f4f7f5}.hw-photo-card button{font-size:12px;margin:4px 4px 0 0}
 .hw-photo-dialog{width:min(900px,95vw);max-height:92dvh;overflow:auto}.hw-photo-dialog img{display:block;width:100%;height:auto}.hw-photo-dialog button{min-height:44px}
 [hidden]{display:none!important}
+
+/* Student-only homework flow; existing teaching engine and marking views unchanged. */
+.hw-finish-host{max-width:1000px;padding:clamp(16px,3vw,28px)}
+.hw-finish-host h2{margin:0 0 10px;color:var(--green);font-size:clamp(20px,3vw,25px)}
+.hw-score{font-size:clamp(22px,4vw,30px);font-weight:750;color:var(--green);margin:10px 0}
+.hw-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.hw-method-grid .hw-method-card{display:flex;flex-direction:column;max-width:none;margin:0;padding:18px;gap:8px}
+.hw-method-card h3{margin:0;color:var(--green)}.hw-method-card ul{padding-inline-start:20px;margin:0 0 12px}.hw-method-card li+li{margin-top:8px}.hw-method-card button{margin-top:auto;width:100%}
+.hw-method-icon{font-size:30px;color:var(--green);line-height:1.1}
+.hw-nav>button.hw-nav-primary,.hw-return{background:var(--green);color:white;border-color:var(--green)}
+.hw-return{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;text-decoration:none;padding:10px 16px;font-weight:650;margin:8px 0 18px}
+.hw-paper-question,.hw-review-item{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px}
+.hw-paper-question h3{margin:0;font-size:15px;color:var(--green)}.hw-paper-question .hw-question{font-size:16px}
+.hw-review{display:grid;gap:10px;margin-top:16px}.hw-review-item{display:block}.hw-review-item summary{cursor:pointer;font-weight:650;color:var(--green)}.hw-review-item p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.hw-method-grid{grid-template-columns:minmax(0,1fr)}.hw-finish-host{margin:10px 0}.hw-return{display:flex}.hw-paper-question{padding:12px}}
