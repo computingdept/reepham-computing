@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+const origin='http://127.0.0.1:8765',api='https://rhsccs-my-work-api.jeromedthompson.workers.dev/v1';
+const id='12345678-abcd-4abc-8abc-123456789abc',learner='b'.repeat(43),staff='T.'+'a'.repeat(43),auto='fixture-recall',exam='fixture-exam';
+const assignment={id,title:'Synthetic paper homework',dueDate:'2099-01-08',core:[{questionId:auto,kind:'auto',maxMark:1}],responsive:[{questionId:exam,kind:'teacher_marked',maxMark:3}]};
+const pool=[{id:auto,kind:'auto',marks:1,text:'A fixture statement.',recall:{format:'choice',options:['True','False']}},{id:exam,kind:'self_marks',marks:3,text:'Explain the concept.',answer:'Example answer.',markScheme:'One mark per point.'}];
+const marker='Handwritten answer — see homework photographs.';
+const wait=async (condition,label)=>{for(let i=0;i<100;i++){if(await condition())return;await new Promise(r=>setTimeout(r,100))}throw Error('Timed out: '+label)};
+for(const engine of [chromium,webkit]){
+ const browser=await engine.launch();
+ try{for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:844}});
+ page.setDefaultTimeout(30000);
+ let state={enabled:true,mode:null,answered:[],version:0,submittedAt:null,photoCount:0,expiresAt:null},responses=[],photos=[],submissions=0,expired=false;
+ await page.addInitScript(({learner,staff})=>{sessionStorage.setItem('rhs-my-work-learner-session-v1',learner);sessionStorage.setItem('rhs-computing-teacher-session-v1',staff)},{learner,staff});
+ // Stub only the question pool and network; use the real homework page, CSS and UI modules.
+ await page.route('**/assets/homework-question-pool.mjs*',r=>r.fulfill({contentType:'text/javascript',body:'export async function loadHomeworkPool(){return '+JSON.stringify(pool)+'}'}));
+ await page.route(api+'/**',async route=>{
+  const req=route.request(),u=new URL(req.url()),headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,content-type'};
+  const reply=(json,status=200)=>route.fulfill({status,headers,json});
+  if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+  const teacher=u.pathname.includes('/teacher/');
+  assert.equal(req.headers().authorization,'Bearer '+(teacher?staff:learner));
+  if(req.method()==='GET'){
+   if(u.pathname.endsWith('/homework-paper'))return reply(state);
+   if(u.pathname.endsWith('/homework-photos')){assert.equal(u.searchParams.get('assignmentId'),id);return reply({expired,photoCount:photos.length,photos:expired?[]:photos.map((jpeg,i)=>({position:i+1,jpeg}))})}
+   return reply(teacher?{cohort:'Y10',quickRecallEnabled:true,students:[{username:'Fixture student',assignments:[{...assignment,responses}]}]}:{assignment,quickRecallEnabled:true,responses});
+  }
+  const body=req.postDataJSON();assert.equal(body.assignmentId,id);
+  if(u.pathname.endsWith('/homework-paper')){
+   if(body.action==='choose'){assert.equal(body.mode,'paper');state={...state,mode:'paper',version:1};return reply(state)}
+   if(body.action==='tick'){assert.equal(body.version,state.version);assert.equal(body.questionId,exam);state={...state,answered:body.checked?[exam]:[],version:state.version+1};return reply(state)}
+   assert.equal(body.action,'submit');assert.equal(body.version,state.version);assert.deepEqual(state.answered,[exam]);assert.equal(responses[0].mark,1);
+   assert.equal(body.photos.length,2);assert.ok(body.photos.every(p=>p.length<=180000&&p.startsWith('/9j/')));
+   submissions++;if(submissions===1)return reply({error:'Simulated upload failure'},503);
+   photos=body.photos;state={...state,submittedAt:'2027-01-01T12:00:00Z',expiresAt:'2027-01-22T12:00:00Z',photoCount:2,version:state.version+1};
+   responses.push({questionId:exam,answer:marker,status:'submitted',version:1});return reply({...state,responses});
+  }
+  if(teacher){assert.equal(body.questionId,exam);assert.equal(body.version,1);responses[1]={...responses[1],status:'marked',version:2,mark:body.mark,feedback:body.feedback};return reply({response:responses[1]})}
+  assert.equal(body.questionId,auto);assert.equal(body.answer,'True');responses=[{questionId:auto,answer:'True',status:'marked',version:1,mark:1,feedback:'Correct.'}];return reply({response:responses[0]});
+ });
+ await page.goto(origin+'/homework.html?course=J277&year=10&assignmentId='+id);
+ await page.getByRole('button',{name:'Write on paper'}).click();
+ await page.getByLabel('Your Quick Recall answer').selectOption('True');
+ await page.getByText('Quick Recall mark: 1/1',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Next ›',exact:true}).click();
+ const tick=page.getByLabel('I have answered this question on paper');
+ await tick.check();await wait(()=>state.answered.length===1,'tick saved');
+ await page.reload();await tick.waitFor();assert.ok(await tick.isChecked());
+ await page.getByRole('button',{name:'Finish homework',exact:true}).click();
+ const finish=page.locator('.hw-finish-host'),input=finish.getByLabel('Add photographs of handwritten answers'),submit=finish.getByRole('button',{name:'Submit homework',exact:true});
+ await input.waitFor();assert.ok(await submit.isDisabled());
+ // Canvas-generated large PNG, with lines and a textured region to exercise compression.
+ const large=await page.evaluate(()=>{
+  const c=document.createElement('canvas');c.width=3200;c.height=2400;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+  let seed=123456;const data=ctx.createImageData(800,800);
+  for(let i=0;i<data.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=180+(seed>>>24)%76;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=255}
+  ctx.putImageData(data,100,100);ctx.fillStyle='#222';ctx.font='48px sans-serif';for(let y=1050;y<2300;y+=100)ctx.fillText('Synthetic numbered answer for compression testing',100,y);
+  return c.toDataURL('image/png').split(',')[1];
+ });
+ const buf=Buffer.from(large,'base64');assert.ok(buf.length>135000,'source image exceeds encoded upload budget');
+ const valid={name:'large-page.png',mimeType:'image/png',buffer:buf};
+ const invalid=[
+  [{name:'video.mp4',mimeType:'video/mp4',buffer:Buffer.from('video')},'Choose a photograph under 30 MB'],
+  [{name:'vector.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<svg/>')},'Choose a photograph under 30 MB'],
+  [{name:'corrupt.jpg',mimeType:'image/jpeg',buffer:Buffer.from('not a jpeg')},'This image could not be opened'],
+  [{name:'over-30mb.jpg',mimeType:'image/jpeg',buffer:Buffer.alloc(30*1024*1024+1)},'Choose a photograph under 30 MB']
+ ];
+ for(const [file,message] of invalid){await input.setInputFiles(file);await finish.getByRole('status').filter({hasText:message}).waitFor();assert.equal(await finish.locator('.hw-photo-card').count(),0);assert.ok(await submit.isDisabled())}
+ await input.setInputFiles(Array.from({length:9},(_,i)=>({...valid,name:'page-'+i+'.png'})));
+ await finish.getByText('Choose no more than 8 photographs altogether.').waitFor();
+ await input.setInputFiles([valid,valid]);await finish.getByText('Check the previews before submitting.').waitFor();
+ const cards=finish.locator('.hw-photo-card');assert.equal(await cards.count(),2);assert.ok(await submit.isEnabled());
+ for(const img of await cards.locator('img').all()){
+  await wait(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0),'preview image decoded');
+  assert.ok(await img.evaluate(el=>Math.max(el.naturalWidth,el.naturalHeight)<=1800&&el.src.split(',')[1].length<=180000));
+ }
+ await cards.first().getByRole('button',{name:'Enlarge photo 1'}).click();
+ await page.locator('dialog[open]').getByRole('button',{name:'Close'}).click();
+ await cards.first().getByRole('button',{name:'Remove',exact:true}).click();assert.equal(await cards.count(),1);
+ await input.setInputFiles(valid);await wait(()=>cards.count().then(n=>n===2),'replacement attached');
+ assert.equal(submissions,0,'no upload before explicit submission');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page scrolling');
+ async function send(){await submit.click();await page.locator('dialog[open]').getByRole('button',{name:'Submit homework',exact:true}).click()}
+ await send();await finish.getByText(/Simulated upload failure.*Your photographs remain here/).waitFor();
+ assert.equal(await cards.count(),2);await send();await finish.getByText(/Homework submitted · 2 photographs received/).waitFor();
+ assert.equal(submissions,2);assert.equal(photos.length,2);
+ await page.reload();await page.getByRole('button',{name:'Finish homework',exact:true}).click();
+ await finish.getByText(/Homework submitted · 2 photographs received/).waitFor();assert.equal(await finish.locator('input[type=file]').count(),0);
+ // Mount the actual marking module using the same simulated persisted evidence.
+ const teacherUrl=origin+'/__paper_teacher_fixture__';
+ await page.route(teacherUrl,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width"><main id="host"></main>'}));
+ await page.goto(teacherUrl);
+ await page.evaluate(async({staff,pool})=>{const m=await import('/assets/homework-written-responses.mjs');await m.mountHomeworkMarking(document.querySelector('#host'),{course:'J277',year:'10',bearer:staff,loadPool:async()=>pool})},{staff,pool});
+ await page.locator('summary').filter({hasText:assignment.title}).click();
+ await page.getByRole('button',{name:'View submitted photographs'}).click();
+ await page.locator('summary').filter({hasText:/^Photograph 1$/}).click();
+ const shown=page.getByAltText('Submitted photograph 1');await shown.waitFor();
+ await wait(()=>shown.evaluate(el=>el.complete&&el.naturalWidth>0),'teacher photo decoded');
+ assert.equal((await shown.getAttribute('src')).split(',')[1],photos[0]);
+ await page.getByLabel('Mark out of 3').fill('2');await page.getByLabel('Feedback').fill('Synthetic feedback');
+ await page.getByRole('button',{name:'Save mark'}).click();await page.getByText('Marked 2/3',{exact:true}).waitFor();
+ expired=true;await page.getByRole('button',{name:'View submitted photographs'}).click();
+ await page.getByText('Photographs expired after 21 days. Marks and feedback are retained.').waitFor();
+ assert.ok(await page.getByText('Marked 2/3',{exact:true}).isVisible());
+ await page.goto(origin+'/homework.html?course=J277&year=10&assignmentId='+id);
+ await page.getByRole('button',{name:'Next ›',exact:true}).click();await page.getByText('Teacher mark: 2/3',{exact:true}).waitFor();await page.getByText('Synthetic feedback',{exact:true}).waitFor();
+ console.log('PASS paper homework UI',engine.name(),width,'compression, invalid uploads, preview, retry, reload, teacher marking and expiry');await page.close();
+ }}finally{await browser.close()}
+}
