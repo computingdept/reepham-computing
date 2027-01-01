@@ -54,8 +54,8 @@ for(const engine of [chromium,webkit]){
   await page.getByText(/Simulated save failure.*Your answer remains/).waitFor();
   assert.equal(await page.getByText('Model answer and mark scheme',{exact:true}).count(),0);
   await page.getByRole('button',{name:'Next ›',exact:true}).click();
-  await page.getByLabel('Submitted original answer',{exact:true}).waitFor();
-  assert.ok(await page.getByLabel('Submitted original answer',{exact:true}).evaluate(el=>el.readOnly));
+  await page.locator('.hw-compare-own').getByText('My own answer',{exact:true}).waitFor();
+  assert.equal(await page.locator('textarea').count(),0);
   await page.getByText('Model e',{exact:true}).waitFor();
   assert.equal(await page.locator('dialog[open]').count(),0);
   await page.getByRole('button',{name:'Next ›',exact:true}).click();
@@ -66,6 +66,8 @@ for(const engine of [chromium,webkit]){
   await page.getByText('4 / 4 submitted',{exact:true}).first().waitFor();
   assert.ok(await page.getByRole('link',{name:'Return to Homework'}).isVisible());
   assert.ok(await page.getByText('Model e2',{exact:true}).isVisible());
+  await page.getByRole('button',{name:'Question 3 · Awaiting marking'}).click();await page.getByText('Model e',{exact:true}).waitFor();
+  const own=await page.locator('.hw-compare-own').boundingBox(),model=await page.locator('.hw-compare-model').boundingBox();assert.ok(width<500?model.y>own.y:Math.abs(model.y-own.y)<3,'comparison responsive');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal overflow');
   await page.reload();await page.getByRole('heading',{name:'Homework complete!'}).waitFor();
   assert.equal(await page.locator('textarea').count(),0);

@@ -44,9 +44,9 @@ for(const engine of [chromium,webkit]){
  await page.getByLabel('Your Quick Recall answer').selectOption('True');
  await page.getByText('Quick Recall complete',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Write on paper'}).click();
- const tick=page.getByLabel('I have answered Question 2 on paper');
- await tick.check();await wait(()=>state.answered.length===1,'tick saved');
- await page.reload();await tick.waitFor();assert.ok(await tick.isChecked());
+ await page.getByRole('button',{name:'Question 2 · 3 marks · View Revision Guide'}).waitFor();
+ assert.equal(await page.locator('input[type=checkbox]').count(),0);assert.equal(state.answered.length,0);
+ await page.reload();await page.getByRole('button',{name:'Question 2 · 3 marks · View Revision Guide'}).waitFor();
  const finish=page.locator('.hw-question-body'),input=finish.getByLabel('Add photographs of handwritten answers'),submit=finish.getByRole('button',{name:'Submit homework',exact:true});
  assert.equal(await page.getByText('Model answer and mark scheme',{exact:true}).count(),0);
  await input.waitFor();assert.ok(await submit.isDisabled());
@@ -79,14 +79,14 @@ for(const engine of [chromium,webkit]){
  await page.locator('dialog[open]').getByRole('button',{name:'Close'}).click();
  await cards.first().getByRole('button',{name:'Remove',exact:true}).click();assert.equal(await cards.count(),1);
  await input.setInputFiles(valid);await wait(()=>cards.count().then(n=>n===2),'replacement attached');
- assert.equal(submissions,0,'no upload before explicit submission');
+ assert.equal(submissions,0,'no upload before explicit submission');assert.equal(state.answered.length,0,'no checklist before final confirmation');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page scrolling');
  async function send(){await submit.click();await page.locator('dialog[open]').getByRole('button',{name:'Submit homework',exact:true}).click()}
  await send();await finish.getByText(/Simulated upload failure.*Your photographs remain here/).waitFor();
  assert.equal(await cards.count(),2);await send();await page.getByText(/Homework submitted · 2 photographs received/).waitFor();
  await page.getByRole('heading',{name:'Homework complete!'}).waitFor();
  await page.getByRole('link',{name:'Return to Homework'}).waitFor();
- assert.equal(await page.getByText('Model answer and mark scheme',{exact:true}).count(),1);
+ await page.getByText('Example answer.',{exact:true}).waitFor();assert.ok(await page.getByAltText('Submitted photograph 1').isVisible());
  assert.equal(submissions,2);assert.equal(photos.length,2);
  await page.reload();await page.getByText(/Homework submitted · 2 photographs received/).waitFor();assert.equal(await page.locator('input[type=file]').count(),0);
  // Mount the actual marking module using the same simulated persisted evidence.
@@ -106,7 +106,7 @@ for(const engine of [chromium,webkit]){
  await page.getByText('Photographs expired after 21 days. Marks and feedback are retained.').waitFor();
  assert.ok(await page.getByText('Marked 2/3',{exact:true}).isVisible());
  await page.goto(origin+'/homework.html?course=J277&year=10&assignmentId='+id);
- await page.locator('.hw-review-item').filter({hasText:'Question 2 · 3 marks'}).locator('summary').first().click();await page.getByText('Teacher mark: 2/3',{exact:true}).waitFor();await page.getByText('Synthetic feedback',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Question 2 · Marked 2/3'}).click();await page.getByText('Teacher mark: 2/3',{exact:true}).waitFor();await page.getByText('Synthetic feedback',{exact:true}).waitFor();
  console.log('PASS paper homework UI',engine.name(),width,'compression, invalid uploads, preview, retry, reload, teacher marking and expiry');await page.close();
  }}finally{await browser.close()}
 }

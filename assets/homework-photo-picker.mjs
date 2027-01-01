@@ -35,7 +35,7 @@ export function mountPhotoPicker(host,{photos,onChange,onBusy=()=>{},locked=()=>
   catch(e){status.textContent=e.message}
   finally{reading=false;onBusy(false);render();onChange()}
  };
- host.append(hint,file,status,list);render();return {render};
+ const label=n('label','＋ Add photographs','hw-add-photos');label.append(file);host.append(hint,label,status,list);render();return {render};
 }
 export function renderSubmittedPhotos(host,data){
  host.replaceChildren();
