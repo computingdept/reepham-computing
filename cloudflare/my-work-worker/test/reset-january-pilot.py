@@ -92,14 +92,15 @@ def query(sql, env):
     return [row for result in data for row in result.get("results", [])]
 
 def counts(tables, env):
-    sql = " UNION ALL ".join(
-        "SELECT '%s' AS table_name, COUNT(*) AS n FROM \"%s\"" % (t, t)
-        for t in tables
-    )
-    rows = query(sql, env)
-    result = {r["table_name"]: r["n"] for r in rows}
-    if set(result) != set(tables):
-        raise RuntimeError("Incomplete row counts.")
+    # D1 restricts compound SELECTs. Each count is a simple statement.
+    result = {}
+    for t in tables:
+        if t not in WORK:
+            raise RuntimeError("Unexpected count target.")
+        rows = query('SELECT COUNT(*) AS n FROM "' + t + '"', env)
+        if len(rows) != 1 or not isinstance(rows[0].get("n"), int):
+            raise RuntimeError("Incomplete row count for " + t)
+        result[t] = rows[0]["n"]
     return result
 
 def roster(env):
@@ -143,7 +144,12 @@ def main():
         print("Read-only preview. No data deleted.")
         return
     print("Clearing authorised pilot records (accounts excluded)...", flush=True)
-    query("; ".join('DELETE FROM "' + t + '"' for t in targets) + ";", env)
+    # Execute individual statements in dependency order, avoiding D1 batch
+    # statement limits. A stopped reset can be safely rerun before new work.
+    for t in targets:
+        if before[t]:
+            query('DELETE FROM "' + t + '"', env)
+            print("  Cleared " + t, flush=True)
     after = counts(targets, env)
     identity_after = roster(env)
     if any(after.values()) or identity_before != identity_after:
