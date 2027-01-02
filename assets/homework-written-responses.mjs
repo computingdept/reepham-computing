@@ -38,7 +38,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   catch(e){if(e.status!==404){if(active())host.replaceChildren(n('p',e.message));return}}
   if(!active())return;
  }
- const photos=[],submittedPhotos=[],requestId=crypto.randomUUID();let reading=false,finishOpen=false,transitionAccepted=false,reviewIndex=-1,saveCurrent=null;
+ const photos=[],submittedPhotos=[],requestId=crypto.randomUUID();let photoState='idle',photoError='',photoRequest=null;let reading=false,finishOpen=false,transitionAccepted=false,reviewIndex=-1,saveCurrent=null;
  const written=items.filter(q=>q.kind==='teacher_marked'),recall=items.filter(q=>q.kind==='auto');
  const submitted=q=>['submitted','marked'].includes(responses.get(q.questionId)?.status);
  const paperAnswered=q=>paper?.answered?.includes(q.questionId);
@@ -124,19 +124,41 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('class','hw-method-icon');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2.4');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
   const path=document.createElementNS(ns,'path');path.setAttribute('d',mode==='typed'?'M5 12h38v25H5z M11 19h2m5 0h2m5 0h2m5 0h2m5 0h1M11 25h2m5 0h2m5 0h2m5 0h2m5 0h1M11 31h4m4 0h14m4 0h2':'M29 6H9v36h30V24M15 14h10m-10 7h7m-7 7h5m3 3 3-10L39 8l7 7-13 13-10 3zm13-20 7 7');svg.append(path);return svg
  }
+ async function loadOwnPhotos(){
+  if(photoRequest)return photoRequest;
+  photoState='loading';
+  photoRequest=(async()=>{
+   try{
+    const data=await request('/learner/homework-photos?assignmentId='+encodeURIComponent(assignmentId),bearer);
+    if(!active())return;
+    if(typeof data.expired!=='boolean'||data.photoCount!==paper.photoCount||!Array.isArray(data.photos))throw Error('Photographs could not be confirmed.');
+    submittedPhotos.length=0;
+    if(data.expired){photoState='expired';return}
+    if(data.photos.length!==data.photoCount||data.photos.some((p,i)=>p.position!==i+1||typeof p.jpeg!=='string'||p.jpeg.length>180000||!p.jpeg.startsWith('/9j/')))throw Error('Some photographs could not be retrieved.');
+    submittedPhotos.push(...data.photos.map(p=>p.jpeg));photoState='ready';
+   }catch(e){if(active()){photoState='error';photoError=e.message}}
+   finally{photoRequest=null}
+  })();return photoRequest
+ }
  function comparison(item,i,{photo=false}={}){
   const q=source(pool,item),saved=responses.get(item.questionId),root=n('section',undefined,'hw-comparison');
   root.append(n('h3','Question '+(i+1)+' · '+item.maxMark+' '+(item.maxMark===1?'mark':'marks')),n('p',q.text,'hw-review-stem'));
   const columns=n('div',undefined,'hw-comparison-grid'),own=n('section',undefined,'hw-compare-own'),model=n('section',undefined,'hw-compare-model');
   own.append(n('h4',photo?'Your handwritten work':'Your answer'));
   if(photo){
-   if(submittedPhotos.length){
+   if(paper.expiresAt&&Date.parse(paper.expiresAt)<=Date.now()){submittedPhotos.length=0;photoState='expired'}
+   if(submittedPhotos.length&&photoState!=='expired'){
     let photoIndex=0;const img=n('img');img.className='hw-review-photo';const caption=n('p',undefined,'hw-recall-hint');
     const previous=button('‹ Photo',()=>{photoIndex--;draw()}),nextPhoto=button('Photo ›',()=>{photoIndex++;draw()});
     const enlarge=button('Enlarge photograph',()=>{const d=n('dialog',undefined,'hw-photo-dialog'),big=n('img');big.src=img.src;big.alt=img.alt;d.append(button('Close',()=>d.close()),big);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()});
     const draw=()=>{img.src='data:image/jpeg;base64,'+submittedPhotos[photoIndex];img.alt='Submitted photograph '+(photoIndex+1);caption.textContent='Photo '+(photoIndex+1)+' of '+submittedPhotos.length;previous.disabled=photoIndex===0;nextPhoto.disabled=photoIndex===submittedPhotos.length-1};
     const controls=n('div',undefined,'hw-review-controls');controls.append(previous,caption,nextPhoto);own.append(img,controls,enlarge,n('p','Find your numbered answer on the submitted pages.','hw-recall-hint'));draw()
-   }else own.append(n('p',paper.photoCount+' photographs submitted.'),n('p','Your teacher can view the photographs while retained. Photographs cannot be reopened here after leaving this submission screen.','hw-recall-hint'));
+   }else if(photoState==='expired')own.append(n('p','Photographs expired after 21 days. Marks and feedback are retained.'));
+   else{
+    const status=n('p',photoState==='error'?'Unable to load photographs. '+photoError:'Loading your submitted photographs…','hw-recall-hint');status.setAttribute('role','status');own.append(status);
+    const refresh=async()=>{status.textContent='Loading your submitted photographs…';await loadOwnPhotos();if(active()&&root.isConnected&&reviewIndex===i)root.replaceWith(comparison(item,i,{photo:true}))};
+    if(photoState==='error')own.append(button('Retry photographs',refresh));else void refresh()
+   }
   }else own.append(n('p',saved.answer,'hw-review-text'));
   if(item.kind==='auto'){own.append(n('p',saved.mark===1?'Correct · 1/1':'Incorrect · 0/1','hw-recall-hint'));model.append(n('h4','Correct answer'),n('p',q.answer||'See feedback below.','hw-review-text'))}
   else{own.append(n('p',saved.status==='marked'?'Teacher mark: '+saved.mark+'/'+item.maxMark:'Submitted · awaiting teacher marking','hw-recall-hint'));model.append(n('h4','Model answer'),n('p',q.answer||'Unavailable','hw-review-text'));const scheme=n('details');scheme.append(n('summary','Mark scheme'),n('p',q.markScheme||'Unavailable','hw-review-text'));model.append(scheme)}
@@ -153,7 +175,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   review.append(n('h2','Review your answers'),grid,detail);
   function select(i){reviewIndex=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));detail.replaceChildren(comparison(items[i],i,{photo:paper?.mode==='paper'&&items[i].kind==='teacher_marked'}));const controls=n('div',undefined,'hw-review-controls'),previous=button('‹ Previous question',()=>select(i-1)),next=button('Next question ›',()=>select(i+1));previous.disabled=i===0;next.disabled=i===items.length-1;controls.append(previous,n('span','Question '+(i+1)+' of '+items.length),next);detail.append(controls)}
   items.forEach((item,i)=>{const saved=responses.get(item.questionId),status=item.kind==='auto'?(saved.mark===1?'Correct':'Incorrect'):saved.status==='marked'?'Marked '+saved.mark+'/'+item.maxMark:'Awaiting marking';const tile=button('',()=>select(i));tile.className='hw-review-tile';tile.dataset.state=item.kind==='auto'?(saved.mark===1?'correct':'incorrect'):saved.status==='marked'?'marked':'pending';tile.append(n('strong','Q'+(i+1)),n('span',status));tile.setAttribute('aria-label','Question '+(i+1)+' · '+status);buttons.push(tile);grid.append(tile)});
-  box.append(review);select(reviewIndex>=0?reviewIndex:items.findIndex(q=>q.kind==='auto'&&responses.get(q.questionId)?.mark===0)>=0?items.findIndex(q=>q.kind==='auto'&&responses.get(q.questionId)?.mark===0):0);
+  box.append(review);select(reviewIndex>=0?reviewIndex:paper?.mode==='paper'?firstWritten():items.findIndex(q=>q.kind==='auto'&&responses.get(q.questionId)?.mark===0)>=0?items.findIndex(q=>q.kind==='auto'&&responses.get(q.questionId)?.mark===0):0);
  }
  function showPaperQuestions(){
   const q=source(pool,written[0]),view=workspace.render({assignment:a,items,responses,index:firstWritten(),count:countSubmitted(),question:q,goTo:()=>false,paper,phase:'Exam Practice'});
@@ -174,7 +196,7 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
     for(const item of written){if(!paperAnswered(item)){const next=await paperCall({action:'tick',questionId:item.questionId,checked:true,version:paper.version});if(!active())return;if(!next.answered?.includes(item.questionId))throw Error('Unable to confirm question checklist. Please retry.');paper=next}}
     const result=await paperCall({action:'submit',version:paper.version,requestId,photos:[...photos]});if(!active())return;
     if(!result.submittedAt||!Array.isArray(result.responses)||result.photoCount!==photos.length||!written.every(q=>result.responses.some(r=>r.questionId===q.questionId&&['submitted','marked'].includes(r.status))))throw Error('Submission not confirmed. Reload to check before retrying.');
-    paper=result;for(const r of result.responses)responses.set(r.questionId,r);submittedPhotos.push(...photos);photos.length=0;busy=false;dirty=false;reviewIndex=firstWritten();paint();
+    paper=result;for(const r of result.responses)responses.set(r.questionId,r);submittedPhotos.push(...photos);photoState='ready';photos.length=0;busy=false;dirty=false;reviewIndex=firstWritten();paint();
    }catch(e){if(active()){busy=false;sync();picker.render();message.textContent=e.message+' Your photographs remain here.'}}
   });send.className='hw-primary';
   const sync=()=>{send.disabled=busy||reading||!readyPaper()||!photos.length;for(const b of guideButtons)b.disabled=busy||reading;workspace.navigation.disabled=busy||reading};

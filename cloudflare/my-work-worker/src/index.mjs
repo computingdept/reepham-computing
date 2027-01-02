@@ -767,6 +767,16 @@ async function handle(request, env) {
     return result ? respond(result) : respond({ error: 'Attempt identifier already used for a different result.' }, 409);
   }
 
+  if(path==='/v1/learner/homework-photos'&&request.method==='GET'){
+    if(env.HOMEWORK_PHOTO_PILOT!=='1'||env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Paper homework unavailable'},404);
+    const student=await sessionLearner(request,env);if(!student)return respond({error:'Please sign in'},401);
+    if(!pilotAllowed(student,progressRosterSecret(env)))return respond({error:'Homework unavailable'},403);
+    // Identity comes exclusively from the authenticated learner session.
+    if([...url.searchParams.keys()].some(k=>k!=='assignmentId')||url.searchParams.getAll('assignmentId').length!==1)return respond({error:'Choose one homework assignment'},400);
+    await paperStoreReady(env.DB);
+    const result=await paperPhotos(env.DB,student,progressRosterSecret(env),url.searchParams.get('assignmentId'));
+    const {status,...payload}=result;return respond(payload,status);
+  }
   if(path==='/v1/learner/homework-paper'&&['GET','POST'].includes(request.method)){
     if(env.HOMEWORK_PHOTO_PILOT!=='1'||env.HOMEWORK_ASSIGNMENT_PILOT!=='1'||env.HOMEWORK_RESPONSE_PILOT!=='1')return respond({error:'Paper homework unavailable'},404);
     const student=await sessionLearner(request,env);if(!student)return respond({error:'Please sign in'},401);

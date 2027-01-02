@@ -11,7 +11,7 @@ for(const engine of [chromium,webkit]){
  try{for(const width of [390,1280]){
  const page=await browser.newPage({viewport:{width,height:844}});
  page.setDefaultTimeout(30000);
- let state={enabled:true,mode:null,answered:[],version:0,submittedAt:null,photoCount:0,expiresAt:null},responses=[],photos=[],submissions=0,expired=false;
+ let state={enabled:true,mode:null,answered:[],version:0,submittedAt:null,photoCount:0,expiresAt:null},responses=[],photos=[],submissions=0,expired=false,learnerReads=0,failRead=false;
  await page.addInitScript(({learner,staff})=>{sessionStorage.setItem('rhs-my-work-learner-session-v1',learner);sessionStorage.setItem('rhs-computing-teacher-session-v1',staff)},{learner,staff});
  // Stub only the question pool and network; use the real homework page, CSS and UI modules.
  await page.route('**/assets/homework-question-pool.mjs*',r=>r.fulfill({contentType:'text/javascript',body:'export async function loadHomeworkPool(){return '+JSON.stringify(pool)+'}'}));
@@ -23,7 +23,7 @@ for(const engine of [chromium,webkit]){
   assert.equal(req.headers().authorization,'Bearer '+(teacher?staff:learner));
   if(req.method()==='GET'){
    if(u.pathname.endsWith('/homework-paper'))return reply(state);
-   if(u.pathname.endsWith('/homework-photos')){assert.equal(u.searchParams.get('assignmentId'),id);return reply({expired,photoCount:photos.length,photos:expired?[]:photos.map((jpeg,i)=>({position:i+1,jpeg}))})}
+   if(u.pathname.endsWith('/homework-photos')){assert.equal(u.searchParams.get('assignmentId'),id);if(!teacher){learnerReads++;assert.equal([...u.searchParams.keys()].length,1);if(failRead){failRead=false;return reply({error:'Simulated read failure'},503)}}return reply({expired,photoCount:photos.length,photos:expired?[]:photos.map((jpeg,i)=>({position:i+1,jpeg}))})}
    return reply(teacher?{cohort:'Y10',quickRecallEnabled:true,students:[{username:'Fixture student',assignments:[{...assignment,responses}]}]}:{assignment,quickRecallEnabled:true,responses});
   }
   const body=req.postDataJSON();assert.equal(body.assignmentId,id);
@@ -88,7 +88,10 @@ for(const engine of [chromium,webkit]){
  await page.getByRole('link',{name:'Return to Homework'}).waitFor();
  await page.getByText('Example answer.',{exact:true}).waitFor();assert.ok(await page.getByAltText('Submitted photograph 1').isVisible());
  assert.equal(submissions,2);assert.equal(photos.length,2);
- await page.reload();await page.getByText(/Homework submitted · 2 photographs received/).waitFor();assert.equal(await page.locator('input[type=file]').count(),0);
+ failRead=true;await page.reload();await page.getByText(/Homework submitted · 2 photographs received/).waitFor();assert.equal(await page.locator('input[type=file]').count(),0);
+ await page.getByRole('button',{name:'Retry photographs'}).click();const ownPhoto=page.getByAltText('Submitted photograph 1');await ownPhoto.waitFor();assert.equal((await ownPhoto.getAttribute('src')).split(',')[1],photos[0]);assert.equal(learnerReads,2);
+ await page.getByRole('button',{name:'Photo ›',exact:true}).click();assert.equal((await page.getByAltText('Submitted photograph 2').getAttribute('src')).split(',')[1],photos[1]);
+ assert.equal(await page.locator('input[type=file]').count(),0);
  // Mount the actual marking module using the same simulated persisted evidence.
  const teacherUrl=origin+'/__paper_teacher_fixture__';
  await page.route(teacherUrl,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width"><main id="host"></main>'}));
@@ -106,7 +109,7 @@ for(const engine of [chromium,webkit]){
  await page.getByText('Photographs expired after 21 days. Marks and feedback are retained.').waitFor();
  assert.ok(await page.getByText('Marked 2/3',{exact:true}).isVisible());
  await page.goto(origin+'/homework.html?course=J277&year=10&assignmentId='+id);
- await page.getByRole('button',{name:'Question 2 · Marked 2/3'}).click();await page.getByText('Teacher mark: 2/3',{exact:true}).waitFor();await page.getByText('Synthetic feedback',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Question 2 · Marked 2/3'}).click();await page.getByText('Teacher mark: 2/3',{exact:true}).waitFor();await page.getByText('Synthetic feedback',{exact:true}).waitFor();await page.getByText('Photographs expired after 21 days. Marks and feedback are retained.',{exact:true}).waitFor();assert.equal(await page.locator('.hw-review-photo').count(),0);
  console.log('PASS paper homework UI',engine.name(),width,'compression, invalid uploads, preview, retry, reload, teacher marking and expiry');await page.close();
  }}finally{await browser.close()}
 }

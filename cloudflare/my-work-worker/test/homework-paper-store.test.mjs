@@ -9,6 +9,7 @@ test('bounded JPEG header/trailer validation rejects arbitrary files and over-li
 });
 
 import {DatabaseSync} from 'node:sqlite';
+import worker from '../src/index.mjs';
 import {readFileSync} from 'node:fs';
 import {issueHomework,homeworkPilotRoster} from '../src/homework-assignment-store.mjs';
 import {learnerResponses,saveLearnerResponse,markTeacherResponse,teacherResponses} from '../src/homework-response-store.mjs';
@@ -57,6 +58,20 @@ test('paper workflow: evidence, rollback, retry, teacher marking and retention',
  assert.equal((await changePaper(db,a,secret,tick(sent.version))).status,409);
  assert.equal((await paperPhotos(db,b,secret,id)).status,404);
  const retrieved=await paperPhotos(db,a,secret,id);assert.equal(retrieved.photos[1].jpeg,photo);
+ // Test the real HTTP route with authenticated synthetic sessions and the real
+ // recipient-scoped SQLite store. No production credentials or data.
+ const tokens=[ 'a'.repeat(43), 'b'.repeat(43) ];
+ const hashes=await Promise.all(tokens.map(async token=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),x=>x.toString(16).padStart(2,'0')).join('')));
+ const routeDB={...db,prepare(sql){if(sql.includes('FROM login_sessions s'))return {bind:hash=>({first:async()=>hash===hashes[0]?a:hash===hashes[1]?b:null})};return db.prepare(sql)}};
+ const env={DB:routeDB,HOMEWORK_PHOTO_PILOT:'1',HOMEWORK_ASSIGNMENT_PILOT:'1',HOMEWORK_RESPONSE_PILOT:'1',REVISION_PROGRESS_PILOT_CODES:secret};
+ const get=async(token,extra='',method='GET')=>worker.fetch(new Request('https://example.invalid/v1/learner/homework-photos?assignmentId='+id+extra,{method,headers:token?{authorization:'Bearer '+token}:{}}),env);
+ const own=await get(tokens[0]);assert.equal(own.status,200);assert.equal(own.headers.get('cache-control'),'no-store');assert.deepEqual((await own.json()).photos,retrieved.photos);
+ assert.equal((await get(tokens[1])).status,404);assert.equal((await get(null)).status,401);assert.equal((await get('T.'+'a'.repeat(43))).status,401);
+ assert.equal((await get(tokens[1],'&username=Pilot%20student%201')).status,400);assert.equal((await get(tokens[0],'','POST')).status,404);
+ // Expired images must be inaccessible even before the deletion job runs.
+ sqlite.prepare('UPDATE homework_paper_modes SET expires_at=? WHERE assignment_id=? AND code=?').run('2000-01-01T00:00:00.000Z',id,a.code);
+ const expired=await (await get(tokens[0])).json();assert.equal(expired.expired,true);assert.deepEqual(expired.photos,[]);
+ sqlite.prepare('UPDATE homework_paper_modes SET expires_at=? WHERE assignment_id=? AND code=?').run(retrieved.expiresAt,id,a.code);
  assert.equal(Date.parse(retrieved.expiresAt)-Date.parse(sent.submittedAt),21*86400000);
  const report=await teacherResponses(db,roster,secret,'Y11');assert.ok(report.students[0].assignments[0].responses.some(r=>r.answer===PHOTO_MARKER));
  assert.equal((await markTeacherResponse(db,roster,secret,{cohort:'Y11',username:'Pilot student 1',assignmentId:id,questionId:exam,version:1,mark:1,feedback:'Synthetic feedback'})).response.status,'marked');
