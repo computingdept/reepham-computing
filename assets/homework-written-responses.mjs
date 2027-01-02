@@ -140,6 +140,22 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
    finally{photoRequest=null}
   })();return photoRequest
  }
+ // Review only: a deliberate horizontal one-finger gesture. Leave vertical
+ // scrolling, pinch zoom, interactive controls and text selection alone.
+ function reviewSwipe(el,move,ignore=()=>false){
+  let start=null,swipedAt=0;
+  el.addEventListener('touchstart',e=>{start=e.touches.length===1&&!ignore(e.target)?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  el.addEventListener('touchmove',e=>{if(e.touches.length!==1)start=null},{passive:true});
+  el.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  el.addEventListener('touchend',e=>{
+   const from=start;start=null;if(!from||e.touches.length||!e.changedTouches.length)return;
+   const t=e.changedTouches[0],dx=t.clientX-from.x,dy=t.clientY-from.y;
+   if(Math.abs(dx)<55||Math.abs(dx)<1.6*Math.abs(dy))return;
+   if(window.getSelection()?.toString())return;
+   swipedAt=Date.now();if(e.cancelable)e.preventDefault();move(dx<0?1:-1)
+  },{passive:false});
+  el.addEventListener('click',e=>{if(e.detail!==0&&Date.now()-swipedAt<400){e.preventDefault();e.stopImmediatePropagation()}},true)
+ }
  function comparison(item,i,{photo=false}={}){
   const q=source(pool,item),saved=responses.get(item.questionId),root=n('section',undefined,'hw-comparison');
   root.append(n('h3','Question '+(i+1)+' · '+item.maxMark+' '+(item.maxMark===1?'mark':'marks')),n('p',q.text,'hw-review-stem'));
@@ -150,9 +166,14 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
    if(submittedPhotos.length&&photoState!=='expired'){
     let photoIndex=0;const img=n('img');img.className='hw-review-photo';const caption=n('p',undefined,'hw-recall-hint');
     const previous=button('‹ Photo',()=>{photoIndex--;draw()}),nextPhoto=button('Photo ›',()=>{photoIndex++;draw()});
-    const enlarge=button('Enlarge photograph',()=>{const d=n('dialog',undefined,'hw-photo-dialog'),big=n('img');big.src=img.src;big.alt=img.alt;d.append(button('Close',()=>d.close()),big);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()});
+    const openPhoto=()=>{
+     const d=n('dialog',undefined,'hw-photo-dialog hw-review-zoom'),big=n('img'),bar=n('div',undefined,'hw-zoom-controls'),viewport=n('div',undefined,'hw-zoom-viewport');big.src=img.src;big.alt=img.alt;
+     let zoomed=false;const zoom=button('Zoom in',()=>{zoomed=!zoomed;viewport.classList.toggle('is-zoomed',zoomed);zoom.textContent=zoomed?'Zoom out':'Zoom in';zoom.setAttribute('aria-pressed',String(zoomed));if(!zoomed){viewport.scrollLeft=0;viewport.scrollTop=0}});zoom.setAttribute('aria-pressed','false');
+     d.setAttribute('aria-label','Enlarged photograph');bar.append(button('Close',()=>d.close()),zoom);viewport.append(big);d.append(bar,viewport);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()
+    };
+    const enlarge=button('Enlarge photograph',openPhoto),tap=button('',openPhoto);tap.className='hw-photo-tap';tap.setAttribute('aria-label','Tap to enlarge photograph');tap.append(img);
     const draw=()=>{img.src='data:image/jpeg;base64,'+submittedPhotos[photoIndex];img.alt='Submitted photograph '+(photoIndex+1);caption.textContent='Photo '+(photoIndex+1)+' of '+submittedPhotos.length;previous.disabled=photoIndex===0;nextPhoto.disabled=photoIndex===submittedPhotos.length-1};
-    const controls=n('div',undefined,'hw-review-controls');controls.append(previous,caption,nextPhoto);own.append(img,controls,enlarge,n('p','Find your numbered answer on the submitted pages.','hw-recall-hint'));draw()
+    const controls=n('div',undefined,'hw-review-controls');controls.append(previous,caption,nextPhoto);own.append(tap,controls,enlarge,n('p','Swipe the photograph to change page. Tap to enlarge.','hw-recall-hint'));reviewSwipe(tap,step=>{const next=photoIndex+step;if(next>=0&&next<submittedPhotos.length){photoIndex=next;draw()}});draw()
    }else if(photoState==='expired')own.append(n('p','Photographs expired after 21 days. Marks and feedback are retained.'));
    else{
     const status=n('p',photoState==='error'?'Unable to load photographs. '+photoError:'Loading your submitted photographs…','hw-recall-hint');status.setAttribute('role','status');own.append(status);
@@ -172,8 +193,8 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
   head.append(n('h2','Homework complete!'),n('p',countSubmitted()+' / '+items.length+' submitted'),n('p',written.length?(written.every(q=>responses.get(q.questionId)?.status==='marked')?'Written answers marked.':'Written answers awaiting teacher marking.'):'All answers marked automatically.'));
   const metric=(label,value)=>{const card=n('div');card.append(n('span',label),n('strong',value));return card};metrics.append(metric('Completion','100%'));if(recall.length)metrics.append(metric('Quick Recall',score+' / '+recall.length));head.append(metrics);if(paper?.mode==='paper')head.append(n('p','Homework submitted · '+paper.photoCount+' photographs received.','hw-recall-hint'));summary.append(head,workspace.returnLink());box.append(summary);
   const review=n('section',undefined,'hw-review'),grid=n('div',undefined,'hw-review-grid'),detail=n('div',undefined,'hw-review-detail'),buttons=[];
-  review.append(n('h2','Review your answers'),grid,detail);
-  function select(i){reviewIndex=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));detail.replaceChildren(comparison(items[i],i,{photo:paper?.mode==='paper'&&items[i].kind==='teacher_marked'}));const controls=n('div',undefined,'hw-review-controls'),previous=button('‹ Previous question',()=>select(i-1)),next=button('Next question ›',()=>select(i+1));previous.disabled=i===0;next.disabled=i===items.length-1;controls.append(previous,n('span','Question '+(i+1)+' of '+items.length),next);detail.append(controls)}
+  review.append(n('h2','Review your answers'),grid,detail);detail.classList.add('hw-question-swipe');reviewSwipe(detail,step=>select(reviewIndex+step),target=>Boolean(target.closest?.('button,input,textarea,select,a,summary,details,.hw-photo-tap,.hw-review-controls')));
+  function select(i){if(i<0||i>=items.length)return;reviewIndex=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));detail.replaceChildren(comparison(items[i],i,{photo:paper?.mode==='paper'&&items[i].kind==='teacher_marked'}));const controls=n('div',undefined,'hw-review-controls'),previous=button('‹ Previous question',()=>select(i-1)),next=button('Next question ›',()=>select(i+1));previous.disabled=i===0;next.disabled=i===items.length-1;controls.append(previous,n('span','Question '+(i+1)+' of '+items.length),next);detail.append(controls)}
   items.forEach((item,i)=>{const saved=responses.get(item.questionId),status=item.kind==='auto'?(saved.mark===1?'Correct':'Incorrect'):saved.status==='marked'?'Marked '+saved.mark+'/'+item.maxMark:'Awaiting marking';const tile=button('',()=>select(i));tile.className='hw-review-tile';tile.dataset.state=item.kind==='auto'?(saved.mark===1?'correct':'incorrect'):saved.status==='marked'?'marked':'pending';tile.append(n('strong','Q'+(i+1)),n('span',status));tile.setAttribute('aria-label','Question '+(i+1)+' · '+status);buttons.push(tile);grid.append(tile)});
   box.append(review);select(reviewIndex>=0?reviewIndex:paper?.mode==='paper'?firstWritten():items.findIndex(q=>q.kind==='auto'&&responses.get(q.questionId)?.mark===0)>=0?items.findIndex(q=>q.kind==='auto'&&responses.get(q.questionId)?.mark===0):0);
  }

@@ -90,7 +90,22 @@ for(const engine of [chromium,webkit]){
  assert.equal(submissions,2);assert.equal(photos.length,2);
  failRead=true;await page.reload();await page.getByText(/Homework submitted · 2 photographs received/).waitFor();assert.equal(await page.locator('input[type=file]').count(),0);
  await page.getByRole('button',{name:'Retry photographs'}).click();const ownPhoto=page.getByAltText('Submitted photograph 1');await ownPhoto.waitFor();assert.equal((await ownPhoto.getAttribute('src')).split(',')[1],photos[0]);assert.equal(learnerReads,2);
- await page.getByRole('button',{name:'Photo ›',exact:true}).click();assert.equal((await page.getByAltText('Submitted photograph 2').getAttribute('src')).split(',')[1],photos[1]);
+ // Synthetic touch events exercise gesture boundaries in both browser engines.
+ const swipe=async(locator,dx,dy=0)=>locator.evaluate((el,{dx,dy})=>{
+  const start={clientX:180,clientY:150},end={clientX:180+dx,clientY:150+dy};
+  for(const [type,touches,changedTouches] of [['touchstart',[start],[start]],['touchend',[],[end]]]){
+   const e=new Event(type,{bubbles:true,cancelable:true});Object.defineProperties(e,{touches:{value:touches},changedTouches:{value:changedTouches}});el.dispatchEvent(e)
+  }
+ },{dx,dy});
+ const tap=page.getByRole('button',{name:'Tap to enlarge photograph',exact:true});
+ await swipe(tap,-90);await page.getByAltText('Submitted photograph 2').waitFor();assert.equal((await page.getByAltText('Submitted photograph 2').getAttribute('src')).split(',')[1],photos[1]);
+ await swipe(tap,-90);assert.ok(await page.getByAltText('Submitted photograph 2').isVisible(),'photo boundary');
+ await swipe(tap,0,90);assert.ok(await page.getByAltText('Submitted photograph 2').isVisible(),'vertical swipe does not navigate');
+ await swipe(tap,90);await page.getByAltText('Submitted photograph 1').waitFor();
+ await page.getByRole('button',{name:'Photo ›',exact:true}).click();await page.getByAltText('Submitted photograph 2').waitFor();
+ await page.waitForTimeout(420);await tap.click();const zoom=page.getByRole('dialog',{name:'Enlarged photograph'});await zoom.waitFor();await zoom.getByRole('button',{name:'Zoom in',exact:true}).click();assert.ok(await zoom.locator('.is-zoomed').count());await zoom.getByRole('button',{name:'Close',exact:true}).click();
+ await swipe(page.locator('.hw-review-stem'),90);await page.getByRole('heading',{name:'Question 1 · 1 mark',exact:true}).waitFor();
+ await swipe(page.locator('.hw-review-stem'),-90);await page.getByRole('heading',{name:'Question 2 · 3 marks',exact:true}).waitFor();
  assert.equal(await page.locator('input[type=file]').count(),0);
  // Mount the actual marking module using the same simulated persisted evidence.
  const teacherUrl=origin+'/__paper_teacher_fixture__';
