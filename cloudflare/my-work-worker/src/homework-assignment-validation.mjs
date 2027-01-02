@@ -14,9 +14,10 @@ const fields=['cohort','title','dueDate','coreTopic','taughtTopics','coreMinutes
 // roster must be resolved server-side from enabled login profiles, not supplied by the client.
 // The returned plan includes internal practice codes and must never be returned to a browser.
 export function validateHomeworkAssignment(body,{roster,pilotSecret,today,catalogue=revisionProgressCatalogue}={}){
- if(!exact(body,fields)||!date(today))return fail('Invalid homework assignment.');
+ if(!(exact(body,fields)||exact(body,[...fields,'releaseDate']))||!date(today))return fail('Invalid homework assignment.');
  const {cohort,title,dueDate,coreTopic,taughtTopics,coreMinutes,responsiveMinutes,coreQuestionIds,students}=body;
- const course=courseFor(cohort);
+ const course=courseFor(cohort),releaseDate=Object.hasOwn(body,'releaseDate')?body.releaseDate:null;
+ if(releaseDate!==null&&(!date(releaseDate)||releaseDate<today||releaseDate>dueDate))return fail('Choose a release date from today through the deadline.');
  if(!course||typeof title!=='string'||title.trim().length<3||title.trim().length>90||!date(dueDate)||dueDate<today)return fail('Choose a valid year, title and deadline.');
  if(!Number.isInteger(coreMinutes)||!Number.isInteger(responsiveMinutes)||coreMinutes<1||responsiveMinutes<1||(course==='J277'?(coreMinutes!==25||responsiveMinutes!==15):coreMinutes+responsiveMinutes>300))return fail('Invalid homework time allocation.');
  if(!spec(coreTopic)||!uniqueList(taughtTopics,100)||!taughtTopics.every(spec))return fail('Confirm taught specification points.');
@@ -48,5 +49,5 @@ export function validateHomeworkAssignment(body,{roster,pilotSecret,today,catalo
   if(!responsive)return fail('Responsive questions must be distinct, taught, within time and not repeat Core.');
   recipients.push({code:targets.get(s.username).code,responsive});
  }
- return {ok:true,assignment:{cohort,course,title:title.trim(),dueDate,coreTopic,taughtTopics:[...taught],coreMinutes,responsiveMinutes,core,recipients}};
+ return {ok:true,assignment:{cohort,course,title:title.trim(),dueDate,releaseDate,coreTopic,taughtTopics:[...taught],coreMinutes,responsiveMinutes,core,recipients}};
 }

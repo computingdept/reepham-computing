@@ -1,7 +1,7 @@
 // Assigned homework response pilot. No independent Revision writes,
 // photo storage, client-supplied marks or implicit migrations.
 import {pilotAllowed,courseFor,cohortMode} from './revision-progress.mjs';
-import {learnerHomework} from './homework-assignment-store.mjs';
+import {learnerHomework,homeworkToday} from './homework-assignment-store.mjs';
 import {homeworkRecallRecords} from './homework-recall-records.mjs';
 import {homeworkRecallRule} from '../../../tools/revision/homework-recall-rule.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x);
@@ -16,7 +16,7 @@ async function assigned(db,student,secret,id){
  if(!pilotAllowed(student,secret)||!uuid(id))return null;
  const row=await db.prepare(`SELECT a.id,a.title,a.due_date AS dueDate,a.core_json,r.responsive_json
  FROM homework_pilot_recipients r JOIN homework_pilot_assignments a ON a.id=r.assignment_id
- WHERE r.code=? AND a.id=? AND a.cohort=? AND a.course=?`).bind(student.code,id,student.cohort,courseFor(student.cohort)).first();
+ WHERE r.code=? AND a.id=? AND a.cohort=? AND a.course=? AND (a.release_date IS NULL OR a.release_date<=?)`).bind(student.code,id,student.cohort,courseFor(student.cohort),homeworkToday()).first();
  if(!row)return null;
  return {id:row.id,title:row.title,dueDate:row.dueDate,core:JSON.parse(row.core_json),responsive:JSON.parse(row.responsive_json)};
 }
@@ -80,7 +80,7 @@ export async function teacherResponses(db,roster,secret,cohort){
   const byCode=new Map(eligible.map(p=>[p.code,{username:p.username,assignments:[]}]));
   for(let i=0;i<eligible.length;i+=50){
    const codes=eligible.slice(i,i+50).map(p=>p.code),marks=codes.map(()=>'?').join(',');
-   const scope=`WITH ranked AS (SELECT r.code,a.id,a.title,a.due_date AS dueDate,a.created_at AS createdAt,a.core_json,r.responsive_json,
+   const scope=`WITH ranked AS (SELECT r.code,a.id,a.title,a.due_date AS dueDate,a.created_at AS createdAt,a.release_date AS releaseDate,a.core_json,r.responsive_json,
     ROW_NUMBER() OVER(PARTITION BY r.code ORDER BY a.created_at DESC,a.id) AS rank
     FROM homework_pilot_recipients r JOIN homework_pilot_assignments a ON a.id=r.assignment_id
     WHERE r.code IN (${marks}) AND a.cohort=? AND a.course=?)`;
@@ -89,7 +89,7 @@ export async function teacherResponses(db,roster,secret,cohort){
    const responses=await db.prepare(scope+' SELECT s.code,s.assignment_id,'+fields+' FROM homework_pilot_responses s JOIN ranked r ON r.code=s.code AND r.id=s.assignment_id WHERE r.rank<=100 ORDER BY s.question_id').bind(...args).all();
    const map=new Map();
    for(const a of assignments.results){
-    const assignment={id:a.id,title:a.title,dueDate:a.dueDate,createdAt:a.createdAt,core:JSON.parse(a.core_json),responsive:JSON.parse(a.responsive_json),responses:[]};
+    const assignment={id:a.id,title:a.title,dueDate:a.dueDate,createdAt:a.createdAt,...(a.releaseDate?{releaseDate:a.releaseDate}:{}),core:JSON.parse(a.core_json),responsive:JSON.parse(a.responsive_json),responses:[]};
     byCode.get(a.code).assignments.push(assignment);map.set(a.code+'|'+a.id,assignment);
    }
    for(const {code,assignment_id,...r} of responses.results){
@@ -101,7 +101,7 @@ export async function teacherResponses(db,roster,secret,cohort){
  }
  const students=[];
  for(const student of roster.filter(p=>p.cohort===cohort&&pilotAllowed(p,secret))){
-  const data=await learnerHomework(db,student,secret);
+  const data=await learnerHomework(db,student,secret,{includeScheduled:true});
   const assignments=[];
   for(const a of data.assignments){
    const eligible=new Set([...a.core,...a.responsive].map(q=>q.questionId));

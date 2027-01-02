@@ -1,6 +1,7 @@
 // Disabled-by-default assignment pilot; no implicit migrations.
 import {pilotAllowed,pilotEntries,courseFor,cohortMode} from './revision-progress.mjs';
 import {validateHomeworkAssignment} from './homework-assignment-validation.mjs';
+export const homeworkToday=(now=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export async function homeworkPilotRoster(db,secret){
  const entries=pilotEntries(secret),codes=entries.map(x=>x.code);
@@ -35,7 +36,7 @@ export async function homeworkPilotRoster(db,secret){
  return roster;
 }
 export async function assignmentStoreReady(db){
- await db.prepare('SELECT id FROM homework_pilot_assignments LIMIT 0').all();
+ await db.prepare('SELECT id,release_date FROM homework_pilot_assignments LIMIT 0').all();
  await db.prepare('SELECT assignment_id FROM homework_pilot_recipients LIMIT 0').all();
  return true;
 }
@@ -47,10 +48,10 @@ export async function issueHomework(db,body,{roster,pilotSecret,today}){
  const a=v.assignment,id=requestId.toLowerCase(),core=JSON.stringify(a.core.items);
  const recipients=a.recipients.map(r=>({code:r.code,responsive:JSON.stringify(r.responsive.items)})).sort((x,y)=>x.code.localeCompare(y.code));
  const existing=async()=>{
-  const old=await db.prepare('SELECT cohort,course,title,due_date,core_json FROM homework_pilot_assignments WHERE id=?').bind(id).first();
+  const old=await db.prepare('SELECT cohort,course,title,due_date,release_date,core_json FROM homework_pilot_assignments WHERE id=?').bind(id).first();
   if(!old)return null;
   const rr=await db.prepare('SELECT code,responsive_json FROM homework_pilot_recipients WHERE assignment_id=? ORDER BY code').bind(id).all();
-  const identical=old.cohort===a.cohort&&old.course===a.course&&old.title===a.title&&old.due_date===a.dueDate&&old.core_json===core&&JSON.stringify(rr.results.map(x=>({code:x.code,responsive:x.responsive_json})))===JSON.stringify(recipients);
+  const identical=old.cohort===a.cohort&&old.course===a.course&&old.title===a.title&&old.due_date===a.dueDate&&old.release_date===a.releaseDate&&old.core_json===core&&JSON.stringify(rr.results.map(x=>({code:x.code,responsive:x.responsive_json})))===JSON.stringify(recipients);
   return identical?{status:200,id,recipientCount:recipients.length,duplicate:true}:{status:409,error:'This request ID already belongs to a different plan.'};
  };
  const old=await existing();if(old)return old;
@@ -60,15 +61,15 @@ export async function issueHomework(db,body,{roster,pilotSecret,today}){
   insertRecipients.push(db.prepare('INSERT INTO homework_pilot_recipients(assignment_id,code,responsive_json) VALUES '+chunk.map(()=>'(?,?,?)').join(',')).bind(...chunk.flatMap(r=>[id,r.code,r.responsive])));
  }
  try{await db.batch([
-  db.prepare('INSERT INTO homework_pilot_assignments(id,cohort,course,title,due_date,core_json) VALUES(?,?,?,?,?,?)').bind(id,a.cohort,a.course,a.title,a.dueDate,core),
+  db.prepare('INSERT INTO homework_pilot_assignments(id,cohort,course,title,due_date,release_date,core_json) VALUES(?,?,?,?,?,?,?)').bind(id,a.cohort,a.course,a.title,a.dueDate,a.releaseDate,core),
   ...insertRecipients
  ])}catch(e){const retry=await existing();if(retry)return retry;throw e}
  return {status:201,id,recipientCount:recipients.length,duplicate:false};
 }
-export async function learnerHomework(db,student,secret){
+export async function learnerHomework(db,student,secret,{includeScheduled=false,today=homeworkToday()}={}){
  if(!pilotAllowed(student,secret))return null;
- const rows=await db.prepare(`SELECT a.id,a.title,a.due_date AS dueDate,a.created_at AS createdAt,a.core_json,r.responsive_json
+ const rows=await db.prepare(`SELECT a.id,a.title,a.due_date AS dueDate,a.created_at AS createdAt,a.release_date AS releaseDate,a.core_json,r.responsive_json
  FROM homework_pilot_recipients r JOIN homework_pilot_assignments a ON a.id=r.assignment_id
- WHERE r.code=? AND a.cohort=? AND a.course=? ORDER BY a.created_at DESC,a.id LIMIT 100`).bind(student.code,student.cohort,courseFor(student.cohort)).all();
- return {course:courseFor(student.cohort),assignments:rows.results.map(r=>({id:r.id,title:r.title,dueDate:r.dueDate,createdAt:r.createdAt,core:JSON.parse(r.core_json),responsive:JSON.parse(r.responsive_json)}))};
+ WHERE r.code=? AND a.cohort=? AND a.course=? AND (?=1 OR a.release_date IS NULL OR a.release_date<=?) ORDER BY a.created_at DESC,a.id LIMIT 100`).bind(student.code,student.cohort,courseFor(student.cohort),Number(includeScheduled),today).all();
+ return {course:courseFor(student.cohort),assignments:rows.results.map(r=>({id:r.id,title:r.title,dueDate:r.dueDate,createdAt:r.createdAt,...(r.releaseDate?{releaseDate:r.releaseDate}:{}),core:JSON.parse(r.core_json),responsive:JSON.parse(r.responsive_json)}))};
 }

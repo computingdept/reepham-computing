@@ -51,3 +51,18 @@ test('expanded pilot roster preserves two accounts per cohort and rejects cohort
   assert.equal((await homeworkPilotRoster(db,configured)).length,7);
  }finally{sqlite.close()}
 });
+
+test('scheduled release inclusive, retries preserve date, teacher sees future work',async()=>{
+ const {db,sqlite}=fixture();try{
+ const roster=await homeworkPilotRoster(db,secret),context={roster,pilotSecret:secret,today:'2026-12-31'};
+ const plan={...body,releaseDate:'2027-01-05'};
+ assert.equal((await issueHomework(db,{...plan,releaseDate:'2027-01-09'},context)).status,400);
+ assert.equal((await issueHomework(db,plan,context)).status,201);
+ assert.equal((await issueHomework(db,plan,context)).status,200);
+ assert.equal((await issueHomework(db,{...plan,releaseDate:'2027-01-06'},context)).status,409);
+ assert.equal((await learnerHomework(db,a,secret,{today:'2027-01-04'})).assignments.length,0);
+ assert.equal((await learnerHomework(db,a,secret,{today:'2027-01-04',includeScheduled:true})).assignments[0].releaseDate,'2027-01-05');
+ for(const today of ['2027-01-05','2027-01-09'])assert.equal((await learnerHomework(db,a,secret,{today})).assignments.length,1);
+ assert.equal(await learnerHomework(db,other,secret,{today:'2027-01-09'}),null);
+ }finally{sqlite.close()}
+});

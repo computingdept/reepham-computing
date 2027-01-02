@@ -960,7 +960,7 @@ async function handle(request, env) {
       await assignmentStoreReady(env.DB);
       const roster=await homeworkPilotRoster(env.DB,progressRosterSecret(env));
       if(!roster.length)return respond({error:'Homework pilot not configured'},403);
-      if(request.method==='GET')return respond({enabled:true,pilotOnly:!cohortMode(progressRosterSecret(env))});
+      if(request.method==='GET')return respond({enabled:true,pilotOnly:!cohortMode(progressRosterSecret(env)),scheduledRelease:true});
       const result=await issueHomework(env.DB,await jsonBody(request,cohortMode(progressRosterSecret(env))?1_048_576:MAX_BODY),{roster,pilotSecret:progressRosterSecret(env),today:ukToday()});
       const {status,...payload}=result;return respond(payload,status);
     }

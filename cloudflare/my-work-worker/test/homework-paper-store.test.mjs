@@ -91,3 +91,19 @@ test('existing typed draft cannot switch to paper; typed homework stays function
  assert.equal((await paperPhotos(db,b,secret,id)).status,404);
  }finally{sqlite.close()}
 });
+
+test('future homework blocks direct typed, recall, paper and photo requests; late work remains open',async()=>{
+ const {db,sqlite,roster}=await fixture();try{
+ sqlite.prepare("UPDATE homework_pilot_assignments SET release_date='2099-01-05' WHERE id=?").run(id);
+ assert.equal((await learnerResponses(db,a,secret,id)).status,404);
+ assert.equal((await saveLearnerResponse(db,a,secret,typed)).status,404);
+ assert.equal((await saveLearnerResponse(db,a,secret,recall)).status,404);
+ assert.equal((await paperState(db,a,secret,id)).status,404);
+ assert.equal((await changePaper(db,a,secret,choose('paper'))).status,404);
+ assert.equal((await paperPhotos(db,a,secret,id)).status,404);
+ const report=await teacherResponses(db,roster,secret,'Y11');assert.equal(report.students[0].assignments[0].releaseDate,'2099-01-05');
+ sqlite.prepare("UPDATE homework_pilot_assignments SET release_date='2020-01-01',due_date='2020-01-02' WHERE id=?").run(id);
+ assert.equal((await learnerResponses(db,a,secret,id)).status,200);
+ assert.equal((await saveLearnerResponse(db,a,secret,typed)).status,200);
+ }finally{sqlite.close()}
+});

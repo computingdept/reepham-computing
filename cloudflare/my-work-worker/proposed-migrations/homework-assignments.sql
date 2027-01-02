@@ -2,7 +2,7 @@
 CREATE TABLE IF NOT EXISTS homework_pilot_assignments (
  id TEXT PRIMARY KEY, cohort TEXT NOT NULL CHECK(cohort IN ('Y10','Y11','Y12','Y13')),
  course TEXT NOT NULL CHECK(course IN ('J277','H446')), title TEXT NOT NULL,
- due_date TEXT NOT NULL, core_json TEXT NOT NULL,
+ due_date TEXT NOT NULL, release_date TEXT, core_json TEXT NOT NULL,
  created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS homework_pilot_recipients (
