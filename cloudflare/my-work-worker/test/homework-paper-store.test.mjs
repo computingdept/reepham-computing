@@ -65,7 +65,7 @@ test('paper workflow: evidence, rollback, retry, teacher marking and retention',
  const routeDB={...db,prepare(sql){if(sql.includes('FROM login_sessions s'))return {bind:hash=>({first:async()=>hash===hashes[0]?a:hash===hashes[1]?b:null})};return db.prepare(sql)}};
  const env={DB:routeDB,HOMEWORK_PHOTO_PILOT:'1',HOMEWORK_ASSIGNMENT_PILOT:'1',HOMEWORK_RESPONSE_PILOT:'1',REVISION_PROGRESS_PILOT_CODES:secret};
  const get=async(token,extra='',method='GET')=>worker.fetch(new Request('https://example.invalid/v1/learner/homework-photos?assignmentId='+id+extra,{method,headers:token?{authorization:'Bearer '+token}:{}}),env);
- const own=await get(tokens[0]);assert.equal(own.status,200);assert.equal(own.headers.get('cache-control'),'no-store');assert.deepEqual((await own.json()).photos,retrieved.photos);
+ const own=await get(tokens[0]);assert.equal(own.status,200);assert.equal(own.headers.get('cache-control'),'no-store');assert.deepEqual((await own.json()).photos,retrieved.photos.map(p=>({position:p.position,jpeg:p.jpeg})));
  assert.equal((await get(tokens[1])).status,404);assert.equal((await get(null)).status,401);assert.equal((await get('T.'+'a'.repeat(43))).status,401);
  assert.equal((await get(tokens[1],'&username=Pilot%20student%201')).status,400);assert.equal((await get(tokens[0],'','POST')).status,404);
  // Expired images must be inaccessible even before the deletion job runs.
