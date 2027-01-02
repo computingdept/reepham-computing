@@ -97,6 +97,8 @@ for(const engine of [chromium,webkit]){
  await page.route(teacherUrl,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width"><main id="host"></main>'}));
  await page.goto(teacherUrl);
  await page.evaluate(async({staff,pool})=>{const m=await import('/assets/homework-written-responses.mjs');await m.mountHomeworkMarking(document.querySelector('#host'),{course:'J277',year:'10',bearer:staff,loadPool:async()=>pool})},{staff,pool});
+ const captureCSV=async label=>{const download=page.waitForEvent('download');await page.getByRole('button',{name:label,exact:true}).click();const d=await download;assert.match(d.suggestedFilename(),/\.csv$/);const stream=await d.createReadStream(),chunks=[];for await(const chunk of stream)chunks.push(chunk);return Buffer.concat(chunks).toString('utf8')};
+ const csvBefore=await captureCSV('Export CSV');assert.ok(csvBefore.includes('"Fixture student"'));assert.ok(csvBefore.includes('"Total %"'));assert.ok(!csvBefore.includes(photos[0]));assert.ok(!csvBefore.includes('One mark per point.'));assert.ok(!csvBefore.includes('Synthetic feedback'));assert.ok(csvBefore.includes(',"1 to mark","No"'));
  await page.getByRole('button',{name:'Assignment '+assignment.title,exact:true}).click();
  const results=page.locator('.hm-results');await results.waitFor();assert.ok(await results.getByRole('columnheader',{name:/Quick Recall/}).isVisible());assert.ok(await results.getByRole('columnheader',{name:/Total %/}).isVisible());await results.getByRole('button',{name:'Sort by Completion'}).click();assert.equal(await results.locator('tbody tr td').nth(4).innerText(),'—');
  await page.getByRole('button',{name:'Open Fixture student · 1 to mark',exact:true}).click();
@@ -105,7 +107,7 @@ for(const engine of [chromium,webkit]){
  await wait(()=>shown.evaluate(el=>el.complete&&el.naturalWidth>0),'teacher photo decoded');
  assert.equal((await shown.getAttribute('src')).split(',')[1],photos[0]);
  await page.getByRole('button',{name:'Award 2 marks',exact:true}).click();await page.getByLabel('Feedback').fill('Synthetic feedback');
- await page.getByRole('button',{name:'Save mark & Next question'}).click();await page.getByRole('button',{name:'Open Fixture student · Marked',exact:true}).waitFor();assert.equal(await page.locator('.hm-results tbody tr td').nth(4).innerText(),'75%');
+ await page.getByRole('button',{name:'Save mark & Next question'}).click();await page.getByRole('button',{name:'Open Fixture student · Marked',exact:true}).waitFor();assert.equal(await page.locator('.hm-results tbody tr td').nth(4).innerText(),'75%');const csvAfter=await captureCSV('Export results CSV');assert.ok(csvAfter.includes(',75,"Marked","No"'));assert.ok(!csvAfter.includes('Synthetic feedback'));
  await page.getByRole('button',{name:'Open Fixture student · '+assignment.title+' · 3/4 · Marked',exact:true}).waitFor();
  expired=true;await page.reload();await page.evaluate(async({staff,pool})=>{const m=await import('/assets/homework-written-responses.mjs');await m.mountHomeworkMarking(document.querySelector('#host'),{course:'J277',year:'10',bearer:staff,loadPool:async()=>pool})},{staff,pool});await page.getByRole('button',{name:'Open Fixture student · '+assignment.title+' · 3/4 · Marked',exact:true}).click();
  await page.getByText('Photographs expired after 21 days. Marks and feedback are retained.').waitFor();

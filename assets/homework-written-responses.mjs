@@ -288,7 +288,7 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  let group=null,selected=null,rowStudent=null,scope='book',index=-1,filter='all',resultSort='status',resultDirection=1,busy=false,dirty=false,photoData=null,photoKey='',photoIndex=0,photoLoading=null,notice='',scrollLeft=0,scrollTop=0,detailTarget=null;
  const style=n('style');style.textContent=`
- .hm-marking{--hm-green:#215846;--hm-line:#d7e2dc;--hm-muted:#52665b;color:#20332b;display:grid;gap:12px;min-width:0}
+ .hm-marking{--hm-green:#215846;--hm-line:#d7e2dc;--hm-muted:#52665b;color:#20332b;display:grid;gap:6px;min-width:0}.hm-marking .hm-book-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.hm-marking .hm-book-head h3{font-size:17px}.hm-marking .hm-book-title{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}.hm-marking .hm-export{min-height:32px!important;padding:4px 9px!important;font-size:12px!important;white-space:nowrap}.hm-marking .hm-book-legend{gap:4px 10px;font-size:11px;line-height:1.3}
  .hm-marking *{box-sizing:border-box}.hm-marking h2,.hm-marking h3,.hm-marking h4,.hm-marking p{margin:0}.hm-marking h3{font-size:20px}.hm-marking h4{font-size:15px;color:var(--hm-green)}.hm-marking small,.hm-sub{font-size:12px;color:var(--hm-muted)}.hm-marking button{min-height:40px;cursor:pointer}.hm-marking button:disabled{opacity:.5;cursor:default}
  .hm-topline,.hm-toolbar,.hm-actions,.hm-photo-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
  .hm-picker{display:grid;gap:5px;font-weight:650;min-width:0}.hm-picker select{font:inherit;padding:10px;border:1px solid var(--hm-line);border-radius:8px;width:100%;background:white;color:inherit}
@@ -332,9 +332,13 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
  }
  function draw(){
   if(!active())return;
-  root.replaceChildren(n('h3','Homework markbook · Year '+year));detailTarget=null;
+  root.replaceChildren();detailTarget=null;
+  const head=n('div',undefined,'hm-book-head'),title=n('div',undefined,'hm-book-title');
+  title.append(n('h3','Homework markbook'),n('span',pupils.length+' students · '+list.length+' assignments','hm-sub'));head.append(title);
+  if(list.length)head.append(exportButton('Export CSV',()=>list.flatMap(g=>g.students).map(result),'Y'+year+'-homework-markbook'));
+  root.append(head);
   if(!list.length){root.append(n('p','No homework assignments for this year.'));return}
-  root.append(n('p',pupils.length+' students · '+list.length+' assignments. Select a student, assignment or cell.','hm-sub'));drawBook();
+  drawBook();
   if(scope==='book'&&!selected)return;
   const panel=n('section',undefined,'hm-detail');detailTarget=panel;root.append(panel);
   const close=button('Close detail ↑',()=>update(()=>{selected=null;group=null;rowStudent=null;scope='book'}));const bar=n('div',undefined,'hm-toolbar');bar.append(n('h4',selected?selected.student.username+' · '+selected.a.title:scope==='row'?'Student homework':'Assignment overview'),close);panel.append(bar);
@@ -358,6 +362,23 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   const rank=c.pending?0:overdue?1:full?4:c.done?2:3,label=c.pending?c.pending+' to mark':full?'Marked':overdue?'Overdue':c.done===c.total&&c.total?'Submitted':c.done?'In progress':'Not started';
   return {entry,c,recall,exam,totalPct,overdue,status,rank,label,completion:c.total?c.done/c.total:null}
  }
+ function exportButton(label,rows,filename){
+  const b=button(label,()=>{
+   if(!active())return;
+   // Export only summary data already authorised for this teacher. Keep blanks
+   // distinct from zero; quote all strings and neutralise spreadsheet formulas.
+   const csvCell=value=>{
+    if(value===null||value===undefined)return '';
+    if(typeof value==='number')return String(value);
+    let text=String(value);if(/^[\s]*[=+\-@]|^[\t\r\n]/.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+   };
+   const header=['Year','Student','Homework','Due date','Questions submitted','Questions assigned','Completion %','Recall marks earned','Recall marks assessed','Recall marks available','Exam marks earned','Exam marks assessed','Exam marks available','Written answers awaiting marking','Total %','Status','Overdue'];
+   const records=rows().map(x=>[year,x.entry.student.username,x.entry.a.title,x.entry.a.dueDate,x.c.done,x.c.total,x.completion===null?null:Math.round(100*x.completion),x.recall.count?x.recall.earned:null,x.recall.count?x.recall.markedMax:null,x.recall.max,x.exam.count?x.exam.earned:null,x.exam.count?x.exam.markedMax:null,x.exam.max,x.c.pending,x.totalPct===null?null:Math.round(x.totalPct),x.label,x.overdue?'Yes':'No']);
+   const csv='\uFEFF'+[header,...records].map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=n('a');a.href=url;a.download=filename.replace(/[^a-zA-Z0-9._-]+/g,'-')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  });b.classList.add('hm-export');b.setAttribute('aria-label',label);return b
+ }
  function ordered(){return [...group.students].sort((x,y)=>Number(counts(y.a).pending>0)-Number(counts(x.a).pending>0)||x.student.username.localeCompare(y.student.username))}
  function drawResults(panel,entries,history){
   const bar=n('div',undefined,'hm-toolbar');bar.append(n('h4',history?'Homework results':'Assignment results'));const selector=n('select');selector.setAttribute('aria-label',history?'Filter assignments':'Filter students');for(const [value,label] of [['all',history?'All assignments':'All students'],['pending','Awaiting marking'],['marked','Fully marked'],['missing','Not fully submitted'],['overdue','Overdue']]){const o=n('option',label);o.value=value;selector.append(o)}selector.value=filter;selector.onchange=()=>{filter=selector.value;draw()};bar.append(selector);panel.append(bar);
@@ -367,6 +388,7 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   const body=n('tbody'),rows=entries.map(result).filter(x=>filter==='all'||filter==='pending'&&x.c.pending>0||filter==='marked'&&x.totalPct!==null||filter==='missing'&&x.c.done<x.c.total||filter==='overdue'&&x.overdue);
   const value=(x,key)=>({student:x.entry.student.username,assignment:x.entry.a.title,due:x.entry.a.dueDate,completion:x.completion,recall:x.recall.full?x.recall.pct:null,exam:x.exam.full?x.exam.pct:null,total:x.totalPct,status:x.rank})[key];
   rows.sort((x,y)=>{const u=value(x,resultSort),v=value(y,resultSort);if(u===null||v===null){if(u!==v)return u===null?1:-1}else{const d=typeof u==='string'?u.localeCompare(v):u-v;if(d)return d*resultDirection}return history?x.entry.a.dueDate.localeCompare(y.entry.a.dueDate)||x.entry.a.title.localeCompare(y.entry.a.title):x.entry.student.username.localeCompare(y.entry.student.username)});
+  bar.append(exportButton('Export results CSV',()=>rows,'Y'+year+'-homework-'+(history?rowStudent.username:group.id))); 
   const scoreCell=(part,kind,pending)=>{const td=n('td');if(!part.total){td.textContent='—';return td}if(part.count){td.append(n('strong',part.earned+'/'+part.markedMax));if(!part.full)td.append(n('small',part.count+'/'+part.total+' '+(kind==='recall'?'answered':'marked')))}else td.append(n('span','—','hm-result-note'));if(pending)td.append(n('small',pending+' to mark'));return td};
   for(const x of rows){const {entry,c,recall,exam,totalPct,status,label}=x,row=n('tr'),name=n('td'),b=button(history?entry.a.title:entry.student.username,()=>update(()=>openCell(entry,history?'row':'column'),true));b.setAttribute('aria-label',history?'Open '+entry.a.title+' for '+entry.student.username:'Open '+entry.student.username+' · '+(c.pending?c.pending+' to mark':c.written>0&&c.marked===c.written?'Marked':c.done===c.total?'Submitted':'Not fully submitted'));name.append(b);row.append(name);if(history)row.append(n('td',entry.a.dueDate.split('-').reverse().join('/')));
    const completion=n('td');completion.append(n('strong',c.done+'/'+c.total),n('small',x.completion===null?'—':Math.round(100*x.completion)+'%'));row.append(completion,scoreCell(recall,'recall',0),scoreCell(exam,'exam',c.pending));
