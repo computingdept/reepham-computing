@@ -71,10 +71,57 @@ jobs:
                 await page.pdf({path:'pdf-output/Coding-Lab-Spring-1-2027.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
               }
             }
+            // Both Year 11 pathways, using the existing selected-booklet format.
+            const variants=[
+              ['supported',['w1-t1','w1-t2','w2-t2','w1-t3','w2-t3'].map(x=>'j277-y10-six-week-coding-'+x)],
+              ['exam-practice',['w1-t3','w1-t4','w3-t2','w5-t2','w3-t4'].map(x=>'j277-y11-six-week-coding-'+x)]
+            ];
+            for(const [label,selection] of variants){
+              const [v]=await renderHomework(read,{selection,language:'ocr-erl'});
+              let source=v.html.replace('OCR ERL | Selected coding homework','Spring 1 · 2027')
+                .replace('<span>Name:</span><span>Class:</span><span>Teacher:</span>','<span style="grid-column:1/-1">Name:</span>')
+                .replaceAll('OCR ERL · REVIEW DRAFT','OCR ERL')
+                .replace('<p class="small"><strong>TEACHER REVIEW DRAFT — NOT FOR DISTRIBUTION</strong></p>','')
+                .replace('<title>J277 OCR ERL Coding Lab review</title>','<title>Coding Lab – Spring 1 · 2027</title>');
+              const titles=[...source.matchAll(/data-kind="design"[^>]*>[\s\S]*?<div class="title">[\s\S]*?<h2>([\s\S]*?)<\/h2>/g)].map(m=>m[1]);
+              assert.equal(titles.length,5);
+              const dates=['18 Jan','25 Jan','1 Feb','8 Feb','22 Feb'];
+              const table='<table style="grid-column:1/-1;font-size:9pt;line-height:1.1"><thead><tr><th style="width:24%">Week</th><th>Challenges / completion</th><th>Due</th></tr></thead><tbody>'+titles.map((t,i)=>'<tr><td>'+ (i+1)+'</td><td>□ '+t+'</td><td>'+dates[i]+'</td></tr>').join('')+'</tbody></table>';
+              source=source.replace(/(<div class="front-schedule">)[\s\S]*?(<div class="score-key">)/, '$1'+table+'</div>$2');
+              assert.ok(!/Year 10|Year 11|Class:|Teacher:|REVIEW DRAFT/.test(source));
+              await page.setContent(source,{waitUntil:'load'});
+              await page.evaluate(()=>document.fonts.ready);
+              const findings=await page.evaluate(()=>{
+                const pages=[...document.querySelectorAll('section.page')],issues=[];
+                for(const p of pages){const b=p.querySelector('.body').getBoundingClientRect(),f=p.querySelector('.foot').getBoundingClientRect();
+                  if(b.bottom>f.top+2)issues.push(p.dataset.page+': footer');
+                  for(const e of p.querySelectorAll('.body *')){if(e instanceof SVGElement)continue;const r=e.getBoundingClientRect();if(r.width&&r.height&&(r.bottom>b.bottom+2||r.left<b.left-2||r.right>b.right+2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2)))issues.push(p.dataset.page+': '+e.tagName);}
+                }
+                return {pages:pages.length,qr:document.querySelectorAll('.challenge-qr').length,issues};
+              });
+              console.log(label,JSON.stringify(findings));
+              assert.equal(findings.pages,14);assert.equal(findings.qr,5);assert.equal(findings.issues.length,0);
+              await page.pdf({path:'pdf-output/Year11-'+label+'.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+            }
           } finally {await browser.close()}
           JS
           pdfinfo pdf-output/Coding-Lab-Spring-1-2027.pdf | tee pdf-output/pdfinfo.txt
-          grep -Eq '^Pages:[[:space:]]+16$' pdf-output/pdfinfo.txt
+          grep -Eq '^Pages:[[:space:]]+16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Spring-1-GCSE-coding-booklets
+          path: pdf-output/
+          if-no-files-found: error
+ pdf-output/pdfinfo.txt
+          for f in pdf-output/Year11-*.pdf; do pdfinfo "$f" | grep -Eq '^Pages:[[:space:]]+14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Coding-Lab-Spring-1-2027-Y10-handwriting
+          path: pdf-output/
+          if-no-files-found: error
+; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
