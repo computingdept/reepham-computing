@@ -459,3 +459,14 @@ header.practice-nav > a:first-child::before {
  .rhsc-revision-ui header.practice-nav .rhsc-practice-topics{min-height:44px;padding:7px 9px;font-size:.82rem}
  .rhsc-revision-ui header.practice-nav{gap:7px}
 }
+
+/* Direct legacy skill quizzes: preserve natural document flow on phones. */
+@media(max-width:760px){
+ .rhsc-revision-ui #quiz .quiz-workspace{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;overflow:visible;align-items:stretch}
+ .rhsc-revision-ui #quiz .quiz-workspace>:is(#answer-form,.feedback-panel,.feedback-next){flex:0 0 auto;align-self:stretch;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;position:relative}
+ .rhsc-revision-ui #quiz fieldset{min-inline-size:0;max-width:100%}
+ .rhsc-revision-ui #quiz .feedback-panel{overflow-wrap:anywhere}
+ .rhsc-revision-ui #quiz .feedback-next{margin-top:0}
+ .rhsc-revision-ui header.practice-nav{flex-wrap:wrap;max-width:100%;padding-inline:10px;gap:6px}
+ .rhsc-revision-ui header.practice-nav .nav-title{min-width:0;overflow-wrap:anywhere}
+}

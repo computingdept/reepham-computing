@@ -1,9 +1,12 @@
-name: J277 revision guides visual parity with H446
+name: J277 and H446 current Revision guide access
 on:
   push:
     branches: [main]
     paths:
       - 'j277-hub.html'
+      - 'tools/revision/*practice-preview.html'
+      - 'tools/revision/revision-mobile.css'
+      - 'qa/master-audit-2026/current-revision-workspace.cjs'
       - 'qa/master-audit-2026/j277-guide-cards-regression.cjs'
       - '.github/workflows/j277-guide-cards.yml'
   workflow_dispatch:
@@ -22,7 +25,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Compare J277 and H446 guide cards on desktop and phone
+      - name: Check current J277 and H446 guides on desktop and phone
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-guides-http.log 2>&1 &
           SERVER_PID=$!
