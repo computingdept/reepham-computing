@@ -28,18 +28,60 @@ REQUIRED = set(WORK[:6]) | {"practice_codes", "login_profiles"}
 IDENTITY = {"practice_codes", "login_profiles", "login_sessions",
             "teacher_auth", "teacher_sessions", "teacher_login_sessions"}
 
-def wrangler(args, env=None):
-    proc = subprocess.run(
-        ["npx", "wrangler", *args, "--json"], cwd=ROOT,
+def run_cli(args, env=None):
+    return subprocess.run(
+        ["npx", "--yes", "wrangler", *args], cwd=ROOT,
         env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         check=False,
     )
+
+def failure(args, proc):
+    # Wrangler can write errors to stdout, including JSON error messages.
+    # Only expose a small diagnostic tail, never authentication credentials.
+    details = (proc.stderr.strip() + "\n" + proc.stdout.strip()).strip()
+    details = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", details)
+    details = re.sub(r"(?i)(bearer\s+|(?:access_token|refresh_token|api_token|authorization)\s*[:=]\s*)[^\s,]+", r"\1[redacted]", details)
+    return RuntimeError("Wrangler " + " ".join(args[:2]) +
+                        f" failed (exit {proc.returncode}): " +
+                        (details[-1800:] or "No diagnostic output."))
+
+def wrangler(args, env=None):
+    proc = run_cli([*args, "--json"], env)
     if proc.returncode:
-        raise RuntimeError("Wrangler failed: " + proc.stderr[-1500:].strip())
+        raise failure(args, proc)
     try:
         return json.loads(proc.stdout)
     except ValueError:
-        raise RuntimeError("Wrangler did not return valid JSON; no success assumed.")
+        raise RuntimeError("Wrangler " + " ".join(args[:2]) +
+                           " did not return valid JSON; no success assumed.")
+
+def school_account():
+    def normal(s):
+        return re.sub(r"[\s\u2013\u2014-]+", " ", str(s)).strip().casefold()
+    expected = "jerome thompson cloudflare"
+    print("Checking Cloudflare login and school account...", flush=True)
+    try:
+        info = wrangler(["whoami"])
+        accounts = [a for a in info.get("accounts", [])
+                    if normal(a.get("name")) == expected]
+        if len(accounts) == 1 and re.fullmatch(r"[a-fA-F0-9]{32}", accounts[0].get("id", "")):
+            return accounts[0]["id"]
+    except (RuntimeError, AttributeError, TypeError):
+        pass
+    # Compatibility fallback: older CLI versions and some auth profiles
+    # expose the account list only in the standard whoami table.
+    proc = run_cli(["whoami"])
+    if proc.returncode:
+        raise failure(["whoami"], proc)
+    account_ids = set()
+    clean = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", proc.stdout)
+    for line in clean.splitlines():
+        fields = [x.strip() for x in re.split(r"[│|]", line)]
+        if any(normal(x) == expected for x in fields):
+            account_ids.update(x for x in fields if re.fullmatch(r"[a-fA-F0-9]{32}", x))
+    if len(account_ids) != 1:
+        raise RuntimeError("Cannot identify the school account from Wrangler login. Run npx wrangler whoami in the Worker directory to check your existing login. No reset attempted.")
+    return account_ids.pop()
 
 def query(sql, env):
     data = wrangler(["d1", "execute", DATABASE, "--remote", "--command", sql], env)
@@ -74,14 +116,8 @@ def main():
     args = parser.parse_args()
     print("Synergy Computing — January clean slate", flush=True)
     # Select the previously confirmed school account without touching Loom.
-    info = wrangler(["whoami"])
-    def normal(s):
-        return re.sub(r"[\s\u2013\u2014-]+", " ", str(s)).strip().casefold()
-    accounts = [a for a in info.get("accounts", [])
-                if normal(a.get("name")) == "jerome thompson cloudflare"]
-    if len(accounts) != 1 or not re.fullmatch(r"[a-fA-F0-9]{32}", accounts[0].get("id", "")):
-        raise RuntimeError("Cannot uniquely identify Jerome Thompson – Cloudflare.")
-    env = dict(os.environ, CLOUDFLARE_ACCOUNT_ID=accounts[0]["id"])
+    env = dict(os.environ, CLOUDFLARE_ACCOUNT_ID=school_account())
+    print("Verifying the pinned school database...", flush=True)
     databases = wrangler(["d1", "list"], env)
     if not isinstance(databases, list) or not any(
         d.get("name") == DATABASE and d.get("uuid") == DATABASE_ID for d in databases
