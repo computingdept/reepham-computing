@@ -272,56 +272,97 @@ export async function mountWrittenHomework(host,{course,bearer,assignmentId,isCu
 export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()=>true,loadPool=loadHomeworkPool}){
  const active=()=>current(host,staffKey,bearer,isCurrent);
  if(!active())return;
- host.replaceChildren(n('p','Loading submitted written answers…'));
+ host.replaceChildren(n('p','Loading homework marking…'));
  const cohort='Y'+year;
  let data,pool;
  try{data=await request(staffPath+'?cohort='+cohort,bearer);if(!active())return;if(data.cohort!==cohort||(data.typedExamOnly!==true&&data.quickRecallEnabled!==true)||!Array.isArray(data.students))throw Error('Unexpected homework report.');pool=await loadPool(course)}
  catch(e){if(active())host.replaceChildren(n('p',e.message));return}
  if(!active())return;
- host.replaceChildren(n('h3','Mark homework · Year '+year));
- const totals=n('p');host.append(totals);
- function summary(){
-  const all=data.students.flatMap(s=>s.assignments.flatMap(a=>[...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled&&q.kind==='auto')).map(q=>a.responses.find(r=>r.questionId===q.questionId))));
-  totals.textContent=all.filter(r=>r?.status==='submitted').length+' awaiting marking · '+all.filter(r=>r?.status==='marked').length+' marked · '+all.filter(r=>!r||r.status==='draft').length+' not submitted.'+(data.quickRecallEnabled?'':' Written answers only.');
+ const groups=new Map(),questions=a=>[...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled&&q.kind==='auto')).sort((x,y)=>Number(x.kind!=='auto')-Number(y.kind!=='auto'));
+ const saved=(a,q)=>a.responses.find(r=>r.questionId===q.questionId);
+ const isPaper=a=>a.responses.some(r=>r.answer==='Handwritten answer — see homework photographs.');
+ const counts=a=>{const all=questions(a),written=all.filter(q=>q.kind==='teacher_marked'),auto=all.filter(q=>q.kind==='auto'),pending=written.filter(q=>saved(a,q)?.status==='submitted').length,marked=written.filter(q=>saved(a,q)?.status==='marked').length,done=all.filter(q=>['marked','submitted'].includes(saved(a,q)?.status)).length;return {pending,marked,done,total:all.length,written:written.length,recall:auto.reduce((sum,q)=>sum+(saved(a,q)?.mark||0),0),recallDone:auto.filter(q=>saved(a,q)?.status==='marked').length,recallTotal:auto.length}};
+ for(const student of data.students)for(const a of student.assignments){if(!groups.has(a.id))groups.set(a.id,{id:a.id,title:a.title,dueDate:a.dueDate,students:[]});groups.get(a.id).students.push({student,a})}
+ const pending=g=>g.students.reduce((sum,x)=>sum+counts(x.a).pending,0),list=[...groups.values()].sort((a,b)=>Number(pending(b)>0)-Number(pending(a)>0)||b.dueDate.localeCompare(a.dueDate)||a.title.localeCompare(b.title));
+ let group=list[0],selected=null,index=-1,filter='all',busy=false,dirty=false,photoData=null,photoKey='',photoIndex=0,photoLoading=null,notice='';
+ const style=n('style');style.textContent=`
+ .hm-marking{--hm-green:#215846;--hm-line:#d7e2dc;--hm-muted:#52665b;color:#20332b;display:grid;gap:12px;min-width:0}
+ .hm-marking *{box-sizing:border-box}.hm-marking h2,.hm-marking h3,.hm-marking h4,.hm-marking p{margin:0}.hm-marking h3{font-size:20px}.hm-marking h4{font-size:15px;color:var(--hm-green)}.hm-marking small,.hm-sub{font-size:12px;color:var(--hm-muted)}.hm-marking button{min-height:40px;cursor:pointer}.hm-marking button:disabled{opacity:.5;cursor:default}
+ .hm-topline,.hm-toolbar,.hm-actions,.hm-photo-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .hm-picker{display:grid;gap:5px;font-weight:650;min-width:0}.hm-picker select{font:inherit;padding:10px;border:1px solid var(--hm-line);border-radius:8px;width:100%;background:white;color:inherit}
+ .hm-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hm-metrics>div{border:1px solid var(--hm-line);border-radius:8px;padding:10px;background:#f6f9f7;display:grid;gap:3px}.hm-metrics strong{font-size:23px;color:var(--hm-green)}
+ .hm-class{display:grid;gap:4px}.hm-class button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;text-align:left;width:100%;padding:9px 12px!important;border:1px solid var(--hm-line);background:white;color:#20332b;border-radius:7px}.hm-class button:hover{background:#f3f8f5}.hm-class button strong{overflow-wrap:anywhere}.hm-class button .hm-sub{white-space:nowrap}.hm-status{font-size:12px;font-weight:650;text-align:right}.hm-status[data-state=pending]{color:#946000}.hm-status[data-state=marked]{color:#247043}.hm-status[data-state=missing]{color:var(--hm-muted)}
+ .hm-work{display:grid;gap:12px;border:1px solid var(--hm-line);border-radius:10px;padding:14px;min-width:0}.hm-work .hm-toolbar{border-bottom:1px solid var(--hm-line);padding-bottom:10px}.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(83px,1fr));gap:6px}.hm-grid button{display:grid;text-align:left;gap:3px;padding:8px!important;color:#20332b;background:white;border:1px solid var(--hm-line);border-radius:7px}.hm-grid button[aria-pressed=true]{background:#e5f2eb!important;color:var(--hm-green)!important;border:2px solid var(--hm-green)!important;padding:7px!important}.hm-grid small{font-size:11px}.hm-grid [data-state=pending] small{color:#946000}.hm-grid [data-state=incorrect] small{color:#a32222}.hm-grid [data-state=marked] small,.hm-grid [data-state=correct] small{color:#247043}
+ .hm-stem{font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.hm-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hm-pane{border:1px solid var(--hm-line);border-radius:9px;padding:12px;display:grid;align-content:start;gap:10px;min-width:0;overflow-wrap:anywhere}.hm-model{background:#eff6f1}.hm-answer{white-space:pre-wrap;overflow-wrap:anywhere}.hm-paper-img{display:block;width:100%;height:clamp(220px,42vh,480px);object-fit:contain;background:#f3f5f4}.hm-photo-dialog{width:min(950px,95vw);max-height:95vh;overflow:auto}.hm-photo-dialog img{width:100%;height:auto;display:block}
+ .hm-mark-form{display:grid;gap:10px;border-top:1px solid var(--hm-line);padding-top:12px}.hm-marks{display:flex;flex-wrap:wrap;gap:7px}.hm-marks button{min-width:44px;min-height:44px;background:white;color:var(--hm-green);border:1px solid var(--hm-line);border-radius:8px;font-weight:700}.hm-marks button[aria-pressed=true],.hm-marking .hm-primary{background:var(--hm-green)!important;color:white!important;border-color:var(--hm-green)!important}.hm-feedback{display:grid;gap:5px;font-weight:650}.hm-feedback textarea{min-height:72px;width:100%;padding:9px;border:1px solid var(--hm-line);border-radius:8px;font:inherit;resize:vertical}.hm-notice{color:var(--hm-green);font-weight:650;font-size:13px}
+ @media(max-width:700px){.hm-compare{grid-template-columns:minmax(0,1fr)}.hm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-work{padding:10px}.hm-class button{grid-template-columns:minmax(0,1fr) auto;gap:4px}.hm-class button .hm-sub{grid-row:2}.hm-class button .hm-status{grid-column:2;grid-row:1/3}.hm-grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}}
+ `;
+ const root=n('section',undefined,'hm-marking');host.replaceChildren(style,root);
+ const allow=()=>!busy&&(!dirty||window.confirm('Discard unsaved mark and feedback?'));
+ const update=fn=>{if(!allow())return;dirty=false;notice='';fn();draw()};
+ const metric=(label,value)=>{const el=n('div');el.append(n('strong',String(value)),n('small',label));return el};
+ function pick(entry,preferPending=true){selected=entry;const qs=questions(entry.a);index=preferPending?qs.findIndex(q=>q.kind==='teacher_marked'&&saved(entry.a,q)?.status==='submitted'):-1;if(index<0)index=qs.findIndex(q=>q.kind==='teacher_marked'&&saved(entry.a,q)?.status==='marked');if(index<0)index=qs.findIndex(q=>q.kind==='teacher_marked');if(index<0)index=0;if(photoKey!==entry.student.username+'|'+entry.a.id){photoKey='';photoData=null;photoIndex=0;photoLoading=null}}
+ function draw(){
+  if(!active())return;
+  root.replaceChildren(n('h3','Mark homework · Year '+year));
+  if(!group){root.append(n('p','No homework assignments for this year.'));return}
+  const select=n('select');select.setAttribute('aria-label','Homework assignment');
+  for(const g of list){const o=n('option',g.title+' · '+pending(g)+' awaiting marking');o.value=g.id;select.append(o)}select.value=group.id;select.disabled=busy;select.onchange=()=>{if(!allow()){select.value=group.id;return}dirty=false;notice='';group=groups.get(select.value);selected=null;filter='all';draw()};
+  const picker=n('label',undefined,'hm-picker');picker.append(n('span','Homework assignment'),select);root.append(picker,n('p','Due '+group.dueDate.split('-').reverse().join('/')+' · '+group.students.length+' assigned students','hm-sub'));
+  const stats=group.students.map(x=>counts(x.a)),metrics=n('div',undefined,'hm-metrics');metrics.append(metric('Students awaiting marking',stats.filter(x=>x.pending>0).length),metric('Written answers to mark',stats.reduce((sum,x)=>sum+x.pending,0)),metric('Written marking complete',stats.filter(x=>x.written>0&&x.marked===x.written).length),metric('Homework fully submitted',stats.filter(x=>x.total>0&&x.done===x.total).length));root.append(metrics);
+  if(notice){const msg=n('p',notice,'hm-notice');msg.setAttribute('role','status');root.append(msg)}
+  if(!selected){drawClass();return}drawStudent();
  }
- summary();
- for(const student of data.students){
-  const block=n('section',undefined,'tp-rag tp-rag-grey');block.append(n('h4',student.username));host.append(block);
-  if(!student.assignments.length)block.append(n('p','No assigned homework.'));
-  for(const a of student.assignments){
-   const group=n('details');group.append(n('summary',a.title+' · due '+a.dueDate.split('-').reverse().join('/')));block.append(group);
-   if(a.responses.some(r=>r.answer==='Handwritten answer — see homework photographs.')){
-    const photoHost=n('div'),load=button('View submitted photographs',async()=>{load.disabled=true;photoHost.textContent='Loading photographs…';try{
-     const params=new URLSearchParams({cohort,username:student.username,assignmentId:a.id});
-     const result=await request('/teacher/homework-photos?'+params,bearer);if(active())renderSubmittedPhotos(photoHost,result);
-    }catch(e){if(active())photoHost.textContent=e.message}finally{if(active())load.disabled=false}});
-    group.append(load,photoHost);
-   }
-   for(const item of [...a.core,...a.responsive].filter(q=>q.kind==='teacher_marked'||(data.quickRecallEnabled&&q.kind==='auto'))){
-    const q=source(pool,item),row=n('section');group.append(row);
-    let saved=a.responses.find(r=>r.questionId===item.questionId),busy=false;
-    function draw(){
-     row.replaceChildren(n('h4',item.maxMark+' marks'),n('p',q?.text||'Question unavailable in current bank.'));
-     if(!saved||saved.status==='draft'){row.append(n('p','Not submitted'));return}
-     row.append(n('h4','Original submitted answer'),n('p',saved.answer));
-     if(item.kind==='auto'){row.append(n('p','Automatically marked: '+saved.mark+'/1'),n('p',saved.feedback||''));return}
-     answerResources(row,q);
-     if(!q?.markScheme){row.append(n('p','Mark scheme unavailable; marking disabled.'));return}
-     const form=n('form'),mark=n('input');mark.type='number';mark.min='0';mark.max=String(item.maxMark);mark.step='1';mark.required=true;mark.value=saved.mark??'';
-     const feedback=textArea(saved.feedback,2000),submit=n('button',saved.status==='marked'?'Update mark':'Save mark');submit.type='submit';
-     const status=n('p',saved.status==='marked'?'Marked '+saved.mark+'/'+item.maxMark:'Awaiting marking');status.setAttribute('role','status');
-     form.append(inputLabel('Mark out of '+item.maxMark,mark),n('div'),inputLabel('Feedback',feedback),submit,status);row.append(form);
-     form.onsubmit=async e=>{
-      e.preventDefault();if(busy||!active()||!form.reportValidity())return;
-      const body={cohort,username:student.username,assignmentId:a.id,questionId:item.questionId,version:saved.version,mark:Number(mark.value),feedback:feedback.value};
-      busy=true;submit.disabled=mark.disabled=feedback.disabled=true;status.textContent='Saving mark…';
-      try{const d=await request(staffPath,bearer,body);if(!active())return;if(d.response?.questionId!==item.questionId||d.response.status!=='marked'||d.response.mark!==body.mark||d.response.version!==body.version+1||d.response.answer!==saved.answer)throw Error('Unable to confirm mark. Retry the same mark.');
-       a.responses[a.responses.findIndex(r=>r.questionId===item.questionId)]=d.response;saved=d.response;busy=false;summary();draw();
-      }catch(e){if(active()){busy=false;submit.disabled=mark.disabled=feedback.disabled=false;status.textContent=e.message}}
-     };
-    }
+ function ordered(){return [...group.students].sort((x,y)=>Number(counts(y.a).pending>0)-Number(counts(x.a).pending>0)||x.student.username.localeCompare(y.student.username))}
+ function drawClass(){
+  const bar=n('div',undefined,'hm-toolbar');bar.append(n('h4','Students'));const selector=n('select');selector.setAttribute('aria-label','Filter students');for(const [value,label] of [['all','All students'],['pending','Awaiting marking'],['marked','Written marking complete'],['missing','Not fully submitted']]){const o=n('option',label);o.value=value;selector.append(o)}selector.value=filter;selector.onchange=()=>{filter=selector.value;draw()};bar.append(selector);root.append(bar);
+  const rows=n('div',undefined,'hm-class');for(const entry of ordered()){const c=counts(entry.a);if(filter==='pending'&&!c.pending||filter==='marked'&&!(c.written>0&&c.marked===c.written)||filter==='missing'&&c.done===c.total)continue;
+   const state=c.pending?'pending':c.written>0&&c.marked===c.written?'marked':'missing',label=c.pending?c.pending+' to mark':state==='marked'?'Marked':c.done===c.total?'Submitted':'Not fully submitted';
+   const b=button('',()=>update(()=>pick(entry)));b.setAttribute('aria-label','Open '+entry.student.username+' · '+label);const tag=n('span',label,'hm-status');tag.dataset.state=state;b.append(n('strong',entry.student.username),n('span',c.done+'/'+c.total+' submitted','hm-sub'),tag);rows.append(b)
+  }if(!rows.childElementCount)rows.append(n('p','No students match this filter.','hm-sub'));root.append(rows);
+ }
+ function drawStudent(){
+  const {a,student}=selected,qs=questions(a),item=qs[index],c=counts(a),work=n('section',undefined,'hm-work');
+  const top=n('div',undefined,'hm-toolbar'),back=button('‹ Class list',()=>update(()=>{selected=null})),name=n('div');name.append(n('h4',student.username),n('p',(isPaper(a)?'Paper':a.responses.some(r=>r.status==='submitted'||r.status==='marked')?'Typed / on-screen':'Not submitted')+' · Quick Recall: '+c.recall+'/'+c.recallTotal+' ('+c.recallDone+'/'+c.recallTotal+' answered)','hm-sub'));
+  const students=ordered(),position=students.indexOf(selected),prev=button('‹ Student',()=>update(()=>pick(students[position-1]))),next=button('Student ›',()=>update(()=>pick(students[position+1])));prev.disabled=busy||position===0;next.disabled=busy||position===students.length-1;back.disabled=busy;const nav=n('div',undefined,'hm-actions');nav.append(prev,n('small',(position+1)+' / '+students.length),next);top.append(back,name,nav);work.append(top);
+  const grid=n('div',undefined,'hm-grid');for(const [i,q] of qs.entries()){const r=saved(a,q),state=q.kind==='auto'&&r?.status==='marked'?(r.mark?'correct':'incorrect'):r?.status==='submitted'?'pending':r?.status==='marked'?'marked':'missing';const label=state==='correct'||state==='incorrect'?r.mark+'/1':state==='pending'?'To mark':state==='marked'?r.mark+'/'+q.maxMark:'Not sent';const b=button('',()=>update(()=>{index=i}));b.disabled=busy;b.dataset.state=state;b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Question '+(i+1)+' · '+label);b.append(n('strong','Q'+(i+1)),n('small',label));grid.append(b)}work.append(grid);root.append(work);
+  if(!item){work.append(n('p','No questions assigned.'));return}
+  const q=source(pool,item),r=saved(a,item);work.append(n('h4','Question '+(index+1)+' · '+item.maxMark+' '+(item.maxMark===1?'mark':'marks')),n('p',q?.text||'Question unavailable in current bank.','hm-stem'));
+  if(!r||r.status==='draft'){work.append(n('p','Not submitted. No original answer available.'));return}
+  const compare=n('div',undefined,'hm-compare'),own=n('section',undefined,'hm-pane'),model=n('section',undefined,'hm-pane hm-model');own.append(n('h4',isPaper(a)&&item.kind==='teacher_marked'?'Student’s submitted photographs':'Original submitted answer'));
+  if(isPaper(a)&&item.kind==='teacher_marked'){const holder=n('div');own.append(holder);drawPhotos(holder,a,student)}else own.append(n('p',r.answer,'hm-answer'),n('small','Original answer · locked'));
+  if(item.kind==='auto'){model.append(n('h4','Quick Recall · automatically marked'),n('p',r.mark+'/1'),n('p',r.feedback||q?.answer||'','hm-answer'));compare.append(own,model);work.append(compare);return}
+  model.append(n('h4','Model answer'),n('p',q?.answer||'Unavailable','hm-answer'),n('h4','Mark scheme'),n('p',q?.markScheme||'Unavailable','hm-answer'));compare.append(own,model);work.append(compare);
+  if(!q?.markScheme){work.append(n('p','Mark scheme unavailable; marking disabled.'));return}
+  const form=n('form',undefined,'hm-mark-form'),markChoices=n('div',undefined,'hm-marks'),feedback=n('textarea'),status=n('p',r.status==='marked'?'Marked '+r.mark+'/'+item.maxMark:'Awaiting marking','hm-sub');status.setAttribute('role','status');feedback.rows=2;feedback.maxLength=2000;feedback.value=r.feedback||'';feedback.setAttribute('aria-label','Feedback');let mark=r.mark??null;
+  const save=n('button',r.status==='marked'?'Update mark':'Save mark & Next question','hm-primary');save.type='submit';save.disabled=mark===null||busy;const markButtons=[];
+  for(let m=0;m<=item.maxMark;m++){const b=button(String(m),()=>{mark=m;dirty=true;markButtons.forEach((x,i)=>x.setAttribute('aria-pressed',String(i===m)));save.disabled=false});b.setAttribute('aria-label','Award '+m+' '+(m===1?'mark':'marks'));b.setAttribute('aria-pressed',String(mark===m));b.disabled=busy;markButtons.push(b);markChoices.append(b)}
+  markChoices.setAttribute('role','group');markChoices.setAttribute('aria-label','Mark out of '+item.maxMark);feedback.oninput=()=>{dirty=true};const label=n('label',undefined,'hm-feedback');label.append(n('span','Feedback'),feedback);const actions=n('div',undefined,'hm-actions');actions.append(status,save);form.append(n('h4','Award mark out of '+item.maxMark),markChoices,label,actions);work.append(form);
+  form.onsubmit=async e=>{
+   e.preventDefault();if(busy||!active()||mark===null)return;
+   const body={cohort,username:student.username,assignmentId:a.id,questionId:item.questionId,version:r.version,mark,feedback:feedback.value};
+   busy=true;save.disabled=feedback.disabled=true;root.querySelectorAll('button,select').forEach(x=>x.disabled=true);status.textContent='Saving mark…';
+   try{const d=await request(staffPath,bearer,body);if(!active())return;if(d.response?.questionId!==item.questionId||d.response.status!=='marked'||d.response.mark!==body.mark||d.response.version!==body.version+1||d.response.answer!==r.answer||d.response.feedback!==body.feedback)throw Error('Unable to confirm mark. Retry the same mark.');
+    a.responses[a.responses.findIndex(x=>x.questionId===item.questionId)]=d.response;busy=false;dirty=false;notice='Saved: '+student.username+' · Q'+(index+1)+' · '+body.mark+'/'+item.maxMark+'.';
+    if(r.status!=='marked'){const nextIndex=qs.findIndex((x,i)=>i>index&&x.kind==='teacher_marked'&&saved(a,x)?.status==='submitted'),any=qs.findIndex(x=>x.kind==='teacher_marked'&&saved(a,x)?.status==='submitted');if(nextIndex>=0||any>=0)index=nextIndex>=0?nextIndex:any;else{notice+=' No more written answers awaiting marking for this student.';selected=null}}
     draw();
-   }
-  }
+   }catch(e){if(active()){busy=false;root.querySelectorAll('button,select').forEach(x=>x.disabled=false);prev.disabled=position===0;next.disabled=position===students.length-1;status.textContent=e.message}}
+  };
  }
+ function drawPhotos(holder,a,student){
+  const key=student.username+'|'+a.id;if(photoKey!==key){photoKey=key;photoData=null;photoIndex=0;photoLoading=null}
+  holder.replaceChildren();
+  if(!photoData){
+   holder.append(n('p','Loading submitted photographs…','hm-sub'));
+   if(!photoLoading){const params=new URLSearchParams({cohort,username:student.username,assignmentId:a.id});photoLoading=request('/teacher/homework-photos?'+params,bearer).then(result=>{if(active()&&photoKey===key){photoData=result;photoLoading=null}}).catch(e=>{if(active()&&photoKey===key){photoData={error:e.message};photoLoading=null}})}
+   const task=photoLoading;if(task)void task.then(()=>{if(active()&&holder.isConnected&&photoKey===key)drawPhotos(holder,a,student)});return
+  }
+  if(photoData.error){holder.append(n('p',photoData.error),button('Retry photographs',()=>{photoData=null;drawPhotos(holder,a,student)}));return}
+  if(photoData.expired){holder.append(n('p','Photographs expired after 21 days. Marks and feedback are retained.'));return}
+  const photos=photoData.photos||[];if(!photos.length){holder.append(n('p','No photographs could be retrieved.'));return}
+  photoIndex=Math.min(photoIndex,photos.length-1);const p=photos[photoIndex],img=n('img');img.src='data:image/jpeg;base64,'+p.jpeg;img.alt='Submitted photograph '+p.position;img.className='hm-paper-img';const controls=n('div',undefined,'hm-photo-controls'),prev=button('‹ Photo',()=>{photoIndex--;drawPhotos(holder,a,student)}),next=button('Photo ›',()=>{photoIndex++;drawPhotos(holder,a,student)});prev.disabled=photoIndex===0||busy;next.disabled=photoIndex===photos.length-1||busy;controls.append(prev,n('small','Photo '+(photoIndex+1)+' of '+photos.length),next);
+  const enlarge=button('Enlarge photograph',()=>{const d=n('dialog',undefined,'hm-photo-dialog'),big=n('img');big.src=img.src;big.alt=img.alt;d.append(button('Close',()=>d.close()),big);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()});
+  holder.append(img,controls,enlarge,n('p','Find the numbered answer on the submitted pages.','hm-sub'));if(photos.length!==photoData.photoCount)holder.append(n('p','Some photographs could not be retrieved.'));
+ }
+ draw();
 }
