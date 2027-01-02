@@ -163,9 +163,9 @@ function paint(){
  if(loadedYear!==y)return;
  if(mode==='Homework'){
   const sub=node('div',undefined,'tp-tabs'),preview=node('section');root.append(sub,preview);
-  const plan=node('button','Set homework'),mark=node('button','Mark homework');plan.type=mark.type='button';sub.append(plan,mark);
+  const plan=node('button','Set homework'),mark=node('button','Mark homework');plan.type=mark.type='button';sub.append(mark,plan);
   let view=0;const choose=async value=>{const run=++view,bearer=token();preview.replaceChildren();plan.setAttribute('aria-pressed',String(value==='plan'));mark.setAttribute('aria-pressed',String(value==='mark'));if(value==='mark'){try{const m=await import('./homework-written-responses.mjs?v=20270102-history1');if(preview.isConnected&&run===view&&token()===bearer)await m.mountHomeworkMarking(preview,{course:Number(y)<=11?'J277':'H446',year:y,bearer,isCurrent:()=>run===view&&isOpen()&&year()===y});}catch{if(preview.isConnected&&run===view)preview.textContent='Marking unavailable.'}}else{try{const m=await import('./teacher-homework-preview.mjs?v=20270101-ux3');if(preview.isConnected&&run===view)await m.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports});}catch{if(preview.isConnected&&run===view)preview.textContent='Homework preview unavailable.'}}};
-  plan.onclick=()=>void choose('plan');mark.onclick=()=>void choose('mark');void choose('plan');
+  plan.onclick=()=>void choose('plan');mark.onclick=()=>void choose('mark');void choose('mark');
   return;
  }
  if(!reports.length){root.append(node('p','No approved accounts in this year group.'));return}
