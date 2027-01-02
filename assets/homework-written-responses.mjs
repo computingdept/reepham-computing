@@ -315,7 +315,7 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   return {state:a.dueDate<today?'overdue':'notdue',label:c.done+'/'+c.total,detail:a.dueDate<today?'Overdue':c.done?'In progress':'Not yet due'};
  }
  function openColumn(g){group=g;rowStudent=null;selected=null;scope='column';filter='all';resultSort='status';resultDirection=1}
- function openRow(student){rowStudent=student;group=null;selected=null;scope='row'}
+ function openRow(student){rowStudent=student;group=null;selected=null;scope='row';filter='all';resultSort='due';resultDirection=1}
  function openCell(entry,from='book'){group=groups.get(entry.a.id);rowStudent=from==='row'?entry.student:null;scope=from;pick(entry)}
  function drawBook(){
   const legend=n('div',undefined,'hm-book-legend');for(const [color,label] of [['#e5f2eb','Marked'],['#fff1ce','To mark'],['#fbe6e4','Overdue'],['#edf0f2','Not yet due / in progress'],['#ffffff','Not assigned']]){const tag=n('span'),swatch=n('i');swatch.style.background=color;tag.append(swatch,n('span',label));legend.append(tag)}root.append(legend);
@@ -326,8 +326,9 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   }table.append(body);wrap.append(table);root.append(wrap);wrap.scrollLeft=scrollLeft;wrap.scrollTop=scrollTop;wrap.addEventListener('scroll',()=>{scrollLeft=wrap.scrollLeft;scrollTop=wrap.scrollTop});
  }
  function drawHistory(panel){
-  const bar=n('div',undefined,'hm-toolbar');bar.append(n('h4',rowStudent.username+' · Homework history'),n('small',rowStudent.assignments.length+' assigned'));panel.append(bar);
-  const rows=n('div',undefined,'hm-class');for(const g of list){const entry=lookup.get(rowStudent.username+'|'+g.id);if(!entry)continue;const c=counts(entry.a),status=cellStatus(entry),b=button('',()=>update(()=>openCell(entry,'row'),true));b.setAttribute('aria-label','Open '+g.title+' for '+rowStudent.username);const tag=n('span',status.label+' · '+status.detail,'hm-status');tag.dataset.state=status.state;b.append(n('strong',g.title),n('span','Due '+g.dueDate.split('-').reverse().join('/'),'hm-sub'),tag);rows.append(b)}if(!rows.childElementCount)rows.append(n('p','No assigned homework.'));panel.append(rows)
+  const entries=list.map(g=>lookup.get(rowStudent.username+'|'+g.id)).filter(Boolean);
+  panel.append(n('h3',rowStudent.username+' · Homework history'),n('p',entries.length+' assigned homework tasks','hm-sub'));
+  drawResultSummary(panel,entries,true);drawResults(panel,entries,true)
  }
  function draw(){
   if(!active())return;
@@ -342,9 +343,12 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   if(scope==='row'){drawHistory(panel);return}
   if(!group)return;
   panel.append(n('h3',group.title),n('p','Due '+group.dueDate.split('-').reverse().join('/')+' · '+group.students.length+' assigned students','hm-sub'));
-  const stats=group.students.map(x=>result(x)),complete=stats.filter(x=>x.totalPct!==null),metrics=n('div',undefined,'hm-metrics');
+  drawResultSummary(panel,group.students,false);drawResults(panel,group.students,false)
+ }
+ function drawResultSummary(panel,entries,history){
+  const stats=entries.map(result),complete=stats.filter(x=>x.totalPct!==null),metrics=n('div',undefined,'hm-metrics');
   const average=complete.length?Math.round(complete.reduce((sum,x)=>sum+x.totalPct,0)/complete.length)+'%':'—';
-  metrics.append(metric('Fully submitted',stats.filter(x=>x.c.total>0&&x.c.done===x.c.total).length+'/'+stats.length),metric('Written answers to mark',stats.reduce((sum,x)=>sum+x.c.pending,0)),metric('Class average ('+complete.length+'/'+stats.length+' fully marked)',average),metric('Overdue',stats.filter(x=>x.overdue).length));panel.append(metrics);drawClass(panel);
+  metrics.append(metric('Fully submitted',stats.filter(x=>x.c.total>0&&x.c.done===x.c.total).length+'/'+stats.length),metric('Written answers to mark',stats.reduce((sum,x)=>sum+x.c.pending,0)),metric((history?'Homework average':'Class average')+' ('+complete.length+'/'+stats.length+' fully marked)',average),metric('Overdue',stats.filter(x=>x.overdue).length));panel.append(metrics)
  }
  function result(entry){
   const {a}=entry,c=counts(a),qs=questions(a),part=kind=>{
@@ -355,22 +359,22 @@ export async function mountHomeworkMarking(host,{course,year,bearer,isCurrent=()
   return {entry,c,recall,exam,totalPct,overdue,status,rank,label,completion:c.total?c.done/c.total:null}
  }
  function ordered(){return [...group.students].sort((x,y)=>Number(counts(y.a).pending>0)-Number(counts(x.a).pending>0)||x.student.username.localeCompare(y.student.username))}
- function drawClass(panel){
-  const bar=n('div',undefined,'hm-toolbar');bar.append(n('h4','Assignment results'));const selector=n('select');selector.setAttribute('aria-label','Filter students');for(const [value,label] of [['all','All students'],['pending','Awaiting marking'],['marked','Fully marked'],['missing','Not fully submitted'],['overdue','Overdue']]){const o=n('option',label);o.value=value;selector.append(o)}selector.value=filter;selector.onchange=()=>{filter=selector.value;draw()};bar.append(selector);panel.append(bar);
-  const wrap=n('div',undefined,'hm-results-scroll');wrap.tabIndex=0;wrap.setAttribute('aria-label','Assignment results, scroll to see all columns');const table=n('table',undefined,'hm-results'),head=n('thead'),tr=n('tr');
-  const keys=[['student','Student'],['completion','Completion'],['recall','Quick Recall'],['exam','Exam Practice'],['total','Total %'],['status','Status']];
+ function drawResults(panel,entries,history){
+  const bar=n('div',undefined,'hm-toolbar');bar.append(n('h4',history?'Homework results':'Assignment results'));const selector=n('select');selector.setAttribute('aria-label',history?'Filter assignments':'Filter students');for(const [value,label] of [['all',history?'All assignments':'All students'],['pending','Awaiting marking'],['marked','Fully marked'],['missing','Not fully submitted'],['overdue','Overdue']]){const o=n('option',label);o.value=value;selector.append(o)}selector.value=filter;selector.onchange=()=>{filter=selector.value;draw()};bar.append(selector);panel.append(bar);
+  const wrap=n('div',undefined,'hm-results-scroll');wrap.tabIndex=0;wrap.setAttribute('aria-label',(history?'Homework history':'Assignment results')+', scroll to see all columns');const table=n('table',undefined,'hm-results'),head=n('thead'),tr=n('tr');
+  const keys=[...(history?[['assignment','Homework'],['due','Due']]:[['student','Student']]),['completion','Completion'],['recall','Quick Recall'],['exam','Exam Practice'],['total','Total %'],['status','Status']];
   for(const [key,title] of keys){const th=n('th');th.scope='col';th.setAttribute('aria-sort',resultSort===key?(resultDirection===1?'ascending':'descending'):'none');const b=button(title+(resultSort===key?(resultDirection===1?' ↑':' ↓'):''),()=>{if(resultSort===key)resultDirection*=-1;else{resultSort=key;resultDirection=1}draw()});b.setAttribute('aria-label','Sort by '+title);th.append(b);tr.append(th)}head.append(tr);table.append(head);
-  const body=n('tbody'),rows=group.students.map(result).filter(x=>filter==='all'||filter==='pending'&&x.c.pending>0||filter==='marked'&&x.totalPct!==null||filter==='missing'&&x.c.done<x.c.total||filter==='overdue'&&x.overdue);
-  const value=(x,key)=>({student:x.entry.student.username,completion:x.completion,recall:x.recall.full?x.recall.pct:null,exam:x.exam.full?x.exam.pct:null,total:x.totalPct,status:x.rank})[key];
-  rows.sort((x,y)=>{const u=value(x,resultSort),v=value(y,resultSort);if(u===null||v===null){if(u!==v)return u===null?1:-1}else{const d=typeof u==='string'?u.localeCompare(v):u-v;if(d)return d*resultDirection}return x.entry.student.username.localeCompare(y.entry.student.username)});
+  const body=n('tbody'),rows=entries.map(result).filter(x=>filter==='all'||filter==='pending'&&x.c.pending>0||filter==='marked'&&x.totalPct!==null||filter==='missing'&&x.c.done<x.c.total||filter==='overdue'&&x.overdue);
+  const value=(x,key)=>({student:x.entry.student.username,assignment:x.entry.a.title,due:x.entry.a.dueDate,completion:x.completion,recall:x.recall.full?x.recall.pct:null,exam:x.exam.full?x.exam.pct:null,total:x.totalPct,status:x.rank})[key];
+  rows.sort((x,y)=>{const u=value(x,resultSort),v=value(y,resultSort);if(u===null||v===null){if(u!==v)return u===null?1:-1}else{const d=typeof u==='string'?u.localeCompare(v):u-v;if(d)return d*resultDirection}return history?x.entry.a.dueDate.localeCompare(y.entry.a.dueDate)||x.entry.a.title.localeCompare(y.entry.a.title):x.entry.student.username.localeCompare(y.entry.student.username)});
   const scoreCell=(part,kind,pending)=>{const td=n('td');if(!part.total){td.textContent='—';return td}if(part.count){td.append(n('strong',part.earned+'/'+part.markedMax));if(!part.full)td.append(n('small',part.count+'/'+part.total+' '+(kind==='recall'?'answered':'marked')))}else td.append(n('span','—','hm-result-note'));if(pending)td.append(n('small',pending+' to mark'));return td};
-  for(const x of rows){const {entry,c,recall,exam,totalPct,status,label}=x,row=n('tr'),name=n('td'),b=button(entry.student.username,()=>update(()=>openCell(entry,'column'),true));b.setAttribute('aria-label','Open '+entry.student.username+' · '+(c.pending?c.pending+' to mark':c.written>0&&c.marked===c.written?'Marked':c.done===c.total?'Submitted':'Not fully submitted'));name.append(b);row.append(name);
+  for(const x of rows){const {entry,c,recall,exam,totalPct,status,label}=x,row=n('tr'),name=n('td'),b=button(history?entry.a.title:entry.student.username,()=>update(()=>openCell(entry,history?'row':'column'),true));b.setAttribute('aria-label',history?'Open '+entry.a.title+' for '+entry.student.username:'Open '+entry.student.username+' · '+(c.pending?c.pending+' to mark':c.written>0&&c.marked===c.written?'Marked':c.done===c.total?'Submitted':'Not fully submitted'));name.append(b);row.append(name);if(history)row.append(n('td',entry.a.dueDate.split('-').reverse().join('/')));
    const completion=n('td');completion.append(n('strong',c.done+'/'+c.total),n('small',x.completion===null?'—':Math.round(100*x.completion)+'%'));row.append(completion,scoreCell(recall,'recall',0),scoreCell(exam,'exam',c.pending));
    const total=n('td');total.append(n('span',totalPct===null?'—':Math.round(totalPct)+'%', 'hm-result-pct'));row.append(total);
    const state=n('td'),tag=n('span',label,'hm-result-tag');tag.dataset.state=status.state;state.append(tag);if(x.overdue&&c.pending)state.append(n('small','Overdue'));row.append(state);body.append(row)
   }
-  if(!rows.length){const row=n('tr'),td=n('td','No students match this filter.');td.colSpan=6;row.append(td);body.append(row)}
-  table.append(body);wrap.append(table);panel.append(wrap,n('p','Partial scores are shown against marked questions only. Total percentage and class average use fully marked homework only. Blank scores are not zero.','hm-sub'));
+  if(!rows.length){const row=n('tr'),td=n('td',history?'No assignments match this filter.':'No students match this filter.');td.colSpan=keys.length;row.append(td);body.append(row)}
+  table.append(body);wrap.append(table);panel.append(wrap,n('p','Partial scores are shown against marked questions only. Total percentage and '+(history?'homework average':'class average')+' use fully marked homework only. Blank scores are not zero.','hm-sub'));
  }
  function drawStudent(panel){
   const {a,student}=selected,qs=questions(a),item=qs[index],c=counts(a),work=n('section',undefined,'hm-work');
