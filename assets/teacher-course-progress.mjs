@@ -14,7 +14,7 @@ const style=node('style');style.textContent='#teacherProgressTab[hidden]{display
 #teacherprogress{padding-top:6px}
 #teacherprogress #teacher-progress-content>.tp-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 #teacherprogress .tp-header h2{margin:0;font-size:21px;line-height:1.2}
-#teacherprogress .tp-homework-mode>.tp-header{margin-bottom:3px}#teacherprogress .tp-homework-mode>.tp-toolbar{margin-bottom:4px}#teacherprogress .tp-homework-mode>.tp-homework-tabs{margin:0 0 5px;gap:5px}#teacherprogress .tp-homework-tabs button{font-size:13px;padding:5px 10px;min-height:34px}#teacherprogress .tp-homework-mode .tp-header h2{font-size:18px}#teacherprogress .tp-homework-mode>.tp-toolbar button{padding:4px 10px;min-height:30px}
+#teacherprogress .tp-homework-mode>.tp-toolbar{margin:0 0 4px;gap:4px 8px;justify-content:flex-start}#teacherprogress .tp-homework-mode>.tp-toolbar>.tp-tabs:last-child{margin-left:auto}#teacherprogress .tp-homework-mode>.tp-toolbar>.tp-homework-tabs{padding:0;background:transparent;gap:4px}#teacherprogress .tp-homework-mode>.tp-toolbar>.tp-homework-tabs button{border:1px solid #b7cbc1;background:white;color:#245e4c}#teacherprogress .tp-homework-mode>.tp-toolbar>.tp-homework-tabs button[aria-pressed=true]{background:#215846;color:white;border-color:#215846}#teacherprogress .tp-homework-mode>.tp-toolbar button{padding:3px 8px;min-height:30px;font-size:12px}@media(max-width:700px){#teacherprogress .tp-homework-mode>.tp-toolbar button{min-height:36px}#teacherprogress .tp-homework-mode>.tp-toolbar>.tp-tabs:last-child{margin-left:0}}
 #teacherprogress .tp-header .sub{margin:0;font-weight:500}
 #teacherprogress .tp-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 #teacherprogress .tp-toolbar :is(.tp-years,.tp-tabs){display:flex;gap:3px;flex-wrap:wrap;margin:0;padding:3px;background:#e9efec;border-radius:9px}
@@ -149,7 +149,7 @@ function studentProfile(report,result){
 
 function paint(){
  root.replaceChildren();root.classList.toggle('tp-homework-mode',mode==='Homework');const y=year(),cohort='Y'+y;
- const header=node('div',undefined,'tp-header');header.append(node('h2','Year '+y+' · Teacher Progress'),node('p',loadedYear===y?reports.length+' students'+(pilotOnly?' · Pilot accounts only':''):'','sub'));root.append(header);
+ const header=node('div',undefined,'tp-header');header.append(node('h2','Year '+y+' · Teacher Progress'),node('p',loadedYear===y?reports.length+' students'+(pilotOnly?' · Pilot accounts only':''):'','sub'));if(mode!=='Homework')root.append(header);
  const toolbar=node('div',undefined,'tp-toolbar');root.append(toolbar);
  const years=node('div',undefined,'tp-years');years.setAttribute('role','group');years.setAttribute('aria-label','Select progress year group');
  for(const choice of ['10','11','12','13']){
@@ -163,9 +163,9 @@ function paint(){
  if(loading||errorMessage){const p=node('p',errorMessage||'Loading student progress…','sub');p.setAttribute('role','status');root.append(p);return}
  if(loadedYear!==y)return;
  if(mode==='Homework'){
-  const sub=node('div',undefined,'tp-tabs tp-homework-tabs'),preview=node('section');root.append(sub,preview);
+  const sub=node('div',undefined,'tp-tabs tp-homework-tabs'),preview=node('section');toolbar.insertBefore(sub,controls);root.append(preview);
   const plan=node('button','Set homework'),mark=node('button','Mark homework');plan.type=mark.type='button';sub.append(mark,plan);
-  let view=0;const choose=async value=>{const run=++view,bearer=token();preview.replaceChildren();plan.setAttribute('aria-pressed',String(value==='plan'));mark.setAttribute('aria-pressed',String(value==='mark'));if(value==='mark'){try{const m=await import('./homework-written-responses.mjs?v=20270102-csv1');if(preview.isConnected&&run===view&&token()===bearer)await m.mountHomeworkMarking(preview,{course:Number(y)<=11?'J277':'H446',year:y,bearer,isCurrent:()=>run===view&&isOpen()&&year()===y});}catch{if(preview.isConnected&&run===view)preview.textContent='Marking unavailable.'}}else{try{const m=await import('./teacher-homework-preview.mjs?v=20270101-ux3');if(preview.isConnected&&run===view)await m.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports});}catch{if(preview.isConnected&&run===view)preview.textContent='Homework preview unavailable.'}}};
+  let view=0;const choose=async value=>{const run=++view,bearer=token();preview.replaceChildren();plan.setAttribute('aria-pressed',String(value==='plan'));mark.setAttribute('aria-pressed',String(value==='mark'));if(value==='mark'){try{const m=await import('./homework-written-responses.mjs?v=20270102-compactbook1');if(preview.isConnected&&run===view&&token()===bearer)await m.mountHomeworkMarking(preview,{course:Number(y)<=11?'J277':'H446',year:y,bearer,isCurrent:()=>run===view&&isOpen()&&year()===y});}catch{if(preview.isConnected&&run===view)preview.textContent='Marking unavailable.'}}else{try{const m=await import('./teacher-homework-preview.mjs?v=20270101-ux3');if(preview.isConnected&&run===view)await m.mountHomeworkPreview(preview,{course:Number(y)<=11?'J277':'H446',year:y,reports});}catch{if(preview.isConnected&&run===view)preview.textContent='Homework preview unavailable.'}}};
   plan.onclick=()=>void choose('plan');mark.onclick=()=>void choose('mark');void choose('mark');
   return;
  }
