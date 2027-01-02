@@ -25,31 +25,52 @@ jobs:
           import {chromium} from 'playwright';
           import {readFile,writeFile} from 'node:fs/promises';
           import assert from 'node:assert/strict';
-          const html=await readFile('review-output/2027-spring1/year-10-coding-homework.html','utf8');
+          import {renderHomework} from './tools/coding_homework/renderer.mjs';
+          const read=async p=>JSON.parse(await readFile('data/database/coding_lab/'+p,'utf8'));
+          const primary=['w1-t1','w2-t1','w1-t2','w2-t2','w1-t3','w2-t3'].map(x=>'j277-y10-six-week-coding-'+x);
+          const other=['j277-y10-six-week-coding-w3-t1','j277-y10-six-week-coding-w3-t2','j277-y11-six-week-coding-w1-t1','j277-y11-six-week-coding-w1-t2','j277-y11-six-week-coding-w2-t1'];
+          const [book]=await renderHomework(read,{selection:primary,calendar:{period:'spring1',perWeek:1},language:'ocr-erl'});
+          const [additional]=await renderHomework(read,{selection:other,language:'ocr-erl'});
+          let html=book.html.replace('Spring 1 2026–2027 | Core homework','Spring 1 · 2027')
+            .replace('<span>Name:</span><span>Class:</span><span>Teacher:</span>','<span style="grid-column:1/-1">Name:</span>')
+            .replaceAll('OCR ERL · REVIEW DRAFT','OCR ERL')
+            .replace('<p class="small"><strong>TEACHER REVIEW DRAFT — NOT FOR DISTRIBUTION</strong></p>','')
+            .replace('<title>J277 OCR ERL Coding Lab review</title>','<title>Coding Lab – Spring 1 · 2027</title>')
+            .replace('<th>Challenges / completion</th>','<th>Challenges / completion</th><th>Due</th>');
+          const dates=['14 Jan','21 Jan','28 Jan','4 Feb','11 Feb','25 Feb'];let i=0;
+          html=html.replace(/(<tr><td>[1-6] · [^<]+<\/td><td>□ [^<]+<\/td>)(<\/tr>)/g,(_,row,end)=>row+'<td>'+dates[i++]+'</td>'+end);
+          assert.equal(i,6);
+          assert.ok(!/Year 10|Class:|Teacher:|REVIEW DRAFT/.test(html));
           const browser=await chromium.launch();
           try {
             const page=await browser.newPage({viewport:{width:794,height:1123}});
             await page.emulateMedia({media:'print'});
-            await page.setContent(html,{waitUntil:'load'});
-            await page.evaluate(()=>document.fonts.ready);
-            const findings=await page.evaluate(()=>{
-              const pages=[...document.querySelectorAll('section.page')],issues=[];
-              for(const p of pages){
-                const body=p.querySelector('.body'),foot=p.querySelector('.foot'),b=body.getBoundingClientRect(),f=foot.getBoundingClientRect();
-                if(b.bottom>f.top+2)issues.push({page:p.dataset.page,issue:'footer overlap'});
-                for(const e of body.querySelectorAll('*')){
-                  if(e instanceof SVGElement)continue;
-                  const r=e.getBoundingClientRect();
-                  if(r.width&&r.height&&(r.bottom>b.bottom+2||r.left<b.left-2||r.right>b.right+2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2)))issues.push({page:p.dataset.page,element:e.tagName,text:e.textContent.trim().slice(0,80)});
+            for(const [label,source,total,gaps] of [['Y10',html,16,13],['other mapped',additional.html,14,11]]){
+              await page.setContent(source,{waitUntil:'load'});
+              await page.evaluate(()=>document.fonts.ready);
+              const findings=await page.evaluate(()=>{
+                const pages=[...document.querySelectorAll('section.page')],issues=[];
+                for(const p of pages){
+                  const body=p.querySelector('.body'),foot=p.querySelector('.foot'),b=body.getBoundingClientRect(),f=foot.getBoundingClientRect();
+                  if(b.bottom>f.top+2)issues.push({page:p.dataset.page,issue:'footer overlap'});
+                  for(const e of body.querySelectorAll('*')){
+                    if(e instanceof SVGElement)continue;
+                    const r=e.getBoundingClientRect();
+                    if(r.width&&r.height&&(r.bottom>b.bottom+2||r.left<b.left-2||r.right>b.right+2||(e.clientWidth&&e.scrollWidth>e.clientWidth+2)))issues.push({page:p.dataset.page,element:e.tagName,text:e.textContent.trim().slice(0,80)});
+                  }
                 }
+                const spaces=[...document.querySelectorAll('.answer-space')];
+                return {pages:pages.length,qr:document.querySelectorAll('.challenge-qr').length,gaps:spaces.length,minWidth:Math.min(...spaces.map(e=>e.getBoundingClientRect().width)),minHeight:Math.min(...spaces.map(e=>e.closest('tr').getBoundingClientRect().height)),dotted:document.querySelectorAll('.code').length&&[...document.querySelectorAll('.code')].some(e=>e.textContent.includes('............')),issues};
+              });
+              console.log(label,JSON.stringify(findings));
+              assert.equal(findings.pages,total);assert.equal(findings.gaps,gaps);assert.equal(findings.dotted,false);
+              assert.ok(findings.minHeight>=40&&findings.minWidth>=90);
+              assert.equal(findings.issues.length,0,'Print layout issues');
+              if(label==='Y10'){
+                await writeFile('pdf-output/layout-check.json',JSON.stringify(findings,null,2));
+                await page.pdf({path:'pdf-output/Coding-Lab-Spring-1-2027.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
               }
-              return {pages:pages.length,qr:document.querySelectorAll('.challenge-qr').length,issues};
-            });
-            assert.equal(findings.pages,16);assert.equal(findings.qr,6);
-            await writeFile('pdf-output/layout-check.json',JSON.stringify(findings,null,2));
-            console.log(JSON.stringify(findings));
-            await page.pdf({path:'pdf-output/Coding-Lab-Spring-1-2027.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
-            assert.equal(findings.issues.length,0,'Print layout issues');
+            }
           } finally {await browser.close()}
           JS
           pdfinfo pdf-output/Coding-Lab-Spring-1-2027.pdf | tee pdf-output/pdfinfo.txt
@@ -57,6 +78,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Coding-Lab-Spring-1-2027-Y10
+          name: Coding-Lab-Spring-1-2027-Y10-handwriting
           path: pdf-output/
           if-no-files-found: error
