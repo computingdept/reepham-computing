@@ -41,7 +41,7 @@ function history(report){
  }
  return {histories,topics};
 }
-export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,responsiveMinutes,reports}){
+export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,responsiveMinutes,reports,sharedRetrieval=false}){
  if(!['J277','H446'].includes(course)||!validRefs([coreTopic])||!Number.isInteger(coreMinutes)||!Number.isInteger(responsiveMinutes)||coreMinutes<1||responsiveMinutes<1||(course==='J277'?(coreMinutes!==25||responsiveMinutes!==15):coreMinutes+responsiveMinutes>300))throw Error('Choose valid taught content and time allocations.');
  const taught=new Set([coreTopic,...taughtTopics.filter(s=>validRefs([s]))]);
  const eligible=pool.filter(c=>c.course===course&&validRefs(c.refs)&&c.refs.every(s=>taught.has(s)));
@@ -52,7 +52,12 @@ export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,r
  const core=fill([...exams.slice(0,1),...recall.slice(0,Math.floor(coreMinutes/3)),...exams.slice(1),...recall.slice(Math.floor(coreMinutes/3))],coreMinutes);
  core.candidates=corePool;
  const shared=new Set(core.items.map(x=>x.id));
+ let classRetrieval=null;
  const students=reports.filter(r=>r.course===course).map(report=>{
+  if(sharedRetrieval){
+   if(!classRetrieval){const candidates=eligible.filter(c=>!shared.has(c.id)).sort((a,b)=>Number(a.refs.includes(coreTopic))-Number(b.refs.includes(coreTopic))||a.id.localeCompare(b.id));classRetrieval=fill(candidates,responsiveMinutes);classRetrieval.candidates=candidates;}
+   return {username:report.username,responsive:classRetrieval,repeated:0};
+  }
   const {histories,topics}=history(report);
   const score=c=>{
    const rows=histories.get(c.id)||[],last=rows.at(-1);
@@ -70,7 +75,7 @@ export function planPreview({pool,course,coreTopic,taughtTopics=[],coreMinutes,r
   const repeated=[...histories.values()].filter(rows=>rows.length>=2&&rows.slice(-2).every(r=>r.mark<r.maxMark)).length;
   return {username:report.username,responsive,repeated};
  });
- return {course,core,students,coreMinutes,responsiveMinutes};
+ return {course,core,students,coreMinutes,responsiveMinutes,sharedRetrieval};
 }
 
 // A replacement preserves the kind and estimated duration, and cannot overlap Core

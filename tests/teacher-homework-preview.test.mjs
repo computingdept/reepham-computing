@@ -60,3 +60,12 @@ test('teacher can exclude and restore Core and individual Responsive questions w
  }
  assert.equal(result.students[1].responsive.minutes,15);
 });
+
+test('Spring 1 retrieval ignores individual history, shares edits and retains original budget',()=>{
+ const result=planPreview({pool,course:'J277',coreTopic:topic,taughtTopics:[prior],coreMinutes:25,responsiveMinutes:15,reports,sharedRetrieval:true});
+ const [a,b]=result.students;assert.equal(a.responsive,b.responsive);assert.equal(a.responsive.minutes,15);assert.equal(result.core.minutes,25);
+ assert.equal(a.repeated,0);assert.equal(b.repeated,0);
+ assert.ok(a.responsive.items.every(q=>q.refs.includes(prior)));
+ setQuestionIncluded(result,0,0,false);assert.equal(selectedQuestions(a.responsive).length,selectedQuestions(b.responsive).length);
+ assert.equal(a.responsive.minutes,14);
+});
