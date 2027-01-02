@@ -106,25 +106,11 @@ jobs:
           } finally {await browser.close()}
           JS
           pdfinfo pdf-output/Coding-Lab-Spring-1-2027.pdf | tee pdf-output/pdfinfo.txt
-          grep -Eq '^Pages:[[:space:]]+16
+          grep -Eq '^Pages:[[:space:]]+16$' pdf-output/pdfinfo.txt
+          for f in pdf-output/Year11-*.pdf; do pdfinfo "$f" | grep -Eq '^Pages:[[:space:]]+14$'; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Spring-1-GCSE-coding-booklets
-          path: pdf-output/
-          if-no-files-found: error
- pdf-output/pdfinfo.txt
-          for f in pdf-output/Year11-*.pdf; do pdfinfo "$f" | grep -Eq '^Pages:[[:space:]]+14
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Coding-Lab-Spring-1-2027-Y10-handwriting
-          path: pdf-output/
-          if-no-files-found: error
-; done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Coding-Lab-Spring-1-2027-Y10-handwriting
           path: pdf-output/
           if-no-files-found: error
