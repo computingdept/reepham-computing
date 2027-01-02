@@ -17,6 +17,7 @@ jobs:
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
       - name: Render existing booklet and check pagination
         run: |
           mkdir -p pdf-output
@@ -47,15 +48,15 @@ jobs:
             assert.equal(findings.pages,16);assert.equal(findings.qr,6);
             await writeFile('pdf-output/layout-check.json',JSON.stringify(findings,null,2));
             console.log(JSON.stringify(findings));
-            await page.pdf({path:'pdf-output/Year-10-Spring-1-Coding-Homework-review.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+            await page.pdf({path:'pdf-output/Coding-Lab-Spring-1-2027.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
             assert.equal(findings.issues.length,0,'Print layout issues');
           } finally {await browser.close()}
           JS
-          pdfinfo pdf-output/Year-10-Spring-1-Coding-Homework-review.pdf | tee pdf-output/pdfinfo.txt
+          pdfinfo pdf-output/Coding-Lab-Spring-1-2027.pdf | tee pdf-output/pdfinfo.txt
           grep -Eq '^Pages:[[:space:]]+16$' pdf-output/pdfinfo.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Year-10-Spring-1-Coding-Homework-PDF
+          name: Coding-Lab-Spring-1-2027-Y10
           path: pdf-output/
           if-no-files-found: error
