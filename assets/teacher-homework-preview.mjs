@@ -126,7 +126,7 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
 @media(max-width:600px){#teacherprogress .hw-planner .hw-preview-dialog{width:calc(100vw - 16px);max-height:92dvh}#teacherprogress .hw-planner .hw-preview-button{min-height:44px}}
 @media(max-width:700px){#teacherprogress .hw-planner .hw-plan-grid,#teacherprogress .hw-planner .hw-assignment-host form{grid-template-columns:minmax(0,1fr)}#teacherprogress .hw-planner .hw-step{padding:9px}#teacherprogress .hw-planner .hw-primary{min-height:44px}}
  `;
- const header=n('div',undefined,'hw-planner-head');header.append(n('h3','Set homework'),n('span',reports.length+' students · '+(course==='J277'?'40 min weekly':'5 hours weekly'),'sub'));host.replaceChildren(style,header);
+ const header=n('div',undefined,'hw-planner-head');header.append(n('h3','Set homework'),n('span',reports.length+' students · '+(course==='J277'?'25 min weekly online · coding booklet additional':'5 hours weekly'),'sub'));host.replaceChildren(style,header);
  const state=n('p','Loading questions…','sub');state.setAttribute('role','status');host.append(state);
  let pool;try{pool=await loadPool(course)}catch(error){if(host.isConnected)state.textContent=error.message;return}
  if(!host.isConnected)return;
@@ -153,7 +153,7 @@ export async function mountHomeworkPreview(host,{course,year,reports,loadPool=lo
  if(course==='H446'){
   form.append(n('p','Choose online Revision time within the 300-minute weekly expectation. Other independent work and Year 12 NEA use the remainder.','sub'));
   for(const [name,store] of [['Core minutes','core'],['Responsive minutes','responsive']]){const l=n('label',name,'hw-field'),x=n('input');x.type='number';x.min='1';x.max='299';x.required=true;l.append(x);budgetRow.append(l);if(store==='core')core=x;else responsive=x}
- }else budgetRow.append(n('span','Core: 25 min'),n('span','Responsive: 15 min'));
+ }else budgetRow.append(n('span','Question selection weights unchanged: Core 25 · Responsive 15'));
  form.append(budgetRow);
  const submit=n('button','Generate homework plan','hw-primary');submit.type='submit';const formHint=n('p','','sub');formHint.setAttribute('role','status');form.append(submit,formHint);
  const review=n('section',undefined,'hw-step'),delivery=n('section',undefined,'hw-step');planningArea.append(form,delivery,review);host.append(planningArea);
